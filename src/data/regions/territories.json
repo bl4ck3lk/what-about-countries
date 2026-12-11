@@ -1,0 +1,2864 @@
+[
+  {
+    "iso2": "AQ",
+    "name": "Antarctica",
+    "nativeName": "Antarctica",
+    "flag": "🇦🇶",
+    "region": "Antarctica",
+    "subregion": "Antarctica",
+    "capital": "None (McMurdo Station is largest hub)",
+    "sovereignty": "International Scientific Continent (Antarctic Treaty System)",
+    "lat": -82.8628,
+    "lng": 135.0,
+    "zoomAltitude": 1.85,
+    "isMicrostate": false,
+    "officialLanguages": ["English", "Russian", "Spanish", "French"],
+    "phrases": [
+      {
+        "native": "Welcome to the Ice!",
+        "transliteration": "wel-kum too thee ice",
+        "english": "Welcome to Antarctica!",
+        "context": "Station veterans almost never say 'Antarctica'—calling it 'the Ice' instantly signals you know polar research culture.",
+        "type": "greeting"
+      },
+      {
+        "native": "Have you got the Antarctic stare?",
+        "transliteration": "hav yoo got thee an-tark-tik stair",
+        "english": "Are you spacing out from winter isolation?",
+        "context": "Overwintering crews joke about 'the Big Eye' (polar insomnia) and 'the Antarctic stare' after months of 24-hour darkness.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Antarctica holds roughly 90% of the world's ice and 70% of its fresh water, yet its interior receives so little precipitation that it is technically Earth's largest desert.",
+    "insiderKnowledge": "At research bases like McMurdo, fresh produce is called 'freshies'—when the first supply flight of spring lands, scientists celebrate a single tomato or head of lettuce like fine champagne.",
+    "culture": {
+      "movie": {
+        "title": "Encounters at the End of the World",
+        "creator": "Werner Herzog",
+        "year": 2007,
+        "note": "Herzog bypasses cute penguin clichés to profile the wonderfully eccentric plumbers, linguists, and philosophers drawn to McMurdo Station."
+      },
+      "book": {
+        "title": "Endurance: Shackleton's Incredible Voyage",
+        "creator": "Alfred Lansing",
+        "year": 1959,
+        "note": "The gripping, meticulously researched chronicle of Ernest Shackleton's 1914–1917 survival epic across the Weddell Sea pack ice."
+      },
+      "song": {
+        "title": "Sinfonia Antartica (Symphony No. 7)",
+        "creator": "Ralph Vaughan Williams",
+        "year": 1952,
+        "note": "Evolved from his film score for Scott of the Antarctic, using a wind machine and wordless soprano to conjure the continent's eerie vastness."
+      }
+    },
+    "neighbors": ["GS", "FK", "CL", "AR"]
+  },
+  {
+    "iso2": "AI",
+    "name": "Anguilla",
+    "nativeName": "Anguilla",
+    "flag": "🇦🇮",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "The Valley",
+    "sovereignty": "British Overseas Territory",
+    "lat": 18.2206,
+    "lng": -63.0686,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Wha' gwaan, darlin'?",
+        "transliteration": "wah gwaan dar-lin",
+        "english": "What's going on, friend?",
+        "context": "Warm Anguillian Creole greetings are paired with genuine eye contact—rushing straight into a request without saying 'Good morning' is considered rude.",
+        "type": "greeting"
+      },
+      {
+        "native": "We goin' lime down by Sandy Ground",
+        "transliteration": "wee goh-in lyme down by san-dee grownd",
+        "english": "We're going to hang out and unwind at Sandy Ground",
+        "context": "'Liming' is the sacred Caribbean art of doing nothing together with music, rum punch, and laughter.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Anguilla's '.ai' country-code internet domain became a surprise economic windfall during the artificial intelligence boom, generating tens of millions of dollars in annual registration fees for an island of under 16,000 people.",
+    "insiderKnowledge": "Boat racing—not cricket or football—is Anguilla's national sport, and during August Monday Carnival, whole villages cheer from the water as hand-built wooden sailboats battle along the coast.",
+    "culture": {
+      "movie": {
+        "title": "Anguilla: The Quiet Revolution",
+        "creator": "Colville Petty",
+        "year": 2007,
+        "note": "A locally rooted documentary recounting the bloodless 1967 Anguillian Revolution when islanders broke away from Saint Kitts and Nevis."
+      },
+      "book": {
+        "title": "Where I See the Sun – Contemporary Poetry in Anguilla",
+        "creator": "Lasana M. Sekou (ed.)",
+        "year": 2015,
+        "note": "An anthology capturing the salt-air lyricism, oral history, and resilient island identity of Anguillian writers."
+      },
+      "song": {
+        "title": "I'm a Anguillian",
+        "creator": "Bankie Banx",
+        "year": 1984,
+        "note": "The island's beloved reggae troubadour—founder of the Moonsplash festival at Dune Preserve—turns local pride into an acoustic sunset anthem."
+      }
+    },
+    "neighbors": ["MF", "SX", "BL", "VG"]
+  },
+  {
+    "iso2": "AW",
+    "name": "Aruba",
+    "nativeName": "Aruba",
+    "flag": "🇦🇼",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Oranjestad",
+    "sovereignty": "Constituent Country of the Kingdom of the Netherlands",
+    "lat": 12.5211,
+    "lng": -69.9683,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Papiamento", "Dutch"],
+    "phrases": [
+      {
+        "native": "Bon bini! Con ta bai?",
+        "transliteration": "bohn bee-nee, kohn tah bye",
+        "english": "Welcome! How are you doing?",
+        "context": "Even though almost every Aruban speaks four languages fluently, hearing a visitor open in Papiamento earns an instant, beaming smile.",
+        "type": "greeting"
+      },
+      {
+        "native": "Dushi!",
+        "transliteration": "doo-shee",
+        "english": "Sweet! / Delicious! / Babe! / Awesome!",
+        "context": "The ultimate Swiss-army word of Papiamento—locals use it for a mango, a lover, a cool breeze, or a great night out.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Aruba sits outside the Caribbean hurricane belt and is so arid that it hosts giant saguaro-style cacti and imports zero freshwater, relying instead on one of the world's largest seawater desalination plants.",
+    "insiderKnowledge": "Every Aruban grows up quadrilingual—switching effortlessly mid-sentence between Papiamento, Dutch, English, and Spanish—and calls their tap water the best-tasting in the Caribbean.",
+    "culture": {
+      "movie": {
+        "title": "Abo So",
+        "creator": "Juan Francisco Pardo",
+        "year": 2013,
+        "note": "A joyful Papiamento-language musical film inspired by the songs of Padu del Caribe, Aruba's beloved 'Father of Culture.'"
+      },
+      "book": {
+        "title": "The Boy from Aruba",
+        "creator": "Jacques Thönissen",
+        "year": 2001,
+        "note": "A coming-of-age novel steeped in mid-century Aruban neighborhood life, oil-refinery boomtown energy, and island folklore."
+      },
+      "song": {
+        "title": "Aruba Dushi Tera",
+        "creator": "Padu Lampe & Rufo Wever",
+        "year": 1954,
+        "note": "A lilting waltz celebrating Aruba's sweet land that became the island's official national anthem."
+      }
+    },
+    "neighbors": ["CW", "BQ", "VE", "CO"]
+  },
+  {
+    "iso2": "AS",
+    "name": "American Samoa",
+    "nativeName": "Amerika Sāmoa",
+    "flag": "🇦🇸",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Pago Pago",
+    "sovereignty": "Unincorporated Territory of the United States",
+    "lat": -14.271,
+    "lng": -170.1322,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Samoan", "English"],
+    "phrases": [
+      {
+        "native": "Tālofa lava!",
+        "transliteration": "tah-loh-fah lah-vah",
+        "english": "Warmest hello!",
+        "context": "Adding 'lava' elevates a casual hello into deep, respectful Polynesian warmth that honors Fa'a Sāmoa (the Samoan way).",
+        "type": "greeting"
+      },
+      {
+        "native": "Mālō le soifua!",
+        "transliteration": "mah-loh leh soy-foo-ah",
+        "english": "Cheers to your good health and life!",
+        "context": "A classic, poetic island icebreaker that acknowledges another person's vitality and immediately shows respect for elders.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "American Samoa has the highest per-capita rate of NFL players of any place on Earth—a young man born here is estimated to be over 50 times more likely to reach the NFL than the average U.S. mainland resident.",
+    "insiderKnowledge": "Every evening around dusk, villages observe 'sa' (curfew prayer): a bell or conch shell sounds, everyone pauses outdoors, and you should stay quietly inside or pull over until the second bell rings 10–15 minutes later.",
+    "culture": {
+      "movie": {
+        "title": "Next Goal Wins",
+        "creator": "Mike Brett & Steve Jamison",
+        "year": 2014,
+        "note": "The heartwarming documentary following American Samoa's national soccer team as they recover from a historic 31–0 loss to chase their first FIFA win."
+      },
+      "book": {
+        "title": "Coming of Age in Samoa",
+        "creator": "Margaret Mead",
+        "year": 1928,
+        "note": "Written after Mead's fieldwork on the Manu'a island of Ta'ū, this landmark—and fiercely debated—ethnography put American Samoa on the global intellectual map."
+      },
+      "song": {
+        "title": "Amerika Sāmoa",
+        "creator": "Mariota Tiumalu Tuiasosopo & Napoleon Andrew Tuiteleleapaga",
+        "year": 1950,
+        "note": "A stirring choral hymn of island devotion sung in lush four-part harmony at village gatherings and stadium games."
+      }
+    },
+    "neighbors": ["WS", "NU", "TK", "TO"]
+  },
+  {
+    "iso2": "AX",
+    "name": "Åland Islands",
+    "nativeName": "Åland",
+    "flag": "🇦🇽",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Mariehamn",
+    "sovereignty": "Autonomous Demilitarized Region of Finland",
+    "lat": 60.1785,
+    "lng": 19.9156,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Swedish"],
+    "phrases": [
+      {
+        "native": "Hej! Hur mår du?",
+        "transliteration": "hay, hoor mohr doo",
+        "english": "Hi! How are you?",
+        "context": "Though part of Finland, Åland is strictly monolingual Swedish—greeting locals in Swedish rather than Finnish shows you understand their proud autonomy.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ska vi ta en ålandspannkaka?",
+        "transliteration": "skah vee tah en oh-lands-pahn-kah-kah",
+        "english": "Shall we grab a slice of Åland pancake?",
+        "context": "Asking for the island's signature cardamom-scented rice-pudding pancake topped with plum jam and whipped cream wins instant local approval.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Åland has been demilitarized since 1856 and holds a special tax-free exemption inside the EU, which is why giant Baltic ferries between Stockholm and Helsinki briefly dock at Mariehamn just to keep duty-free shops legal.",
+    "insiderKnowledge": "Every midsummer, Åland villages erect towering, intricately decorated maypoles ('midsommarstänger') topped with spinning wooden crowns and sailboats—each parish fiercely guards its own traditional design.",
+    "culture": {
+      "movie": {
+        "title": "Devil's Bride (Tulen morsian)",
+        "creator": "Saara Cantell",
+        "year": 2016,
+        "note": "A haunting historical drama set during the real 1666 Kastelholm witch trials on Åland's rocky, wind-swept shores."
+      },
+      "book": {
+        "title": "Katrina",
+        "creator": "Sally Salminen",
+        "year": 1936,
+        "note": "Written in secret while Salminen worked as a maid in New York, this beloved novel tells the story of a resolute woman building a life on harsh 19th-century Åland."
+      },
+      "song": {
+        "title": "Ålänningens sång",
+        "creator": "John Grandell & Johan Fridolf Hagfors",
+        "year": 1922,
+        "note": "The archipelago's official anthem, celebrating the granite skerries, juniper breezes, and stubborn maritime independence of Åland."
+      }
+    },
+    "neighbors": ["FI", "SE", "EE"]
+  },
+  {
+    "iso2": "BL",
+    "name": "Saint Barthélemy",
+    "nativeName": "Saint-Barthélemy",
+    "flag": "🇧🇱",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Gustavia",
+    "sovereignty": "Overseas Collectivity of France",
+    "lat": 17.9,
+    "lng": -62.8333,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjour, ça va bien?",
+        "transliteration": "bohn-zhoor, sah vah byahn",
+        "english": "Hello, doing well?",
+        "context": "French etiquette reigns supreme even in flip-flops—always open with 'Bonjour' before asking a question in Gustavia's boutiques or bakeries.",
+        "type": "greeting"
+      },
+      {
+        "native": "On se retrouve au Select!",
+        "transliteration": "ohn suh ruh-troov oh seh-lekt",
+        "english": "Let's meet at Le Select!",
+        "context": "Referencing the humble, legendary open-air burger bar in Gustavia (supposed inspiration for Jimmy Buffett's 'Cheeseburger in Paradise') shows you know the real St. Barths beyond mega-yachts.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Saint Barthélemy was a Swedish colony for nearly a century (1784–1878)—which is why its capital is still named Gustavia after King Gustav III, street signs are bilingual French-Swedish, and its coat of arms features three Swedish crowns.",
+    "insiderKnowledge": "Landing at Gustaf III Airport requires a special pilot certification: planes dive steeply over a hilltop traffic roundabout onto one of the world's shortest commercial runways, ending right at the sand of St. Jean Beach.",
+    "culture": {
+      "movie": {
+        "title": "Saint-Barth, l'île secrète",
+        "creator": "Laurent Joffrion",
+        "year": 2015,
+        "note": "A lush documentary contrasting the island's glitzy winter yacht scene with the quiet, old-Norman fishing heritage of native Saint-Barths."
+      },
+      "book": {
+        "title": "St. Barts: The Island and Its People",
+        "creator": "Rosemond Gréaux",
+        "year": 2005,
+        "note": "An insider's cultural portrait of the island's traditional straw-weaving ('latanier'), wooden boatbuilding, and close-knit village quarters."
+      },
+      "song": {
+        "title": "L'hymne à Saint-Barthélemy",
+        "creator": "Michael Valenti & Isabelle Laplace",
+        "year": 1999,
+        "note": "A breezy island tribute sung at local festivals, honoring the rocky coves and resilience of 'Ouanalao' (the island's indigenous Kalinago name)."
+      }
+    },
+    "neighbors": ["MF", "SX", "AI", "KN"]
+  },
+  {
+    "iso2": "BM",
+    "name": "Bermuda",
+    "nativeName": "Bermuda",
+    "flag": "🇧🇲",
+    "region": "Americas",
+    "subregion": "North Atlantic",
+    "capital": "Hamilton",
+    "sovereignty": "British Overseas Territory",
+    "lat": 32.3078,
+    "lng": -64.7505,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Good morning! How's you keeping?",
+        "transliteration": "good mor-ning, howz yoo kee-ping",
+        "english": "Good morning! How are you doing?",
+        "context": "In Bermuda, greeting every stranger you pass on the sidewalk—and even the bus driver—is an unwritten civic law.",
+        "type": "greeting"
+      },
+      {
+        "native": "That's proper ace, bies!",
+        "transliteration": "thats prop-er ayss, byez",
+        "english": "That's truly awesome, guys!",
+        "context": "'Bies' (boys/guys) and 'ace' are classic Bermudian slang—locals also playfully call themselves 'Onions' after their historic sweet onion exports.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Bermuda is not in the Caribbean at all—it sits alone in the North Atlantic east of North Carolina, kept subtropical by the Gulf Stream, and its white stepped limestone roofs are engineered by law to catch rainwater because the island has no rivers or freshwater lakes.",
+    "insiderKnowledge": "Every Bermudian knows that Cup Match (a two-day July/August cricket holiday celebrating emancipation) divides the island into fiercely loyal Somerset (red and blue) and St. George's (light blue and dark blue) camps—and Bermuda shorts with knee-high socks are serious boardroom attire.",
+    "culture": {
+      "movie": {
+        "title": "The Deep",
+        "creator": "Peter Yates",
+        "year": 1977,
+        "note": "Filmed on Bermuda's dramatic shipwrecks and coral reefs, this underwater thriller sparked a global scuba-diving craze around the island."
+      },
+      "book": {
+        "title": "The Tempest",
+        "creator": "William Shakespeare",
+        "year": 1611,
+        "note": "Inspired directly by the 1609 shipwreck of the Sea Venture on Bermuda's reefs, which led to the island's first permanent settlement."
+      },
+      "song": {
+        "title": "Bermuda Is Another World",
+        "creator": "Hubert Smith & The Coral Islanders",
+        "year": 1958,
+        "note": "The unofficial island anthem, whose warm calypso-inflected melody still greets travelers in Hamilton's harborside pubs."
+      }
+    },
+    "neighbors": ["US", "BS", "TC", "CA"]
+  },
+  {
+    "iso2": "BQ",
+    "name": "Caribbean Netherlands",
+    "nativeName": "Caribisch Nederland (Bonaire, Sint Eustatius & Saba)",
+    "flag": "🇧🇶",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Kralendijk (Bonaire)",
+    "sovereignty": "Special Municipalities of the Netherlands",
+    "lat": 12.1784,
+    "lng": -68.2385,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Dutch", "Papiamento", "English"],
+    "phrases": [
+      {
+        "native": "Bon dia! Ban dal un duik!",
+        "transliteration": "bohn dee-ah, bahn dahl oon doyk",
+        "english": "Good morning! Let's go for a dive!",
+        "context": "On Bonaire, shore diving is practically a daily commute—locals mix Papiamento and Dutch ('duik') effortlessly.",
+        "type": "greeting"
+      },
+      {
+        "native": "Poco poco, no tin purá",
+        "transliteration": "poh-koh poh-koh, noh teen poo-rah",
+        "english": "Little by little, there's no rush",
+        "context": "The laid-back philosophy of Bonaire, Saba, and Statia—perfect for laughing off island time.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Caribbean Netherlands consists of three tiny islands separated by over 800 km of sea—and Saba is home to both the highest mountain in the entire Kingdom of the Netherlands (Mount Scenery, 887 m) and the world's shortest commercial runway (400 m).",
+    "insiderKnowledge": "Bonaire's yellow-painted roadside boulders mark over 60 shore-dive sites: locals simply toss scuba tanks in the back of a pickup truck, park by a yellow rock, and walk straight into the coral reef.",
+    "culture": {
+      "movie": {
+        "title": "Bonaire: The Flamingo Island",
+        "creator": "Jan van den Berg",
+        "year": 2011,
+        "note": "A vivid portrait of Bonaire's salt pans, pink flamingo sanctuaries, and fiercely protected marine park."
+      },
+      "book": {
+        "title": "Saba: The First Guidebook to the Unspoiled Queen",
+        "creator": "Will Johnson",
+        "year": 1994,
+        "note": "Written by Saba's beloved local historian and former senator, preserving centuries of seafaring lore and hand-built 'Road That Couldn't Be Built' tales."
+      },
+      "song": {
+        "title": "Tera di Solo i Suave Bientu",
+        "creator": "Hubert Booi",
+        "year": 1964,
+        "note": "Bonaire's cherished anthem ('Land of Sun and Gentle Breeze'), celebrating the island's trade winds and bright turquoise flats."
+      }
+    },
+    "neighbors": ["CW", "AW", "SX", "KN"]
+  },
+  {
+    "iso2": "BV",
+    "name": "Bouvet Island",
+    "nativeName": "Bouvetøya",
+    "flag": "🇧🇻",
+    "region": "Antarctica",
+    "subregion": "Sub-Antarctic South Atlantic",
+    "capital": "None (Uninhabited)",
+    "sovereignty": "Dependency of Norway",
+    "lat": -54.4208,
+    "lng": 3.3464,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Norwegian"],
+    "phrases": [
+      {
+        "native": "Hei fra verdens mest isolerte øy!",
+        "transliteration": "hay frah vair-dens mest ee-soh-lair-teh oy",
+        "english": "Hello from the world's most isolated island!",
+        "context": "With zero permanent residents, Bouvet's rare greetings come via amateur radio (DXpeditions) and Norwegian Polar Institute researchers.",
+        "type": "greeting"
+      },
+      {
+        "native": "3Y0 calling CQ!",
+        "transliteration": "three yankee zee-roh kaw-ling see-kyoo",
+        "english": "Bouvet Island ham radio calling any station!",
+        "context": "In the global amateur radio community, hearing Bouvet's rare '3Y0' callsign is like spotting a unicorn—operators wait decades to log a contact.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Bouvet Island is the most remote island on Earth—nearly 1,700 km north of Antarctica and 2,500 km southwest of South Africa—and 93% of its volcanic surface is buried under a glacier.",
+    "insiderKnowledge": "In 1964, a British expedition landed on a newly formed volcanic lava shelf and discovered an abandoned, undamaged lifeboat with oars and supplies—no crew, ship name, or explanation was ever conclusively found.",
+    "culture": {
+      "movie": {
+        "title": "Alien vs. Predator",
+        "creator": "Paul W. S. Anderson",
+        "year": 2004,
+        "note": "Used Bouvet Island's stark, uninhabited ice-capped silhouette as the dramatic setting for an ancient pyramid buried beneath the glacier."
+      },
+      "book": {
+        "title": "Atlas of Remote Islands",
+        "creator": "Judith Schalansky",
+        "year": 2009,
+        "note": "Devotes an unforgettable chapter to Bouvetøya's ghostly fogs, missed sightings by Captain Cook, and stark sub-Antarctic solitude."
+      },
+      "song": {
+        "title": "Bouvetøya",
+        "creator": "Biosphere (Geir Jenssen)",
+        "year": 1997,
+        "note": "Norwegian ambient electronics that channel the frozen, wind-scoured stillness of Norway's polar outposts."
+      }
+    },
+    "neighbors": ["GS", "AQ", "ZA"]
+  },
+  {
+    "iso2": "CC",
+    "name": "Cocos (Keeling) Islands",
+    "nativeName": "Pulu Kokos (Keeling)",
+    "flag": "🇨🇨",
+    "region": "Oceania",
+    "subregion": "Indian Ocean",
+    "capital": "West Island",
+    "sovereignty": "External Territory of Australia",
+    "lat": -12.1642,
+    "lng": 96.871,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Cocos Malay"],
+    "phrases": [
+      {
+        "native": "Apa kabar, kawan?",
+        "transliteration": "ah-pah kah-bar, kah-wahn",
+        "english": "How are you, friend?",
+        "context": "Spoken on Home Island in Cocos Malay, a distinct maritime dialect shaped by Malay, Javanese, and Scottish seafaring history.",
+        "type": "greeting"
+      },
+      {
+        "native": "Jom main jukong!",
+        "transliteration": "johm my-in joo-kong",
+        "english": "Let's go sail a jukong!",
+        "context": "The hand-crafted wooden 'jukong' sailboat is the pride of Cocos Malay culture, raced across the turquoise lagoon on festival days.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Cocos (Keeling) Islands are the only coral atoll Charles Darwin ever set foot on during the Beagle voyage in 1836, directly inspiring his landmark theory of how coral atolls form around sinking volcanoes.",
+    "insiderKnowledge": "Only two of the 27 islands are inhabited, and they feel like two different worlds connected by a 20-minute ferry: West Island (Australian airport/admin hub) and Home Island (the close-knit, predominantly Muslim Cocos Malay village).",
+    "culture": {
+      "movie": {
+        "title": "The Clunies-Ross Story",
+        "creator": "ABC Australia Documentary",
+        "year": 1984,
+        "note": "Chronicles the extraordinary 150-year feudal dynasty of the Scottish 'Kings of Cocos' and the Cocos Malay community's historic vote to join Australia."
+      },
+      "book": {
+        "title": "The Structure and Distribution of Coral Reefs",
+        "creator": "Charles Darwin",
+        "year": 1842,
+        "note": "Darwin's classic geological treatise, anchored by his firsthand observations of the Cocos lagoon's living reef."
+      },
+      "song": {
+        "title": "Pulu Kokos",
+        "creator": "Cocos Malay Cultural Group",
+        "year": 2005,
+        "note": "Traditional violin ('biola') and frame-drum ('rebana') folk rhythms that blend Malay melodies with 19th-century Scottish reel steps."
+      }
+    },
+    "neighbors": ["CX", "ID", "AU"]
+  },
+  {
+    "iso2": "CK",
+    "name": "Cook Islands",
+    "nativeName": "Kūki 'Āirani",
+    "flag": "🇨🇰",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Avarua",
+    "sovereignty": "Self-Governing State in Free Association with New Zealand",
+    "lat": -21.2367,
+    "lng": -159.7777,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Cook Islands Māori"],
+    "phrases": [
+      {
+        "native": "Kia orāna!",
+        "transliteration": "kee-ah oh-rah-nah",
+        "english": "May you live long and shine!",
+        "context": "Far deeper than 'hello', 'Kia orāna' is a blessing wishing you a long, fulfilling life—and locals beam when visitors say it with genuine warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "Meitaki ma'ata!",
+        "transliteration": "may-tah-kee mah-ah-tah",
+        "english": "Thank you very much!",
+        "context": "Used constantly across Rarotonga and Aitutaki; pairing it with a relaxed smile matches the islands' famously unhurried rhythm.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "On Rarotonga, no building is allowed to be taller than a coconut palm, there are no traffic lights anywhere on the island, and the public bus network has just two routes: 'Clockwise' and 'Anti-Clockwise.'",
+    "insiderKnowledge": "Every Cook Islander knows the 'tiare' (gardenia) flower code: worn behind the left ear means you're taken, behind the right ear means you're single and open to mingling.",
+    "culture": {
+      "movie": {
+        "title": "The Other Side of Heaven",
+        "creator": "Mitch Davis",
+        "year": 2001,
+        "note": "Shot largely on Rarotonga's lush volcanic peaks and turquoise lagoons, showcasing the islands' dramatic Polynesian beauty."
+      },
+      "book": {
+        "title": "Frisbie of the South Seas",
+        "creator": "Johnny Frisbie",
+        "year": 1959,
+        "note": "A vivid, charming memoir by a Cook Islands-born daughter recounting childhood life on remote Pukapuka atoll."
+      },
+      "song": {
+        "title": "Te Atua Mou E",
+        "creator": "Pa Tepaeru Terito Ariki & Tom Davis",
+        "year": 1982,
+        "note": "A radiant Polynesian choral anthem celebrating the unity of all 15 scattered islands across two million square kilometers of Pacific Ocean."
+      }
+    },
+    "neighbors": ["PF", "NU", "AS", "NZ"]
+  },
+  {
+    "iso2": "CW",
+    "name": "Curaçao",
+    "nativeName": "Kòrsou",
+    "flag": "🇨🇼",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Willemstad",
+    "sovereignty": "Constituent Country of the Kingdom of the Netherlands",
+    "lat": 12.1696,
+    "lng": -68.99,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Papiamentu", "Dutch", "English"],
+    "phrases": [
+      {
+        "native": "Bon bini na Kòrsou!",
+        "transliteration": "bohn bee-nee nah kor-sow",
+        "english": "Welcome to Curaçao!",
+        "context": "Notice the local spelling 'Papiamentu' (with a 'u', unlike Aruba's 'o')—a subtle linguistic point of pride locals love when you get right.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ayo, te aworó!",
+        "transliteration": "ah-yoh, teh ah-woh-roh",
+        "english": "Bye, see you soon!",
+        "context": "Warm and musical, this is how friends part ways after a late-night 'truki pan' (roadside BBQ food truck) stop.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Willemstad's famous Queen Emma Bridge is a 168-meter floating pontoon bridge powered by marine diesel engines—when a cargo ship enters the harbor, the entire bridge swings open sideways like a giant door while pedestrians either dash off or ride it across.",
+    "insiderKnowledge": "Real Curaçaoans swear by 'truki pan'—beloved late-night roadside food trucks that fire up after 9 p.m. serving sizzling grilled steaks, plantains, and spicy peanut sauce until dawn.",
+    "culture": {
+      "movie": {
+        "title": "Ava & Gabriel: A Love Story",
+        "creator": "Felix de Rooy",
+        "year": 1990,
+        "note": "A lush, visually striking Curaçaoan drama exploring race, art, and colonial tension in 1940s Willemstad."
+      },
+      "book": {
+        "title": "Double Play (Dubbelspel)",
+        "creator": "Frank Martinus Arion",
+        "year": 1973,
+        "note": "The island's literary masterpiece, weaving Curaçao's politics, passion, and social dynamics into a single fateful Sunday afternoon dominoes game."
+      },
+      "song": {
+        "title": "Kòrsou Ta Dushi",
+        "creator": "Izaline Calister",
+        "year": 2004,
+        "note": "A soulful blend of traditional Curaçaoan tumba rhythms and jazz from the island's internationally celebrated singer-songwriter."
+      }
+    },
+    "neighbors": ["AW", "BQ", "VE", "CO"]
+  },
+  {
+    "iso2": "CX",
+    "name": "Christmas Island",
+    "nativeName": "Christmas Island",
+    "flag": "🇨🇽",
+    "region": "Oceania",
+    "subregion": "Indian Ocean",
+    "capital": "Flying Fish Cove",
+    "sovereignty": "External Territory of Australia",
+    "lat": -10.4475,
+    "lng": 105.6904,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "G'day! Watch out for the crabs!",
+        "transliteration": "guh-day, woch owt for thuh krabz",
+        "english": "Hello! Mind the crabs on the road!",
+        "context": "A genuine daily greeting during the wet season when roads turn crimson with migrating crabs.",
+        "type": "greeting"
+      },
+      {
+        "native": "Use the crab rake!",
+        "transliteration": "yooz thuh krab rayk",
+        "english": "Clear the crabs gently off the road before driving!",
+        "context": "Many locals keep a garden rake in their car trunk to sweep red crabs safely aside rather than running over them.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Every year at the start of the wet season, over 50 million bright red land crabs march simultaneously from the rainforest to the ocean to spawn—and the island built special overhead 'crab bridges' and underpasses so they can cross highways safely.",
+    "insiderKnowledge": "Christmas Island is one of the most culturally blended corners of Australia: Chinese temples, a mosque, and an Aussie pub coexist within minutes of each other, and both Lunar New Year and Hari Raya are major public celebrations.",
+    "culture": {
+      "movie": {
+        "title": "Island of the Crab",
+        "creator": "David Attenborough (BBC)",
+        "year": 1990,
+        "note": "Attenborough called the island's red crab migration one of the greatest natural spectacles he ever filmed in his career."
+      },
+      "book": {
+        "title": "Christmas Island: The Early Years",
+        "creator": "Margaret Neale",
+        "year": 1988,
+        "note": "A rich social history of the island's phosphate-mining pioneers, Chinese and Malay workers, and rugged tropical isolation."
+      },
+      "song": {
+        "title": "Island of Red",
+        "creator": "Christmas Island Community Choir",
+        "year": 2012,
+        "note": "A lively local folk piece celebrating the monsoon rains, emerald rainforests, and crimson tide of crabs."
+      }
+    },
+    "neighbors": ["ID", "CC", "AU"]
+  },
+  {
+    "iso2": "EH",
+    "name": "Western Sahara",
+    "nativeName": "الصحراء الغربية",
+    "flag": "🇪🇭",
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "capital": "Laayoune (administrative) / Tifariti (SADR)",
+    "sovereignty": "Disputed Territory (UN Non-Self-Governing Territory)",
+    "lat": 24.2155,
+    "lng": -12.8858,
+    "zoomAltitude": 1.35,
+    "isMicrostate": false,
+    "officialLanguages": ["Arabic", "Spanish"],
+    "phrases": [
+      {
+        "native": "السلام عليكم، اشحالك؟",
+        "transliteration": "as-sah-lahm ah-lay-koom, ish-hah-lak",
+        "english": "Peace be upon you, how are you?",
+        "context": "Spoken in Hassaniya Arabic, the melodic desert dialect shared across Sahrawi nomadic heritage.",
+        "type": "greeting"
+      },
+      {
+        "native": "الأول مر كالحياة، والثاني حلو كالحب، والثالث خفيف كالموت",
+        "transliteration": "al-aw-wal murr kal-ha-yah, wath-tha-nee hulw kal-hubb, wath-tha-lith kha-feef kal-mawt",
+        "english": "The first glass is bitter like life, the second sweet like love, the third gentle like death",
+        "context": "The iconic Sahrawi proverb for the three-round green tea ritual ('atay')—never rush out after the first glass!",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Western Sahara's Bou Craa phosphate conveyor belt stretches nearly 100 kilometers straight across the desert to the Atlantic coast—it is the longest conveyor belt in the world and is clearly visible from space as a bright white line of wind-blown dust.",
+    "insiderKnowledge": "Hospitality centers on the ceremonial pouring of frothy Sahrawi mint tea from high above tiny glasses—the taller the foam ('kashkousha'), the greater the skill and honor shown to the guest.",
+    "culture": {
+      "movie": {
+        "title": "Sons of the Clouds: The Last Colony",
+        "creator": "Álvaro Longoria (produced by Javier Bardem)",
+        "year": 2012,
+        "note": "A Goya-winning documentary examining the human stories and decades-long geopolitical stalemate of the Sahrawi people."
+      },
+      "book": {
+        "title": "The Desert and the Sea",
+        "creator": "Bahia Mahmud Awah",
+        "year": 2010,
+        "note": "Poems and memoirs by a Sahrawi writer bridging Hassaniya oral tradition and Spanish-language literature."
+      },
+      "song": {
+        "title": "Sahara",
+        "creator": "Mariem Hassan",
+        "year": 2005,
+        "note": "The hypnotic, electric-guitar-laced desert blues ('haul') of the late 'Voice of the Sahara,' carrying Sahrawi longing around the world."
+      }
+    },
+    "neighbors": ["MA", "MR", "DZ", "ES"]
+  },
+  {
+    "iso2": "FK",
+    "name": "Falkland Islands",
+    "nativeName": "Falkland Islands",
+    "flag": "🇫🇰",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Stanley",
+    "sovereignty": "British Overseas Territory (Disputed by Argentina)",
+    "lat": -51.7963,
+    "lng": -59.5236,
+    "zoomAltitude": 0.85,
+    "isMicrostate": false,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Cheers, mate! Headed out to Camp?",
+        "transliteration": "cheerz mayt, hed-ed owt too kamp",
+        "english": "Hello! Heading out into the countryside?",
+        "context": "Everything outside Stanley is called 'Camp' (from Spanish 'campo')—using the word naturally makes locals grin.",
+        "type": "greeting"
+      },
+      {
+        "native": "Smoko time!",
+        "transliteration": "smoh-koh tyme",
+        "english": "Time for tea, cake, and a chat!",
+        "context": "A cherished mid-morning ritual inherited from sheep-shearing stations—no Falklander turns down a mug of tea and homemade scones at smoko.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Falkland Islands have roughly 3,600 human residents, around 500,000 sheep, and over one million breeding penguins across five different species—outnumbering humans nearly 300 to 1.",
+    "insiderKnowledge": "Falkland Islanders call themselves 'Kelpers' (after the giant kelp forests ringing the coast) and still use old Spanish-derived gaucho words like 'camp' (countryside) and 'diddle-dee' (a native red berry) in everyday English.",
+    "culture": {
+      "movie": {
+        "title": "Blessed by Fire (Iluminados por el fuego)",
+        "creator": "Tristán Bauer",
+        "year": 2005,
+        "note": "An acclaimed, deeply human anti-war drama reflecting on the trauma and lingering memory of the 1982 Falklands/Malvinas conflict."
+      },
+      "book": {
+        "title": "The Falklands Play",
+        "creator": "Ian Curteis",
+        "year": 1987,
+        "note": "A gripping dramatization of the diplomatic and military crisis surrounding the 1982 war, famously controversial in Britain."
+      },
+      "song": {
+        "title": "Song of the Falklands",
+        "creator": "Christopher Lanham",
+        "year": 1930,
+        "note": "The unofficial island anthem written by a visiting teacher, affectionately praising the windswept moorland and peat fires of Stanley."
+      }
+    },
+    "neighbors": ["AR", "CL", "GS", "AQ"]
+  },
+  {
+    "iso2": "FO",
+    "name": "Faroe Islands",
+    "nativeName": "Føroyar",
+    "flag": "🇫🇴",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Tórshavn",
+    "sovereignty": "Autonomous Territory of the Kingdom of Denmark",
+    "lat": 61.8926,
+    "lng": -6.9118,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Faroese", "Danish"],
+    "phrases": [
+      {
+        "native": "Hey! Hvussu gongur?",
+        "transliteration": "hay, kvoo-soo gohng-goor",
+        "english": "Hi! How's it going?",
+        "context": "Faroese is one of the closest living languages to Old Norse; hearing a visitor try even a few words delights locals.",
+        "type": "greeting"
+      },
+      {
+        "native": "Bíða fimm minuttir, so broytist veðrið",
+        "transliteration": "boo-yah fim mee-noo-tir, soh broy-tist veh-ree",
+        "english": "Wait five minutes and the weather will change",
+        "context": "The universal Faroese joke—sunshine, sleet, fog, and gale-force wind regularly cycle through in a single afternoon.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The Faroe Islands built the world's first subsea traffic roundabout—the Eysturoy Tunnel roundabout sits 72 meters beneath the North Atlantic Ocean floor, illuminated by giant blue-and-green light sculptures.",
+    "insiderKnowledge": "There are almost no wild trees on the archipelago, so traditional houses have living grass roofs—and because sheep outnumber people, locals once strapped 360-degree cameras to sheep ('Sheep View') to convince Google Street View to map the islands.",
+    "culture": {
+      "movie": {
+        "title": "Barbara",
+        "creator": "Nils Malmros",
+        "year": 1997,
+        "note": "A sweeping period drama filmed across the dramatic cliffs and turf-roofed villages of the Faroes, based on the classic Faroese novel."
+      },
+      "book": {
+        "title": "The Old Man and His Sons (Feðgar á ferð)",
+        "creator": "Heðin Brú",
+        "year": 1940,
+        "note": "Voted the Faroese book of the 20th century, hilariously and tenderly chronicling the clash between old peasant ways and modern fishing life."
+      },
+      "song": {
+        "title": "Trøllabundin",
+        "creator": "Eivør Pálsdóttir",
+        "year": 2005,
+        "note": "A spellbinding shamanic drum-and-voice performance by the Faroes' most iconic musician that channels the raw, mystical North Atlantic."
+      }
+    },
+    "neighbors": ["IS", "NO", "GB", "DK"]
+  },
+  {
+    "iso2": "GF",
+    "name": "French Guiana",
+    "nativeName": "Guyane",
+    "flag": "🇬🇫",
+    "region": "Americas",
+    "subregion": "South America",
+    "capital": "Cayenne",
+    "sovereignty": "Overseas Department and Region of France",
+    "lat": 3.9339,
+    "lng": -53.1258,
+    "zoomAltitude": 1.15,
+    "isMicrostate": false,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjou! Kouman ou yé?",
+        "transliteration": "bohn-zhoo, koo-mahn oo yeh",
+        "english": "Hello! How are you?",
+        "context": "Guianese Creole ('Kréyòl Gwiyanè') is the heartbeat of everyday life in Cayenne alongside French.",
+        "type": "greeting"
+      },
+      {
+        "native": "Nou ké wè!",
+        "transliteration": "noo keh weh",
+        "english": "See you around!",
+        "context": "A breezy, affectionate Creole goodbye you'll hear everywhere from Cayenne's spice market to Kourou's launch-viewing beaches.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Because French Guiana is an integral part of France, France's longest land border isn't with Spain or Germany—it's its 730-kilometer Amazon rainforest border with Brazil! It also uses the Euro and hosts Europe's primary spaceport in Kourou.",
+    "insiderKnowledge": "During Cayenne's marathon Carnival (the longest in the world, lasting up to two months), women dress from head to toe as masked, anonymous 'Touloulous' and pick any man they wish to dance with—men are strictly forbidden from saying no.",
+    "culture": {
+      "movie": {
+        "title": "Papillon",
+        "creator": "Franklin J. Schaffner",
+        "year": 1973,
+        "note": "The iconic prison-escape epic starring Steve McQueen and Dustin Hoffman, dramatizing the notorious Devil's Island penal colony off Kourou."
+      },
+      "book": {
+        "title": "Batouala",
+        "creator": "René Maran",
+        "year": 1921,
+        "note": "Written by a celebrated Martinican-Guianese civil servant and winner of the Prix Goncourt, a landmark of Francophone anti-colonial literature."
+      },
+      "song": {
+        "title": "Kassé Kò",
+        "creator": "Les Mécènes",
+        "year": 1986,
+        "note": "The infectious brass-and-percussion Carnival band that turns Cayenne's dance halls into pure kinetic joy every weekend before Lent."
+      }
+    },
+    "neighbors": ["BR", "SR", "GY"]
+  },
+  {
+    "iso2": "GG",
+    "name": "Guernsey",
+    "nativeName": "Guernsey / Guernésiais",
+    "flag": "🇬🇬",
+    "region": "Europe",
+    "subregion": "Channel Islands",
+    "capital": "St Peter Port",
+    "sovereignty": "Crown Dependency of the United Kingdom",
+    "lat": 49.4657,
+    "lng": -2.5853,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "French"],
+    "phrases": [
+      {
+        "native": "Wàtché! Coumme tchi qu'tu va?",
+        "transliteration": "wat-chay, koom chee kuh too vah",
+        "english": "Hello there! How are you?",
+        "context": "Guernésiais is the island's endangered Norman-French dialect—even a single greeting thrills locals proud of their 1,000-year Norman roots.",
+        "type": "greeting"
+      },
+      {
+        "native": "Are you a Donkey or a Crapaud?",
+        "transliteration": "ar yoo uh dong-kee or uh krah-poh",
+        "english": "Are you from Guernsey or Jersey?",
+        "context": "A playful centuries-old rivalry: Guernsey locals are affectionately nicknamed 'Donkeys' (for their stubborn grit) while Jersey neighbors are 'Crapauds' (toads).",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "During his 15-year political exile in Guernsey, Victor Hugo wrote 'Les Misérables' standing up at a tall desk in the glass-walled rooftop lookout of Hauteville House, gazing across the sea toward France.",
+    "insiderKnowledge": "Guernsey still keeps medieval Norman legal customs alive—including the 'Clameur de Haro,' where a citizen can literally kneel on their land, shout 'Haro! Haro! Haro! À l'aide, mon Prince!' and immediately halt an unlawful construction or trespass until a court rules.",
+    "culture": {
+      "movie": {
+        "title": "The Guernsey Literary and Potato Peel Pie Society",
+        "creator": "Mike Newell",
+        "year": 2018,
+        "note": "A warm historical drama exploring how a quirky wartime book club helped islanders survive the German occupation of the Channel Islands."
+      },
+      "book": {
+        "title": "Toilers of the Sea (Les Travailleurs de la mer)",
+        "creator": "Victor Hugo",
+        "year": 1866,
+        "note": "Dedicated directly to the island of Guernsey, Hugo's gripping tale of a local sailor battling storms and a giant octopus off the rocky reefs."
+      },
+      "song": {
+        "title": "Sarnia Chérie",
+        "creator": "George Deighton & Domenico Santangelo",
+        "year": 1911,
+        "note": "Guernsey's beloved anthem, sung in French at Liberation Day every May 9th with fierce island pride."
+      }
+    },
+    "neighbors": ["JE", "FR", "GB"]
+  },
+  {
+    "iso2": "GI",
+    "name": "Gibraltar",
+    "nativeName": "Gibraltar",
+    "flag": "🇬🇮",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Gibraltar",
+    "sovereignty": "British Overseas Territory",
+    "lat": 36.1408,
+    "lng": -5.3536,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "¿Qué pasa, quillo? All good?",
+        "transliteration": "keh pah-sah kee-yoh, awl good",
+        "english": "What's up, buddy? All good?",
+        "context": "Gibraltarians speak 'Llanito,' a lightning-fast, melodic code-switch between British English and Andalusian Spanish.",
+        "type": "greeting"
+      },
+      {
+        "native": "Don't feed the apes, eh!",
+        "transliteration": "dohnt feed thee ayps, eh",
+        "english": "Seriously, don't feed the macaques!",
+        "context": "Local legend says Britain will keep Gibraltar as long as Barbary macaques live on the Rock—so Winston Churchill actually imported extra monkeys during WWII.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Gibraltar's airport runway intersects its main road like a railroad crossing—until a bypass tunnel opened in 2023, cars and pedestrians literally waited at red traffic lights while commercial airliners taxied and took off right in front of them.",
+    "insiderKnowledge": "Beneath the limestone Rock lies a 55-kilometer labyrinth of military tunnels—more kilometers of road inside the mountain than on the surface outside.",
+    "culture": {
+      "movie": {
+        "title": "The Living Daylights",
+        "creator": "John Glen",
+        "year": 1987,
+        "note": "Opens with one of James Bond's most iconic stunt sequences: a high-speed Land Rover chase careening down the sheer cliffs of the Rock."
+      },
+      "book": {
+        "title": "Ulysses",
+        "creator": "James Joyce",
+        "year": 1922,
+        "note": "Molly Bloom's legendary closing soliloquy is drenched in sunlit memories of growing up in Gibraltar's garrisons, markets, and Moorish gardens."
+      },
+      "song": {
+        "title": "The Ballad of John and Yoko",
+        "creator": "The Beatles",
+        "year": 1969,
+        "note": "Immortalized John Lennon and Yoko Ono's whirlwind March 1969 wedding at the Gibraltar Registry Office ('You can get married in Gibraltar near Spain!')."
+      }
+    },
+    "neighbors": ["ES", "MA", "PT"]
+  },
+  {
+    "iso2": "GL",
+    "name": "Greenland",
+    "nativeName": "Kalaallit Nunaat",
+    "flag": "🇬🇱",
+    "region": "Americas",
+    "subregion": "North America / Arctic",
+    "capital": "Nuuk",
+    "sovereignty": "Autonomous Territory of the Kingdom of Denmark",
+    "lat": 71.7069,
+    "lng": -42.6043,
+    "zoomAltitude": 1.65,
+    "isMicrostate": false,
+    "officialLanguages": ["Greenlandic (Kalaallisut)"],
+    "phrases": [
+      {
+        "native": "Aluu! Qanoq ippit?",
+        "transliteration": "ah-loo, kah-nok ee-pit",
+        "english": "Hello! How are you?",
+        "context": "Kalaallisut is a polysynthetic Inuit language where a single word can express an entire sentence—locals love when visitors start with 'Aluu!'",
+        "type": "greeting"
+      },
+      {
+        "native": "Kaffemik!",
+        "transliteration": "kah-feh-mik",
+        "english": "Open-house coffee and cake party!",
+        "context": "Whenever someone celebrates a birthday, first day of school, or new baby, they host a 'kaffemik'—friends drop in for coffee, cake, and warm conversation all afternoon.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Greenland is the world's largest non-continental island, yet there is not a single road connecting any two towns—everyone travels between settlements by boat, helicopter, airplane, or dogsled.",
+    "insiderKnowledge": "Every town's painted wooden houses originally followed a colonial color code: red for churches and shops, yellow for hospitals, blue for fish factories, and green for telecommunications.",
+    "culture": {
+      "movie": {
+        "title": "Inuk",
+        "creator": "Mike Magidson",
+        "year": 2010,
+        "note": "A deeply moving Greenlandic-language coming-of-age film following a troubled Nuuk teenager sent north to learn traditional seal hunting."
+      },
+      "book": {
+        "title": "HOMO sapienne",
+        "creator": "Niviaq Korneliussen",
+        "year": 2014,
+        "note": "A bold, electric contemporary novel by Greenland's breakout literary star, capturing queer youth culture and modern life in Nuuk."
+      },
+      "song": {
+        "title": "Inuit Nunaat",
+        "creator": "Sumé",
+        "year": 1973,
+        "note": "The pioneering Greenlandic rock band whose Kalaallisut-language debut album sparked a cultural renaissance and fueled the movement for Home Rule."
+      }
+    },
+    "neighbors": ["CA", "IS", "SJ", "NO"]
+  },
+  {
+    "iso2": "GP",
+    "name": "Guadeloupe",
+    "nativeName": "Guadeloupe / Gwadloup",
+    "flag": "🇬🇵",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Basse-Terre",
+    "sovereignty": "Overseas Department and Region of France",
+    "lat": 16.265,
+    "lng": -61.551,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjou! Sa ka fèt?",
+        "transliteration": "bohn-zhoo, sah kah fet",
+        "english": "Hello! What's happening?",
+        "context": "Guadeloupean Creole ('Kréyòl Gwadloupéyen') carries an unmistakable musical bounce—opening with 'Sa ka fèt?' gets an instant grin.",
+        "type": "greeting"
+      },
+      {
+        "native": "An nou bwè on ti-punch!",
+        "transliteration": "ahn noo bweh ohn tee-pohnsh",
+        "english": "Let's share a ti-punch!",
+        "context": "In Guadeloupe, hosts place rhum agricole, cane syrup, and lime on the table so each guest prepares 'chacun prépare sa propre mort' (their own strength).",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Seen from above, Guadeloupe's two main islands—mountainous volcanic Basse-Terre and flat limestone Grande-Terre—form the exact shape of a butterfly, separated by a narrow saltwater channel called the Rivière Salée.",
+    "insiderKnowledge": "Guadeloupe is the birthplace of 'Gwoka,' a UNESCO-recognized African-rooted drumming and call-and-response dance tradition played on hand-carved 'ka' barrel drums in spontaneous street circles called 'léwòz.'",
+    "culture": {
+      "movie": {
+        "title": "Siméon",
+        "creator": "Euzhan Palcy",
+        "year": 1992,
+        "note": "A joyful, magical-realist musical fable steeped in Guadeloupean village life, Creole humor, and supernatural island rhythm."
+      },
+      "book": {
+        "title": "Crossing the Mangrove (Traversée de la mangrove)",
+        "creator": "Maryse Condé",
+        "year": 1989,
+        "note": "Guadeloupe's towering literary icon crafts a polyphonic mystery unfolding over a single night's wake in a lush rainforest village."
+      },
+      "song": {
+        "title": "Zouk-la Sé Sèl Médikaman Nou Ni",
+        "creator": "Kassav'",
+        "year": 1984,
+        "note": "The immortal Guadeloupean-Martinican anthem ('Zouk is the only medicine we have') that launched zouk music into a global phenomenon."
+      }
+    },
+    "neighbors": ["DM", "MS", "AG", "MQ"]
+  },
+  {
+    "iso2": "GS",
+    "name": "South Georgia & South Sandwich Islands",
+    "nativeName": "South Georgia and the South Sandwich Islands",
+    "flag": "🇬🇸",
+    "region": "Antarctica",
+    "subregion": "Sub-Antarctic South Atlantic",
+    "capital": "King Edward Point",
+    "sovereignty": "British Overseas Territory",
+    "lat": -54.4296,
+    "lng": -36.5879,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "To the Boss!",
+        "transliteration": "too thuh boss",
+        "english": "A toast to Sir Ernest Shackleton!",
+        "context": "Visitors to Grytviken's tiny cemetery pour a tot of whisky over Shackleton's grave and drink the rest in his honor—a sacred sub-Antarctic tradition.",
+        "type": "greeting"
+      },
+      {
+        "native": "Watch your ankles—fur seals own the beach!",
+        "transliteration": "woch yor ang-kulz, fur seelz ohn thuh beech",
+        "english": "Give the territorial Antarctic fur seals plenty of space!",
+        "context": "South Georgia's beaches are so packed with millions of fur seals and king penguins that scientists jokingly call it the 'Serengeti of the Southern Ocean.'",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "South Georgia hosts the world's largest colonies of king penguins—over 400,000 breeding pairs—and achieved history's largest rodent eradication project in 2018, restoring millions of native seabirds to the island.",
+    "insiderKnowledge": "There are zero permanent citizens—only about 20–30 rotating British Antarctic Survey scientists, museum curators, and government officers—yet Grytviken still has a working post office whose coveted stamps are postmarked by hand.",
+    "culture": {
+      "movie": {
+        "title": "South",
+        "creator": "Frank Hurley",
+        "year": 1919,
+        "note": "Original 1914–1916 expedition footage capturing Shackleton's astonishing 800-mile open-boat rescue landing on South Georgia's icy shores."
+      },
+      "book": {
+        "title": "South: The Story of Shackleton's Last Expedition",
+        "creator": "Ernest Shackleton",
+        "year": 1919,
+        "note": "Shackleton's own gripping account of crossing South Georgia's uncharted, glaciated mountains to reach Stromness whaling station."
+      },
+      "song": {
+        "title": "Shackleton's Cross",
+        "creator": "Show of Hands",
+        "year": 2006,
+        "note": "A stirring British folk ballad honoring the grit, loyalty, and final resting place of Shackleton overlooking Grytviken Bay."
+      }
+    },
+    "neighbors": ["FK", "AQ", "BV"]
+  },
+  {
+    "iso2": "GU",
+    "name": "Guam",
+    "nativeName": "Guåhan",
+    "flag": "🇬🇺",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "Hagåtña",
+    "sovereignty": "Unincorporated Territory of the United States",
+    "lat": 13.4443,
+    "lng": 144.7937,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Chamorro"],
+    "phrases": [
+      {
+        "native": "Håfa Adai!",
+        "transliteration": "hah-fah ah-day",
+        "english": "Hello! Welcome!",
+        "context": "The iconic CHamoru greeting of Guam—more than hello, it embodies the 'Håfa Adai spirit' of generous island hospitality.",
+        "type": "greeting"
+      },
+      {
+        "native": "Biba Guåhan! Let's eat red rice and kelaguen!",
+        "transliteration": "bee-bah gwah-hahn, lets eet red ryce and keh-lah-gwen",
+        "english": "Long live Guam! Let's feast on red rice and kelaguen!",
+        "context": "Mentioning achiote-dyed red rice, citrus-cured chicken kelaguen, and fiery 'finadene' dipping sauce proves you know Guam's fiesta table.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Guam's official motto is 'Where America's Day Begins' because it sits just west of the International Date Line—meaning Guam sees sunrise 14 to 15 hours ahead of New York.",
+    "insiderKnowledge": "Every village celebrates its patron saint with a massive open-air 'fiesta' where families cook mountains of barbecue, red rice, and lumpia—and strangers are genuinely welcomed to grab a plate and take home a 'balutan' (wrapped to-go bundle).",
+    "culture": {
+      "movie": {
+        "title": "Shiro's Head",
+        "creator": "Don Muña & Kel Muña",
+        "year": 2008,
+        "note": "A locally produced Guam cult comedy-drama celebrating CHamoru humor, family bonds, and everyday island quirks."
+      },
+      "book": {
+        "title": "From Unincorporated Territory [hacha]",
+        "creator": "Craig Santos Perez",
+        "year": 2008,
+        "note": "A National Book Award-winning poet's lyrical, incisive exploration of CHamoru language, ecology, and Guam's complex political identity."
+      },
+      "song": {
+        "title": "Fanohge Chamoru",
+        "creator": "Ramon Manalisay Sablan",
+        "year": 1919,
+        "note": "Guam's official anthem ('Stand Ye Guamanians'), sung proudly in both CHamoru and English at civic and sporting events."
+      }
+    },
+    "neighbors": ["MP", "FM", "PW", "JP"]
+  },
+  {
+    "iso2": "HK",
+    "name": "Hong Kong",
+    "nativeName": "香港",
+    "flag": "🇭🇰",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Hong Kong (Central)",
+    "sovereignty": "Special Administrative Region of China",
+    "lat": 22.3193,
+    "lng": 114.1694,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Chinese (Cantonese)", "English"],
+    "phrases": [
+      {
+        "native": "你好！食咗飯未呀？",
+        "transliteration": "nay-hoh, sik-joh-fahn-may-ah",
+        "english": "Hello! Have you eaten yet?",
+        "context": "In Cantonese, asking if someone has eaten is the warmest, most everyday way to say 'How are you?'",
+        "type": "greeting"
+      },
+      {
+        "native": "唔該借借！",
+        "transliteration": "mm-goy jeh-jeh",
+        "english": "Excuse me, squeezing through!",
+        "context": "Essential survival Cantonese for navigating MTR trains, bustling wet markets, and dim sum trolleys—locals respect anyone who says it briskly with a smile.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Despite having more skyscrapers than any other city on Earth, roughly 70% of Hong Kong's landmass is untouched green mountains, country parks, and 260+ outlying islands.",
+    "insiderKnowledge": "When someone pours you tea at dim sum, tap two curled fingers lightly on the table ('kau tau') to say thank you without interrupting the conversation—and know that 'cha chaan teng' diners have their own rapid-fire shorthand for ordering milk tea and French toast.",
+    "culture": {
+      "movie": {
+        "title": "In the Mood for Love (花樣年華)",
+        "creator": "Wong Kar-wai",
+        "year": 2000,
+        "note": "A lush, aching masterpiece of 1960s Hong Kong corridors, cheongsams, noodle stalls, and unspoken longing."
+      },
+      "book": {
+        "title": "My City: A Hongkong Story (我城)",
+        "creator": "Xi Xi",
+        "year": 1979,
+        "note": "A playful, tender modernist classic capturing the restless optimism and everyday poetry of 1970s Hong Kong youth."
+      },
+      "song": {
+        "title": "Boundless Oceans, Vast Skies (海闊天空)",
+        "creator": "Beyond",
+        "year": 1993,
+        "note": "The towering Cantopop rock anthem of perseverance and freedom that virtually every Hongkonger knows by heart."
+      }
+    },
+    "neighbors": ["MO", "CN", "TW"]
+  },
+  {
+    "iso2": "HM",
+    "name": "Heard Island & McDonald Islands",
+    "nativeName": "Heard Island and McDonald Islands",
+    "flag": "🇭🇲",
+    "region": "Antarctica",
+    "subregion": "Sub-Antarctic Indian Ocean",
+    "capital": "None (Uninhabited)",
+    "sovereignty": "External Territory of Australia",
+    "lat": -53.0818,
+    "lng": 73.5042,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "G'day from Big Ben!",
+        "transliteration": "guh-day from big ben",
+        "english": "Hello from Australia's tallest active volcano!",
+        "context": "With zero human residents, Heard Island's rare visitors are glaciologists and volcanologists marveling at the steaming 2,745-meter Mawson Peak ('Big Ben').",
+        "type": "greeting"
+      },
+      {
+        "native": "VK0EK—you're in the log!",
+        "transliteration": "vee-kay zee-roh ek-oh kee-loh, yor in thuh log",
+        "english": "Heard Island radio contact confirmed!",
+        "context": "Like Bouvet, Heard Island is a legendary 'most wanted' amateur radio DXpedition target—only a handful of expeditions have ever landed on its storm-lashed shores.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Heard Island's Mawson Peak (2,745 m) is actually taller than Mount Kosciuszko (2,228 m) on the Australian mainland, making it Australia's highest mountain outside Antarctica—and it is an active, glacier-covered volcano.",
+    "insiderKnowledge": "Because the islands sit 4,100 km southwest of Perth and are almost permanently shrouded in howling Roaring Fifties storms, fewer people have set foot on Heard Island than have summited Mount Everest.",
+    "culture": {
+      "movie": {
+        "title": "Voyage to the Ice (Heard Island Expedition)",
+        "creator": "Australian Antarctic Division",
+        "year": 2004,
+        "note": "Documents the harrowing Southern Ocean crossing to study Heard Island's rapidly retreating glaciers and thriving macaroni penguin colonies."
+      },
+      "book": {
+        "title": "Fourteen Men: The Story of the Antarctic Expedition to Heard Island",
+        "creator": "Arthur Scholes",
+        "year": 1949,
+        "note": "The vivid firsthand memoir of the first Australian team to overwinter on Heard Island in 1947–48 amidst 100-knot blizzards."
+      },
+      "song": {
+        "title": "Southern Ocean",
+        "creator": "Nigel Westlake",
+        "year": 1991,
+        "note": "An evocative Australian orchestral work inspired by the wild, untamed sub-Antarctic seas surrounding Australia's polar territories."
+      }
+    },
+    "neighbors": ["TF", "AQ", "AU"]
+  },
+  {
+    "iso2": "IM",
+    "name": "Isle of Man",
+    "nativeName": "Ellan Vannin",
+    "flag": "🇮🇲",
+    "region": "Europe",
+    "subregion": "British Isles",
+    "capital": "Douglas",
+    "sovereignty": "Crown Dependency of the United Kingdom",
+    "lat": 54.2361,
+    "lng": -4.5481,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Manx"],
+    "phrases": [
+      {
+        "native": "Moghrey mie! Kys t'ou?",
+        "transliteration": "mokh-ree my, kiss tow",
+        "english": "Good morning! How are you?",
+        "context": "Manx Gaelic was declared extinct in 1974 when its last native speaker died, but a fierce local revival brought it back to schools and street signs.",
+        "type": "greeting"
+      },
+      {
+        "native": "Hello, little people!",
+        "transliteration": "heh-loh lit-ul pee-pul",
+        "english": "Greeting the fairies at Fairy Bridge!",
+        "context": "Even the toughest motorcycle racers and taxi drivers greet the 'Mooinjer Veggey' (little people) when crossing Fairy Bridge—forgetting is considered terrible luck.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The Isle of Man's parliament, Tynwald, has met continuously since around 979 AD—making it the world's oldest continuous parliamentary body, and every July 5th new laws are still proclaimed aloud in both English and Manx from an open-air ceremonial hill.",
+    "insiderKnowledge": "For two weeks each June, the quiet rural roads transform into the legendary Isle of Man TT motorcycle race, where riders rocket past stone walls and village pubs at over 320 km/h—and outside towns, many Manx roads still have no national speed limit.",
+    "culture": {
+      "movie": {
+        "title": "TT3D: Closer to the Edge",
+        "creator": "Richard De Aragues",
+        "year": 2011,
+        "note": "An adrenaline-soaked documentary capturing the fearless racers and electric island atmosphere of the Isle of Man Tourist Trophy."
+      },
+      "book": {
+        "title": "The Manxman",
+        "creator": "Hall Caine",
+        "year": 1894,
+        "note": "A Victorian bestseller (later adapted into Alfred Hitchcock's final silent film) steeped in Manx coastal drama and legal traditions."
+      },
+      "song": {
+        "title": "Ellan Vannin",
+        "creator": "Eliza Craven Green & J. Townsend",
+        "year": 1854,
+        "note": "The haunting, unofficial national anthem famously covered by the Bee Gees—who were born right on the Isle of Man in Douglas."
+      }
+    },
+    "neighbors": ["GB", "IE"]
+  },
+  {
+    "iso2": "IO",
+    "name": "British Indian Ocean Territory",
+    "nativeName": "British Indian Ocean Territory (Chagos Archipelago)",
+    "flag": "🇮🇴",
+    "region": "Africa",
+    "subregion": "Indian Ocean",
+    "capital": "Diego Garcia",
+    "sovereignty": "British Overseas Territory (Sovereignty transfer agreement with Mauritius signed 2025)",
+    "lat": -6.3432,
+    "lng": 71.8765,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Bonzour! Kouma ou été?",
+        "transliteration": "bohn-zoor, koo-mah oo eh-teh",
+        "english": "Hello! How are you?",
+        "context": "Chagossian Creole ('Kréol Sagosien') is the ancestral language of the displaced Chagossian people, kept fiercely alive in Mauritius and the UK.",
+        "type": "greeting"
+      },
+      {
+        "native": "Nou lé retourné Diego!",
+        "transliteration": "noo leh reh-toor-neh dee-eh-goh",
+        "english": "We want to return to Diego Garcia!",
+        "context": "The heartfelt refrain of the Chagossian diaspora, whose decades-long legal and cultural struggle for their homeland captured global attention.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The '.io' top-level domain—beloved by thousands of tech startups worldwide because 'I/O' means Input/Output—actually belongs to the British Indian Ocean Territory.",
+    "insiderKnowledge": "Today Diego Garcia operates as a tightly restricted UK-US joint military base, while the surrounding Chagos archipelago contains one of the largest and most pristine coral-reef marine reserves on Earth, including the Great Chagos Bank.",
+    "culture": {
+      "movie": {
+        "title": "Stealing a Nation",
+        "creator": "John Pilger",
+        "year": 2004,
+        "note": "A gripping investigative documentary recounting the forcible eviction of the Chagossian islanders in the late 1960s and 1970s."
+      },
+      "book": {
+        "title": "The Last Colony: A Tale of Exile, Justice and Britain's Colonial Legacy",
+        "creator": "Philippe Sands",
+        "year": 2022,
+        "note": "A riveting, deeply human legal narrative following Chagossian elder Liseby Elysé's historic fight at the International Court of Justice."
+      },
+      "song": {
+        "title": "Sega Tambour Chagos",
+        "creator": "Charlesia Alexis",
+        "year": 2004,
+        "note": "UNESCO-inscribed Chagossian 'sega tambour' percussion and vocal songs expressing longing for the coconut groves of Peros Banhos and Diego Garcia."
+      }
+    },
+    "neighbors": ["MV", "SC", "MU", "LK"]
+  },
+  {
+    "iso2": "JE",
+    "name": "Jersey",
+    "nativeName": "Jersey / Jèrri",
+    "flag": "🇯🇪",
+    "region": "Europe",
+    "subregion": "Channel Islands",
+    "capital": "Saint Helier",
+    "sovereignty": "Crown Dependency of the United Kingdom",
+    "lat": 49.2144,
+    "lng": -2.1312,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "French"],
+    "phrases": [
+      {
+        "native": "Bouônjour! Coumme tchi qu'ous êtes?",
+        "transliteration": "bwohn-zhoor, koom chee kooz et",
+        "english": "Good day! How are you?",
+        "context": "Jèrriais is Jersey's traditional Norman-French language, still taught in schools and printed on bilingual parish signs.",
+        "type": "greeting"
+      },
+      {
+        "native": "Don't forget the Jersey Royals!",
+        "transliteration": "dohnt for-get thuh jur-zee roy-ulz",
+        "english": "You must try Jersey Royal new potatoes!",
+        "context": "Grown on steep south-facing 'côtils' fertilized with local seaweed ('vraic'), Jersey Royals are treated with almost religious devotion every spring.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Jersey's tidal range of up to 12 meters is one of the largest in the world—twice a day, the retreating Atlantic literally doubles the island's visible landmass, letting you walk out to medieval Elizabeth Castle on the seabed.",
+    "insiderKnowledge": "Every parish has its own honorary unpaid police force ('Centeniers' and 'Vingteniers'), and the island gave its name to both the U.S. state of New Jersey and the knitted 'jersey' sweater.",
+    "culture": {
+      "movie": {
+        "title": "Beast",
+        "creator": "Michael Pearce",
+        "year": 2017,
+        "note": "A taut, BAFTA-winning psychological thriller filmed entirely on Jersey's moody cliffs, granite lanes, and windswept beaches."
+      },
+      "book": {
+        "title": "The Durrells of Corfu / My Family and Other Animals",
+        "creator": "Gerald Durrell",
+        "year": 1956,
+        "note": "Durrell poured his literary fame into founding the world-renowned Jersey Zoo (Durrell Wildlife Conservation Trust) to save endangered species."
+      },
+      "song": {
+        "title": "Ma Normandie / Island Home",
+        "creator": "Gérard Le Feuvre",
+        "year": 2008,
+        "note": "Jersey's official anthem ('Island Home'), celebrating the island's golden bays, Norman heritage, and fierce maritime spirit."
+      }
+    },
+    "neighbors": ["GG", "FR", "GB"]
+  },
+  {
+    "iso2": "KY",
+    "name": "Cayman Islands",
+    "nativeName": "Cayman Islands",
+    "flag": "🇰🇾",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "George Town",
+    "sovereignty": "British Overseas Territory",
+    "lat": 19.3133,
+    "lng": -81.2546,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Wha' happenin', bobo?",
+        "transliteration": "wah hap-nin boh-boh",
+        "english": "What's happening, buddy?",
+        "context": "Classic Caymanian patois—warm, unhurried, and echoing centuries of seafaring ties across the western Caribbean.",
+        "type": "greeting"
+      },
+      {
+        "native": "I'm sending you a postcard from Hell!",
+        "transliteration": "aym sen-ding yoo uh pohst-kard from hel",
+        "english": "Greetings from the town of Hell, Grand Cayman!",
+        "context": "Grand Cayman has a real village called Hell—named for its jagged black limestone formations—with a tiny post office where visitors love mailing 'postcards from Hell.'",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The Cayman Islands sit atop the submerged peaks of an underwater mountain range right beside the Cayman Trench, which plunges over 7,686 meters—the deepest point in the entire Caribbean Sea.",
+    "insiderKnowledge": "Ask a Caymanian about 'Caymankind'—it's the local word for their warm, community-first hospitality, and on Sunday mornings locals head to East End or Bodden Town for traditional turtle stew, cassava cake, and rundown.",
+    "culture": {
+      "movie": {
+        "title": "The Firm",
+        "creator": "Sydney Pollack",
+        "year": 1993,
+        "note": "Put Grand Cayman's turquoise shores and offshore banking reputation into global pop culture, with memorable scenes shot on Seven Mile Beach."
+      },
+      "book": {
+        "title": "The Cay",
+        "creator": "Theodore Taylor",
+        "year": 1969,
+        "note": "A beloved survival novel steeped in the reefs, trade winds, and maritime resilience of the western Caribbean."
+      },
+      "song": {
+        "title": "Beloved Isle Cayman",
+        "creator": "Leila Ross-Shier",
+        "year": 1930,
+        "note": "Composed by a Caymanian organist and teacher, this tender national song is sung with heartfelt pride across Grand Cayman, Cayman Brac, and Little Cayman."
+      }
+    },
+    "neighbors": ["CU", "JM", "HN", "MX"]
+  },
+  {
+    "iso2": "MF",
+    "name": "Saint Martin",
+    "nativeName": "Saint-Martin",
+    "flag": "🇲🇫",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Marigot",
+    "sovereignty": "Overseas Collectivity of France",
+    "lat": 18.0708,
+    "lng": -63.0501,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjour! Comment ça va?",
+        "transliteration": "bohn-zhoor, koh-mahn sah vah",
+        "english": "Hello! How are you?",
+        "context": "On the French northern half of the island, a polite 'Bonjour' opens every door from Marigot's waterfront market to Grand Case's 'lolos.'",
+        "type": "greeting"
+      },
+      {
+        "native": "On mange aux lolos de Grand-Case?",
+        "transliteration": "ohn mahnzh oh loh-loh duh grahn-kahz",
+        "english": "Shall we eat at the Grand Case open-air BBQ shacks?",
+        "context": "Grand Case is famed as the gastronomic capital of the Caribbean, and its smoky roadside 'lolos' serving grilled lobster and johnnycakes are the true local obsession.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Saint Martin shares an 87-square-kilometer island with Dutch Sint Maarten—making it the smallest inhabited landmass on Earth divided between two sovereign nations, with a completely open, unguarded border since the Treaty of Concordia in 1648.",
+    "insiderKnowledge": "Local folklore says the border was drawn by a Frenchman and a Dutchman walking in opposite directions around the coast from Oyster Pond—the Frenchman got more land allegedly because he drank wine while the Dutchman sipped gin.",
+    "culture": {
+      "movie": {
+        "title": "Saint-Martin, l'île aux deux visages",
+        "creator": "France Ô Documentary",
+        "year": 2016,
+        "note": "Explores the fascinating cultural choreography of one tiny island juggling French gastronomy, Dutch-side nightlife, and shared Caribbean roots."
+      },
+      "book": {
+        "title": "Love Songs Make You Cry",
+        "creator": "Lasana M. Sekou",
+        "year": 1989,
+        "note": "A vivid collection of short stories and poems by the island's most celebrated literary voice, capturing St. Martin's dual-nation soul."
+      },
+      "song": {
+        "title": "O Sweet Saint Martin's Land",
+        "creator": "Gerard Kemps",
+        "year": 1958,
+        "note": "The unifying bi-national anthem sung across both the French and Dutch sides, celebrating one island without borders."
+      }
+    },
+    "neighbors": ["SX", "AI", "BL", "KN"]
+  },
+  {
+    "iso2": "MO",
+    "name": "Macau",
+    "nativeName": "澳門 / Macau",
+    "flag": "🇲🇴",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Macau",
+    "sovereignty": "Special Administrative Region of China",
+    "lat": 22.1987,
+    "lng": 113.5439,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Chinese (Cantonese)", "Portuguese"],
+    "phrases": [
+      {
+        "native": "早晨！Olá!",
+        "transliteration": "joh-sahn, oh-lah",
+        "english": "Good morning! Hello!",
+        "context": "Macau's unique 450-year Lusophone-Cantonese fusion shows up everywhere—from blue-and-white azulejo street signs to hybrid local cuisine.",
+        "type": "greeting"
+      },
+      {
+        "native": "買個葡撻同豬扒包！",
+        "transliteration": "my goh poh-taht tohng jyoo-pah-baow",
+        "english": "Grab a Portuguese egg tart and a pork chop bun!",
+        "context": "Every Macanese local has a fiercely defended favorite bakery for caramelized 'pastéis de nata' and crispy bone-in pork chop buns.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Macau is the most densely populated territory on Earth and generates several times more gaming revenue than Las Vegas—yet just steps away from the neon Cotai Strip stand 17th-century Portuguese cobblestone plazas and Taoist temples that predate the colonial era.",
+    "insiderKnowledge": "Macanese cuisine (dishes like 'minchi' and African chicken) is considered by food historians to be the world's first true fusion cuisine—blending Cantonese woks with Portuguese olive oil, Goan spices, and Malaccan tamarind.",
+    "culture": {
+      "movie": {
+        "title": "Exiled (放·逐)",
+        "creator": "Johnnie To",
+        "year": 2006,
+        "note": "A balletic, sun-drenched neo-noir set on the eve of Macau's 1999 handover, turning colonial alleys and teahouses into operatic cinema."
+      },
+      "book": {
+        "title": "The Bewitching Braid (A Trança Feiticeira)",
+        "creator": "Henrique de Senna Fernandes",
+        "year": 1993,
+        "note": "A cherished Macanese novel portraying a forbidden romance between a wealthy Portuguese-Macanese heir and a Cantonese water-carrier in 1930s Macau."
+      },
+      "song": {
+        "title": "Song of the Seven Sons – Macau (七子之歌·澳門)",
+        "creator": "Wen Yiduo & Li Haiying",
+        "year": 1999,
+        "note": "A deeply nostalgic melody based on a 1925 poem that became the defining emotional anthem of Macau's return to China."
+      }
+    },
+    "neighbors": ["HK", "CN"]
+  },
+  {
+    "iso2": "MP",
+    "name": "Northern Mariana Islands",
+    "nativeName": "Sankattan Siha Na Islas Mariånas",
+    "flag": "🇲🇵",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "Saipan",
+    "sovereignty": "Commonwealth of the United States",
+    "lat": 15.0979,
+    "lng": 145.6739,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Chamorro", "Carolinian"],
+    "phrases": [
+      {
+        "native": "Håfa Adai yan Tirow!",
+        "transliteration": "hah-fah ah-day yahn tee-row",
+        "english": "Hello in both Chamorro and Carolinian!",
+        "context": "Pairing Chamorro ('Håfa Adai') with Refaluwasch/Carolinian ('Tirow') honors both indigenous communities of Saipan, Tinian, and Rota.",
+        "type": "greeting"
+      },
+      {
+        "native": "Si Yu'us Ma'åse'!",
+        "transliteration": "see dzoo-oos mah-ah-seh",
+        "english": "May God have mercy on you / Deepest thank you!",
+        "context": "The warm, melodic Chamorro expression of gratitude you'll hear after every family feast or roadside mango exchange.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Just east of the Northern Mariana Islands lies the Mariana Trench—nearly 11 kilometers deep—meaning if you measured Saipan's Mount Tapochau from the ocean floor beside it, it would tower higher than Mount Everest.",
+    "insiderKnowledge": "Every Thursday evening in Garapan, Saipan's entire community converges on the open-air Street Market for sizzling local BBQ, 'apigigi' (sweet coconut-tapioca tamales wrapped in banana leaves), and live Micronesian dance.",
+    "culture": {
+      "movie": {
+        "title": "Windtalkers",
+        "creator": "John Woo",
+        "year": 2002,
+        "note": "Dramatizes the pivotal 1944 Battle of Saipan, whose WWII relics still dot the island's turquoise lagoons and dramatic northern cliffs."
+      },
+      "book": {
+        "title": "Tinian: The Island of Latte",
+        "creator": "Don A. Farrell",
+        "year": 1992,
+        "note": "Explores Tinian's ancient House of Taga—towering 1,000-year-old megalithic latte stones carved by early Chamorro builders—alongside its dramatic 20th-century history."
+      },
+      "song": {
+        "title": "Gi Talo Gi Halom Tåsi",
+        "creator": "Jose S. Pangelinan & Joachim Pangelinan",
+        "year": 1996,
+        "note": "The Commonwealth's official anthem ('In the Middle of the Sea'), celebrating the turquoise arc of 14 Pacific islands."
+      }
+    },
+    "neighbors": ["GU", "FM", "JP", "PW"]
+  },
+  {
+    "iso2": "MQ",
+    "name": "Martinique",
+    "nativeName": "Martinique / Matinik",
+    "flag": "🇲🇶",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Fort-de-France",
+    "sovereignty": "Overseas Department and Region of France",
+    "lat": 14.6415,
+    "lng": -61.0242,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjou! Sa ka maché?",
+        "transliteration": "bohn-zhoo, sah kah mah-shay",
+        "english": "Hello! How's it going?",
+        "context": "Martinican Creole ('Kréyòl Matinitjé') is woven with poetic rhythm—locals love when visitors mix it with a warm smile.",
+        "type": "greeting"
+      },
+      {
+        "native": "Pa ni pwoblèm!",
+        "transliteration": "pah nee pwoh-blem",
+        "english": "No problem at all!",
+        "context": "The relaxed island mantra you'll hear from Fort-de-France's spice stalls to the black-sand beaches beneath Mount Pelée.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Martinique is the only place on Earth whose rum holds a French AOC (Appellation d'Origine Contrôlée) designation—the same strict geographic quality seal normally reserved for Champagne and Bordeaux wines.",
+    "insiderKnowledge": "In summer, the entire island stops for the 'Tour des Yoles Rondes'—a thrilling week-long regatta of traditional keel-less wooden sailboats where crew members balance perilously on long wooden poles ('bwa dressé') cantilevered out over the crashing waves.",
+    "culture": {
+      "movie": {
+        "title": "Sugar Cane Alley (Rue Cases-Nègres)",
+        "creator": "Euzhan Palcy",
+        "year": 1983,
+        "note": "A luminous, Venice Silver Lion-winning classic following a brilliant young boy and his fiercely devoted grandmother in 1930s Martinique."
+      },
+      "book": {
+        "title": "Notebook of a Return to the Native Land (Cahier d'un retour au pays natal)",
+        "creator": "Aimé Césaire",
+        "year": 1939,
+        "note": "The thunderous, world-changing prose poem by Martinique's greatest poet and mayor that launched the global Négritude movement."
+      },
+      "song": {
+        "title": "Malavoi – La Filo",
+        "creator": "Malavoi",
+        "year": 1986,
+        "note": "A lush, string-laden biguine and mazurka masterpiece from Martinique's legendary orchestra, blending classical violins with Afro-Caribbean percussion."
+      }
+    },
+    "neighbors": ["LC", "DM", "GP", "VC"]
+  },
+  {
+    "iso2": "MS",
+    "name": "Montserrat",
+    "nativeName": "Montserrat",
+    "flag": "🇲🇸",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Plymouth (de jure) / Brades (de facto)",
+    "sovereignty": "British Overseas Territory",
+    "lat": 16.7425,
+    "lng": -62.1874,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Mornin', me love! How de ting?",
+        "transliteration": "mor-nin mee luv, how deh ting",
+        "english": "Good morning, my friend! How are things?",
+        "context": "Montserrat's tiny, tight-knit population of under 5,000 greets everyone like family—driving past without a wave is almost unheard of.",
+        "type": "greeting"
+      },
+      {
+        "native": "Happy St. Patrick's Day—island style!",
+        "transliteration": "hap-ee saynt pat-riks day, eye-land style",
+        "english": "Celebrating Montserrat's week-long St. Patrick's Festival!",
+        "context": "Montserrat is the only place outside Ireland where St. Patrick's Day is an official public holiday—commemorating both Irish heritage and a 1768 slave uprising.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Montserrat's official capital, Plymouth, is a modern-day Pompeii buried under meters of volcanic ash after the Soufrière Hills volcano erupted in 1995—making it the only ghost-town capital city in the world.",
+    "insiderKnowledge": "Before Hurricane Hugo destroyed it in 1989, Beatles producer George Martin's legendary AIR Studios on Montserrat was rock royalty's secret hideaway—The Police recorded 'Synchronicity', Dire Straits recorded 'Brothers in Arms', and Elton John and Paul McCartney all laid down classics here.",
+    "culture": {
+      "movie": {
+        "title": "Under the Volcano",
+        "creator": "Gracie Otto",
+        "year": 2021,
+        "note": "An electric music documentary telling the wild, star-studded story of George Martin's AIR Studios in the shadow of Montserrat's volcano."
+      },
+      "book": {
+        "title": "Montserrat: The Emerald Isle of the Caribbean",
+        "creator": "Howard Fergus",
+        "year": 1994,
+        "note": "Written by the island's beloved poet, historian, and former Speaker of the Legislature, capturing Montserrat's spirit before and through the eruption."
+      },
+      "song": {
+        "title": "Hot Hot Hot",
+        "creator": "Arrow (Alphonsus Cassell)",
+        "year": 1982,
+        "note": "Montserrat's own soca superstar turned this irresistible island party track into one of the most famous Caribbean dance anthems in history."
+      }
+    },
+    "neighbors": ["AG", "GP", "KN"]
+  },
+  {
+    "iso2": "NC",
+    "name": "New Caledonia",
+    "nativeName": "Nouvelle-Calédonie / Kanaky",
+    "flag": "🇳🇨",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Nouméa",
+    "sovereignty": "Sui Generis Collectivity of France",
+    "lat": -20.9043,
+    "lng": 165.618,
+    "zoomAltitude": 0.9,
+    "isMicrostate": false,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjour! Ça va, le frère?",
+        "transliteration": "bohn-zhoor, sah vah luh frair",
+        "english": "Hello! Doing well, brother?",
+        "context": "In Nouméa and across the 'Brousse' (bush), local French carries a warm Pacific cadence alongside 28 living indigenous Kanak languages.",
+        "type": "greeting"
+      },
+      {
+        "native": "On fait la coutume!",
+        "transliteration": "ohn fay lah koo-toom",
+        "english": "Let's observe Kanak custom!",
+        "context": "When visiting a Kanak tribe ('tribu'), offering a small gift of fabric ('manou') and spoken respect to the chief is the deeply honored gesture that opens every door.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "New Caledonia is encircled by the world's largest continuous lagoon and second-longest double barrier reef—and holds roughly a quarter of Earth's known nickel reserves.",
+    "insiderKnowledge": "Every visitor is amazed by the contrast between Nouméa's French bakeries serving croissants over turquoise bays and the indigenous Kanak 'bougna'—a slow-cooked feast of yams, taro, chicken, and coconut milk steamed in banana leaves over hot volcanic stones.",
+    "culture": {
+      "movie": {
+        "title": "Rebellion (L'Ordre et la Morale)",
+        "creator": "Mathieu Kassovitz",
+        "year": 2011,
+        "note": "A gripping political drama recounting the 1988 Ouvéa cave hostage crisis that reshaped New Caledonia's path toward peace accords."
+      },
+      "book": {
+        "title": "The Wreck (L'Épave)",
+        "creator": "Déwé Gorodé",
+        "year": 2005,
+        "note": "A landmark novel by the pioneering Kanak poet, educator, and political leader, giving powerful voice to indigenous Melanesian womanhood."
+      },
+      "song": {
+        "title": "Kaneka Rhythm",
+        "creator": "Gurejele",
+        "year": 1995,
+        "note": "Pioneers of 'kaneka'—New Caledonia's unmistakable homegrown fusion of reggae, rock, and traditional Kanak bamboo-tube percussion."
+      }
+    },
+    "neighbors": ["VU", "AU", "FJ", "NF"]
+  },
+  {
+    "iso2": "NF",
+    "name": "Norfolk Island",
+    "nativeName": "Norfolk Island / Norf'k Ailen",
+    "flag": "🇳🇫",
+    "region": "Oceania",
+    "subregion": "Australasia / Polynesia",
+    "capital": "Kingston",
+    "sovereignty": "External Territory of Australia",
+    "lat": -29.0408,
+    "lng": 167.9547,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Norfuk"],
+    "phrases": [
+      {
+        "native": "Watawieh yorlye!",
+        "transliteration": "wah-tah-wee yor-lee",
+        "english": "How are you all!",
+        "context": "Spoken in Norf'k—the fascinating 18th-century creole descended from HMS Bounty mutineers' English and their Tahitian partners' language.",
+        "type": "greeting"
+      },
+      {
+        "native": "Give way to the cows!",
+        "transliteration": "giv way too thuh kowz",
+        "english": "Cows legally have right of way on every road!",
+        "context": "On Norfolk Island, free-roaming cows genuinely hold legal right of way over cars—and drivers always wave to every oncoming vehicle with the 'Norfolk Wave.'",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Nearly half of Norfolk Island's residents are direct descendants of the HMS Bounty mutineers who relocated here from tiny Pitcairn Island in 1856—and because so many share surnames like Christian, Quintal, and Adams, the local phone book famously lists people by their nicknames (like 'Tarzan' or 'Lettuce Leaf').",
+    "insiderKnowledge": "Every year on the last Wednesday of November, Norfolk Islanders celebrate Thanksgiving—a quirky, deeply local holiday inherited from 19th-century American whalers who anchored off the island.",
+    "culture": {
+      "movie": {
+        "title": "The Mutiny on the Bounty",
+        "creator": "Lewis Milestone",
+        "year": 1962,
+        "note": "Dramatizes the epic 1789 mutiny whose descendants eventually populated Norfolk Island and shaped its distinctive Norf'k culture."
+      },
+      "book": {
+        "title": "Morgan's Run",
+        "creator": "Colleen McCullough",
+        "year": 2000,
+        "note": "Written by the bestselling author of 'The Thorn Birds'—who lived on Norfolk Island for 36 years—vividly bringing its early penal-settlement history to life."
+      },
+      "song": {
+        "title": "Come Ye Blessed (Pitcairn Anthem)",
+        "creator": "John Prindle Scott",
+        "year": 1916,
+        "note": "Sung in stirring a cappella harmony at Bounty Day every June 8th, honoring the 1856 arrival of the Pitcairn families."
+      }
+    },
+    "neighbors": ["NC", "NZ", "AU"]
+  },
+  {
+    "iso2": "NU",
+    "name": "Niue",
+    "nativeName": "Niuē",
+    "flag": "🇳🇺",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Alofi",
+    "sovereignty": "Self-Governing State in Free Association with New Zealand",
+    "lat": -19.0544,
+    "lng": -169.8672,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Niuean", "English"],
+    "phrases": [
+      {
+        "native": "Fakaalofa lahi atu!",
+        "transliteration": "fah-kah-ah-loh-fah lah-hee ah-too",
+        "english": "Warmest love and greetings to you!",
+        "context": "Literally meaning 'much love to you,' this gracious Niuean greeting is used everywhere from Alofi's market to reef-side tracks.",
+        "type": "greeting"
+      },
+      {
+        "native": "Fakaaue lahi!",
+        "transliteration": "fah-kah-ow-eh lah-hee",
+        "english": "Thank you very much!",
+        "context": "Locals deeply appreciate visitors who use Niuean—especially since more Niueans live in New Zealand than on 'The Rock of Polynesia' itself.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Niue is the world's first entire nation to be certified as an International Dark Sky Sanctuary—and it was also the first country to offer free nationwide Wi-Fi, funded by licensing its '.nu' domain (which means 'now' in Swedish, Danish, and Dutch).",
+    "insiderKnowledge": "Niue is a single raised coral atoll with virtually no sandy beaches—instead, you climb down limestone sea chasms into crystal-clear natural swimming pools, and between July and October humpback whales swim so close to shore you can hear them from the cliffs.",
+    "culture": {
+      "movie": {
+        "title": "The Rock of Polynesia",
+        "creator": "Tagata Pasifika (TVNZ)",
+        "year": 2014,
+        "note": "A heartfelt documentary exploring how Niue's tiny population of under 2,000 keeps its coral-reef traditions and proud sovereignty thriving."
+      },
+      "book": {
+        "title": "Niu Voices: Contemporary Pacific Fiction",
+        "creator": "Selina Tusitala Marsh (ed.)",
+        "year": 2006,
+        "note": "Features luminous Niuean and Pacific storytelling capturing the pull between island ancestral land and the Auckland diaspora."
+      },
+      "song": {
+        "title": "Ko e Iki he Lagi",
+        "creator": "Traditional (arr. Sioeli Pangia)",
+        "year": 1974,
+        "note": "Niue's majestic national anthem ('The Lord in Heaven'), resonating with deep Polynesian church-choir harmonies."
+      }
+    },
+    "neighbors": ["TO", "AS", "WS", "CK"]
+  },
+  {
+    "iso2": "PF",
+    "name": "French Polynesia",
+    "nativeName": "Polynésie française / Pōrīnetia Farāni",
+    "flag": "🇵🇫",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Papeete",
+    "sovereignty": "Overseas Collectivity of France",
+    "lat": -17.6797,
+    "lng": -149.4068,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["French", "Tahitian"],
+    "phrases": [
+      {
+        "native": "Ia ora na! Maita'i oe?",
+        "transliteration": "yah oh-rah nah, my-tah-ee oh-eh",
+        "english": "May you live! Are you well?",
+        "context": "Used across Tahiti, Moorea, and Bora Bora—saying 'Ia ora na' with a gentle nod honors the warm Polynesian soul beneath the French administration.",
+        "type": "greeting"
+      },
+      {
+        "native": "Aita pea pea!",
+        "transliteration": "eye-tah pay-ah pay-ah",
+        "english": "No worries, no problem at all!",
+        "context": "The unofficial motto of Tahitian life—whether a ferry is late or a tropical downpour rolls in, locals smile and say 'Aita pea pea.'",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "French Polynesia's 118 islands span an expanse of Pacific Ocean as wide as Western Europe, yet its total land area is smaller than Delaware—and the English word 'tattoo' comes directly from the Tahitian word 'tatau.'",
+    "insiderKnowledge": "Skip fancy hotel restaurants at night and head to Papeete's waterfront 'roulottes' (brightly lit food trucks) for 'poisson cru'—raw tuna marinated in lime juice and freshly pressed coconut milk, eaten shoulder-to-shoulder with locals.",
+    "culture": {
+      "movie": {
+        "title": "Pacifiction (Tourment sur les îles)",
+        "creator": "Albert Serra",
+        "year": 2022,
+        "note": "A hypnotic, sun-bleached César-winning thriller filmed on Tahiti's black-sand surf breaks and nocturnal lagoons."
+      },
+      "book": {
+        "title": "The Island of Shattered Dreams (L'Île des rêves écrasés)",
+        "creator": "Chantal Spitz",
+        "year": 1991,
+        "note": "The first novel ever published by an indigenous Tahitian author, powerfully tracing the impact of French nuclear testing on Polynesian families."
+      },
+      "song": {
+        "title": "Ia Ora 'O Tahiti Nui",
+        "creator": "Maeva Bougues, Irmine Tehei & Justin Rai",
+        "year": 1993,
+        "note": "The territory's lush anthem, backed by ukulele strumming and traditional 'to'ere' log-drum rhythms."
+      }
+    },
+    "neighbors": ["CK", "PN", "KI"]
+  },
+  {
+    "iso2": "PM",
+    "name": "Saint Pierre and Miquelon",
+    "nativeName": "Saint-Pierre-et-Miquelon",
+    "flag": "🇵🇲",
+    "region": "Americas",
+    "subregion": "North America",
+    "capital": "Saint-Pierre",
+    "sovereignty": "Overseas Collectivity of France",
+    "lat": 46.8852,
+    "lng": -56.3159,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjour! Il fait frisquet aujourd'hui!",
+        "transliteration": "bohn-zhoor, eel fay frees-keh oh-zhoor-dwee",
+        "english": "Hello! A bit chilly today!",
+        "context": "Just 25 km off Newfoundland, you walk off a Canadian ferry straight into Parisian bakeries, Euros, Renaults, and crisp North Atlantic salt air.",
+        "type": "greeting"
+      },
+      {
+        "native": "Un petit tour au temps de la Prohibition?",
+        "transliteration": "uhn puh-tee toor oh tahn duh lah proh-ee-bee-syohn",
+        "english": "Care for a tale from the Prohibition rum-running days?",
+        "context": "Locals love sharing how their tiny archipelago became Al Capone's favorite smuggling hub in the 1920s, storing millions of crates of French booze for boats bound for the U.S.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Saint Pierre and Miquelon is the last remnant of France's once-vast North American empire of New France—meaning you can buy warm baguettes in Euros and dial a European voltage outlet just a 90-minute ferry ride from Canada.",
+    "insiderKnowledge": "Every August, the island hosts a Basque Festival complete with 'pelota' handball tournaments at the historic Fronton Zazpiak Bat—honoring the Basque, Breton, and Norman fishermen who settled the rocks in the 1500s.",
+    "culture": {
+      "movie": {
+        "title": "The Widow of Saint-Pierre (La Veuve de Saint-Pierre)",
+        "creator": "Patrice Leconte",
+        "year": 2000,
+        "note": "A critically acclaimed historical drama starring Juliette Binoche about an 1850 murder trial on Saint-Pierre while the town awaits a guillotine by ship from France."
+      },
+      "book": {
+        "title": "Rumrunners of Saint-Pierre",
+        "creator": "Jean-Pierre Andrieux",
+        "year": 1983,
+        "note": "An entertaining local chronicle of the wild 'Temps de la Fraude' when Prohibition turned quiet cod-fishing docks into a roaring international liquor depot."
+      },
+      "song": {
+        "title": "Saint-Pierre et Miquelon",
+        "creator": "La Bottine Souriante / Traditional Maritime Chansons",
+        "year": 1989,
+        "note": "Accordion-driven North Atlantic sea shanties that echo the shared Breton, Basque, and Acadian roots of the archipelago."
+      }
+    },
+    "neighbors": ["CA", "US", "GL"]
+  },
+  {
+    "iso2": "PN",
+    "name": "Pitcairn Islands",
+    "nativeName": "Pitcairn Islands / Pitkern Ailen",
+    "flag": "🇵🇳",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Adamstown",
+    "sovereignty": "British Overseas Territory",
+    "lat": -24.7036,
+    "lng": -127.4393,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Pitkern"],
+    "phrases": [
+      {
+        "native": "Bout yorlye gwen?",
+        "transliteration": "bowt yor-lee gwen",
+        "english": "Where are you all going?",
+        "context": "Pitkern is one of the rarest living creoles on Earth, spoken by fewer than 50 people on Pitcairn—blending 18th-century Royal Navy English with Tahitian.",
+        "type": "greeting"
+      },
+      {
+        "native": "Sail ho!",
+        "transliteration": "sayl hoh",
+        "english": "A ship is on the horizon!",
+        "context": "With no airport or deep-water harbor, the arrival of a supply ship or passing yacht is still an all-hands island event greeted by Pitcairn's famous aluminum longboats.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "With roughly 40–50 permanent residents, Pitcairn is the least populous national jurisdiction on Earth—and its postage stamps and famously pure, disease-free Pitcairn honey are among the island's main exports.",
+    "insiderKnowledge": "Every Pitcairn resident wears multiple civic hats at once—the same neighbor might be the postmaster in the morning, a longboat coxswain at noon, and the island's beekeeper by afternoon—and Adamstown's town square still displays the salvaged anchor of HMS Bounty.",
+    "culture": {
+      "movie": {
+        "title": "The Bounty",
+        "creator": "Roger Donaldson",
+        "year": 1984,
+        "note": "Starring Anthony Hopkins and Mel Gibson, offering a nuanced, atmospheric retelling of the mutiny that birthed Pitcairn's isolated community."
+      },
+      "book": {
+        "title": "Pitcairn's Island",
+        "creator": "Charles Nordhoff & James Norman Hall",
+        "year": 1934,
+        "note": "The dramatic final volume of the Bounty trilogy, tracing how Fletcher Christian and the Tahitian women built a hidden settlement at the edge of the map."
+      },
+      "song": {
+        "title": "We from Pitcairn Island",
+        "creator": "Traditional Pitkern Hymn",
+        "year": 1900,
+        "note": "A soulful island hymn sung by the tiny Adamstown community whenever longboats push off to bid farewell to departing ships."
+      }
+    },
+    "neighbors": ["PF", "CL", "CK"]
+  },
+  {
+    "iso2": "PR",
+    "name": "Puerto Rico",
+    "nativeName": "Puerto Rico / Borikén",
+    "flag": "🇵🇷",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "San Juan",
+    "sovereignty": "Unincorporated Territory (Commonwealth) of the United States",
+    "lat": 18.2208,
+    "lng": -66.5901,
+    "zoomAltitude": 0.75,
+    "isMicrostate": false,
+    "officialLanguages": ["Spanish", "English"],
+    "phrases": [
+      {
+        "native": "¡Wepa! ¿Qué es la que hay?",
+        "transliteration": "weh-pah, keh ess lah keh eye",
+        "english": "Woohoo! What's going on?",
+        "context": "'Wepa!' is pure Boricua joy in two syllables—shout it when the salsa band hits a break or when you spot a friend across the plaza.",
+        "type": "greeting"
+      },
+      {
+        "native": "¡Bendición!",
+        "transliteration": "ben-dee-syohn",
+        "english": "Blessing, please!",
+        "context": "Whenever Puerto Ricans greet or leave parents, grandparents, or aunts and uncles, they say '¡Bendición!' and receive '¡Dios te bendiga!' (God bless you)—a deeply cherished mark of warmth.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Puerto Rico is home to three of the world's five year-round bioluminescent bays—including Mosquito Bay on Vieques, the brightest bioluminescent bay on Earth, where microscopic dinoflagellates make every kayak paddle stroke glow neon blue.",
+    "insiderKnowledge": "Puerto Rico celebrates the longest Christmas season on the planet—stretching over 45 days from Thanksgiving all the way to the San Sebastián Street Festival ('SanSe') in mid-January, complete with surprise late-night musical ambushes called 'parrandas.'",
+    "culture": {
+      "movie": {
+        "title": "La Guagua Aérea (The Airbus)",
+        "creator": "Luis Molina Casanova",
+        "year": 1993,
+        "note": "A beloved, hilarious Puerto Rican comedy-drama about an overnight 1960 flight from San Juan to New York packed with live crabs, family drama, and island resilience."
+      },
+      "book": {
+        "title": "When I Was Puerto Rican (Cuando era puertorriqueña)",
+        "creator": "Esmeralda Santiago",
+        "year": 1993,
+        "note": "A luminous, sensory memoir of growing up barefoot in rural Macún picking guavas before navigating a new life in Brooklyn."
+      },
+      "song": {
+        "title": "En Mi Viejo San Juan",
+        "creator": "Noel Estrada",
+        "year": 1943,
+        "note": "The nostalgic, tear-jerking bolero that serves as the unofficial anthem of San Juan and the global Boricua diaspora."
+      }
+    },
+    "neighbors": ["VI", "VG", "DO"]
+  },
+  {
+    "iso2": "RE",
+    "name": "Réunion",
+    "nativeName": "La Réunion / La Rényon",
+    "flag": "🇷🇪",
+    "region": "Africa",
+    "subregion": "Indian Ocean",
+    "capital": "Saint-Denis",
+    "sovereignty": "Overseas Department and Region of France",
+    "lat": -21.1151,
+    "lng": 55.5364,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Oté! Koman i lé?",
+        "transliteration": "oh-teh, koh-mahn ee leh",
+        "english": "Hey there! How's it going?",
+        "context": "Réunionese Creole ('Kréol Rényoné') is the joyful daily glue uniting the island's African, Indian, Chinese, Malagasy, and French communities—the classic reply is 'Lé la!' (I'm here / doing good!).",
+        "type": "greeting"
+      },
+      {
+        "native": "Allon manz in kari!",
+        "transliteration": "ah-lohn mahnz een kah-ree",
+        "english": "Let's go eat a cari!",
+        "context": "Every Sunday, families gather in mountain clearings or by the beach to cook wood-fired 'cari' (spiced stew with turmeric, ginger, and 'rougail' chili relish) in giant cast-iron pots.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Réunion's Piton de la Fournaise is one of the most active volcanoes on Earth, erupting on average once a year—and the island also holds the world record for the most rainfall in a single 24-hour period (1.825 meters during Cyclone Denise in 1966).",
+    "insiderKnowledge": "The island's heart is Mafate, a breathtaking volcanic caldera ('cirque') of 10 tiny mountain villages completely unreachable by road—everything from groceries to mail arrives only by foot trail or helicopter.",
+    "culture": {
+      "movie": {
+        "title": "Mississippi Mermaid (La Sirène du Mississipi)",
+        "creator": "François Truffaut",
+        "year": 1969,
+        "note": "Truffaut filmed his lush, noir-tinged romance starring Catherine Deneuve and Jean-Paul Belmondo across Réunion's dramatic volcanic valleys and colonial villas."
+      },
+      "book": {
+        "title": "The Island of a Thousand Mirrors / A Distant Land",
+        "creator": "Gaëlle Bélem (There's a Monster Behind the Door)",
+        "year": 2020,
+        "note": "A razor-sharp, darkly comic Réunionese novel capturing the fierce spirit, Creole wit, and vivid neighborhood life of Saint-Benoît."
+      },
+      "song": {
+        "title": "Maloya (Oté Maloya)",
+        "creator": "Danyèl Waro",
+        "year": 1994,
+        "note": "The hypnotic, UNESCO-recognized 'maloya' blues of Réunion—once banned by colonial authorities—played on the 'kayamb' sugarcane rattle and 'roulèr' drum."
+      }
+    },
+    "neighbors": ["MU", "MG", "YT"]
+  },
+  {
+    "iso2": "SH",
+    "name": "Saint Helena, Ascension & Tristan da Cunha",
+    "nativeName": "Saint Helena, Ascension and Tristan da Cunha",
+    "flag": "🇸🇭",
+    "region": "Africa",
+    "subregion": "South Atlantic",
+    "capital": "Jamestown",
+    "sovereignty": "British Overseas Territory",
+    "lat": -15.965,
+    "lng": -5.7089,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "You alright, m'dear?",
+        "transliteration": "yoo awl-ryte muh-deer",
+        "english": "How are you doing, friend?",
+        "context": "St. Helena locals ('Saints') speak a charming, musical English accent shaped by 17th-century sailors, East India Company settlers, and African and Asian heritage.",
+        "type": "greeting"
+      },
+      {
+        "native": "Did you climb Jacob's Ladder?",
+        "transliteration": "did yoo klyme jay-kubz lad-er",
+        "english": "Have you conquered Jamestown's 699 steep stone steps?",
+        "context": "Climbing the 699 near-vertical steps straight up the canyon cliff from Jamestown is a rite of passage—and you even get a signed certificate at the museum.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Tristan da Cunha (part of this territory) is the most remote inhabited island in the world—over 2,400 km from the nearest landmass—while Saint Helena is home to Jonathan, a Seychelles giant tortoise hatched around 1832 who is the oldest known living land animal on Earth.",
+    "insiderKnowledge": "Napoleon Bonaparte spent his final six years exiled on Saint Helena at Longwood House—and France still owns the house and surrounding grounds as a tiny French enclave inside this British territory.",
+    "culture": {
+      "movie": {
+        "title": "Monsieur N.",
+        "creator": "Antoine de Caunes",
+        "year": 2003,
+        "note": "An atmospheric historical mystery imagining Napoleon's final years of exile amidst the misty volcanic cliffs of Saint Helena."
+      },
+      "book": {
+        "title": "Rock of Exile: A Narrative of Tristan da Cunha",
+        "creator": "D. M. Booy",
+        "year": 1957,
+        "note": "A captivating portrait of life on Tristan da Cunha, where 250 islanders share just nine family surnames and live by collective potato-patch cooperation."
+      },
+      "song": {
+        "title": "My Saint Helena Island",
+        "creator": "Dave Mitchell",
+        "year": 1975,
+        "note": "A beloved country-folk ballad that became the territory's unofficial anthem, echoing the island's unexpected deep love for classic country music."
+      }
+    },
+    "neighbors": ["AO", "NA", "ZA", "BR"]
+  },
+  {
+    "iso2": "SJ",
+    "name": "Svalbard and Jan Mayen",
+    "nativeName": "Svalbard og Jan Mayen",
+    "flag": "🇸🇯",
+    "region": "Europe",
+    "subregion": "Northern Europe / Arctic",
+    "capital": "Longyearbyen",
+    "sovereignty": "Unincorporated Territory of Norway (Svalbard Treaty)",
+    "lat": 77.5536,
+    "lng": 23.6703,
+    "zoomAltitude": 1.35,
+    "isMicrostate": false,
+    "officialLanguages": ["Norwegian"],
+    "phrases": [
+      {
+        "native": "Hei! Ta av deg skoene!",
+        "transliteration": "hay, tah ahv day skoo-eh-neh",
+        "english": "Hello! Take off your shoes!",
+        "context": "In Longyearbyen, an old coal-mining tradition means you remove your boots at the entrance of not only homes, but also hotels, restaurants, museums, and the local church!",
+        "type": "greeting"
+      },
+      {
+        "native": "Gjelder over hele Svalbard!",
+        "transliteration": "yel-er oh-ver heh-leh svahl-bar",
+        "english": "Watch out—polar bears roam everywhere on Svalbard!",
+        "context": "The iconic yellow polar-bear road sign at the edge of town marks the boundary beyond which anyone leaving settlement limits is legally required to carry polar-bear protection.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Svalbard houses the Global Seed Vault deep inside a permafrost mountain—safeguarding over 1.2 million backup crop seed samples for all of humanity—and under the 1920 Svalbard Treaty, citizens of nearly any country can live and work there visa-free.",
+    "insiderKnowledge": "Because the ground is permanently frozen permafrost that prevents bodies from decomposing, it has been practically illegal to be buried in Longyearbyen since the 1950s—and cats are strictly banned to protect Arctic birdlife.",
+    "culture": {
+      "movie": {
+        "title": "Orion's Belt (Orions belte)",
+        "creator": "Ola Solum",
+        "year": 1985,
+        "note": "A cult Norwegian Cold War action-thriller shot on location amid Svalbard's icy fjords and remote Soviet mining outposts."
+      },
+      "book": {
+        "title": "A Woman in the Polar Night",
+        "creator": "Christiane Ritter",
+        "year": 1938,
+        "note": "A timeless, poetic memoir by an Austrian artist who spent a year overwintering in a tiny wooden trapper's hut on Spitsbergen."
+      },
+      "song": {
+        "title": "Svalbardtema",
+        "creator": "Kari Bremnes",
+        "year": 1998,
+        "note": "Shimmering, northern Norwegian vocal art that captures the crisp blue twilight of the four-month polar night."
+      }
+    },
+    "neighbors": ["NO", "GL", "RU", "IS"]
+  },
+  {
+    "iso2": "SX",
+    "name": "Sint Maarten",
+    "nativeName": "Sint Maarten",
+    "flag": "🇸🇽",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Philipsburg",
+    "sovereignty": "Constituent Country of the Kingdom of the Netherlands",
+    "lat": 18.0425,
+    "lng": -63.0548,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Dutch", "English"],
+    "phrases": [
+      {
+        "native": "Good mornin'! How you keepin'?",
+        "transliteration": "good mor-nin, how yoo kee-pin",
+        "english": "Good morning! How are you doing?",
+        "context": "Although Dutch is official, warm Caribbean English is the everyday heartbeat of Sint Maarten—known proudly as 'The Friendly Island.'",
+        "type": "greeting"
+      },
+      {
+        "native": "Hold your hat at Maho Beach!",
+        "transliteration": "hohld yor hat at mah-hoh beech",
+        "english": "Brace yourself for the jet blast at Maho Beach!",
+        "context": "Princess Juliana Airport's runway begins right behind Maho Beach, so wide-body jumbo jets roar just 15 meters over sunbathers' heads.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Sint Maarten's Philipsburg sits on a narrow sandbar pinched between the turquoise Caribbean Sea on one side and the Great Salt Pond on the other—the historic salt pans that originally made the tiny island so prized in the 1600s.",
+    "insiderKnowledge": "Every spring, the island explodes with the Heineken Regatta and one of the Caribbean's liveliest Carnivals—where the local drink of choice is 'guavaberry' liqueur, brewed from wild tart berries found only in the island's central hills.",
+    "culture": {
+      "movie": {
+        "title": "Speed 2: Cruise Control",
+        "creator": "Jan de Bont",
+        "year": 1997,
+        "note": "Climaxed with a giant cruise ship famously plowing straight into the waterfront of Philipsburg, putting Sint Maarten on Hollywood's map."
+      },
+      "book": {
+        "title": "National Symbols of St. Martin",
+        "creator": "Lasana M. Sekou (ed.)",
+        "year": 1996,
+        "note": "A cherished cultural reference celebrating the shared folklore, guavaberry traditions, and island identity linking Sint Maarten and Saint-Martin."
+      },
+      "song": {
+        "title": "Guavaberry Song",
+        "creator": "Tanny and the Boys",
+        "year": 1983,
+        "note": "A joyful string-band ('ponum' and accordion) Christmas classic celebrating Sint Maarten's signature wild berry rum."
+      }
+    },
+    "neighbors": ["MF", "AI", "BL", "BQ"]
+  },
+  {
+    "iso2": "TC",
+    "name": "Turks and Caicos Islands",
+    "nativeName": "Turks and Caicos Islands",
+    "flag": "🇹🇨",
+    "region": "Americas",
+    "subregion": "Caribbean / Atlantic",
+    "capital": "Cockburn Town",
+    "sovereignty": "British Overseas Territory",
+    "lat": 21.694,
+    "lng": -71.7979,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Hey, Belonger! Wha' gwaan?",
+        "transliteration": "hay bee-long-er, wah gwaan",
+        "english": "Hey, local friend! What's up?",
+        "context": "Native Turks and Caicos Islanders are legally and proudly called 'Belongers,' a term that carries deep community pride.",
+        "type": "greeting"
+      },
+      {
+        "native": "Meet you at the Thursday Fish Fry!",
+        "transliteration": "meet yoo at thuh thurz-day fish fry",
+        "english": "See you at the Island Fish Fry in Providenciales!",
+        "context": "Every Thursday night, locals and visitors pack Bight Park for cracked conch, lobster mac-and-cheese, and 'ripsaw' (scraped hand-saw) music.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The 'Turks' in Turks and Caicos has nothing to do with Turkey—it comes from the native Turk's Head cactus, whose bright red spiky flower cap resembles an Ottoman fez.",
+    "insiderKnowledge": "Listen for 'ripsaw' music—the islands' uniquely homegrown folk genre where a musician scrapes a metal knife or screwdriver rhythmically across the teeth of a common carpenter's handsaw alongside goatskin drums and accordions.",
+    "culture": {
+      "movie": {
+        "title": "The Beach Bum / Grace Bay Documentaries",
+        "creator": "Turks and Caicos National Museum",
+        "year": 2015,
+        "note": "Explores the archipelago's Lucayan indigenous roots, centuries-old salt-raking trade on Grand Turk, and dazzling barrier reef."
+      },
+      "book": {
+        "title": "Turks and Caicos: The Unspoiled Islands",
+        "creator": "H. E. Sadler",
+        "year": 1997,
+        "note": "The definitive local history written by a longtime island resident, preserving tales of Bermuda salt-rakers, wreckers, and Grand Turk's space-capsule splashdowns."
+      },
+      "song": {
+        "title": "This Land of Ours",
+        "creator": "Conrad Howell",
+        "year": 1988,
+        "note": "The territory's beloved national song, praising the chalk-white beaches, turquoise banks, and resilient spirit of all 40 islands and cays."
+      }
+    },
+    "neighbors": ["BS", "HT", "DO", "CU"]
+  },
+  {
+    "iso2": "TF",
+    "name": "French Southern Territories",
+    "nativeName": "Terres australes et antarctiques françaises (TAAF)",
+    "flag": "🇹🇫",
+    "region": "Antarctica",
+    "subregion": "Sub-Antarctic Indian Ocean",
+    "capital": "Port-aux-Français (Kerguelen)",
+    "sovereignty": "Overseas Territory of France",
+    "lat": -49.2804,
+    "lng": 69.3486,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bienvenue aux Îles de la Désolation!",
+        "transliteration": "byahn-vuh-noo ohz eel duh lah deh-zoh-lah-syohn",
+        "english": "Welcome to the Desolation Islands!",
+        "context": "Captain Cook nicknamed the Kerguelen archipelago the 'Desolation Islands,' yet French scientists who overwinter there fall fiercely in love with its wild fjords.",
+        "type": "greeting"
+      },
+      {
+        "native": "Vive le Marion Dufresne!",
+        "transliteration": "veev luh mah-ryohn doo-fren",
+        "english": "Long live the Marion Dufresne!",
+        "context": "Four times a year, the iconic French research vessel 'Marion Dufresne' sails from Réunion to resupply Kerguelen, Crozet, and Amsterdam Island—its arrival is the biggest holiday of the season.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Kerguelen Islands are so remote that they are nearly antipodal to Montana and Saskatchewan—and France's TAAF territory is one of the world's largest UNESCO World Heritage Sites, protecting over 50 million breeding seabirds and marine mammals.",
+    "insiderKnowledge": "There are zero permanent citizens, only ~150–300 rotating scientists and technicians—yet Port-aux-Français still has a bakery turning out fresh French baguettes every morning amidst roaring 100 km/h sub-Antarctic gales.",
+    "culture": {
+      "movie": {
+        "title": "March of the Penguins (La Marche de l'empereur)",
+        "creator": "Luc Jacquet",
+        "year": 2005,
+        "note": "Filmed in Adélie Land (the Antarctic district of TAAF), winning the Academy Award for Best Documentary Feature."
+      },
+      "book": {
+        "title": "An Antarctic Mystery (Le Sphinx des glaces)",
+        "creator": "Jules Verne",
+        "year": 1897,
+        "note": "Verne opens his gripping polar sequel to Edgar Allan Poe right in the storm-swept harbors of the Kerguelen Islands."
+      },
+      "song": {
+        "title": "Kerguelen",
+        "creator": "Alain Bashung (or Laurent Voulzy – 'Les Îles Kerguelen')",
+        "year": 1992,
+        "note": "French chansons routinely invoke Kerguelen as the ultimate poetic symbol of untamed solitude at the very end of the Earth."
+      }
+    },
+    "neighbors": ["HM", "AQ", "MG", "RE"]
+  },
+  {
+    "iso2": "TK",
+    "name": "Tokelau",
+    "nativeName": "Tokelau",
+    "flag": "🇹🇰",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "None (Rotates annually among Atafu, Nukunonu & Fakaofo)",
+    "sovereignty": "Dependent Territory of New Zealand",
+    "lat": -9.2002,
+    "lng": -171.8484,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Tokelauan", "English"],
+    "phrases": [
+      {
+        "native": "Mālo ni!",
+        "transliteration": "mah-loh nee",
+        "english": "Hello! Warm greetings!",
+        "context": "The joyful, universal Tokelauan greeting across all three coral atolls—always returned with 'Mālo ni!' and a broad smile.",
+        "type": "greeting"
+      },
+      {
+        "native": "Inati time!",
+        "transliteration": "ee-nah-tee tyme",
+        "english": "Time to share the village catch!",
+        "context": "'Inati' is Tokelau's sacred communal sharing system: whenever fishermen return with tuna or turtles, the catch is laid out in the village square and divided equally among every household—including the elderly and widows first.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Tokelau became the first territory on Earth to generate 100% of its electricity from solar power in 2012—and it has no airport at all, reachable only by a 24-hour boat voyage from Samoa.",
+    "insiderKnowledge": "Its free '.tk' country-code domain once made tiny Tokelau (population ~1,500) the most registered country-code domain on the entire internet, surpassing even '.cn' and '.de' in total domain names!",
+    "culture": {
+      "movie": {
+        "title": "Tokelau: The Land of the North Wind",
+        "creator": "Tagata Pasifika",
+        "year": 2013,
+        "note": "An intimate documentary following the solar revolution and daily 'inati' traditions of Tokelau's three low-lying coral atolls."
+      },
+      "book": {
+        "title": "Matagi Tokelau: History and Traditions of Tokelau",
+        "creator": "Tokelau Elders & Judith Huntsman",
+        "year": 1991,
+        "note": "Written collaboratively by Tokelauan elders themselves, preserving centuries of oral navigation lore, 'fatele' dance songs, and atoll resilience."
+      },
+      "song": {
+        "title": "Te Atua o Tokelau",
+        "creator": "Eric Semisi",
+        "year": 2012,
+        "note": "Tokelau's official anthem, echoed at gatherings by exuberant 'fatele' drumming circles that accelerate faster and faster in joyful unison."
+      }
+    },
+    "neighbors": ["WS", "AS", "WF", "TV"]
+  },
+  {
+    "iso2": "UM",
+    "name": "U.S. Minor Outlying Islands",
+    "nativeName": "United States Minor Outlying Islands",
+    "flag": "🇺🇲",
+    "region": "Oceania",
+    "subregion": "Pacific & Caribbean Outposts",
+    "capital": "None (No permanent population)",
+    "sovereignty": "Unincorporated Territories of the United States",
+    "lat": 19.2823,
+    "lng": 166.647,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Welcome to Midway—watch for gooney birds!",
+        "transliteration": "wel-kum too mid-way, woch for goo-nee burdz",
+        "english": "Watch out for the fearless albatrosses on the runway!",
+        "context": "Midway Atoll hosts the world's largest colony of Laysan albatrosses (nicknamed 'gooney birds'), including Wisdom, the oldest known wild bird in history at over 70 years old.",
+        "type": "greeting"
+      },
+      {
+        "native": "Cleared for the Pacific Remote Islands!",
+        "transliteration": "kleerd for thuh pah-sif-ik ree-moht eye-landz",
+        "english": "Permitted to enter one of Earth's largest marine sanctuaries!",
+        "context": "Most of these nine scattered atolls (Wake, Midway, Palmyra, Johnston, Baker, Howland, Jarvis, Kingman, Navassa) are strictly protected wildlife refuges accessible only to scientists and conservationists.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Howland Island—one of the nine U.S. Minor Outlying Islands—was the exact tiny coral speck in the central Pacific that Amelia Earhart was trying to find when her plane vanished in 1937; a day beacon named Earhart Light still stands there.",
+    "insiderKnowledge": "Baker and Howland Islands sit in the last inhabited-or-uninhabited time zone on Earth (UTC-12:00)—meaning they are literally the very last place on the planet to enter a new day or ring in the New Year.",
+    "culture": {
+      "movie": {
+        "title": "The Battle of Midway",
+        "creator": "John Ford",
+        "year": 1942,
+        "note": "Oscar-winning wartime documentary filmed live under fire on Midway Atoll by Hollywood legend John Ford during the turning point of the Pacific War."
+      },
+      "book": {
+        "title": "And the Sea Will Tell",
+        "creator": "Vincent Bugliosi",
+        "year": 1991,
+        "note": "A bestselling true-crime classic set on remote, hauntingly beautiful Palmyra Atoll, one of the most pristine coral reefs left in the Pacific."
+      },
+      "song": {
+        "title": "Midway",
+        "creator": "Sabaton",
+        "year": 2010,
+        "note": "A thunderous historical rock tribute to the decisive June 1942 naval battle fought across Midway Atoll's skies and waters."
+      }
+    },
+    "neighbors": ["US", "KI", "MH", "HT"]
+  },
+  {
+    "iso2": "VG",
+    "name": "British Virgin Islands",
+    "nativeName": "British Virgin Islands",
+    "flag": "🇻🇬",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Road Town",
+    "sovereignty": "British Overseas Territory",
+    "lat": 18.4207,
+    "lng": -64.64,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Good afternoon! All ah we is one!",
+        "transliteration": "good af-ter-noon, awl ah wee iz wun",
+        "english": "Good afternoon! We're all one community!",
+        "context": "Always open with 'Good morning' or 'Good afternoon' before asking a question in Road Town—polite greetings are the cornerstone of BVIslander culture.",
+        "type": "greeting"
+      },
+      {
+        "native": "Meet me at the Soggy Dollar for a Painkiller!",
+        "transliteration": "meet mee at thuh sog-ee dol-er for uh payn-kil-er",
+        "english": "Swim ashore on Jost Van Dyke for the island's signature rum cocktail!",
+        "context": "Named because sailors swam in from anchored boats and paid with wet bills, the Soggy Dollar Bar invented the nutmeg-dusted 'Painkiller' cocktail.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The British Virgin Islands use the U.S. dollar as their official currency despite being a British territory, drive on the left side of the road in American left-hand-drive cars, and inspired Robert Louis Stevenson's 'Treasure Island' via tiny Norman Island.",
+    "insiderKnowledge": "Every full moon, Trellis Bay on Beef Island lights up with giant hand-forged steel fireballs burning in the surf, stilt-walking 'Moko Jumbies,' and fungi bands playing washboards and ukuleles.",
+    "culture": {
+      "movie": {
+        "title": "The Deep / Treasure Island Adaptations",
+        "creator": "Byron Haskin (Treasure Island)",
+        "year": 1950,
+        "note": "Brings to life the pirate-cove legend of Norman Island and Dead Chest Island—where Blackbeard allegedly marooned 15 men with a bottle of rum."
+      },
+      "book": {
+        "title": "Treasure Island",
+        "creator": "Robert Louis Stevenson",
+        "year": 1883,
+        "note": "Inspired directly by the lore of Norman Island's sea caves and the BVI's rugged Sir Francis Drake Channel."
+      },
+      "song": {
+        "title": "Oh, Beautiful Virgin Islands",
+        "creator": "Ayana Hull & Kareem-Nelson Hull",
+        "year": 2012,
+        "note": "The territory's official song, celebrating the emerald hills of Tortola, the giant granite boulders of Virgin Gorda's Baths, and 'Nature's Little Secrets.'"
+      }
+    },
+    "neighbors": ["VI", "PR", "AI", "MF"]
+  },
+  {
+    "iso2": "VI",
+    "name": "U.S. Virgin Islands",
+    "nativeName": "United States Virgin Islands",
+    "flag": "🇻🇮",
+    "region": "Americas",
+    "subregion": "Caribbean",
+    "capital": "Charlotte Amalie",
+    "sovereignty": "Unincorporated Territory of the United States",
+    "lat": 18.3358,
+    "lng": -64.8963,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Good mornin'! How you do?",
+        "transliteration": "good mor-nin, how yoo doo",
+        "english": "Good morning! How are you?",
+        "context": "In St. Thomas, St. John, and St. Croix, greeting everyone with 'Good morning/afternoon/night' before speaking is sacred—skip it and locals may gently remind you!",
+        "type": "greeting"
+      },
+      {
+        "native": "Keep left! Don't forget!",
+        "transliteration": "keep left, dohnt for-get",
+        "english": "Stay in the left lane!",
+        "context": "The USVI is the ONLY place under the U.S. flag where people drive on the left side of the road—a legacy of Danish rule before 1917—even though cars are American left-hand drive.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The United States bought the islands from Denmark in 1917 for $25 million in gold—which is why street names in Charlotte Amalie still end in '-gade' (like Dronningens Gade) and historic sugar mills dot St. Croix.",
+    "insiderKnowledge": "Ask about 'quelbe'—the official traditional 'scratch band' music of the USVI, blending squash gourds, metal pipes, banjos, and witty improvised lyrics that originally served as the islands' oral newspaper.",
+    "culture": {
+      "movie": {
+        "title": "The Shawshank Redemption",
+        "creator": "Frank Darabont",
+        "year": 1994,
+        "note": "Its unforgettable final beach reunion ('Zihuatanejo') was actually filmed on Sandy Point National Wildlife Refuge on St. Croix!"
+      },
+      "book": {
+        "title": "Land of Love and Drowning",
+        "creator": "Tiphanie Yanique",
+        "year": 2014,
+        "note": "A magical, lyrical multigenerational saga by a St. Thomas-born novelist tracing a Virgin Islands family from the 1917 Danish-to-U.S. transfer onward."
+      },
+      "song": {
+        "title": "Virgin Islands March",
+        "creator": "Alton Adams",
+        "year": 1919,
+        "note": "Composed by the first Black bandmaster in the U.S. Navy—a native of St. Thomas—this proud march became the official territorial anthem."
+      }
+    },
+    "neighbors": ["VG", "PR", "AI"]
+  },
+  {
+    "iso2": "WF",
+    "name": "Wallis and Futuna",
+    "nativeName": "Wallis-et-Futuna / ʻUvea mo Futuna",
+    "flag": "🇼🇫",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Mata-Utu",
+    "sovereignty": "Overseas Collectivity of France",
+    "lat": -13.7688,
+    "lng": -177.1561,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French", "Wallisian", "Futunan"],
+    "phrases": [
+      {
+        "native": "Mālō te ma'uli!",
+        "transliteration": "mah-loh teh mah-oo-lee",
+        "english": "Warm greetings and good life to you!",
+        "context": "Spoken in Wallisian ('Fakaʻuvea'), a Polynesian language closely related to Tongan and Samoan.",
+        "type": "greeting"
+      },
+      {
+        "native": "Mālō te ofa!",
+        "transliteration": "mah-loh teh oh-fah",
+        "english": "Thank you for your kindness!",
+        "context": "Used warmly during traditional 'kava' ceremonies and village feasts ('katoaga'), where roasted pigs, yams, and hand-beaten 'tapa' barkcloth are exchanged.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Wallis and Futuna is the only part of the French Republic that legally recognizes three traditional hereditary kings—the Lavelua of ʻUvea, the Tuʻi Sigave, and the Tuʻi Agaifo of Alo—who govern customary affairs alongside the French Prefect!",
+    "insiderKnowledge": "Every major celebration features a 'katoaga,' a spectacular traditional gift-exchange festival where villages stack pyramids of giant yams, woven pandanus mats, and ceremonial kava bowls in front of the royal palace.",
+    "culture": {
+      "movie": {
+        "title": "Wallis et Futuna, les trois royaumes de la République",
+        "creator": "France Télévisions",
+        "year": 2018,
+        "note": "An absorbing documentary exploring how three ancient Polynesian monarchies thrive inside modern republican France."
+      },
+      "book": {
+        "title": "The Wallisians (Les Wallisiens)",
+        "creator": "Sophie Chave-Dartoen",
+        "year": 2017,
+        "note": "A rich anthropological portrait of ʻUvea's royal ceremonies, kava etiquette, and enduring Polynesian kinship networks."
+      },
+      "song": {
+        "title": "Soamako (Traditional Wallisian Chant)",
+        "creator": "Traditional ʻUvea Ensemble",
+        "year": 1980,
+        "note": "Powerful polyphonic Polynesian choral chants and war-paddle dances ('kailao') performed with thunderous wooden-drum accompaniment."
+      }
+    },
+    "neighbors": ["WS", "FJ", "TO", "TK"]
+  },
+  {
+    "iso2": "YT",
+    "name": "Mayotte",
+    "nativeName": "Mayotte / Maore",
+    "flag": "🇾🇹",
+    "region": "Africa",
+    "subregion": "Eastern Africa / Indian Ocean",
+    "capital": "Mamoudzou",
+    "sovereignty": "Overseas Department and Region of France",
+    "lat": -12.8275,
+    "lng": 45.1662,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Kwezi! Jéjé?",
+        "transliteration": "kweh-zee, zheh-zheh",
+        "english": "Hello! How are you?",
+        "context": "Shimaore (a Swahili-related Bantu language) is spoken by nearly everyone alongside French—answering 'Jéjé?' with 'Njema!' (Great!) wins instant warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "Marahaba meingi!",
+        "transliteration": "mah-rah-hah-bah mayn-gee",
+        "english": "Thank you very much!",
+        "context": "Polite, musical Shimaore gratitude you'll hear from Mamoudzou's spice stalls to the barge ferry connecting Petite-Terre and Grande-Terre.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Mayotte is nicknamed 'The Perfume Island' because it grows fragrant ylang-ylang blossoms prized by Parisian haute perfumers—and its 1,100-square-kilometer double-barrier coral lagoon is one of the largest closed lagoons on Earth.",
+    "insiderKnowledge": "Many Mahoran women wear a delicate golden facial mask called 'msindzano'—made from ground sandalwood paste mixed with coral dust—both as a natural sunscreen and as an elegant symbol of beauty and celebration.",
+    "culture": {
+      "movie": {
+        "title": "Tropique de la violence",
+        "creator": "Manuel Schapira",
+        "year": 2022,
+        "note": "A searing, visually arresting adaptation of Nathacha Appanah's acclaimed novel, confronting the raw social contrasts of modern Mayotte."
+      },
+      "book": {
+        "title": "Tropic of Violence (Tropique de la violence)",
+        "creator": "Nathacha Appanah",
+        "year": 2016,
+        "note": "Winner of the Prix Femina des Lycéens, a hauntingly poetic chorus of voices illuminating youth, migration, and survival on the island."
+      },
+      "song": {
+        "title": "Debaa (Traditional Mahoran Sufi Song)",
+        "creator": "Femmes de Mayotte (Debaa Ensemble)",
+        "year": 2008,
+        "note": "Mesmerizing, choreographed women's vocal and frame-drum performances blending Swahili poetry, Sufi devotion, and vibrant 'salouva' silk wraps."
+      }
+    },
+    "neighbors": ["KM", "MG", "MZ", "RE"]
+  }
+]

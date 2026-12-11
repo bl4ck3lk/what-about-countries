@@ -1,0 +1,2555 @@
+[
+  {
+    "iso2": "AF",
+    "name": "Afghanistan",
+    "nativeName": "افغانستان",
+    "flag": "🇦🇫",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Kabul",
+    "sovereignty": "Sovereign State",
+    "lat": 33.9391,
+    "lng": 67.71,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["Pashto", "Dari"],
+    "phrases": [
+      {
+        "native": "سلام علیکم، چطور استید؟",
+        "transliteration": "sah-LAHM ah-LAY-koom, cheh-TOR ah-STEED",
+        "english": "Peace be upon you, how are you?",
+        "context": "In Dari, pairing the timeless greeting with a hand over the heart immediately conveys respect and warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "خوش آمدید، خانه خودتان است!",
+        "transliteration": "khosh ah-mah-DEED, khah-NEH kho-deh-TAHN ahst",
+        "english": "Welcome, this is your own home!",
+        "context": "Hospitality ('mehmannawazi') is sacred in Afghan culture, and hosts genuinely mean it when they insist you stay for green cardamom tea.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The world's first oil paintings were created not in Renaissance Europe, but in the Buddhist caves of Bamiyan, Afghanistan around 650 CE—nearly 800 years before Jan van Eyck—using walnut and poppy-seed oils.",
+    "insiderKnowledge": "When visiting an Afghan home, never admire a host's personal possession too effusively unless you are ready for them to insist on gifting it to you, and always expect your teacup to be refilled until you gently place your hand over the cup.",
+    "culture": {
+      "movie": {
+        "title": "Osama",
+        "creator": "Siddiq Barmak",
+        "year": 2003,
+        "note": "A Golden Globe-winning neorealist drama—the first feature shot in Afghanistan after 2001—about a courageous young girl disguised as a boy to support her family."
+      },
+      "book": {
+        "title": "The Kite Runner",
+        "creator": "Khaled Hosseini",
+        "year": 2003,
+        "note": "A deeply moving story of friendship, betrayal, and redemption rooted in pre-war Kabul's winter kite-fighting skies."
+      },
+      "song": {
+        "title": "Zindagi Akhir Sar Ayad",
+        "creator": "Ahmad Zahir",
+        "year": 1974,
+        "note": "An iconic Persian-pop ballad by the legendary 'Elvis of Afghanistan', whose velvet voice still unites Afghan generations worldwide."
+      }
+    },
+    "neighbors": ["PK", "IR", "TM", "UZ", "TJ"]
+  },
+  {
+    "iso2": "AM",
+    "name": "Armenia",
+    "nativeName": "Հայաստան",
+    "flag": "🇦🇲",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Yerevan",
+    "sovereignty": "Sovereign State",
+    "lat": 40.0691,
+    "lng": 45.0382,
+    "zoomAltitude": 0.7,
+    "officialLanguages": ["Armenian"],
+    "phrases": [
+      {
+        "native": "Բարև ձեզ",
+        "transliteration": "bah-REV dzez",
+        "english": "Hello! (Polite)",
+        "context": "Literally meaning 'I wish you goodness', it's the warm greeting heard on Yerevan's pink volcanic-stone boulevards.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ցավդ տանեմ",
+        "transliteration": "TSAH-vut tah-NEM",
+        "english": "Let me take away your pain!",
+        "context": "One of the most affectionate phrases in Armenian, casually used for everything from thanking a friend to coaxing a stubborn child.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Archaeologists in Armenia's Areni-1 cave uncovered both the world's oldest known leather shoe (5,500 years old) and the world's oldest known winery (6,100 years old), complete with fermentation vats and grape presses.",
+    "insiderKnowledge": "Chess is a mandatory school subject for every Armenian child starting at age six, and Yerevan's streets are dotted with 'pulpulaks'—free-flowing stone drinking fountains of cold mountain spring water where locals never pay for bottled water.",
+    "culture": {
+      "movie": {
+        "title": "The Color of Pomegranates",
+        "creator": "Sergei Parajanov",
+        "year": 1969,
+        "note": "A hypnotic visual poem of living tableaux celebrating the life of 18th-century Armenian troubadour Sayat-Nova."
+      },
+      "book": {
+        "title": "Three Apples Fell from the Sky",
+        "creator": "Narine Abgaryan",
+        "year": 2015,
+        "note": "A magical-realist gem about an isolated mountain village of stubborn elders discovering love and renewal."
+      },
+      "song": {
+        "title": "Dle Yaman",
+        "creator": "Komitas Vardapet (arranged, performed by Djivan Gasparyan)",
+        "year": 1910,
+        "note": "The haunting folk lament whose apricot-wood duduk melody is recognized instantly as the sonic soul of Armenia."
+      }
+    },
+    "neighbors": ["GE", "AZ", "IR", "TR"]
+  },
+  {
+    "iso2": "AZ",
+    "name": "Azerbaijan",
+    "nativeName": "Azərbaycan",
+    "flag": "🇦🇿",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Baku",
+    "sovereignty": "Sovereign State",
+    "lat": 40.1431,
+    "lng": 47.5769,
+    "zoomAltitude": 0.78,
+    "officialLanguages": ["Azerbaijani"],
+    "phrases": [
+      {
+        "native": "Salam, necəsiniz?",
+        "transliteration": "sah-LAHM, neh-jeh-see-NEEZ",
+        "english": "Hello, how are you?",
+        "context": "A friendly, melodic Turkic greeting that immediately opens conversation in Baku's tea houses.",
+        "type": "greeting"
+      },
+      {
+        "native": "Nuş olsun!",
+        "transliteration": "NOOSH ohl-SOON",
+        "english": "May it be sweet / Bon appétit!",
+        "context": "Said before meals and even when someone sips black tea from a pear-shaped 'armudu' glass—reply 'Çox sağ olun' (thank you).",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Azerbaijan holds nearly half of all the mud volcanoes on Earth and is home to Yanar Dag ('Burning Mountain'), a hillside of natural gas vents that has blazed continuously for centuries—earning the nation the title 'Land of Fire'.",
+    "insiderKnowledge": "Tea in Azerbaijan is almost always served in waisted pear-shaped 'armudu' glasses with a lump of sugar held between your teeth ('dişləmə') or a spoonful of white-cherry or walnut jam on the side rather than stirred straight in.",
+    "culture": {
+      "movie": {
+        "title": "Arshin Mal Alan (The Cloth Peddler)",
+        "creator": "Rza Tahmasib & Nikolay Leshchenko",
+        "year": 1945,
+        "note": "A sparkling musical-comedy adaptation of Uzeyir Hajibeyov's beloved operetta about a young merchant disguising himself to meet his bride."
+      },
+      "book": {
+        "title": "Ali and Nino",
+        "creator": "Kurban Said",
+        "year": 1937,
+        "note": "A sweeping, bittersweet romance between a Muslim Azerbaijani aristocrat and a Christian Georgian princess in early-20th-century Baku."
+      },
+      "song": {
+        "title": "Sarı Gəlin",
+        "creator": "Traditional (performed by Alim Qasimov)",
+        "year": 1990,
+        "note": "A soaring folk classic infused with mugham vocal improvisation, showcasing one of the world's great classical vocal traditions."
+      }
+    },
+    "neighbors": ["GE", "AM", "IR", "TR", "RU"]
+  },
+  {
+    "iso2": "BH",
+    "name": "Bahrain",
+    "nativeName": "البحرين",
+    "flag": "🇧🇭",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Manama",
+    "sovereignty": "Sovereign State",
+    "lat": 26.0667,
+    "lng": 50.5577,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "هلا والله، شلونك؟",
+        "transliteration": "HAH-lah WAHL-lah, shloh-NAHK",
+        "english": "Hey there, how are you?",
+        "context": "Bahraini Gulf Arabic is famously warm and breezy—'shlonak' literally asks 'what is your color?' meaning 'how's your mood?'",
+        "type": "greeting"
+      },
+      {
+        "native": "يعطيك العافية",
+        "transliteration": "yah-TEEK el-AH-fee-yah",
+        "english": "May God give you health and strength!",
+        "context": "Used constantly to thank drivers, baristas, and friends—it's the ultimate Gulf courtesy that always earns a bright smile.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The name 'Bahrain' literally means 'Two Seas', referring to the rare phenomenon where freshwater springs bubble up right beneath the salty floor of the Persian Gulf—historically allowing Bahraini pearl divers to refill water skins underwater.",
+    "insiderKnowledge": "Every weekend, thousands of Saudi families cross the 25-kilometer King Fahd Causeway into Manama for dinner, cinema, and coffee, while Bahrainis themselves head to Muharraq's historic lanes for hot saffron-and-cardamom 'halwa' and Friday morning 'balaleet' (sweet vermicelli topped with omelet).",
+    "culture": {
+      "movie": {
+        "title": "The Sleeping Tree",
+        "creator": "Mohammed Rashed Bu-Ali",
+        "year": 2014,
+        "note": "An evocative Bahraini drama set around the legendary lone Tree of Life standing in the desert."
+      },
+      "book": {
+        "title": "Cities of Salt (regional Gulf epic) / Pearls of Bahrain",
+        "creator": "Qassim Haddad (Selected Poems: Chronicles of Majnun Layla)",
+        "year": 1996,
+        "note": "Luminous modernist poetry by Bahrain's most celebrated contemporary poet, blending Gulf maritime memory with lyrical daring."
+      },
+      "song": {
+        "title": "Fijri (Pearl Divers' Sea Chant)",
+        "creator": "Dar Bin Harban Ensemble",
+        "year": 1978,
+        "note": "Hypnotic, polyrhythmic vocal chants sung by Bahraini pearl divers with clapping and clay-pot percussion—a UNESCO-recognized art form."
+      }
+    },
+    "neighbors": ["SA", "QA", "KW", "AE"]
+  },
+  {
+    "iso2": "BD",
+    "name": "Bangladesh",
+    "nativeName": "বাংলাদেশ",
+    "flag": "🇧🇩",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Dhaka",
+    "sovereignty": "Sovereign State",
+    "lat": 23.685,
+    "lng": 90.3563,
+    "zoomAltitude": 0.8,
+    "officialLanguages": ["Bengali"],
+    "phrases": [
+      {
+        "native": "আসসালামু আলাইকুম, কেমন আছেন?",
+        "transliteration": "ahs-sah-LAH-moo ah-LY-koom, KEH-mohn AH-chen",
+        "english": "Peace be upon you, how are you?",
+        "context": "Bengali is famously poetic and musical, and greeting people in Bangla lights up faces from Dhaka's rickshaw lanes to Sylhet's tea hills.",
+        "type": "greeting"
+      },
+      {
+        "native": "আড্ডা জমবে!",
+        "transliteration": "AHD-dah JOHM-beh",
+        "english": "The hangout/chat session is going to be great!",
+        "context": "'Adda'—endless, passionate conversation over sweet milk tea about politics, cricket, and poetry—is practically the national pastime.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "UNESCO's International Mother Language Day (February 21) exists specifically to honor Bangladesh's 1952 Bengali Language Movement, when Dhaka students sacrificed their lives to protect their right to speak Bangla; Bangladesh is also home to the world's largest mangrove forest, the Sundarbans.",
+    "insiderKnowledge": "Bengalis recognize six distinct seasons rather than four—including a dedicated Monsoon ('Barsha') and Late Autumn ('Hemanta')—and arguing playfully over whether Dhaka or Kolkata makes better hilsa fish curry is a cherished cultural sport.",
+    "culture": {
+      "movie": {
+        "title": "The Clay Bird (Matir Moina)",
+        "creator": "Tareque Masud",
+        "year": 2002,
+        "note": "The Cannes FIPRESCI Prize-winning masterpiece following a boy in 1960s rural East Bengal on the eve of Bangladesh's liberation war."
+      },
+      "book": {
+        "title": "A Golden Age",
+        "creator": "Tahmima Anam",
+        "year": 2007,
+        "note": "A gripping, tender novel of a widowed mother in 1971 Dhaka navigating love and survival during the war for independence."
+      },
+      "song": {
+        "title": "Amar Shonar Bangla",
+        "creator": "Rabindranath Tagore",
+        "year": 1905,
+        "note": "A lyrical tribute to Bengal's golden paddy fields and monsoon rivers that became Bangladesh's deeply beloved national anthem."
+      }
+    },
+    "neighbors": ["IN", "MM", "BT", "NP"]
+  },
+  {
+    "iso2": "BT",
+    "name": "Bhutan",
+    "nativeName": "འབྲུག་ཡུལ་",
+    "flag": "🇧🇹",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Thimphu",
+    "sovereignty": "Sovereign State",
+    "lat": 27.5142,
+    "lng": 90.4336,
+    "zoomAltitude": 0.7,
+    "officialLanguages": ["Dzongkha"],
+    "phrases": [
+      {
+        "native": "ཀུ་ཟུ་བཟང་པོ་ལ།",
+        "transliteration": "koo-zoo ZAHNG-poh lah",
+        "english": "Hello! (May your body be well)",
+        "context": "Adding the soft 'la' at the end is the hallmark of Bhutanese politeness and gentleness.",
+        "type": "greeting"
+      },
+      {
+        "native": "བཀའ་དྲིན་ཆེ་ལ།",
+        "transliteration": "kah-dreen CHEH lah",
+        "english": "Thank you very much!",
+        "context": "Spoken with a slight bow and palms together, it resonates deeply in the Land of the Thunder Dragon.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Bhutan is the world's first carbon-negative country—its constitution mandates that at least 60% of the nation remain under forest cover forever—and Thimphu is one of the only national capitals on Earth with zero traffic lights (a white-gloved officer directs cars from a painted pagoda).",
+    "insiderKnowledge": "Chili peppers are treated as a main vegetable, not a garnish: the national dish 'ema datshi' is literally whole fiery chilies stewed in melted yak or cow cheese, eaten at nearly every meal.",
+    "culture": {
+      "movie": {
+        "title": "Lunana: A Yak in the Classroom",
+        "creator": "Pawo Choyning Dorji",
+        "year": 2019,
+        "note": "Bhutan's first Oscar-nominated feature—a luminous, heartwarming story of a reluctant young teacher posted to the world's most remote Himalayan school."
+      },
+      "book": {
+        "title": "The Circle of Karma",
+        "creator": "Kunzang Choden",
+        "year": 2005,
+        "note": "The first novel in English by a Bhutanese woman, tracing one woman's spiritual and earthly pilgrimage across 1950s Bhutan and India."
+      },
+      "song": {
+        "title": "Lomba",
+        "creator": "Jigme Drukpa",
+        "year": 1998,
+        "note": "A soulful traditional Bhutanese folk piece accompanied by the dranyen lute, echoing high-altitude valley festivals."
+      }
+    },
+    "neighbors": ["IN", "CN", "NP", "BD"]
+  },
+  {
+    "iso2": "BN",
+    "name": "Brunei",
+    "nativeName": "Negara Brunei Darussalam",
+    "flag": "🇧🇳",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Bandar Seri Begawan",
+    "sovereignty": "Sovereign State",
+    "lat": 4.5353,
+    "lng": 114.7277,
+    "zoomAltitude": 0.5,
+    "isMicrostate": true,
+    "officialLanguages": ["Malay"],
+    "phrases": [
+      {
+        "native": "Apa khabar, biskita?",
+        "transliteration": "AH-pah KAH-bar, bees-KEE-tah",
+        "english": "How are you? (Polite Bruneian Malay)",
+        "context": "Using 'biskita'—the distinctively polite Bruneian word for 'you'—immediately charms locals in Bandar Seri Begawan.",
+        "type": "greeting"
+      },
+      {
+        "native": "Nyaman banar!",
+        "transliteration": "NYAH-mahn bah-NAR",
+        "english": "Truly delicious!",
+        "context": "Say this at the Gadong Night Market over grilled satay or ambuyat and watch the vendor beam with pride.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Kampong Ayer in Brunei's capital is the world's largest stilt settlement—a 1,000-year-old 'Venice of the East' built entirely over water, complete with stilt schools, mosques, fire stations, and water-taxi highways.",
+    "insiderKnowledge": "Never point at a person or object with your index finger—Bruneians point politely with their right thumb tucked over a closed fist—and when eating the sticky sago-starch national dish 'ambuyat', you twirl it with split bamboo chopsticks ('chandas') and swallow it whole with tangy durian dip without chewing.",
+    "culture": {
+      "movie": {
+        "title": "Yasmine",
+        "creator": "Siti Kamaluddin",
+        "year": 2014,
+        "note": "Brunei's first commercial feature film in decades, a spirited martial-arts coming-of-age drama about a young woman mastering traditional silat."
+      },
+      "book": {
+        "title": "For Every Winding Road",
+        "creator": "K. H. Lim",
+        "year": 2014,
+        "note": "A witty, tender debut novel from Brunei exploring family secrets, youth, and identity in quiet suburban Borneo."
+      },
+      "song": {
+        "title": "Alus Jua Dindang",
+        "creator": "Traditional Bruneian (performed by Pg. Hj. Sulaiman)",
+        "year": 1975,
+        "note": "A graceful traditional Bruneian wedding song celebrating harmony and coastal heritage along the Brunei River."
+      }
+    },
+    "neighbors": ["MY", "ID", "PH", "SG"]
+  },
+  {
+    "iso2": "KH",
+    "name": "Cambodia",
+    "nativeName": "កម្ពុជា",
+    "flag": "🇰🇭",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Phnom Penh",
+    "sovereignty": "Sovereign State",
+    "lat": 12.5657,
+    "lng": 104.991,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Khmer"],
+    "phrases": [
+      {
+        "native": "ជំរាបសួរ",
+        "transliteration": "joom-ree-ahp SOO-ah",
+        "english": "Hello! (Respectful)",
+        "context": "Paired with the 'sampeah' gesture (palms pressed together like a lotus bud—higher for elders), it shows genuine grace.",
+        "type": "greeting"
+      },
+      {
+        "native": "ញ៉ាំបាយហើយឬនៅ?",
+        "transliteration": "nyahm BYE hoy roo NOW",
+        "english": "Have you eaten rice yet?",
+        "context": "Cambodians frequently ask this instead of 'how are you?'—it's a warm way of checking that you're cared for.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Cambodia's flag is the only national flag in the world featuring an actual building (the five lotus towers of Angkor Wat), and the Tonlé Sap is the only major river on Earth that reverses its flow twice every year with the monsoon.",
+    "insiderKnowledge": "Every Cambodian household uses the 'krama'—a checkered woven cotton scarf—for at least twenty daily jobs, from baby hammock and sunshade to towel, market bag, and stylish neckwear.",
+    "culture": {
+      "movie": {
+        "title": "The Missing Picture",
+        "creator": "Rithy Panh",
+        "year": 2013,
+        "note": "An Oscar-nominated documentary masterpiece using hand-carved clay figurines to reconstruct childhood memories lost to the Khmer Rouge."
+      },
+      "book": {
+        "title": "First They Killed My Father",
+        "creator": "Loung Ung",
+        "year": 2000,
+        "note": "An unforgettable, searing memoir of survival, family courage, and resilience during Cambodia's darkest years."
+      },
+      "song": {
+        "title": "Chnam Oun Dop-Pram Muy (I'm 16)",
+        "creator": "Ros Serey Sothea",
+        "year": 1969,
+        "note": "An exuberant psychedelic surf-rock gem from Cambodia's golden-era 1960s Phnom Penh music scene."
+      }
+    },
+    "neighbors": ["TH", "LA", "VN"]
+  },
+  {
+    "iso2": "CN",
+    "name": "China",
+    "nativeName": "中国",
+    "flag": "🇨🇳",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Beijing",
+    "sovereignty": "Sovereign State",
+    "lat": 35.8617,
+    "lng": 104.1954,
+    "zoomAltitude": 1.65,
+    "officialLanguages": ["Mandarin Chinese"],
+    "phrases": [
+      {
+        "native": "你好！吃了吗？",
+        "transliteration": "nee HOW! chuh luh mah?",
+        "english": "Hello! Have you eaten?",
+        "context": "Especially in northern China, asking 'have you eaten?' is the warmest everyday greeting—even if neither of you is hungry.",
+        "type": "greeting"
+      },
+      {
+        "native": "马马虎虎",
+        "transliteration": "mah-mah-HOO-hoo",
+        "english": "So-so / Just okay (literally: 'horse horse tiger tiger')",
+        "context": "A playful idiom locals love hearing foreigners drop casually—especially when asked how good their Mandarin is.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Despite spanning five geographical time zones from Shanghai to Kashgar, the entire country operates on a single official clock—Beijing Time—meaning the sun rises as late as 10:00 AM in winter in far-western Xinjiang.",
+    "insiderKnowledge": "When someone pours tea for you at a dim sum or dinner table, tap two fingers gently on the table beside your cup—a silent 'kowtow' thank-you legendarily invented by Emperor Qianlong's disguised courtiers—and never stick chopsticks upright in a rice bowl (it resembles funeral incense).",
+    "culture": {
+      "movie": {
+        "title": "Farewell My Concubine",
+        "creator": "Chen Kaige",
+        "year": 1993,
+        "note": "The Palme d'Or-winning epic tracing five decades of modern Chinese history through the lifelong bond of two Peking Opera stars."
+      },
+      "book": {
+        "title": "The Three-Body Problem",
+        "creator": "Liu Cixin",
+        "year": 2008,
+        "note": "The Hugo Award-winning sci-fi phenomenon weaving Cultural Revolution history with cosmic physics and first contact."
+      },
+      "song": {
+        "title": "Mo Li Hua (Jasmine Flower)",
+        "creator": "Traditional Chinese Folk",
+        "year": 1790,
+        "note": "One of China's most cherished melodies, so timeless it was woven into Puccini's 'Turandot' and played at the Beijing Olympics."
+      }
+    },
+    "neighbors": ["MN", "RU", "KP", "VN", "IN"]
+  },
+  {
+    "iso2": "GE",
+    "name": "Georgia",
+    "nativeName": "საქართველო",
+    "flag": "🇬🇪",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Tbilisi",
+    "sovereignty": "Sovereign State",
+    "lat": 42.3154,
+    "lng": 43.3569,
+    "zoomAltitude": 0.78,
+    "officialLanguages": ["Georgian"],
+    "phrases": [
+      {
+        "native": "გამარჯობა!",
+        "transliteration": "gah-mar-JOH-bah",
+        "english": "Hello! (Literally: 'Victory to you!')",
+        "context": "Derived from the word for victory ('gamarjveba'), this energetic greeting captures centuries of Georgian resilience.",
+        "type": "greeting"
+      },
+      {
+        "native": "გაუმარჯოს!",
+        "transliteration": "gow-mar-JOHSS",
+        "english": "Cheers! / Long live!",
+        "context": "Essential at a Georgian 'supra' feast—never drink wine before the toastmaster ('tamada') finishes an eloquent, heartfelt toast.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Georgia is the birthplace of wine, with 8,000-year-old archaeological evidence of grapes fermented in giant buried clay vessels called 'qvevri'—a method Georgian winemakers still use today—and its Kartvelian language is unrelated to any other major language family.",
+    "insiderKnowledge": "When eating 'khinkali' (giant spiced soup dumplings), always grab them by the twisted dough topknot with your bare hands, bite a tiny hole to slurp the steaming broth first, and leave the dough 'tails' on your plate to count how many you conquered—using a fork is a culinary crime.",
+    "culture": {
+      "movie": {
+        "title": "Tangerines",
+        "creator": "Zaza Urushadze",
+        "year": 2013,
+        "note": "An Oscar-nominated chamber drama about an Estonian tangerine farmer in wartime Abkhazia sheltering two wounded enemy soldiers under one roof."
+      },
+      "book": {
+        "title": "The Knight in the Panther's Skin",
+        "creator": "Shota Rustaveli",
+        "year": 1200,
+        "note": "Georgia's medieval epic poem of chivalry, friendship, and love—historically given as part of a bride's dowry and still quoted by heart."
+      },
+      "song": {
+        "title": "Chakrulo",
+        "creator": "Traditional Georgian Polyphony (Rustavi Ensemble)",
+        "year": 1977,
+        "note": "A spine-tingling three-part polyphonic folk song from Kakheti that NASA selected for the Voyager Golden Record sent into interstellar space."
+      }
+    },
+    "neighbors": ["RU", "AZ", "AM", "TR"]
+  },
+  {
+    "iso2": "IN",
+    "name": "India",
+    "nativeName": "भारत / India",
+    "flag": "🇮🇳",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "New Delhi",
+    "sovereignty": "Sovereign State",
+    "lat": 20.5937,
+    "lng": 78.9629,
+    "zoomAltitude": 1.55,
+    "officialLanguages": ["Hindi", "English"],
+    "phrases": [
+      {
+        "native": "नमस्ते!",
+        "transliteration": "nah-mahs-TAY",
+        "english": "Hello! (I bow to the divine in you)",
+        "context": "With palms pressed together, it works everywhere from bustling Delhi markets to quiet Himalayan temples—and in the south, try 'Vanakkam' (Tamil) or 'Namaskaram'.",
+        "type": "greeting"
+      },
+      {
+        "native": "सब चंगा सी / चल जाएगा!",
+        "transliteration": "sahb CHAHNG-gah see / chahl jah-EH-gah",
+        "english": "Everything's awesome / It'll work out!",
+        "context": "'Chalta hai' ('it works / let it roll') and 'jugaad' (frugal improvisation) are the twin secrets of navigating India's joyful chaos.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "India is home to the world's only floating post office (on Dal Lake in Srinagar), the wettest inhabited place on Earth (Mawsynram in Meghalaya), and a single polling booth set up deep in Gujarat's Gir Forest every election just for one lone temple priest.",
+    "insiderKnowledge": "Mastering the famous Indian head wobble (a gentle figure-eight tilt from side to side) unlocks half of daily communication: depending on speed and smile, it means 'yes', 'okay', 'thank you', 'I understand', or 'maybe'—and it almost never means 'no'.",
+    "culture": {
+      "movie": {
+        "title": "Pather Panchali",
+        "creator": "Satyajit Ray",
+        "year": 1955,
+        "note": "The poetic cornerstone of world cinema, capturing the beauty, heartbreak, and wonder of rural childhood in Bengal."
+      },
+      "book": {
+        "title": "The God of Small Things",
+        "creator": "Arundhati Roy",
+        "year": 1997,
+        "note": "The Booker Prize-winning novel set in lush monsoon-drenched Kerala, shimmering with linguistic invention and emotional power."
+      },
+      "song": {
+        "title": "Chaiyya Chaiyya",
+        "creator": "A. R. Rahman, Sukhwinder Singh & Sapna Awasthi",
+        "year": 1998,
+        "note": "An ecstatic Sufi-pop masterpiece famously danced atop a moving mountain train in the Nilgiri Hills."
+      }
+    },
+    "neighbors": ["PK", "CN", "NP", "BT", "BD"]
+  },
+  {
+    "iso2": "ID",
+    "name": "Indonesia",
+    "nativeName": "Indonesia",
+    "flag": "🇮🇩",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Jakarta",
+    "sovereignty": "Sovereign State",
+    "lat": -0.7893,
+    "lng": 113.9213,
+    "zoomAltitude": 1.45,
+    "officialLanguages": ["Indonesian"],
+    "phrases": [
+      {
+        "native": "Selamat pagi! Apa kabar?",
+        "transliteration": "seh-LAH-maht PAH-gee! AH-pah KAH-bar?",
+        "english": "Good morning! How are you?",
+        "context": "Indonesian is wonderfully phonetic and easy to pronounce—use 'selamat siang' at midday, 'sore' in the afternoon, and 'malam' at night.",
+        "type": "greeting"
+      },
+      {
+        "native": "Belum makan nasi, belum makan!",
+        "transliteration": "beh-LOOM MAH-kahn NAH-see, beh-LOOM MAH-kahn",
+        "english": "If you haven't eaten rice, you haven't eaten yet!",
+        "context": "Locals laugh in instant recognition—even after a huge plate of noodles or pizza, an Indonesian still feels dinner hasn't officially happened without rice.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Indonesia is an archipelago of more than 17,000 islands with over 700 living languages, and on Bali the entire island shuts down completely for 'Nyepi' (Day of Silence)—including closing the international airport, turning off streetlights, and staying indoors in total stillness for 24 hours.",
+    "insiderKnowledge": "When passing in front of seated elders or squeezing past someone on a sidewalk, lower your right hand toward the ground, stoop slightly, and say 'Permisi'—a graceful reflex called 'nderek langkung' that instantly marks you as polite.",
+    "culture": {
+      "movie": {
+        "title": "The Raid (Serbuan Maut)",
+        "creator": "Gareth Evans (Indonesian cast & Pencak Silat choreography)",
+        "year": 2011,
+        "note": "A kinetic Jakarta action landmark that introduced Indonesian Pencak Silat martial arts to global audiences."
+      },
+      "book": {
+        "title": "This Earth of Mankind (Bumi Manusia)",
+        "creator": "Pramoedya Ananta Toer",
+        "year": 1980,
+        "note": "Composed orally while imprisoned on Buru Island, this towering historical novel charts the awakening of modern Indonesia."
+      },
+      "song": {
+        "title": "Bengawan Solo",
+        "creator": "Gesang Martohartono",
+        "year": 1940,
+        "note": "A timeless Javanese kroncong serenade to Java's longest river, beloved across Asia from Jakarta to Tokyo."
+      }
+    },
+    "neighbors": ["MY", "PG", "TL", "SG", "AU"]
+  },
+  {
+    "iso2": "IR",
+    "name": "Iran",
+    "nativeName": "ایران",
+    "flag": "🇮🇷",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Tehran",
+    "sovereignty": "Sovereign State",
+    "lat": 32.4279,
+    "lng": 53.688,
+    "zoomAltitude": 1.15,
+    "officialLanguages": ["Persian"],
+    "phrases": [
+      {
+        "native": "سلام، حال شما چطوره؟",
+        "transliteration": "sah-LAHM, hah-leh shoh-MAH cheh-TOR-eh",
+        "english": "Hello, how are you?",
+        "context": "Persian ('Farsi') is a language of poets, and a warm 'Salaam' often leads to an immediate invitation for tea.",
+        "type": "greeting"
+      },
+      {
+        "native": "قابل نداره!",
+        "transliteration": "ghah-BEL nah-DAH-reh",
+        "english": "It's nothing / It's on the house! (Part of 'taarof')",
+        "context": "A shopkeeper or taxi driver may wave away your money three times out of 'taarof' politeness—smile, insist gently three times, and then pay!",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Ancient Persians engineered 'yakhchals'—beehive-shaped mud-brick icehouses in the middle of scorching deserts that froze water overnight in winter and kept ice solid all summer long, centuries before electricity—and invented the first windmills and postal network.",
+    "insiderKnowledge": "Every Iranian knows the delicate social dance of 'taarof': politely refusing an offer of food, money, or a seat at least two or three times so you don't seem greedy, while the host insists equally warmly until the true answer emerges.",
+    "culture": {
+      "movie": {
+        "title": "A Separation",
+        "creator": "Asghar Farhadi",
+        "year": 2011,
+        "note": "An Oscar-winning moral thriller set in modern Tehran where every character has their own heartbreakingly human truth."
+      },
+      "book": {
+        "title": "Persepolis",
+        "creator": "Marjane Satrapi",
+        "year": 2000,
+        "note": "A razor-sharp, darkly funny graphic memoir of growing up punk-rock and rebellious in post-revolutionary Tehran."
+      },
+      "song": {
+        "title": "Morgh-e Sahar (Bird of Dawn)",
+        "creator": "Mohammad-Reza Shajarian",
+        "year": 1990,
+        "note": "Iran's unofficial anthem of longing and hope, traditionally performed as the breathtaking finale of classical Persian concerts."
+      }
+    },
+    "neighbors": ["IQ", "TR", "AM", "AZ", "PK"]
+  },
+  {
+    "iso2": "IQ",
+    "name": "Iraq",
+    "nativeName": "العراق / عێراق",
+    "flag": "🇮🇶",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Baghdad",
+    "sovereignty": "Sovereign State",
+    "lat": 33.2232,
+    "lng": 43.6793,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Arabic", "Kurdish"],
+    "phrases": [
+      {
+        "native": "هلا بيك، شلونك؟",
+        "transliteration": "HAH-lah beek, shloh-NAHK",
+        "english": "Welcome to you, how are you?",
+        "context": "Iraqi Arabic has a soulful, affectionate cadence—and in Iraqi Kurdistan, greet locals with 'Silaw, choni?'",
+        "type": "greeting"
+      },
+      {
+        "native": "على راسي!",
+        "transliteration": "ah-lah RAH-see",
+        "english": "On my head! (Meaning: 'My pleasure, consider it done!')",
+        "context": "One of the warmest Iraqi expressions of hospitality and loyalty—locals love hearing guests use it back.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Modern Iraq sits atop ancient Mesopotamia—the cradle of writing (cuneiform), the wheel, the 60-minute hour, and the world's oldest surviving literary epic, 'The Epic of Gilgamesh'—and Baghdad's Mutanabbi Street has been a thriving open-air book market since the 10th century.",
+    "insiderKnowledge": "On Fridays, Baghdad's Mutanabbi Street fills with readers, poets, and calligraphy lovers sipping lemon-infused 'chay' at historic Shabandar Café, while riverside dinners revolve around 'masgouf'—whole Tigris carp butterflied and slow-roasted upright around an open apricot-wood fire.",
+    "culture": {
+      "movie": {
+        "title": "Turtles Can Fly",
+        "creator": "Bahman Ghobadi",
+        "year": 2004,
+        "note": "A deeply moving, visually poetic portrait of resourceful Kurdish children in northern Iraq on the eve of 2003."
+      },
+      "book": {
+        "title": "Frankenstein in Baghdad",
+        "creator": "Ahmed Saadawi",
+        "year": 2013,
+        "note": "A darkly comic, International Prize for Arabic Fiction-winning novel imagining a stitched-together creature roaming Baghdad's streets."
+      },
+      "song": {
+        "title": "Fog El Nakhal",
+        "creator": "Nazem Al-Ghazali",
+        "year": 1955,
+        "note": "The quintessential Iraqi folk-maqam ballad about moonlight above the date palms, sung across the entire Arab world."
+      }
+    },
+    "neighbors": ["IR", "TR", "SY", "JO", "SA"]
+  },
+  {
+    "iso2": "IL",
+    "name": "Israel",
+    "nativeName": "ישראל",
+    "flag": "🇮🇱",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Jerusalem",
+    "sovereignty": "Sovereign State",
+    "lat": 31.0461,
+    "lng": 34.8516,
+    "zoomAltitude": 0.65,
+    "officialLanguages": ["Hebrew"],
+    "phrases": [
+      {
+        "native": "שלום, מה נשמע?",
+        "transliteration": "shah-LOHM, mah neesh-MAH",
+        "english": "Hello, what's new?",
+        "context": "'Shalom' means both hello, goodbye, and peace, while 'mah nishma?' literally asks 'what is heard?'",
+        "type": "greeting"
+      },
+      {
+        "native": "סבבה! יהיה בסדר",
+        "transliteration": "sah-BAH-bah! yee-HYEH beh-SEH-der",
+        "english": "Cool / Awesome! Everything will be fine",
+        "context": "Borrowed from Arabic 'sababa' and paired with Hebrew 'yihyeh beseder', these two phrases make up roughly half of casual Tel Aviv conversation.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Modern Hebrew is the only known language in human history to be successfully revived from a largely liturgical/literary tongue back into an everyday native spoken language—and Israel has the highest density of museums and archaeological sites per square kilometer in the world.",
+    "insiderKnowledge": "Israelis embrace 'dugri' (blunt, straight-shooting honesty with zero sugarcoating): what sounds abrupt to outsiders is actually a mark of warmth and trust—and never be surprised if a stranger offers unsolicited life advice in a café line.",
+    "culture": {
+      "movie": {
+        "title": "The Band's Visit",
+        "creator": "Eran Kolirin",
+        "year": 2007,
+        "note": "A dryly hilarious, tender gem about an Egyptian police orchestra stranded overnight in a sleepy desert town in southern Israel."
+      },
+      "book": {
+        "title": "A Tale of Love and Darkness",
+        "creator": "Amos Oz",
+        "year": 2002,
+        "note": "A luminous memoir of growing up among book-obsessed European immigrants in mid-century Jerusalem."
+      },
+      "song": {
+        "title": "Yerushalayim Shel Zahav",
+        "creator": "Naomi Shemer (performed by Shuli Natan)",
+        "year": 1967,
+        "note": "A hauntingly lyrical ballad celebrating Jerusalem's golden limestone twilight and mountain air."
+      }
+    },
+    "neighbors": ["PS", "JO", "LB", "SY", "EG"]
+  },
+  {
+    "iso2": "JP",
+    "name": "Japan",
+    "nativeName": "日本",
+    "flag": "🇯🇵",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Tokyo",
+    "sovereignty": "Sovereign State",
+    "lat": 36.2048,
+    "lng": 138.2529,
+    "zoomAltitude": 1.1,
+    "officialLanguages": ["Japanese"],
+    "phrases": [
+      {
+        "native": "こんにちは！",
+        "transliteration": "kohn-nee-chee-WAH",
+        "english": "Hello! (Good afternoon)",
+        "context": "Pair with a slight bow; before 10 AM switch to 'Ohayō gozaimasu' and after dusk to 'Konbanwa'.",
+        "type": "greeting"
+      },
+      {
+        "native": "お疲れ様です！",
+        "transliteration": "oh-tsoo-kah-reh-sah-mah DESS",
+        "english": "Thank you for your hard work! (Literally: 'You must be honorably tired')",
+        "context": "Japan's ultimate social glue—used when leaving work, clinking after-hours beer glasses, or greeting anyone who has been busy.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Japan is home to the world's oldest continuously operating businesses—including Kongō Gumi (founded in 578 CE) and Nishiyama Onsen Keiunkan hot-spring inn (founded in 705 CE)—and over 33,000 companies older than 100 years.",
+    "insiderKnowledge": "Never tip in Japan (a waiter will chase you down the block thinking you forgot your change), slurping ramen loudly is a compliment to the chef, and on crowded commuter trains, phone calls are strictly taboo so the whole carriage stays library-quiet.",
+    "culture": {
+      "movie": {
+        "title": "Spirited Away",
+        "creator": "Hayao Miyazaki",
+        "year": 2001,
+        "note": "Studio Ghibli's Oscar-winning fantasy masterpiece about a young girl working in a shimmering spirit bathhouse to save her parents."
+      },
+      "book": {
+        "title": "Norwegian Wood",
+        "creator": "Haruki Murakami",
+        "year": 1987,
+        "note": "A nostalgic, bittersweet coming-of-age classic set in late-1960s Tokyo that became a generational touchstone."
+      },
+      "song": {
+        "title": "Ue o Muite Arukō (Sukiyaki)",
+        "creator": "Kyu Sakamoto",
+        "year": 1961,
+        "note": "The only Japanese-language song to top the U.S. Billboard Hot 100—a wistful whistling ballad about walking with your head up so tears won't fall."
+      }
+    },
+    "neighbors": ["KR", "CN", "TW", "RU", "PH"]
+  },
+  {
+    "iso2": "JO",
+    "name": "Jordan",
+    "nativeName": "الأردن",
+    "flag": "🇯🇴",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Amman",
+    "sovereignty": "Sovereign State",
+    "lat": 30.5852,
+    "lng": 36.2384,
+    "zoomAltitude": 0.75,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "أهلاً وسهلاً!",
+        "transliteration": "AH-lahn wah SAH-lahn",
+        "english": "Welcome! (Literally: 'You have arrived among family and on smooth ground')",
+        "context": "In Jordan, you will hear 'Ahlan wa sahlan' genuinely echoed from Amman's limestone staircases to Bedouin tents in Wadi Rum.",
+        "type": "greeting"
+      },
+      {
+        "native": "يسعد دينك / يا زلمة!",
+        "transliteration": "yah ZAH-lah-meh",
+        "english": "Hey buddy / Come on, man!",
+        "context": "'Ya zalameh' is the quintessential Jordanian exclamation of camaraderie—drop it playfully and locals will laugh in delight.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Jordan's rose-red city of Petra was engineered over 2,000 years ago with hidden flash-flood dams, cisterns, and pressurized terracotta pipes that kept lush gardens blooming in the desert—and the Dead Sea shore is the lowest dry land point on Earth at 430 meters below sea level.",
+    "insiderKnowledge": "When invited to eat 'mansaf'—Jordan's national feast of tender lamb cooked in tangy fermented yogurt ('jameed') over saffron rice—true connoisseurs eat it standing up around a communal platter using only the right hand to roll bite-sized balls while keeping the left hand behind the back.",
+    "culture": {
+      "movie": {
+        "title": "Theeb",
+        "creator": "Naji Abu Nowar",
+        "year": 2014,
+        "note": "An Oscar-nominated Bedouin coming-of-age Western filmed in the dramatic sandstone canyons of Wadi Rum."
+      },
+      "book": {
+        "title": "The Salt Roads / Cities of Salt",
+        "creator": "Abdul Rahman Munif",
+        "year": 1984,
+        "note": "The monumental Arab literary epic by the Jordanian-born novelist chronicling the clash between traditional desert life and the sudden discovery of oil."
+      },
+      "song": {
+        "title": "Wein A Ramallah",
+        "creator": "Traditional Levantine (popularized by Jordanian folk ensembles)",
+        "year": 1970,
+        "note": "An infectious dabke wedding anthem whose hand-clapping rhythm gets every Jordanian celebration dancing in a line."
+      }
+    },
+    "neighbors": ["SY", "IQ", "SA", "IL", "PS"]
+  },
+  {
+    "iso2": "KZ",
+    "name": "Kazakhstan",
+    "nativeName": "Қазақстан",
+    "flag": "🇰🇿",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Astana",
+    "sovereignty": "Sovereign State",
+    "lat": 48.0196,
+    "lng": 66.9237,
+    "zoomAltitude": 1.45,
+    "officialLanguages": ["Kazakh", "Russian"],
+    "phrases": [
+      {
+        "native": "Сәлеметсіз бе!",
+        "transliteration": "sah-leh-met-SIZ beh",
+        "english": "Hello! (Polite)",
+        "context": "Even in bilingual Almaty and Astana, opening in Kazakh immediately earns warm respect and smiles.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ас болсын!",
+        "transliteration": "AHSS bohl-SIN",
+        "english": "May it be a nourishing meal!",
+        "context": "Said before digging into 'beshbarmak' (literally 'five fingers', tender boiled meat over wide noodles) and bowls of tangy fermented mare's milk ('qymyz').",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Both the domestic apple ('Malus sieversii', whose ancestral wild forests still grow around Almaty—meaning 'Father of Apples') and the first domestication of horses trace their origins to Kazakhstan, which is also the world's largest landlocked country and launchpad of the first human spaceflight (Baikonur).",
+    "insiderKnowledge": "When tea is poured for you at a Kazakh table ('dastarkhan'), a half-full bowl is actually the highest compliment: filling a bowl to the brim signals the host wants you to finish quickly and leave, whereas small pours mean they want you to stay and talk all evening.",
+    "culture": {
+      "movie": {
+        "title": "Tulpan",
+        "creator": "Sergey Dvortsevoy",
+        "year": 2008,
+        "note": "A Cannes Un Certain Regard winner full of dry humor and steppe beauty about a young ex-sailor trying to woo the only eligible woman for miles."
+      },
+      "book": {
+        "title": "The Book of Words",
+        "creator": "Abai Qunanbaiuly",
+        "year": 1898,
+        "note": "Timeless philosophical essays and poetry by Kazakhstan's revered national thinker on wisdom, humility, and steppe life."
+      },
+      "song": {
+        "title": "Adai",
+        "creator": "Kurmangazy Sagyrbayuly",
+        "year": 1850,
+        "note": "A galloping, electrifying two-string dombra instrumental that evokes wild horses thundering across the Kazakh steppe."
+      }
+    },
+    "neighbors": ["RU", "CN", "KG", "UZ", "TM"]
+  },
+  {
+    "iso2": "KW",
+    "name": "Kuwait",
+    "nativeName": "الكويت",
+    "flag": "🇰🇼",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Kuwait City",
+    "sovereignty": "Sovereign State",
+    "lat": 29.3117,
+    "lng": 47.4818,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "قواك الله!",
+        "transliteration": "gah-WAHK AHL-lah",
+        "english": "May God give you strength! (Classic Kuwaiti greeting)",
+        "context": "Hearing a visitor use this distinctly Kuwaiti phrase—replied to with 'Allah yigaweek'—instantly wins over locals.",
+        "type": "greeting"
+      },
+      {
+        "native": "ما تقصر!",
+        "transliteration": "mah tuh-GAHS-ser",
+        "english": "You never fall short / You're too kind!",
+        "context": "The go-to Kuwaiti way of thanking a friend or host for their generosity in a diwaniya gathering.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Kuwaiti Dinar is the highest-valued currency unit in the world, and before oil was discovered, Kuwait's master shipbuilders crafted the fastest wooden dhows in the Indian Ocean—sailing as far as Zanzibar and India.",
+    "insiderKnowledge": "Social, political, and business life revolves around the 'diwaniya'—a formal evening salon attached to nearly every Kuwaiti family home where neighbors, friends, and even MPs gather weekly over cardamom coffee and dates to debate everything from football to legislation.",
+    "culture": {
+      "movie": {
+        "title": "The Cruel Sea (Bas Ya Bahar)",
+        "creator": "Khalid Al-Siddiq",
+        "year": 1972,
+        "note": "The first Gulf Arab feature film, a poetic neo-realist classic portraying the perilous life of pre-oil Kuwaiti pearl divers."
+      },
+      "book": {
+        "title": "The Bamboo Stalk",
+        "creator": "Saud Alsanousi",
+        "year": 2012,
+        "note": "Winner of the International Prize for Arabic Fiction, following a young man of Kuwaiti and Filipino heritage searching for belonging."
+      },
+      "song": {
+        "title": "Ya Munyati",
+        "creator": "Abdullah Al-Ruwaished",
+        "year": 1995,
+        "note": "A soulful Gulf khaleeji classic by one of Kuwait's most celebrated vocalists, blending oud melodies with rhythmic sea-song grooves."
+      }
+    },
+    "neighbors": ["IQ", "SA", "IR", "BH"]
+  },
+  {
+    "iso2": "KG",
+    "name": "Kyrgyzstan",
+    "nativeName": "Кыргызстан",
+    "flag": "🇰🇬",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Bishkek",
+    "sovereignty": "Sovereign State",
+    "lat": 41.2044,
+    "lng": 74.7661,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Kyrgyz", "Russian"],
+    "phrases": [
+      {
+        "native": "Саламатсызбы!",
+        "transliteration": "sah-lah-maht-SIZ-bih",
+        "english": "Hello! (Polite)",
+        "context": "A warm greeting heard from Bishkek's leafy parks to high-altitude yurt camps around Issyk-Kul Lake.",
+        "type": "greeting"
+      },
+      {
+        "native": "Чоң рахмат!",
+        "transliteration": "chohng rahkh-MAHT",
+        "english": "Big thank you!",
+        "context": "Say this after being handed fresh 'boorsok' (puffy fried dough) and alpine honey inside a shepherd's yurt.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Kyrgyzstan's 'Epic of Manas' is one of the longest oral epic poems in human history—over 500,000 lines, roughly 20 times longer than the Odyssey—recited from memory by trance-like storytellers called 'manaschi', while Lake Issyk-Kul is the world's second-largest alpine lake and never freezes despite surrounding snow peaks.",
+    "insiderKnowledge": "Every Kyrgyz household treats bread ('nan') as sacred: never place a loaf upside down, never set it on the floor, and always tear it by hand rather than cutting it with a knife; and on the flag's center sits the 'tunduk'—the circular wooden skylight crown of a traditional yurt.",
+    "culture": {
+      "movie": {
+        "title": "The Light Thief (Svet-Ake)",
+        "creator": "Aktan Arym Kubat",
+        "year": 2010,
+        "note": "A charming, quietly satirical fable about a beloved village electrician who rewires meters so poor neighbors can have free light."
+      },
+      "book": {
+        "title": "Jamilia",
+        "creator": "Chingiz Aitmatov",
+        "year": 1958,
+        "note": "Celebrated by Louis Aragon as 'the most beautiful love story in the world', set during the summer grain harvest of wartime Kyrgyzstan."
+      },
+      "song": {
+        "title": "Mash Botoi",
+        "creator": "Atai Ogombaev",
+        "year": 1939,
+        "note": "A playful, virtuosic three-string komuz composition mimicking a clumsy baby camel learning to walk."
+      }
+    },
+    "neighbors": ["KZ", "CN", "TJ", "UZ"]
+  },
+  {
+    "iso2": "LA",
+    "name": "Laos",
+    "nativeName": "ລາວ",
+    "flag": "🇱🇦",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Vientiane",
+    "sovereignty": "Sovereign State",
+    "lat": 19.8563,
+    "lng": 102.4955,
+    "zoomAltitude": 0.9,
+    "officialLanguages": ["Lao"],
+    "phrases": [
+      {
+        "native": "ສະບາຍດີ!",
+        "transliteration": "sah-bye-DEE",
+        "english": "Hello! (Literally: 'Be well and peaceful')",
+        "context": "Spoken with palms pressed together in a gentle 'nop', it's the warm, unhurried greeting heard from Luang Prabang to the Mekong.",
+        "type": "greeting"
+      },
+      {
+        "native": "ບໍ່ເປັນຫຍັງ!",
+        "transliteration": "boh pen NYAHNG",
+        "english": "No worries / It's totally fine!",
+        "context": "Captures the serene Lao philosophy of 'bor pen nyang'—keeping a cool heart ('jai yen') no matter what delays pop up.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Laos is the only landlocked country in Southeast Asia, yet locals eat more sticky rice ('khao niao') per capita than any other nation on Earth—often calling themselves 'Luk Khao Niao' ('Children of Sticky Rice')—and its Plain of Jars features thousands of mysterious 2,000-year-old megalithic stone jars.",
+    "insiderKnowledge": "At dawn in Luang Prabang, hundreds of saffron-robed monks walk silently in single file for 'Tak Bat' (alms-giving); locals kneel lower than the monks with shoulders covered and never make eye contact or flash cameras—and when drinking Beerlao, adding a big chunk of ice to your glass is totally standard.",
+    "culture": {
+      "movie": {
+        "title": "The Rocket",
+        "creator": "Kim Mordaunt",
+        "year": 2013,
+        "note": "A Lao-language triumph filmed on location about a spirited young boy determined to build a giant bamboo rocket for the Rain Festival."
+      },
+      "book": {
+        "title": "The Coroner's Lunch",
+        "creator": "Colin Cotterill",
+        "year": 2004,
+        "note": "A witty, affectionate mystery series introducing Dr. Siri Paiboun, the eccentric 72-year-old national coroner of 1970s Vientiane."
+      },
+      "song": {
+        "title": "Champa Muang Lao",
+        "creator": "Uttama Chulamani",
+        "year": 1945,
+        "note": "Laos's beloved unofficial anthem praising the fragrant white plumeria ('dok champa') flower, accompanied by the bamboo khene mouth organ."
+      }
+    },
+    "neighbors": ["TH", "VN", "KH", "CN", "MM"]
+  },
+  {
+    "iso2": "LB",
+    "name": "Lebanon",
+    "nativeName": "لبنان",
+    "flag": "🇱🇧",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Beirut",
+    "sovereignty": "Sovereign State",
+    "lat": 33.8547,
+    "lng": 35.8623,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "مرحبا، كيفك؟",
+        "transliteration": "MAR-hah-bah, KEE-fak",
+        "english": "Hello, how are you?",
+        "context": "In Beirut, you'll frequently hear the trilingual mashup 'Hi, kifak, ça va?' all in a single breezy sentence!",
+        "type": "greeting"
+      },
+      {
+        "native": "يقبرني / تكرم عينك!",
+        "transliteration": "teek-RAHM AY-nak",
+        "english": "Honor to your eye! (Meaning: 'Gladly, anything for you!')",
+        "context": "Lebanese Arabic is overflowing with poetic hyperbole—even 'yu'burni' literally means 'may you bury me' (because I couldn't bear to live without you).",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Lebanon is one of the very few places on Earth where you can ski down snow-capped mountain slopes in the morning and swim in the warm Mediterranean Sea less than an hour later—and its ancient coastal city of Byblos has been continuously inhabited for over 7,000 years (giving its name to the word 'Bible').",
+    "insiderKnowledge": "Every morning in Lebanon starts with a hot 'man'oushe' (flatbread baked with thyme-and-sesame za'atar or melted akkawi cheese from a corner bakery) and the velvety voice of Fairuz drifting from café speakers—and never ask a Lebanese friend to pick between hummus and tabbouleh, because mezze is meant to cover the entire table.",
+    "culture": {
+      "movie": {
+        "title": "Capernaum",
+        "creator": "Nadine Labaki",
+        "year": 2018,
+        "note": "The Cannes Jury Prize-winning, Oscar-nominated drama following a fiercely resilient 12-year-old boy navigating Beirut's backstreets."
+      },
+      "book": {
+        "title": "The Prophet",
+        "creator": "Kahlil Gibran",
+        "year": 1923,
+        "note": "One of the most translated books in history—26 prose-poetry essays on love, work, and freedom by Lebanon's most iconic writer."
+      },
+      "song": {
+        "title": "Li Beirut",
+        "creator": "Fairuz",
+        "year": 1984,
+        "note": "The heartbreakingly tender ode to Beirut set to Rodrigo's guitar concerto, sung by the legendary 'Jewel of Lebanon'."
+      }
+    },
+    "neighbors": ["SY", "IL", "CY", "JO"]
+  },
+  {
+    "iso2": "MY",
+    "name": "Malaysia",
+    "nativeName": "Malaysia",
+    "flag": "🇲🇾",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Kuala Lumpur",
+    "sovereignty": "Sovereign State",
+    "lat": 4.2105,
+    "lng": 101.9758,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["Malay"],
+    "phrases": [
+      {
+        "native": "Selamat pagi! Sudah makan?",
+        "transliteration": "seh-LAH-maht PAH-gee! SOO-dah MAH-kahn?",
+        "english": "Good morning! Have you eaten?",
+        "context": "Malaysia is a food-obsessed nation where asking if you've eaten is the universal love language across Malay, Chinese, and Indian communities.",
+        "type": "greeting"
+      },
+      {
+        "native": "Boleh lah, jangan risau!",
+        "transliteration": "BOH-leh lah, JAHNG-ahn REE-sow",
+        "english": "Sure thing, don't worry about it!",
+        "context": "Adding 'lah' at the end of a sentence softens or emphasizes anything—and 'Malaysia Boleh!' ('Malaysia can do it!') is the cheerful national catchphrase.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Malaysia has the world's only rotating monarchy, where nine hereditary state sultans take turns serving five-year terms as the Yang di-Pertuan Agong (King)—and Borneo's Gunung Mulu National Park contains Sarawak Chamber, the largest known cave chamber by surface area on Earth.",
+    "insiderKnowledge": "The true heartbeat of Malaysian social life is the 24-hour 'mamak' stall (Tamil-Muslim open-air eateries): at midnight, friends of every ethnicity gather over pulled frothy milk tea ('teh tarik') and crispy 'roti canai' to watch football and solve the world's problems.",
+    "culture": {
+      "movie": {
+        "title": "Sepet",
+        "creator": "Yasmin Ahmad",
+        "year": 2004,
+        "note": "A beloved, funny, and deeply tender Ipoh love story between a Chinese VCD seller and a Malay schoolgirl that redefined Malaysian cinema."
+      },
+      "book": {
+        "title": "The Garden of Evening Mists",
+        "creator": "Tan Twan Eng",
+        "year": 2012,
+        "note": "A Booker-shortlisted masterpiece set in the misty tea plantations of the Cameron Highlands, weaving memory, forgiveness, and Japanese garden art."
+      },
+      "song": {
+        "title": "Rasa Sayang",
+        "creator": "Traditional Malay Folk",
+        "year": 1959,
+        "note": "An infectious call-and-response folk song of affection and playful rhyming couplets ('pantun') known by heart by every Malaysian."
+      }
+    },
+    "neighbors": ["TH", "SG", "ID", "BN", "PH"]
+  },
+  {
+    "iso2": "MV",
+    "name": "Maldives",
+    "nativeName": "ދިވެހިރާއްޖެ",
+    "flag": "🇲🇻",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Malé",
+    "sovereignty": "Sovereign State",
+    "lat": 3.2028,
+    "lng": 73.2207,
+    "zoomAltitude": 0.5,
+    "isMicrostate": true,
+    "officialLanguages": ["Dhivehi"],
+    "phrases": [
+      {
+        "native": "އައްސަލާމް ޢަލައިކުމް، ކިހިނެއް؟",
+        "transliteration": "ahs-sah-LAHM ah-LY-koom, kee-hee-NEH",
+        "english": "Peace be upon you, how are you?",
+        "context": "Dhivehi is written right-to-left in the graceful Thaana script—hearing a visitor try 'kihineh?' always delights Maldivians.",
+        "type": "greeting"
+      },
+      {
+        "native": "ޝުކުރިއްޔާ!",
+        "transliteration": "shoo-koo-ree-YAH",
+        "english": "Thank you!",
+        "context": "Used warmly on local inhabited islands and dhoni boats across the 26 coral atolls.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Maldives is the lowest-lying country on Earth—averaging just 1.5 meters above sea level—and its English word 'atoll' comes directly from the Dhivehi word 'atholhu'; in 2009, its cabinet famously held an underwater meeting in full scuba gear to spotlight sea-level rise.",
+    "insiderKnowledge": "Every evening around sunset on local islands, residents gather on woven rope chairs called 'joali' along the breezy seafront to chat and nibble 'hedhikaa' (bite-sized smoked-tuna pastries) with sweet black tea—a serene daily ritual totally distinct from private luxury resorts.",
+    "culture": {
+      "movie": {
+        "title": "The Island President",
+        "creator": "Jon Shenk",
+        "year": 2011,
+        "note": "A gripping, intimate documentary following former President Mohamed Nasheed's global climate campaign for his coral nation."
+      },
+      "book": {
+        "title": "Folk Tales of the Maldives",
+        "creator": "Xavier Romero-Frias",
+        "year": 2012,
+        "note": "An enchanting illustrated treasury of oral Maldivian myths, sea spirits, and island fables gathered from atoll elders."
+      },
+      "song": {
+        "title": "Bodu Beru (Traditional Drum Chant)",
+        "creator": "Habeys Boduberu",
+        "year": 2012,
+        "note": "Electrifying coconut-wood drum ensembles that build from slow hypnotic chants to ecstatic, fast-paced island dancing."
+      }
+    },
+    "neighbors": ["IN", "LK"]
+  },
+  {
+    "iso2": "MN",
+    "name": "Mongolia",
+    "nativeName": "Монгол Улс",
+    "flag": "🇲🇳",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Ulaanbaatar",
+    "sovereignty": "Sovereign State",
+    "lat": 46.8625,
+    "lng": 103.8467,
+    "zoomAltitude": 1.25,
+    "officialLanguages": ["Mongolian"],
+    "phrases": [
+      {
+        "native": "Сайн байна уу?",
+        "transliteration": "sayn BAY-noo",
+        "english": "Hello! (Are you well?)",
+        "context": "The classic everyday greeting from Ulaanbaatar's avenues to remote Gobi Desert ger camps.",
+        "type": "greeting"
+      },
+      {
+        "native": "Баярлалаа!",
+        "transliteration": "bah-yar-lah-LAH",
+        "english": "Thank you! (Literally: 'I am filled with joy!')",
+        "context": "Always receive a bowl of salty milk tea ('suutei tsai') with your right hand (or both hands) while saying this.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Mongolia is the most sparsely populated sovereign country on Earth (roughly two people per square kilometer) and has more than 20 times as many livestock—horses, yaks, camels, sheep, and goats—as human citizens; its capital Ulaanbaatar is also the coldest national capital in the world.",
+    "insiderKnowledge": "When entering a nomadic family's 'ger' (yurt), never step directly on the wooden threshold (it's considered bad luck, like stepping on the host's neck), always walk clockwise around the central stove, and if you accidentally step on someone's foot, immediately shake their hand to cancel out any future quarrel.",
+    "culture": {
+      "movie": {
+        "title": "The Story of the Weeping Camel",
+        "creator": "Byambasuren Davaa & Luigi Falorni",
+        "year": 2003,
+        "note": "An Oscar-nominated Gobi Desert jewel about a nomadic family summoning a horsehead-fiddle musician to reunite a mother camel with her rejected white calf."
+      },
+      "book": {
+        "title": "The Blue Sky",
+        "creator": "Galsan Tschinag",
+        "year": 1994,
+        "note": "A poetic, deeply atmospheric coming-of-age novel of a young shepherd boy growing up in the high Altai Mountains."
+      },
+      "song": {
+        "title": "Yuve Yuve Yu",
+        "creator": "The HU",
+        "year": 2018,
+        "note": "A thunderous 'hunnu rock' viral sensation fusing traditional Mongolian throat singing ('khoomei') and morin khuur fiddles with heavy metal."
+      }
+    },
+    "neighbors": ["RU", "CN", "KZ"]
+  },
+  {
+    "iso2": "MM",
+    "name": "Myanmar",
+    "nativeName": "မြန်မာ",
+    "flag": "🇲🇲",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Naypyidaw",
+    "sovereignty": "Sovereign State",
+    "lat": 21.9162,
+    "lng": 95.956,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Burmese"],
+    "phrases": [
+      {
+        "native": "မင်္ဂလာပါ!",
+        "transliteration": "meen-gah-lah-BAH",
+        "english": "Hello! (May blessings be upon you)",
+        "context": "A graceful, auspicious greeting heard from Yangon's teahouses to the temple plains of Bagan.",
+        "type": "greeting"
+      },
+      {
+        "native": "ထမင်းစားပြီးပြီလား?",
+        "transliteration": "tah-meen SAH pee bee LAH",
+        "english": "Have you eaten rice yet?",
+        "context": "Just like across much of Southeast Asia, asking about rice is the warmest way neighbors check in on each other.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Myanmar is one of only three countries on Earth (alongside the U.S. and Liberia) that has not officially adopted the metric system—measuring markets in 'viss' and 'ticals'—and is home to Inle Lake's famous fishermen who row their wooden skiffs standing upright with one leg wrapped around the oar.",
+    "insiderKnowledge": "Golden-yellow 'thanaka' paste (ground tree bark mixed with water) painted in circles or leaf patterns on cheeks isn't ceremonial makeup—it's a beloved everyday cooling sunscreen worn by women, children, and many men—and fermented tea leaves ('lahpet') are eaten as a crunchy, savory salad rather than drunk.",
+    "culture": {
+      "movie": {
+        "title": "Burma VJ",
+        "creator": "Anders Østergaard (with Burmese video journalists)",
+        "year": 2008,
+        "note": "An Oscar-nominated documentary assembled from courageous undercover footage filmed on Yangon's streets."
+      },
+      "book": {
+        "title": "The Glass Palace",
+        "creator": "Amitav Ghosh",
+        "year": 2000,
+        "note": "A sweeping historical saga stretching from Mandalay's royal teak palace across a century of Burmese and Southeast Asian history."
+      },
+      "song": {
+        "title": "Kaba Ma Kyei / Saung-Gauk Classical Suite",
+        "creator": "U Ba Than (classical Burmese harp)",
+        "year": 1960,
+        "note": "The shimmering, rippling sound of the arched boat-shaped 'saung-gauk' harp, Myanmar's revered national instrument."
+      }
+    },
+    "neighbors": ["TH", "LA", "CN", "IN", "BD"]
+  },
+  {
+    "iso2": "NP",
+    "name": "Nepal",
+    "nativeName": "नेपाल",
+    "flag": "🇳🇵",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Kathmandu",
+    "sovereignty": "Sovereign State",
+    "lat": 28.3949,
+    "lng": 84.124,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Nepali"],
+    "phrases": [
+      {
+        "native": "नमस्ते! सन्चै हुनुहुन्छ?",
+        "transliteration": "nah-mahs-TAY! sahn-CHAY hoo-noo-hoon-CHAH?",
+        "english": "Hello! Are you well?",
+        "context": "Say it with palms together and a smile from Kathmandu's courtyards to high-altitude teahouses along the Annapurna Circuit.",
+        "type": "greeting"
+      },
+      {
+        "native": "दाल भात पावर, चौबीस आवर!",
+        "transliteration": "dahl baht POW-er, chow-BEES OW-er",
+        "english": "Dal bhat power, 24 hour!",
+        "context": "The beloved trekking joke celebrating Nepal's staple meal of lentil soup, rice, and spiced curry—which always comes with unlimited free refills.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Nepal is the only country in the world whose national flag is not a rectangle (two stacked crimson triangles symbolizing the Himalayas and Hinduism/Buddhism), and its time zone is UTC+5:45—one of only two 45-minute offset time zones on Earth—while 8 of the world's 14 highest peaks rise within its borders.",
+    "insiderKnowledge": "Never touch food or a water bottle to someone else's lips—Nepalis observe 'jutho' (ritual purity of food), so locals master the art of pouring water from a bottle straight into their mouth from several inches above without touching the rim.",
+    "culture": {
+      "movie": {
+        "title": "Caravan (Himalaya)",
+        "creator": "Éric Valli (acted by Dolpo villagers)",
+        "year": 1999,
+        "note": "Nepal's first Oscar-nominated feature, following a breathtaking yak salt-caravan across the snowbound passes of Upper Dolpo."
+      },
+      "book": {
+        "title": "Palpasa Café",
+        "creator": "Narayan Wagle",
+        "year": 2005,
+        "note": "A modern Nepali literary classic capturing an artist's love story and the resilience of rural hills during turbulent times."
+      },
+      "song": {
+        "title": "Resham Firiri",
+        "creator": "Buddhi Pariyar & Sunder Shrestha (traditional folk)",
+        "year": 1970,
+        "note": "Nepal's most joyful, instantly recognizable folk song about silk fluttering in the mountain breeze—sung on every bus ride and trek."
+      }
+    },
+    "neighbors": ["IN", "CN", "BT", "BD"]
+  },
+  {
+    "iso2": "KP",
+    "name": "North Korea",
+    "nativeName": "조선민주주의인민공화국",
+    "flag": "🇰🇵",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Pyongyang",
+    "sovereignty": "Sovereign State",
+    "lat": 40.3399,
+    "lng": 127.5101,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Korean"],
+    "phrases": [
+      {
+        "native": "안녕하십니까!",
+        "transliteration": "ahn-nyuhng-hah-sheem-nee-KAH",
+        "english": "Hello! (Formal)",
+        "context": "In northern Korean speech, formal endings and traditional pure-Korean vocabulary (avoiding English loanwords) are strongly favored.",
+        "type": "greeting"
+      },
+      {
+        "native": "반갑습니다!",
+        "transliteration": "bahn-gahp-soom-nee-DAH",
+        "english": "So glad to meet you!",
+        "context": "A warm, universally recognized Korean greeting of welcome that also happens to be the title of one of Pyongyang's most famous folk-pop songs.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Pyongyang Metro is one of the deepest subway systems on Earth—carved more than 110 meters underground with mosaic-lined marble halls and chandeliers—and North Korea is home to the world's largest stadium by capacity, the 114,000-seat Rungrado 1st of May Stadium.",
+    "insiderKnowledge": "Pyongyang's greatest culinary point of pride is 'Pyongyang naengmyeon'—chewy buckwheat noodles served in a crystal-clear, subtly tangy chilled beef-and-radish broth, traditionally eaten with scissors untouched (cutting the long noodles is said to shorten longevity) and even enjoyed in the middle of winter.",
+    "culture": {
+      "movie": {
+        "title": "Comrade Kim Goes Flying",
+        "creator": "Kim Gwang-hun, Nicholas Bonner & Anja Daelemans",
+        "year": 2012,
+        "note": "A rare North Korean romantic comedy co-production about a determined young coal miner dreaming of becoming a circus trapeze acrobat."
+      },
+      "book": {
+        "title": "Nothing to Envy: Ordinary Lives in North Korea",
+        "creator": "Barbara Demick",
+        "year": 2009,
+        "note": "A deeply humane, award-winning narrative nonfiction portrait of six ordinary citizens from the coastal city of Chongjin."
+      },
+      "song": {
+        "title": "Arirang",
+        "creator": "Traditional Korean Folk",
+        "year": 1896,
+        "note": "The timeless, deeply emotional folk ballad shared by both Koreas and inscribed by UNESCO as intangible cultural heritage."
+      }
+    },
+    "neighbors": ["KR", "CN", "RU"]
+  },
+  {
+    "iso2": "OM",
+    "name": "Oman",
+    "nativeName": "عُمان",
+    "flag": "🇴🇲",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Muscat",
+    "sovereignty": "Sovereign State",
+    "lat": 21.4735,
+    "lng": 55.9754,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "السلام عليكم، كيف الحال؟",
+        "transliteration": "ahs-sah-LAHM ah-LAY-koom, kayf el-HAHL",
+        "english": "Peace be upon you, how are you?",
+        "context": "Omanis are famed across the Arabian Peninsula for gentle, unhurried courtesy—always take a moment to exchange greetings before getting to business.",
+        "type": "greeting"
+      },
+      {
+        "native": "تفضل، القهوة جاهزة!",
+        "transliteration": "tah-FAHD-dahl, el-GAH-wah JAH-zeh",
+        "english": "Please come in, the coffee is ready!",
+        "context": "If you are offered cardamom-spiced 'kahwa' and sweet sticky dates, accept the tiny cup with your right hand—and give it a gentle side-to-side jiggle when you've had enough.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Oman's southern Dhofar region transforms into a misty emerald rainforest every summer during the 'Khareef' monsoon—growing the world's finest Boswellia sacra frankincense trees—and the country's 2,000-year-old gravity-fed 'aflaj' irrigation channels still water desert oases today.",
+    "insiderKnowledge": "Every Omani man's embroidered cylindrical cap ('kuma') or wrapped turban ('massar') and white ankle-length 'dishdasha' (complete with a perfumed front tassel called a 'furakha') reflects quiet national pride—and in Muscat, strict architectural rules forbid flashy mega-skyscrapers so the whitewashed city frames the mountains and sea.",
+    "culture": {
+      "movie": {
+        "title": "Al-Boom",
+        "creator": "Khaled Al-Zadjali",
+        "year": 2006,
+        "note": "Oman's first feature film, a poetic coastal drama exploring tradition and change in a quiet Arabian Sea fishing village."
+      },
+      "book": {
+        "title": "Celestial Bodies",
+        "creator": "Jokha Alharthi",
+        "year": 2010,
+        "note": "The first Arabic-language novel ever to win the International Booker Prize, tracing three generations of Omani sisters in the village of al-Awafi."
+      },
+      "song": {
+        "title": "Al-Bar'ah (Dhofari Folk Dance & Song)",
+        "creator": "Traditional Dhofari Ensemble",
+        "year": 1980,
+        "note": "A joyful UNESCO-listed southern Omani oud, flute, and drum tradition where paired dancers leap gracefully with curved silver khanjars."
+      }
+    },
+    "neighbors": ["AE", "SA", "YE", "IR"]
+  },
+  {
+    "iso2": "PK",
+    "name": "Pakistan",
+    "nativeName": "پاکستان",
+    "flag": "🇵🇰",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Islamabad",
+    "sovereignty": "Sovereign State",
+    "lat": 30.3753,
+    "lng": 69.3451,
+    "zoomAltitude": 1.15,
+    "officialLanguages": ["Urdu", "English"],
+    "phrases": [
+      {
+        "native": "السلام علیکم، آپ کیسے ہیں؟",
+        "transliteration": "ahs-sah-LAHM ah-LAY-koom, ahp KAY-say hain",
+        "english": "Peace be upon you, how are you?",
+        "context": "Urdu is celebrated for its silky elegance and poetic courtesy—using the respectful 'aap' immediately signals warmth and polish.",
+        "type": "greeting"
+      },
+      {
+        "native": "سب خیر ہے، چائے پیئیں گے؟",
+        "transliteration": "sahb KHAYR hai, CHY pee-YENG-gay?",
+        "english": "All is well—will you have some chai?",
+        "context": "In Pakistan, refusing a cup of strong cardamom-milk chai is practically impossible—and if you praise a street vendor's biryani, they may refuse to let you pay!",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "More than 70% of the world's hand-stitched soccer balls—including official FIFA World Cup match balls—are crafted in the Pakistani city of Sialkot, and northern Pakistan is where the Himalayas, Karakoram, and Hindu Kush collide, holding K2 and more glaciers outside the polar regions than anywhere else on Earth.",
+    "insiderKnowledge": "Every highway in Pakistan is a rolling art gallery: long-haul cargo trucks are lavishly hand-painted with peacocks, mountains, calligraphy, and poetic couplets ('jingle trucks')—and when you visit Lahore, locals live by the proverb 'Jinne Lahore nahi vekhya, o jammya hi nahi' ('Whoever hasn't seen Lahore hasn't even been born').",
+    "culture": {
+      "movie": {
+        "title": "Joyland",
+        "creator": "Saim Sadiq",
+        "year": 2022,
+        "note": "The first Pakistani film ever selected for Cannes (winning the Un Certain Regard Jury Prize), a tender, visually luminous portrait of a joint family in Lahore."
+      },
+      "book": {
+        "title": "Moth Smoke",
+        "creator": "Mohsin Hamid",
+        "year": 2000,
+        "note": "A crackling, darkly witty novel set in a sweltering Lahore summer, dissecting ambition, class, and love."
+      },
+      "song": {
+        "title": "Pasoori",
+        "creator": "Ali Sethi & Shae Gill (Coke Studio Pakistan)",
+        "year": 2022,
+        "note": "A hypnotic Punjabi-Urdu fusion sensation—alongside Nusrat Fateh Ali Khan's immortal qawwali—that became the world's most Googled song of the year."
+      }
+    },
+    "neighbors": ["IN", "AF", "IR", "CN"]
+  },
+  {
+    "iso2": "PS",
+    "name": "Palestine",
+    "nativeName": "فلسطين",
+    "flag": "🇵🇸",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "East Jerusalem / Ramallah (admin.)",
+    "sovereignty": "State of Palestine",
+    "lat": 31.9522,
+    "lng": 35.2332,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "أهلاً وسهلاً، كيف حالك؟",
+        "transliteration": "AH-lahn wah SAH-lahn, keef HAH-lak",
+        "english": "Welcome, how are you?",
+        "context": "Delivered with radiant Levantine hospitality—visitors in Bethlehem, Nablus, or Ramallah are rarely allowed to pass a shop without being offered sage tea or cardamom coffee.",
+        "type": "greeting"
+      },
+      {
+        "native": "صحتين وعافية!",
+        "transliteration": "sah-TAYN wah AH-fee-yah",
+        "english": "Double health and wellness! (Bon appétit!)",
+        "context": "Said before digging into a steaming tray of Nablus 'knafeh' (gooey cheese pastry soaked in orange-blossom syrup)—the reply is 'Ala albak!' ('On your heart!').",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The town of Al-Walaja near Bethlehem is home to Al-Badawi, one of the oldest living olive trees in the world—estimated at 4,000 to 5,000 years old and still bearing olives every autumn—and Jericho is among the oldest continuously inhabited cities on Earth (dating back over 10,000 years).",
+    "insiderKnowledge": "Traditional Palestinian cross-stitch embroidery ('tatreez') functions like a wearable map: every village has its own distinct geometric motifs and color palette—cypress trees, orange blossoms, stars—so elders can tell which town a dress comes from at a glance.",
+    "culture": {
+      "movie": {
+        "title": "Divine Intervention",
+        "creator": "Elia Suleiman",
+        "year": 2002,
+        "note": "A Cannes Jury Prize-winning deadpan surrealist comedy—often compared to Jacques Tati and Buster Keaton—set between Nazareth and Jerusalem."
+      },
+      "book": {
+        "title": "Mornings in Jenin",
+        "creator": "Susan Abulhawa",
+        "year": 2010,
+        "note": "A sweeping, deeply humane four-generation family saga rooted in olive-harvest memory, endurance, and love."
+      },
+      "song": {
+        "title": "Le Trio Joubran — Masar",
+        "creator": "Le Trio Joubran",
+        "year": 2008,
+        "note": "Mesmerizing triple-oud virtuosity by three brothers from Nazareth, weaving centuries of Palestinian musical craft into transcendent harmony."
+      }
+    },
+    "neighbors": ["IL", "JO", "EG", "LB"]
+  },
+  {
+    "iso2": "PH",
+    "name": "Philippines",
+    "nativeName": "Pilipinas",
+    "flag": "🇵🇭",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Manila",
+    "sovereignty": "Sovereign State",
+    "lat": 12.8797,
+    "lng": 121.774,
+    "zoomAltitude": 1.1,
+    "officialLanguages": ["Filipino", "English"],
+    "phrases": [
+      {
+        "native": "Magandang araw po! Kumusta?",
+        "transliteration": "mah-gahn-DAHNG AH-row poh! koo-MOOS-tah?",
+        "english": "Good day! How are you?",
+        "context": "Slipping in the tiny respect word 'po' instantly melts hearts—it's the ultimate Filipino marker of warmth and good manners.",
+        "type": "greeting"
+      },
+      {
+        "native": "Kain tayo!",
+        "transliteration": "KAH-een TAH-yoh",
+        "english": "Let's eat!",
+        "context": "Whether someone is opening a snack on a bus or hosting a massive fiesta, Filipinos instinctively invite everyone within earshot to share.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Philippines celebrates the longest Christmas season on Earth—the moment the 'Ber' months arrive on September 1, malls play Jose Mari Chan carols and hang glowing 'parol' star lanterns all the way into January—and the archipelago's 7,641 islands include an island inside a lake on an island inside a lake on an island (Taal Volcano).",
+    "insiderKnowledge": "Don't be puzzled if a Filipino answers 'yes' by swiftly raising their eyebrows, or points toward an object by puckering their lips in its direction instead of using a finger—and if you enter a karaoke room, expect jaw-droppingly great power-ballad vocals from literally everyone.",
+    "culture": {
+      "movie": {
+        "title": "Metro Manila",
+        "creator": "Sean Ellis (Tagalog-language, Filipino cast)",
+        "year": 2013,
+        "note": "Alongside Lav Diaz's 'Norte, the End of History' (2013), a gripping, heartfelt thriller capturing the grit and devotion of a family moving from rice terraces to Manila."
+      },
+      "book": {
+        "title": "Noli Me Tángere",
+        "creator": "José Rizal",
+        "year": 1887,
+        "note": "The sparkling, courageous satirical novel that awakened Filipino national consciousness and remains essential reading for every generation."
+      },
+      "song": {
+        "title": "Ang Huling El Bimbo",
+        "creator": "Eraserheads",
+        "year": 1995,
+        "note": "The bittersweet rock-ballad masterpiece that every Filipino crowd sings at the top of their lungs from the very first guitar chord."
+      }
+    },
+    "neighbors": ["TW", "ID", "MY", "VN", "PW"]
+  },
+  {
+    "iso2": "QA",
+    "name": "Qatar",
+    "nativeName": "قطر",
+    "flag": "🇶🇦",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Doha",
+    "sovereignty": "Sovereign State",
+    "lat": 25.3548,
+    "lng": 51.1839,
+    "zoomAltitude": 0.5,
+    "isMicrostate": true,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "حياك الله!",
+        "transliteration": "hay-YAHK AHL-lah",
+        "english": "May God grant you life! (Warmest welcome)",
+        "context": "Heard constantly in Doha's Souq Waqif—it's the quintessential Qatari greeting when inviting someone to sit for saffron karak chai.",
+        "type": "greeting"
+      },
+      {
+        "native": "تسلم إيدك!",
+        "transliteration": "teess-LAHM EE-dahk",
+        "english": "Bless your hands!",
+        "context": "The nicest thing to say after tasting homemade 'machboos' or receiving a freshly poured cup of spiced Arabic coffee.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Qatar is home to Khor Al Adaid—the 'Inland Sea', one of the very few places on Earth where towering golden desert sand dunes plunge directly into a turquoise tidal sea—and Doha's Souq Waqif even features a dedicated multi-story Falcon Hospital where prized hunting birds get pedicures, passports, and feather transplants.",
+    "insiderKnowledge": "Late-night Doha runs on 'karak'—sweet, creamy cardamom-and-saffron tea—ordered straight from your car window by honking gently outside tiny corner tea shops, where runners dash out with piping-hot paper cups.",
+    "culture": {
+      "movie": {
+        "title": "Clockwork (Bidoon / Qatari Shorts Showcase) — Made in Qatar",
+        "creator": "Sophia Al-Maria & Doha Film Institute filmmakers",
+        "year": 2016,
+        "note": "A vibrant new wave of Qatari cinema championed by the Doha Film Institute, blending Gulf futurism with desert-and-sea heritage."
+      },
+      "book": {
+        "title": "The Girl Who Fell to Earth",
+        "creator": "Sophia Al-Maria",
+        "year": 2012,
+        "note": "A sharp, dazzling memoir bridging American-Qatari childhood, desert Bedouin storytelling, and Doha's meteoric transformation."
+      },
+      "song": {
+        "title": "Al-Ardah (Qatari Sword Dance Chant)",
+        "creator": "Traditional Qatari Ensemble",
+        "year": 1971,
+        "note": "Rousing, rhythmic poetry chanted to frame drums during national celebrations and weddings across the peninsula."
+      }
+    },
+    "neighbors": ["SA", "BH", "AE", "IR"]
+  },
+  {
+    "iso2": "SA",
+    "name": "Saudi Arabia",
+    "nativeName": "المملكة العربية السعودية",
+    "flag": "🇸🇦",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Riyadh",
+    "sovereignty": "Sovereign State",
+    "lat": 23.8859,
+    "lng": 45.0792,
+    "zoomAltitude": 1.35,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "يا هلا، كيف حالك؟",
+        "transliteration": "yah HAH-lah, kayf HAH-lak",
+        "english": "Welcome, how are you?",
+        "context": "Spoken with deep desert warmth—hospitality ('karam') is a point of immense pride from Jeddah's coral-stone alleys to Riyadh's cafés.",
+        "type": "greeting"
+      },
+      {
+        "native": "أبشر!",
+        "transliteration": "AHB-sher",
+        "english": "Consider it done! (Literally: 'Rejoice at good news!')",
+        "context": "One of the most beloved words in Saudi Arabia—locals say 'Abshir!' whenever you ask a favor, meaning 'happy to help, no question!'",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Saudi Arabia is the largest country in the world with zero permanent rivers, yet its Rub' al Khali ('Empty Quarter') is the largest contiguous sand desert on Earth—and in the ancient oasis of AlUla stands Hegra, a sister city to Petra with over 100 monumental Nabataean tombs carved into golden sandstone.",
+    "insiderKnowledge": "Because summer daytime temperatures soar, Saudi cities truly come alive after sunset: families picnic in desert camps ('kashta') under the stars, specialty coffee shops pack out at 1:00 AM, and malls stay buzzing past midnight.",
+    "culture": {
+      "movie": {
+        "title": "Wadjda",
+        "creator": "Haifaa al-Mansour",
+        "year": 2012,
+        "note": "The first feature film shot entirely in Saudi Arabia and directed by a female Saudi filmmaker—a charming, spirited story of an 11-year-old girl determined to buy a green bicycle."
+      },
+      "book": {
+        "title": "The Dove's Necklace",
+        "creator": "Raja Alem",
+        "year": 2010,
+        "note": "Winner of the International Prize for Arabic Fiction, a richly layered mystery narrated by an ancient alleyway in Mecca."
+      },
+      "song": {
+        "title": "Al Amaken",
+        "creator": "Mohammed Abdu",
+        "year": 2005,
+        "note": "A sweeping, deeply romantic khaleeji classic by the 'Artist of the Arabs', whose concerts draw devoted audiences across the Gulf."
+      }
+    },
+    "neighbors": ["JO", "IQ", "KW", "AE", "OM"]
+  },
+  {
+    "iso2": "SG",
+    "name": "Singapore",
+    "nativeName": "Singapore / 新加坡 / Singapura / சிங்கப்பூர்",
+    "flag": "🇸🇬",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Singapore",
+    "sovereignty": "Sovereign State",
+    "lat": 1.3521,
+    "lng": 103.8198,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Malay", "Mandarin Chinese", "Tamil"],
+    "phrases": [
+      {
+        "native": "Jiak ba buay? / Have you eaten?",
+        "transliteration": "jyahk bah BWAY",
+        "english": "Have you eaten yet? (Hokkien / Singlish)",
+        "context": "Singaporeans bond instantly over food—and knowing how to order 'kopi-o kosong' (black coffee, no sugar) at a hawker stall earns instant street cred.",
+        "type": "greeting"
+      },
+      {
+        "native": "Can lah, don't play-play!",
+        "transliteration": "kan LAH, dohnt PLAY-play",
+        "english": "Sure thing, no messing around!",
+        "context": "Singlish blends English, Hokkien, Malay, and Tamil into ultra-efficient poetry—master 'shiok' (blissfully delicious) and 'kiasu' (fear of missing out).",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Singapore is one of only three surviving sovereign city-states on Earth (with Monaco and Vatican City), boasts the world's first UNESCO-inscribed street-food culture (its open-air hawker centres), and features the world's tallest indoor waterfall right inside Changi Airport.",
+    "insiderKnowledge": "Never move a tiny packet of tissue paper sitting on an empty hawker-centre table: that's the sacred local law of 'chope-ing'—a packet of tissues, umbrella, or lanyard legally reserves a seat while the owner queues for Hainanese chicken rice.",
+    "culture": {
+      "movie": {
+        "title": "Ilo Ilo",
+        "creator": "Anthony Chen",
+        "year": 2013,
+        "note": "Winner of the Cannes Caméra d'Or, a tender, sharply observed portrait of a Singaporean family and their Filipina domestic helper during the 1997 financial crisis."
+      },
+      "book": {
+        "title": "The Art of Charlie Chan Hock Chye",
+        "creator": "Sonny Liew",
+        "year": 2015,
+        "note": "An Eisner Award-winning graphic novel brilliantly narrating Singapore's modern history through the fictional life of a veteran comic artist."
+      },
+      "song": {
+        "title": "Home",
+        "creator": "Kit Chan (composed by Dick Lee)",
+        "year": 1998,
+        "note": "Singapore's deeply cherished National Day ballad that reliably brings goosebumps to Singaporeans at home and abroad."
+      }
+    },
+    "neighbors": ["MY", "ID", "BN"]
+  },
+  {
+    "iso2": "KR",
+    "name": "South Korea",
+    "nativeName": "대한민국",
+    "flag": "🇰🇷",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Seoul",
+    "sovereignty": "Sovereign State",
+    "lat": 35.9078,
+    "lng": 127.7669,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Korean"],
+    "phrases": [
+      {
+        "native": "안녕하세요!",
+        "transliteration": "ahn-nyuhng-hah-seh-YOH",
+        "english": "Hello! (Are you at peace?)",
+        "context": "Pair with a slight bow—and if someone hands you a drink or business card, receive it with both hands to show crisp respect.",
+        "type": "greeting"
+      },
+      {
+        "native": "대박! 진짜 맛있어요!",
+        "transliteration": "DEH-bahk! jeen-JAH mah-shee-suh-YOH",
+        "english": "Whoa, awesome! This is seriously delicious!",
+        "context": "'Daebak' is Korea's all-purpose exclamation of amazement, and complimenting the food at a neighborhood BBQ joint always earns extra side dishes ('banchan').",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Hangul—the Korean alphabet—is the only widely used writing system whose exact creator (King Sejong the Great, 1443) and linguistic blueprint are known: its consonant shapes literally mimic the shape of the tongue and mouth when pronouncing each sound, allowing anyone to learn to read it in a single afternoon.",
+    "insiderKnowledge": "Never pour your own glass of soju or beer at a Korean table—you always pour for your neighbor first (supporting your right forearm with your left hand for elders) and let them refill yours; and when an older person passes you a drink, turn your head slightly away while taking the first sip.",
+    "culture": {
+      "movie": {
+        "title": "Parasite",
+        "creator": "Bong Joon-ho",
+        "year": 2019,
+        "note": "The first non-English-language film to win Best Picture at the Oscars—a razor-sharp dark comedy-thriller about class in Seoul."
+      },
+      "book": {
+        "title": "The Vegetarian",
+        "creator": "Han Kang",
+        "year": 2007,
+        "note": "By Nobel laureate Han Kang, a haunting, poetic three-part novel about quiet rebellion and transformation in modern Korea."
+      },
+      "song": {
+        "title": "Spring Day (봄날)",
+        "creator": "BTS",
+        "year": 2017,
+        "note": "Korea's longest-charting modern anthem—a poignant, cinematic meditation on longing and reunion that transcends K-pop fandom."
+      }
+    },
+    "neighbors": ["KP", "JP", "CN"]
+  },
+  {
+    "iso2": "LK",
+    "name": "Sri Lanka",
+    "nativeName": "ශ්‍රී ලංකාව / இலங்கை",
+    "flag": "🇱🇰",
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "capital": "Sri Jayawardenepura Kotte (official) / Colombo (commercial)",
+    "sovereignty": "Sovereign State",
+    "lat": 7.8731,
+    "lng": 80.7718,
+    "zoomAltitude": 0.72,
+    "officialLanguages": ["Sinhala", "Tamil"],
+    "phrases": [
+      {
+        "native": "ආයුබෝවන්! / வணக்கம்!",
+        "transliteration": "ah-yoo-BOH-wahn / vah-nahk-KAHM",
+        "english": "May you live a long life! (Sinhala) / Hello! (Tamil)",
+        "context": "Knowing both Sinhala ('Ayubowan') and Tamil ('Vanakkam') greetings honors the island's rich dual heritage and earns radiant smiles.",
+        "type": "greeting"
+      },
+      {
+        "native": "හරි රසයි!",
+        "transliteration": "HAH-ree rah-SYE",
+        "english": "So delicious!",
+        "context": "Say this after tasting crispy bowl-shaped 'hoppers' ('appa') with fiery coconut 'pol sambol' and watch your host beam.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The English word 'serendipity' was coined in 1754 from 'Serendib'—the ancient Persian-Arab name for Sri Lanka—and the island also elected the world's first female Prime Minister (Sirimavo Bandaranaike, in 1960) and supplies over 80% of the world's true Ceylon cinnamon.",
+    "insiderKnowledge": "Every full-moon day ('Poya Day', once a month) is a national public holiday in Sri Lanka: alcohol and meat sales pause, families dress in white to offer lotus flowers at temples, and Colombo's streets slow to a peaceful hush.",
+    "culture": {
+      "movie": {
+        "title": "Machan",
+        "creator": "Uberto Pasolini (Sri Lankan cast & true story)",
+        "year": 2008,
+        "note": "A hilarious, big-hearted crowd-pleaser inspired by the real 2004 story of a group of Colombo friends who invented a fake national handball team to enter a tournament in Germany."
+      },
+      "book": {
+        "title": "The Seven Moons of Maali Almeida",
+        "creator": "Shehan Karunatilaka",
+        "year": 2022,
+        "note": "The Booker Prize-winning dark comedy about a dead war photographer in 1990 Colombo who has seven moons in the afterlife to solve his own murder."
+      },
+      "song": {
+        "title": "Manike Mage Hithe",
+        "creator": "Yohani & Satheeshan",
+        "year": 2021,
+        "note": "The breezy Sinhala viral sensation that swept across South Asia and introduced Sri Lankan pop to hundreds of millions."
+      }
+    },
+    "neighbors": ["IN", "MV"]
+  },
+  {
+    "iso2": "SY",
+    "name": "Syria",
+    "nativeName": "سوريا",
+    "flag": "🇸🇾",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Damascus",
+    "sovereignty": "Sovereign State",
+    "lat": 34.8021,
+    "lng": 38.9968,
+    "zoomAltitude": 0.9,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "أهلين، شلونك؟",
+        "transliteration": "ah-LAYN, shloh-NAHK",
+        "english": "Welcome, how are you?",
+        "context": "Damascene and Aleppine Arabic are famously musical and affectionate—full of warm endearments even between strangers.",
+        "type": "greeting"
+      },
+      {
+        "native": "تقبرني / يا عيني!",
+        "transliteration": "yah AY-nee",
+        "english": "Oh my eye! (Sweetheart / How wonderful!)",
+        "context": "Syrians shower friends and guests with affectionate phrases—especially over pistachio baklava and jasmine-scented courtyard coffee.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Damascus and Aleppo are among the oldest continuously inhabited cities on Earth, the world's oldest surviving notated melody (the 3,400-year-old Hurrian Hymn No. 6) was discovered on clay tablets at Ugarit on the Syrian coast, and the English word 'damask' (woven silk) and Damascus steel both come from Damascus.",
+    "insiderKnowledge": "Aleppo's culinary tradition is legendary across the Middle East for pairing savory meats with tart sour cherries ('kebab karaz') and pomegranate molasses, while Damascus is lovingly nicknamed 'City of Jasmine' for the fragrant white blossoms cascading over ancient courtyard walls.",
+    "culture": {
+      "movie": {
+        "title": "For Sama",
+        "creator": "Waad Al-Kateab & Edward Watts",
+        "year": 2019,
+        "note": "The BAFTA-winning, Oscar-nominated documentary filmed as a love letter from a young Syrian mother to her infant daughter."
+      },
+      "book": {
+        "title": "The Beekeeper of Aleppo",
+        "creator": "Christy Lefteri",
+        "year": 2019,
+        "note": "Alongside Khaled Khalifa's acclaimed 'In Praise of Hatred', a deeply moving portrait of memory, resilience, and hope rooted in Aleppo."
+      },
+      "song": {
+        "title": "Qaddak El Mayyas",
+        "creator": "Sabah Fakhri",
+        "year": 1973,
+        "note": "An electrifying Aleppine 'qudud halabiya' masterpiece by Syria's legendary tenor, famous for singing ten-hour concerts without losing a note."
+      }
+    },
+    "neighbors": ["TR", "IQ", "JO", "IL", "LB"]
+  },
+  {
+    "iso2": "TW",
+    "name": "Taiwan",
+    "nativeName": "臺灣 / 台灣",
+    "flag": "🇹🇼",
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "capital": "Taipei",
+    "sovereignty": "Self-Governing Island",
+    "lat": 23.6978,
+    "lng": 120.9605,
+    "zoomAltitude": 0.72,
+    "officialLanguages": ["Mandarin Chinese"],
+    "phrases": [
+      {
+        "native": "你好！呷飽未？",
+        "transliteration": "nee HOW! jyah-BAH-bay?",
+        "english": "Hello! Have you eaten yet? (Mandarin + Taiwanese Hokkien)",
+        "context": "Dropping 'Jyah-ba-bay?' in Taiwanese Hokkien makes grandparents and night-market stall owners burst into huge smiles.",
+        "type": "greeting"
+      },
+      {
+        "native": "不好意思！",
+        "transliteration": "boo-how-YEE-suh",
+        "english": "Excuse me / Sorry / Thank you so much!",
+        "context": "The Swiss Army knife of Taiwanese politeness—locals say it ten times a day for everything from squeezing past on the MRT to accepting a gift.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Taiwan invented bubble tea (boba) in Taichung in the 1980s, produces the vast majority of the world's most advanced microchips, and its municipal garbage trucks play Beethoven's 'Für Elise' and 'A Maiden's Prayer' through loudspeakers every evening so neighbors gather on the curb to toss their trash and chat.",
+    "insiderKnowledge": "Every single paper receipt from a Taiwanese convenience store or coffee shop has an 8-digit number printed on top because it's an official government-run Uniform Invoice Lottery drawn every two months—so never throw away receipts (or drop them in charity donation boxes by the register).",
+    "culture": {
+      "movie": {
+        "title": "Yi Yi (A One and a Two)",
+        "creator": "Edward Yang",
+        "year": 2000,
+        "note": "Widely hailed as one of the greatest films of the 21st century—a luminous, tender three-hour portrait of three generations of a Taipei family."
+      },
+      "book": {
+        "title": "The Stolen Bicycle",
+        "creator": "Wu Ming-yi",
+        "year": 2015,
+        "note": "A Booker-longlisted literary mosaic tracing a son's search for his father's missing bicycle across Taiwan's memory, butterflies, and wartime history."
+      },
+      "song": {
+        "title": "The Moon Represents My Heart (月亮代表我的心)",
+        "creator": "Teresa Teng",
+        "year": 1977,
+        "note": "The velvety, timeless Mandarin ballad by Taiwan's beloved pop icon, sung in karaoke rooms across the entire Chinese-speaking world."
+      }
+    },
+    "neighbors": ["CN", "JP", "PH"]
+  },
+  {
+    "iso2": "TJ",
+    "name": "Tajikistan",
+    "nativeName": "Тоҷикистон",
+    "flag": "🇹🇯",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Dushanbe",
+    "sovereignty": "Sovereign State",
+    "lat": 38.861,
+    "lng": 71.2761,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Tajik"],
+    "phrases": [
+      {
+        "native": "Салом, чӣ хел шумо?",
+        "transliteration": "sah-LOHM, chee KHEL shoo-MOH",
+        "english": "Hello, how are you?",
+        "context": "Tajik is closely related to Persian (written in Cyrillic), and a friendly greeting in Dushanbe or the Pamir Mountains often ends in an invitation for green tea and apricots.",
+        "type": "greeting"
+      },
+      {
+        "native": "Хуш омадед!",
+        "transliteration": "khoosh oh-mah-DED",
+        "english": "Welcome! (Literally: 'You came happily!')",
+        "context": "Spoken with a hand over the heart, it embodies the legendary warmth of Pamiri mountain homestays.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Over 93% of Tajikistan is mountainous—including the Pamir Highway, one of the highest international roads on Earth—and its capital Dushanbe literally translates to 'Monday', because it grew from a small crossroads village famous for its weekly Monday bazaar.",
+    "insiderKnowledge": "Every Tajik dinner table centers around 'oshi palov' (saffron-scented rice slow-cooked with yellow carrots, lamb, garlic, and chickpeas)—and when eating it together from a communal platter, locals scoop from the edge directly in front of them rather than reaching across the center.",
+    "culture": {
+      "movie": {
+        "title": "Luna Papa",
+        "creator": "Bakhtyar Khudojnazarov",
+        "year": 1999,
+        "note": "A wildly whimsical, Fellini-esque Central Asian road-comedy about a dreamy young Tajik woman searching for the mysterious actor who stole her heart."
+      },
+      "book": {
+        "title": "The Sandstorm / Reminiscences (Yoddoshtho)",
+        "creator": "Sadriddin Ayni",
+        "year": 1949,
+        "note": "The vivid, richly detailed literary memoirs by Tajikistan's national poet, capturing Silk Road bazaar life at the turn of the 20th century."
+      },
+      "song": {
+        "title": "Shashmaqam Classical Suite",
+        "creator": "Academy of Maqam (Dushanbe)",
+        "year": 2005,
+        "note": "A hypnotic UNESCO-listed classical suite blending Sufi poetry, tanbur lute, and soaring Tajik vocals."
+      }
+    },
+    "neighbors": ["KG", "UZ", "AF", "CN"]
+  },
+  {
+    "iso2": "TH",
+    "name": "Thailand",
+    "nativeName": "ประเทศไทย",
+    "flag": "🇹🇭",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Bangkok",
+    "sovereignty": "Sovereign State",
+    "lat": 15.87,
+    "lng": 100.9925,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Thai"],
+    "phrases": [
+      {
+        "native": "สวัสดีครับ / สวัสดีค่ะ",
+        "transliteration": "sah-wah-dee KRAHP (m) / sah-wah-dee KAH (f)",
+        "english": "Hello! (Polite)",
+        "context": "Pair with a graceful 'wai' (palms pressed together near the chest)—and always keep a relaxed smile in the 'Land of Smiles'.",
+        "type": "greeting"
+      },
+      {
+        "native": "ไม่เป็นไร สบายๆ!",
+        "transliteration": "my pen RYE, sah-bye sah-BYE",
+        "english": "No worries, totally chill!",
+        "context": "'Mai pen rai' is Thailand's golden philosophy of staying calm and gracious, while 'sabai-sabai' means blissful comfort.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Bangkok's full ceremonial Thai name—'Krung Thep Mahanakhon Amon Rattanakosin...'—is 168 letters long, making it the longest official city name in the world (locals simply call it 'Krung Thep', 'City of Angels'), and Thailand is the only Southeast Asian nation never colonized by a European power.",
+    "insiderKnowledge": "Every Thai dish is eaten with a spoon in your right hand and a fork in your left—you use the fork only to push food onto the spoon, never putting the fork directly into your mouth (unless eating fruit)—and never step on a dropped Thai baht coin or bill, as it bears the King's portrait.",
+    "culture": {
+      "movie": {
+        "title": "Uncle Boonmee Who Can Recall His Past Lives",
+        "creator": "Apichatpong Weerasethakul",
+        "year": 2010,
+        "note": "The Palme d'Or-winning dreamscape set in the lush jungles of northeastern Isaan, where spirits, jungle creatures, and memories mingle effortlessly."
+      },
+      "book": {
+        "title": "Sightseeing",
+        "creator": "Rattawut Lapcharoensap",
+        "year": 2005,
+        "note": "A dazzling, funny, and deeply moving short-story collection capturing modern Thailand from Bangkok suburbs to southern beaches."
+      },
+      "song": {
+        "title": "Khao Niao (Isaan Mor Lam Groove)",
+        "creator": "Pumpuang Duangjan (Queen of Luk Thung)",
+        "year": 1986,
+        "note": "Thailand's beloved 'luk thung' country-pop and electric Isaan 'mor lam' funk—the irresistible soundtrack of night markets and tuk-tuks."
+      }
+    },
+    "neighbors": ["MM", "LA", "KH", "MY"]
+  },
+  {
+    "iso2": "TL",
+    "name": "Timor-Leste",
+    "nativeName": "Timór Lorosa'e / Timor-Leste",
+    "flag": "🇹🇱",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Dili",
+    "sovereignty": "Sovereign State",
+    "lat": -8.8742,
+    "lng": 125.7275,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Tetum", "Portuguese"],
+    "phrases": [
+      {
+        "native": "Bondia! Di'ak ka lae?",
+        "transliteration": "bohn-DEE-ah! dee-AHK kah LYE?",
+        "english": "Good morning! Are you well?",
+        "context": "Tetum playfully weaves indigenous Austronesian grammar with Portuguese loanwords—locals light up when visitors reply 'Di'ak!' ('Good!').",
+        "type": "greeting"
+      },
+      {
+        "native": "Obrigadu barak!",
+        "transliteration": "oh-bree-GAH-doo bah-RAHK",
+        "english": "Thank you very much!",
+        "context": "Use 'Obrigadu' (men) or 'Obrigada' (women) plus 'barak' ('a lot') after sharing mountain-grown Timorese organic coffee.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Timor-Leste is the first new sovereign nation of the 21st century (achieving full independence in 2002), and the deep Ombai-Wetar Strait just off Dili's coast is a marine superhighway where blue whales, sperm whales, and dolphins migrate within sight of the beach.",
+    "insiderKnowledge": "Every Timorese region weaves its own distinctive 'tais'—hand-loomed, vibrantly patterned textiles draped over guests' shoulders as the highest gesture of welcome—and local folklore reveres the crocodile as the sacred ancestor ('Avo Lafaek') whose body literally formed the island of Timor.",
+    "culture": {
+      "movie": {
+        "title": "Beatriz's War (A Guerra da Beatriz)",
+        "creator": "Luigi Acquisto & Bety Reis",
+        "year": 2013,
+        "note": "Timor-Leste's first feature film, a powerful Tetum-language drama of love, mystery, and resilience spanning decades of the island's struggle."
+      },
+      "book": {
+        "title": "The Crossing",
+        "creator": "Luís Cardoso",
+        "year": 1997,
+        "note": "A lyrical, acclaimed novel by Timor-Leste's foremost writer, tracing memory, exile, and island identity."
+      },
+      "song": {
+        "title": "Foho Ramelau",
+        "creator": "Francisco Borja da Costa",
+        "year": 1975,
+        "note": "A stirring anthem celebrating Timor-Leste's highest sacred peak, Mount Ramelau, sung at dawn gatherings across the nation."
+      }
+    },
+    "neighbors": ["ID", "AU"]
+  },
+  {
+    "iso2": "TR",
+    "name": "Turkey",
+    "nativeName": "Türkiye",
+    "flag": "🇹🇷",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Ankara",
+    "sovereignty": "Sovereign State",
+    "lat": 38.9637,
+    "lng": 35.2433,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["Turkish"],
+    "phrases": [
+      {
+        "native": "Merhaba, nasılsınız?",
+        "transliteration": "mair-hah-BAH, nah-suhl-suh-NUHZ",
+        "english": "Hello, how are you?",
+        "context": "A warm, melodic greeting heard from Istanbul's Bosphorus ferries to Cappadocia's cave cafés.",
+        "type": "greeting"
+      },
+      {
+        "native": "Elinize sağlık / Kolay gelsin!",
+        "transliteration": "eh-lee-nee-ZEH sah-LUK / koh-LYE gel-SEEN",
+        "english": "Health to your hands! / May your work come easy!",
+        "context": "Turkish has a poetic blessing for every moment: say 'Elinize sağlık' to anyone who cooked for you, and 'Kolay gelsin' to anyone working—locals adore it.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Gobekli Tepe in southeastern Turkey is a 11,500-year-old monumental stone sanctuary—predating Stonehenge by 6,500 years—and Turkey is both the birthplace of tulips (which reached the Netherlands from the Ottoman Empire) and the world's top per-capita consumer of black tea.",
+    "insiderKnowledge": "Istanbul's street cats are practically co-citizens: shops leave out heated cushions, bowls of kibble, and open doors so cats nap on bookstore counters and mosque carpets—and after finishing a cup of thick Turkish coffee, locals flip the cup onto the saucer to read fortunes ('fal') in the cooled grounds.",
+    "culture": {
+      "movie": {
+        "title": "Winter Sleep",
+        "creator": "Nuri Bilge Ceylan",
+        "year": 2014,
+        "note": "The Palme d'Or-winning Chekhovian masterpiece set in a snowbound cave hotel in Cappadocia."
+      },
+      "book": {
+        "title": "My Name Is Red",
+        "creator": "Orhan Pamuk",
+        "year": 1998,
+        "note": "Nobel laureate Pamuk's dazzling murder mystery and meditation on art set among 16th-century Ottoman miniature painters."
+      },
+      "song": {
+        "title": "Dönence",
+        "creator": "Barış Manço",
+        "year": 1981,
+        "note": "A hypnotic Anatolian psychedelic-rock classic by Turkey's beloved cultural icon, blending saz riffs with cosmic synths."
+      }
+    },
+    "neighbors": ["GR", "BG", "GE", "AM", "IR"]
+  },
+  {
+    "iso2": "TM",
+    "name": "Turkmenistan",
+    "nativeName": "Türkmenistan",
+    "flag": "🇹🇲",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Ashgabat",
+    "sovereignty": "Sovereign State",
+    "lat": 38.9697,
+    "lng": 59.5563,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Turkmen"],
+    "phrases": [
+      {
+        "native": "Salam, gowumysyňyz?",
+        "transliteration": "sah-LAHM, goh-woo-moo-SOO-nooz",
+        "english": "Hello, are you well?",
+        "context": "A warm Oghuz Turkic greeting (a close cousin to Turkish and Azerbaijani) that immediately bridges conversation.",
+        "type": "greeting"
+      },
+      {
+        "native": "Sag boluň!",
+        "transliteration": "sahg boh-LOONG",
+        "english": "Thank you! (Literally: 'Be healthy!')",
+        "context": "Spoken warmly when accepting fragrant Karakum melon or green tea in an Ashgabat teahouse.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "In the heart of Turkmenistan's Karakum Desert burns the Darvaza Gas Crater—nicknamed the 'Door to Hell', a 70-meter-wide fiery pit glowing continuously since 1971—while capital Ashgabat holds the Guinness World Record for the highest density of white marble-clad buildings on Earth.",
+    "insiderKnowledge": "Turkmenistan is the ancestral home of the shimmering, metallic-coated Akhal-Teke horse ('golden horses' celebrated on the national emblem and with their own national holiday) and hand-knotted crimson Turkmen carpets—whose five tribal 'göl' medallions are literally woven into the national flag.",
+    "culture": {
+      "movie": {
+        "title": "The Daughter-in-Law (Gelin)",
+        "creator": "Khodzhakuli Narliev",
+        "year": 1972,
+        "note": "A poetic, internationally celebrated classic of Turkmen cinema about quiet devotion and desert solitude."
+      },
+      "book": {
+        "title": "Songs from the Steppes of Central Asia",
+        "creator": "Magtymguly Pyragy",
+        "year": 1780,
+        "note": "The foundational 18th-century poetry of Turkmenistan's revered spiritual and literary father, still memorized and sung by bards ('bagshy')."
+      },
+      "song": {
+        "title": "Dutar & Bagshy Folk Ballad",
+        "creator": "Traditional Turkmen Bagshy (Chary Tachmamedov)",
+        "year": 1975,
+        "note": "Evocative desert storytelling accompanied by the long-necked two-string dutar lute, echoing ancient Silk Road caravans."
+      }
+    },
+    "neighbors": ["KZ", "UZ", "AF", "IR"]
+  },
+  {
+    "iso2": "AE",
+    "name": "United Arab Emirates",
+    "nativeName": "الإمارات العربية المتحدة",
+    "flag": "🇦🇪",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Abu Dhabi",
+    "sovereignty": "Sovereign State",
+    "lat": 23.4241,
+    "lng": 53.8478,
+    "zoomAltitude": 0.78,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "مرحبا الساع، شحالك؟",
+        "transliteration": "MAR-hah-bah es-SAH, shah-HAH-lahk",
+        "english": "Welcome at this very hour, how are you?",
+        "context": "'Marhaba el-saa' is the signature Emirati welcome—dropping it in Abu Dhabi or Dubai immediately earns amazed grins from locals.",
+        "type": "greeting"
+      },
+      {
+        "native": "يا سلام!",
+        "transliteration": "yah sah-LAHM",
+        "english": "Wow / Amazing!",
+        "context": "Used everywhere from admiring the Burj Khalifa skyline to tasting warm Emirati 'luqaimat' (crispy date-syrup dumplings).",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Over 88% of UAE residents are expatriates from more than 200 nationalities—making it one of the most cosmopolitan societies on Earth—and in 2021 the UAE's Hope Probe made it the first Arab nation (and fifth entity in history) to enter Mars orbit, while also appointing the world's first Minister of State for Artificial Intelligence.",
+    "insiderKnowledge": "When Emirati men greet each other warmly, they touch noses gently once or twice ('khashmak') as a mark of deep mutual respect—and beyond Dubai's futuristic towers, Friday mornings in traditional neighborhoods revolve around 'majlis' hospitality with cardamom-saffron coffee and fresh dates.",
+    "culture": {
+      "movie": {
+        "title": "City of Life",
+        "creator": "Ali F. Mostafa",
+        "year": 2009,
+        "note": "The groundbreaking Emirati feature film weaving together the intersecting lives of an Emirati youth, a Bollywood-dreaming taxi driver, and an expat flight attendant in Dubai."
+      },
+      "book": {
+        "title": "Temporary People",
+        "creator": "Deepak Unnikrishnan",
+        "year": 2017,
+        "note": "A wildly imaginative, Restless Books Prize-winning magical-realist portrait of the migrant builders and dreamers of the Gulf."
+      },
+      "song": {
+        "title": "Al-Ayyala (Traditional Emirati Chant & Dance)",
+        "creator": "Traditional Emirati Ensemble",
+        "year": 1971,
+        "note": "A UNESCO-listed rhythmic celebration of Bedouin poetry, bamboo canes, and booming percussion performed at weddings and National Day."
+      }
+    },
+    "neighbors": ["OM", "SA", "QA", "IR"]
+  },
+  {
+    "iso2": "UZ",
+    "name": "Uzbekistan",
+    "nativeName": "Oʻzbekiston",
+    "flag": "🇺🇿",
+    "region": "Asia",
+    "subregion": "Central Asia",
+    "capital": "Tashkent",
+    "sovereignty": "Sovereign State",
+    "lat": 41.3775,
+    "lng": 64.5853,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Uzbek"],
+    "phrases": [
+      {
+        "native": "Assalomu alaykum! Yaxshimisiz?",
+        "transliteration": "ahs-sah-LOH-moo ah-LY-koom! yahkh-shee-mee-SEES?",
+        "english": "Peace be upon you! Are you well?",
+        "context": "Spoken with your right hand placed warmly over your heart, it's the timeless Silk Road greeting from Samarkand to Khiva.",
+        "type": "greeting"
+      },
+      {
+        "native": "Rahmat kattakon!",
+        "transliteration": "rahkh-MAHT kaht-tah-KOHN",
+        "english": "A huge thank you!",
+        "context": "Say this after sharing a steaming cauldron of 'plov' and a crisp stamped wheel of Samarkand flatbread ('non').",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Uzbekistan is one of only two doubly landlocked countries on Earth (alongside Liechtenstein—you must cross at least two international borders to reach an open ocean), and its Tashkent Metro stations look like subterranean palaces with crystal chandeliers, turquoise ceramics, and cosmonaut mosaics.",
+    "insiderKnowledge": "Every city in Uzbekistan fiercely defends its own version of 'plov' (rice pilaf cooked in giant iron 'qozon' cauldrons)—and true Tashkent connoisseurs eat it at lunchtime (by 2 PM the best plov centers are sold out) accompanied by hot green tea, never icy drinks, to keep the rich lamb oil light on the stomach.",
+    "culture": {
+      "movie": {
+        "title": "The Mischievous Boy (Shum Bola)",
+        "creator": "Damir Salimov",
+        "year": 1977,
+        "note": "A universally adored Uzbek comedic classic following a clever, irrepressible orphan's picaresque adventures across early-20th-century Tashkent."
+      },
+      "book": {
+        "title": "The Devils' Dance",
+        "creator": "Hamid Ismailov",
+        "year": 2016,
+        "note": "A lush, haunting historical novel interweaving the tragic life of Uzbek writer Abdulla Qodiriy with the shimmering court of 19th-century Kokand."
+      },
+      "song": {
+        "title": "Uchkuduk",
+        "creator": "Yalla",
+        "year": 1981,
+        "note": "An irresistibly catchy Uzbek folk-pop anthem about a desert oasis with 'three wells', still sung at weddings across Central Asia."
+      }
+    },
+    "neighbors": ["KZ", "KG", "TJ", "AF", "TM"]
+  },
+  {
+    "iso2": "VN",
+    "name": "Vietnam",
+    "nativeName": "Việt Nam",
+    "flag": "🇻🇳",
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "capital": "Hanoi",
+    "sovereignty": "Sovereign State",
+    "lat": 14.0583,
+    "lng": 108.2772,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["Vietnamese"],
+    "phrases": [
+      {
+        "native": "Xin chào! Khỏe không?",
+        "transliteration": "seen CHOW! KWEH khohng?",
+        "english": "Hello! Are you well?",
+        "context": "Vietnamese is a six-tone language, and even if your tones wobble, greeting people with a bright smile unlocks instant warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "Một, hai, ba, dzô!",
+        "transliteration": "moht, high, bah, YOH!",
+        "english": "One, two, three, cheers!",
+        "context": "Shout this on tiny plastic sidewalk stools over cold 'bia hơi' draft beer and watch an entire Hanoi street corner clink glasses with you.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Vietnam is the world's second-largest coffee exporter (inventing iconic sweetened condensed-milk iced coffee 'cà phê sữa đá' and Hanoi's velvety whipped egg coffee 'cà phê trứng'), and its Sơn Đoòng Cave is the largest natural cave passage on Earth—big enough to fit a 40-story skyscraper and its own jungle inside.",
+    "insiderKnowledge": "Crossing a sea of motorbikes in Hanoi or Ho Chi Minh City follows one golden rule: never sprint and never freeze—walk at a steady, predictable pace and the riders will flow smoothly around you like a school of fish; and roughly 40% of Vietnamese citizens share the family name Nguyễn.",
+    "culture": {
+      "movie": {
+        "title": "The Scent of Green Papaya",
+        "creator": "Trần Anh Hùng",
+        "year": 1993,
+        "note": "Vietnam's first Oscar-nominated feature—a hypnotic, sensory masterpiece of light, kitchen sounds, and quiet longing in 1950s Saigon."
+      },
+      "book": {
+        "title": "The Sorrow of War",
+        "creator": "Bảo Ninh",
+        "year": 1990,
+        "note": "A raw, unforgettable anti-war classic written from the perspective of a North Vietnamese soldier, hailed as Vietnam's 'All Quiet on the Western Front'."
+      },
+      "song": {
+        "title": "Diễm Xưa",
+        "creator": "Trịnh Công Sơn (performed by Khánh Ly)",
+        "year": 1960,
+        "note": "A hauntingly poetic guitar ballad of rain falling over ancient Huế—so iconic it even became a beloved classic in Japan."
+      }
+    },
+    "neighbors": ["CN", "LA", "KH"]
+  },
+  {
+    "iso2": "YE",
+    "name": "Yemen",
+    "nativeName": "اليمن",
+    "flag": "🇾🇪",
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "capital": "Sana'a",
+    "sovereignty": "Sovereign State",
+    "lat": 15.5527,
+    "lng": 48.5164,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Arabic"],
+    "phrases": [
+      {
+        "native": "السلام عليكم، كيف حالك؟",
+        "transliteration": "ahs-sah-LAHM ah-LAY-koom, kayf HAH-lak",
+        "english": "Peace be upon you, how are you?",
+        "context": "Yemeni Arabic preserves some of the oldest, richest classical Arabic roots—and hospitality toward guests is a cherished point of honor.",
+        "type": "greeting"
+      },
+      {
+        "native": "حياك الله، تفضل!",
+        "transliteration": "hay-YAHK AHL-lah, tah-FAHD-dahl",
+        "english": "Welcome, please come in!",
+        "context": "Expect to be served steaming spiced 'qishr' (coffee-husk tea infused with ginger and cinnamon) or rich Yemeni mocha coffee.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The world's coffee culture began in Yemen—the port of Mokha gave us the word 'mocha'—while the 16th-century desert city of Shibam in Hadramaut is nicknamed the 'Manhattan of the Desert' for its 500 sun-dried mud-brick skyscrapers up to 11 stories tall, and Socotra Island harbors umbrella-shaped Dragon's Blood trees found nowhere else on Earth.",
+    "insiderKnowledge": "Every traditional Yemeni home in Sana'a features a top-floor sunlit lounge called a 'mafraj' framed by stained-glass 'qamariya' arches, where families and friends gather in the afternoon over spiced tea, poetry, and lively conversation.",
+    "culture": {
+      "movie": {
+        "title": "I Am Nojoom, Age 10 and Divorced",
+        "creator": "Khadija al-Salami",
+        "year": 2014,
+        "note": "Yemen's first-ever Oscar submission, directed by the country's pioneering female filmmaker, celebrating a courageous young girl's determination."
+      },
+      "book": {
+        "title": "The Hostage",
+        "creator": "Zayd Mutee' Dammaj",
+        "year": 1984,
+        "note": "One of the finest modern Yemeni novels—a vivid, atmospheric coming-of-age tale set inside a 1940s royal mountain palace."
+      },
+      "song": {
+        "title": "Ya Munyati (Sana'ani Oud Tradition)",
+        "creator": "Abu Bakr Salem",
+        "year": 1972,
+        "note": "A soulful Hadrami-Yemeni classic by one of Arabia's greatest voices, blending UNESCO-listed Sana'ani singing with hypnotic oud rhythms."
+      }
+    },
+    "neighbors": ["SA", "OM", "DJ", "ER", "SO"]
+  }
+]

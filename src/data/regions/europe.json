@@ -1,0 +1,2446 @@
+[
+  {
+    "iso2": "AL",
+    "name": "Albania",
+    "nativeName": "Shqipëria",
+    "flag": "🇦🇱",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Tirana",
+    "sovereignty": "Sovereign State",
+    "lat": 41.1533,
+    "lng": 20.1683,
+    "zoomAltitude": 0.75,
+    "officialLanguages": ["Albanian"],
+    "phrases": [
+      {
+        "native": "Përshëndetje",
+        "transliteration": "pur-shuhn-DEH-tyeh",
+        "english": "Hello / Greetings",
+        "context": "Literally wishing someone health, this warm greeting immediately softens any encounter from Tirana cafés to mountain villages.",
+        "type": "greeting"
+      },
+      {
+        "native": "Të marrsha të keqen",
+        "transliteration": "tuh MAHR-shah tuh KEH-chen",
+        "english": "May I take your bad luck away",
+        "context": "A deeply affectionate Albanian expression used for loved ones or cute kids—locals burst into smiles when a foreigner knows it.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Albania is dotted with over 173,000 concrete Cold War bunkers built by dictator Enver Hoxha—roughly one for every 16 citizens—many now repurposed as cafés, museums, and wine cellars.",
+    "insiderKnowledge": "Albanians historically shake their head side-to-side for 'yes' and nod up-and-down for 'no', and refusing a host's coffee or raki can feel like turning down friendship itself.",
+    "culture": {
+      "movie": {
+        "title": "The Forgiveness of Blood",
+        "creator": "Joshua Marston",
+        "year": 2011,
+        "note": "A gripping portrait of northern Albanian youth caught between modern ambitions and the centuries-old Kanun blood-feud code."
+      },
+      "book": {
+        "title": "Chronicle in Stone",
+        "creator": "Ismail Kadare",
+        "year": 1971,
+        "note": "A surreal, poetic memoir-novel of World War II seen through a boy's eyes in the steep stone city of Gjirokastër."
+      },
+      "song": {
+        "title": "Xhamadani Vija Vija",
+        "creator": "Shkurte Fejza",
+        "year": 1993,
+        "note": "A soaring patriotic folk anthem that unites Albanians worldwide at weddings, stadiums, and celebrations."
+      }
+    },
+    "neighbors": ["ME", "XK", "MK", "GR", "IT"]
+  },
+  {
+    "iso2": "AD",
+    "name": "Andorra",
+    "nativeName": "Andorra",
+    "flag": "🇦🇩",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Andorra la Vella",
+    "sovereignty": "Sovereign State",
+    "lat": 42.5063,
+    "lng": 1.5218,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Catalan"],
+    "phrases": [
+      {
+        "native": "Bon dia",
+        "transliteration": "bohn DEE-ah",
+        "english": "Good morning / Good day",
+        "context": "Because Catalan is Andorra's sole official language, opening with 'Bon dia' instead of Spanish earns instant local warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "Més content que un gínjol",
+        "transliteration": "mays kohn-TENT keh oon ZHEEN-zhohl",
+        "english": "Happier than a jujube fruit",
+        "context": "A playful Catalan idiom for being overjoyed—drop it after a great ski run and locals will chuckle at your mountain fluency.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Andorra is the world's only co-principality where one of the two heads of state is elected by another country: the President of France serves alongside the Bishop of Urgell in Spain.",
+    "insiderKnowledge": "Andorra has no airport and no train station; locals measure time by mountain passes, and the entire country effectively turns into a duty-free weekend getaway for neighbors.",
+    "culture": {
+      "movie": {
+        "title": "El fred que crema (The Burning Cold)",
+        "creator": "Santi Trullenque",
+        "year": 2022,
+        "note": "A tense Pyrenean thriller about an Andorran couple hiding Jewish refugees during World War II."
+      },
+      "book": {
+        "title": "L'últim estiu a Ordino",
+        "creator": "Joan Peruga",
+        "year": 1998,
+        "note": "A beloved Andorran historical novel capturing the quiet transformation of Ordino valley at the dawn of the 20th century."
+      },
+      "song": {
+        "title": "El Gran Carlemany",
+        "creator": "Enric Marfany Bons & Joan Benlloch",
+        "year": 1914,
+        "note": "Andorra's proud national anthem, written in the first person as the country itself speaking of Charlemagne's legacy."
+      }
+    },
+    "neighbors": ["FR", "ES"]
+  },
+  {
+    "iso2": "AT",
+    "name": "Austria",
+    "nativeName": "Österreich",
+    "flag": "🇦🇹",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Vienna",
+    "sovereignty": "Sovereign State",
+    "lat": 47.5162,
+    "lng": 14.5501,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["German"],
+    "phrases": [
+      {
+        "native": "Grüß Gott",
+        "transliteration": "grooss goht",
+        "english": "Hello (lit. May God greet you)",
+        "context": "Far warmer than standard German 'Guten Tag', this is the everyday Austrian greeting in shops, elevators, and Alpine trails.",
+        "type": "greeting"
+      },
+      {
+        "native": "Oida!",
+        "transliteration": "OY-dah",
+        "english": "Dude! / No way! / Seriously?!",
+        "context": "Viennese slang's ultimate Swiss Army knife—depending on intonation, it expresses awe, annoyance, disbelief, or affection.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Vienna's Schönbrunn Zoo, founded in 1752 as an imperial menagerie, is the oldest continuously operating zoo in the world.",
+    "insiderKnowledge": "In a traditional Viennese Kaffeehaus, you are paying for the table and time, not just the coffee—you can linger for hours over one Melange and a glass of tap water without being rushed.",
+    "culture": {
+      "movie": {
+        "title": "The Third Man",
+        "creator": "Carol Reed",
+        "year": 1949,
+        "note": "Shadow-drenched postwar noir filmed in Vienna's rubble and sewers, forever linked to Anton Karas's haunting zither score."
+      },
+      "book": {
+        "title": "The World of Yesterday",
+        "creator": "Stefan Zweig",
+        "year": 1942,
+        "note": "A luminous, heartbreaking elegy for imperial Vienna's golden age of art, coffeehouses, and cosmopolitan Europe."
+      },
+      "song": {
+        "title": "Rock Me Amadeus",
+        "creator": "Falco",
+        "year": 1985,
+        "note": "Vienna's punk-pop tribute to Mozart that became the only German-language song ever to top the US Billboard Hot 100."
+      }
+    },
+    "neighbors": ["DE", "CZ", "SK", "HU", "SI", "IT", "CH", "LI"]
+  },
+  {
+    "iso2": "BY",
+    "name": "Belarus",
+    "nativeName": "Беларусь",
+    "flag": "🇧🇾",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Minsk",
+    "sovereignty": "Sovereign State",
+    "lat": 53.7098,
+    "lng": 27.9534,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Belarusian", "Russian"],
+    "phrases": [
+      {
+        "native": "Прывітанне",
+        "transliteration": "prih-vee-TAHN-nyeh",
+        "english": "Hello",
+        "context": "Speaking in Belarusian rather than Russian lights up faces, as locals treasure anyone showing care for their native tongue.",
+        "type": "greeting"
+      },
+      {
+        "native": "Смачна есці!",
+        "transliteration": "SMAHCH-nah YEHS-tsee",
+        "english": "Bon appétit! (lit. Eat tastily!)",
+        "context": "Say this before digging into crispy potato draniki and you will immediately earn a proud nod from any Belarusian host.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Over 40% of Belarus is covered by dense forests and ancient marshes, including Białowieża Forest—Europe's last primeval lowland woodland and home to wild European bison.",
+    "insiderKnowledge": "Potatoes (bulba) are such a point of national humor and pride that Belarusians have hundreds of recipes for them and happily joke about their own potato obsession.",
+    "culture": {
+      "movie": {
+        "title": "Come and See",
+        "creator": "Elem Klimov",
+        "year": 1985,
+        "note": "A devastating, unforgettable World War II masterpiece filmed in Belarus that portrays the horror of occupation through a teenage boy's eyes."
+      },
+      "book": {
+        "title": "Voices from Chernobyl",
+        "creator": "Svetlana Alexievich",
+        "year": 1997,
+        "note": "Nobel laureate Alexievich's polyphonic oral history of the nuclear disaster whose fallout struck Belarus hardest."
+      },
+      "song": {
+        "title": "Kasiu Jas Kaniušynu",
+        "creator": "Pesniary",
+        "year": 1971,
+        "note": "A joyous folk-rock classic by Belarus's legendary band blending traditional village melodies with psychedelic 1970s energy."
+      }
+    },
+    "neighbors": ["PL", "LT", "LV", "RU", "UA"]
+  },
+  {
+    "iso2": "BE",
+    "name": "Belgium",
+    "nativeName": "België / Belgique / Belgien",
+    "flag": "🇧🇪",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Brussels",
+    "sovereignty": "Sovereign State",
+    "lat": 50.5039,
+    "lng": 4.4699,
+    "zoomAltitude": 0.75,
+    "officialLanguages": ["Dutch", "French", "German"],
+    "phrases": [
+      {
+        "native": "Goeiedag / Bonjour",
+        "transliteration": "KHOO-yuh-dahkh / bohn-ZHOOR",
+        "english": "Hello / Good day",
+        "context": "Matching Dutch in Flanders and French in Wallonia shows instant cultural savvy across Belgium's linguistic border.",
+        "type": "greeting"
+      },
+      {
+        "native": "Amai!",
+        "transliteration": "ah-MY",
+        "english": "Whoa! / Oh my!",
+        "context": "A quintessential Flemish exclamation of surprise or admiration—hear it once and you'll notice it everywhere in Antwerp and Ghent.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Belgium's highway network is so densely lit at night that its orange glow is one of the few human-made road grids clearly visible from the International Space Station.",
+    "insiderKnowledge": "Every Belgian beer has its own specifically shaped glass, and bartenders will often refuse to serve a brew—or apologize profusely—if the matching glass is dirty.",
+    "culture": {
+      "movie": {
+        "title": "Close",
+        "creator": "Lukas Dhont",
+        "year": 2022,
+        "note": "A tender, Oscar-nominated Flemish drama about the fragile bond between two 13-year-old best friends amid flower fields."
+      },
+      "book": {
+        "title": "The Adventures of Tintin",
+        "creator": "Hergé",
+        "year": 1929,
+        "note": "The iconic bande dessinée series that turned Brussels into the global capital of comic art."
+      },
+      "song": {
+        "title": "Alors on danse",
+        "creator": "Stromae",
+        "year": 2009,
+        "note": "A hypnotic Belgian electro-chanson turning everyday exhaustion into an irresistible European dance-floor anthem."
+      }
+    },
+    "neighbors": ["FR", "NL", "DE", "LU"]
+  },
+  {
+    "iso2": "BA",
+    "name": "Bosnia and Herzegovina",
+    "nativeName": "Bosna i Hercegovina",
+    "flag": "🇧🇦",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Sarajevo",
+    "sovereignty": "Sovereign State",
+    "lat": 43.9159,
+    "lng": 17.6791,
+    "zoomAltitude": 0.8,
+    "officialLanguages": ["Bosnian", "Croatian", "Serbian"],
+    "phrases": [
+      {
+        "native": "Ćao / Zdravo",
+        "transliteration": "CHOW / ZDRAH-voh",
+        "english": "Hi / Hello",
+        "context": "Warm, relaxed, and universal across Sarajevo's cobblestone Baščaršija and Mostar's riverside terraces.",
+        "type": "greeting"
+      },
+      {
+        "native": "Nema problema, samo polako",
+        "transliteration": "NEH-mah proh-BLEH-mah, SAH-moh poh-LAH-koh",
+        "english": "No problem, just take it slow",
+        "context": "Captures the unhurried Bosnian philosophy of 'ćejf'—savoring coffee, conversation, and the moment without rushing.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Bosnia and Herzegovina has one of the shortest coastlines in the world—just 20 kilometers around the town of Neum—and is home to Perućica, one of Europe's last remaining primeval rainforests.",
+    "insiderKnowledge": "Never call Bosnian coffee 'Turkish coffee' to a local, and never stir the dregs at the bottom; you dip a sugar cube into the coffee, bite it, and sip slowly.",
+    "culture": {
+      "movie": {
+        "title": "No Man's Land",
+        "creator": "Danis Tanović",
+        "year": 2001,
+        "note": "A razor-sharp, Oscar-winning dark satire about two wounded soldiers trapped in a trench between opposing lines."
+      },
+      "book": {
+        "title": "The Bridge on the Drina",
+        "creator": "Ivo Andrić",
+        "year": 1945,
+        "note": "A sweeping Nobel Prize-winning chronicle of four centuries of Ottoman and Balkan life centered on Višegrad's stone bridge."
+      },
+      "song": {
+        "title": "Moj dilbere",
+        "creator": "Safet Isović",
+        "year": 1966,
+        "note": "A soul-stirring sevdalinka—Bosnia's bluesy, bittersweet urban folk ballad—sung by its greatest master."
+      }
+    },
+    "neighbors": ["HR", "RS", "ME"]
+  },
+  {
+    "iso2": "BG",
+    "name": "Bulgaria",
+    "nativeName": "България",
+    "flag": "🇧🇬",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Sofia",
+    "sovereignty": "Sovereign State",
+    "lat": 42.7339,
+    "lng": 25.4858,
+    "zoomAltitude": 0.9,
+    "officialLanguages": ["Bulgarian"],
+    "phrases": [
+      {
+        "native": "Здравей",
+        "transliteration": "zdrah-VEY",
+        "english": "Hello",
+        "context": "Rooted in the word for health, this cheerful greeting works everywhere from Plovdiv's Roman theater to Black Sea beaches.",
+        "type": "greeting"
+      },
+      {
+        "native": "Наздраве!",
+        "transliteration": "nah-ZDRAH-veh",
+        "english": "Cheers! (To health!)",
+        "context": "Make direct eye contact when clinking rakia glasses—locals take the toast seriously and love when guests lead it.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Bulgaria's Rose Valley produces up to 70% of the world's rose oil (attar of roses), and the oldest worked gold treasure ever discovered was unearthed in a 6,500-year-old necropolis in Varna.",
+    "insiderKnowledge": "Like Albanians, many Bulgarians shake their head left-to-right to mean 'yes' and tilt their head back or nod for 'no'—watch the words 'da' and 'ne' rather than the head motion!",
+    "culture": {
+      "movie": {
+        "title": "The World Is Big and Salvation Lurks Around the Corner",
+        "creator": "Stephan Komandarev",
+        "year": 2008,
+        "note": "A heartwarming tandem-bicycle road trip from Germany back to Bulgaria as a grandfather heals his grandson's amnesia with backgammon."
+      },
+      "book": {
+        "title": "Time Shelter",
+        "creator": "Georgi Gospodinov",
+        "year": 2020,
+        "note": "The International Booker Prize-winning novel about a clinic that recreates past decades—and a Europe tempted to vote to live in nostalgia."
+      },
+      "song": {
+        "title": "Izlel e Delyo Haydutin",
+        "creator": "Valya Balkanska",
+        "year": 1968,
+        "note": "A spine-tingling Rhodope mountain folk song chosen for NASA's Voyager Golden Record to represent humanity in interstellar space."
+      }
+    },
+    "neighbors": ["RO", "RS", "MK", "GR", "TR"]
+  },
+  {
+    "iso2": "HR",
+    "name": "Croatia",
+    "nativeName": "Hrvatska",
+    "flag": "🇭🇷",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Zagreb",
+    "sovereignty": "Sovereign State",
+    "lat": 45.1,
+    "lng": 15.2,
+    "zoomAltitude": 0.9,
+    "officialLanguages": ["Croatian"],
+    "phrases": [
+      {
+        "native": "Bok!",
+        "transliteration": "bohk",
+        "english": "Hi! / Bye!",
+        "context": "Zagreb's breezy all-purpose greeting and farewell—light, friendly, and used by everyone from teenagers to grandparents.",
+        "type": "greeting"
+      },
+      {
+        "native": "Pomalo",
+        "transliteration": "poh-MAH-loh",
+        "english": "Take it easy / Slowly",
+        "context": "The Dalmatian coast's sacred mantra for resisting stress; say it in Split or Hvar and locals will nod in deep philosophical agreement.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The modern necktie (cravat) originated from 17th-century Croatian cavalry mercenaries whose knotted silk scarves captivated King Louis XIV's French court—'cravate' literally comes from 'Croat'.",
+    "insiderKnowledge": "Beware of 'propuh' (an indoor draft from two open windows): Croatians treat it as a stealthy medical hazard capable of causing stiff necks, colds, and sudden doom.",
+    "culture": {
+      "movie": {
+        "title": "Murina",
+        "creator": "Antoneta Alamat Kusijanović",
+        "year": 2021,
+        "note": "A sun-drenched, Cannes Caméra d'Or-winning thriller about a teenage freediver breaking free from her domineering father on an Adriatic island."
+      },
+      "book": {
+        "title": "The Museum of Unconditional Surrender",
+        "creator": "Dubravka Ugrešić",
+        "year": 1996,
+        "note": "A brilliant, kaleidoscopic meditation on exile, memory, and the vanished world of Yugoslavia."
+      },
+      "song": {
+        "title": "Cesarica",
+        "creator": "Oliver Dragojević",
+        "year": 1993,
+        "note": "Dalmatia's most cherished romantic ballad, sung in a raspy, sea-salted voice that can move an entire Croatian café to sing along."
+      }
+    },
+    "neighbors": ["SI", "HU", "RS", "BA", "ME"]
+  },
+  {
+    "iso2": "CY",
+    "name": "Cyprus",
+    "nativeName": "Κύπρος / Kıbrıs",
+    "flag": "🇨🇾",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Nicosia",
+    "sovereignty": "Sovereign State",
+    "lat": 35.1264,
+    "lng": 33.4299,
+    "zoomAltitude": 0.6,
+    "officialLanguages": ["Greek", "Turkish"],
+    "phrases": [
+      {
+        "native": "Γεια σου / Merhaba",
+        "transliteration": "YAH-soo / mehr-hah-BAH",
+        "english": "Hello",
+        "context": "Used across the island's Greek and Turkish communities, always paired with a warm invitation to sit and eat.",
+        "type": "greeting"
+      },
+      {
+        "native": "Σιγά σιγά",
+        "transliteration": "see-GHAH see-GHAH",
+        "english": "Slowly, slowly",
+        "context": "Cypriot island rhythm in two words—perfect when the Mediterranean sun is high and nobody is in a hurry.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Cyprus is home to the world's oldest continuously produced named wine, Commandaria, made in the Troodos foothills since at least 800 BCE and praised by Richard the Lionheart.",
+    "insiderKnowledge": "When a Cypriot invites you for 'meze', pace yourself—over 20 dishes arrive in waves, and the grilled halloumi and dips are merely the warm-up.",
+    "culture": {
+      "movie": {
+        "title": "Smuggling Hendrix",
+        "creator": "Marios Piperides",
+        "year": 2018,
+        "note": "A Tribeca-winning dark comedy about a Greek Cypriot musician trying to sneak his runaway dog back across Nicosia's UN buffer zone."
+      },
+      "book": {
+        "title": "The Island of Missing Trees",
+        "creator": "Elif Shafak",
+        "year": 2021,
+        "note": "A lush, multi-generational love story bridging divided Cyprus, partly narrated by a wise fig tree."
+      },
+      "song": {
+        "title": "Tillyrkotissa",
+        "creator": "Michalis Violaris",
+        "year": 1970,
+        "note": "A timeless Cypriot folk standard celebrating the beauty and spirit of the island's western Tilliria region."
+      }
+    },
+    "neighbors": ["GR", "TR", "LB", "SY"]
+  },
+  {
+    "iso2": "CZ",
+    "name": "Czechia",
+    "nativeName": "Česko",
+    "flag": "🇨🇿",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Prague",
+    "sovereignty": "Sovereign State",
+    "lat": 49.8175,
+    "lng": 15.473,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Czech"],
+    "phrases": [
+      {
+        "native": "Ahoj!",
+        "transliteration": "ah-HOY",
+        "english": "Hi! / Bye!",
+        "context": "Despite being completely landlocked, Czechs adopted this sailors' hail as their favorite casual greeting and farewell.",
+        "type": "greeting"
+      },
+      {
+        "native": "Strč prst skrz krk",
+        "transliteration": "sturch purst skurz kurk",
+        "english": "Stick a finger through the throat",
+        "context": "A famous Czech tongue-twister with zero vowels—attempt it at a Prague pub and you'll instantly win a round of cheers.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The word 'robot' was coined in 1920 by Czech playwright Karel Čapek (at his brother Josef's suggestion) from 'robota', meaning forced labor—and Czechia has the highest per-capita beer consumption on Earth.",
+    "insiderKnowledge": "Never clink beer glasses without looking your drinking partner straight in the eye, and never pour a fresh beer on top of an old one—both are cardinal pub taboos.",
+    "culture": {
+      "movie": {
+        "title": "Kolya",
+        "creator": "Jan Svěrák",
+        "year": 1996,
+        "note": "An Oscar-winning Prague gem about an aging bachelor cellist unexpectedly left caring for a five-year-old Russian boy as communism crumbles."
+      },
+      "book": {
+        "title": "The Unbearable Lightness of Being",
+        "creator": "Milan Kundera",
+        "year": 1984,
+        "note": "A philosophical, sensual masterpiece set around the 1968 Prague Spring exploring love, politics, and fate."
+      },
+      "song": {
+        "title": "Vltava (The Moldau)",
+        "creator": "Bedřich Smetana",
+        "year": 1874,
+        "note": "A sweeping symphonic poem tracing Bohemia's great river from two forest springs right past Prague's castles."
+      }
+    },
+    "neighbors": ["DE", "PL", "SK", "AT"]
+  },
+  {
+    "iso2": "DK",
+    "name": "Denmark",
+    "nativeName": "Danmark",
+    "flag": "🇩🇰",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Copenhagen",
+    "sovereignty": "Sovereign State",
+    "lat": 56.2639,
+    "lng": 9.5018,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Danish"],
+    "phrases": [
+      {
+        "native": "Hej hej!",
+        "transliteration": "hy hy",
+        "english": "Hello! / Bye!",
+        "context": "Simple, breezy, and universal—though saying 'Hej' once means hello, doubling it to 'Hej hej' usually means goodbye.",
+        "type": "greeting"
+      },
+      {
+        "native": "Rødgrød med fløde",
+        "transliteration": "ruhth-gruhth meth fluh-theh",
+        "english": "Red berry pudding with cream",
+        "context": "Denmark's favorite pronunciation prank for foreigners—nailing those soft Danish 'd's earns immediate honorary Viking status.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The Dannebrog, Denmark's red-and-white cross flag in continuous use since at least 1219, is the oldest state flag in the world still flying today.",
+    "insiderKnowledge": "Never walk in a Copenhagen bike lane unless you want a chorus of furious bicycle bells, and expect Danes to observe 'Janteloven'—a quiet cultural allergy to bragging.",
+    "culture": {
+      "movie": {
+        "title": "Another Round (Druk)",
+        "creator": "Thomas Vinterberg",
+        "year": 2020,
+        "note": "An exhilarating, bittersweet Oscar-winner about four burned-out teachers testing a theory that maintaining a slight buzz unlocks life."
+      },
+      "book": {
+        "title": "The Copenhagen Trilogy",
+        "creator": "Tove Ditlevsen",
+        "year": 1971,
+        "note": "A razor-sharp, fiercely honest memoir of working-class girlhood, ambition, and addiction in 20th-century Copenhagen."
+      },
+      "song": {
+        "title": "Kvinde Min",
+        "creator": "Gasolin'",
+        "year": 1975,
+        "note": "Kim Larsen's raspy, tender rock ballad that virtually every Dane knows by heart."
+      }
+    },
+    "neighbors": ["DE", "SE", "NO"]
+  },
+  {
+    "iso2": "EE",
+    "name": "Estonia",
+    "nativeName": "Eesti",
+    "flag": "🇪🇪",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Tallinn",
+    "sovereignty": "Sovereign State",
+    "lat": 58.5953,
+    "lng": 25.0136,
+    "zoomAltitude": 0.8,
+    "officialLanguages": ["Estonian"],
+    "phrases": [
+      {
+        "native": "Tere!",
+        "transliteration": "TEH-reh",
+        "english": "Hello!",
+        "context": "Short, crisp, and sincere—Estonians appreciate directness over theatrical small talk.",
+        "type": "greeting"
+      },
+      {
+        "native": "Jäääär",
+        "transliteration": "YAA-aar",
+        "english": "Edge of the ice",
+        "context": "A real Estonian compound word containing four consecutive 'ä's—locals love watching visitors try to stretch the vowels.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Estonia is one of the world's most digitally advanced nations: citizens can vote online, file taxes in under three minutes, and access 99% of government services digitally—all while over half the country remains forest.",
+    "insiderKnowledge": "Silence in conversation is comfortable, not awkward; Estonians guard their personal space fiercely, yet open up warmly in a wood-fired smoke sauna.",
+    "culture": {
+      "movie": {
+        "title": "Tangerines",
+        "creator": "Zaza Urushadze",
+        "year": 2013,
+        "note": "An Oscar-nominated Estonian-Georgian anti-war drama about an elderly Estonian orchardist sheltering two wounded enemies under one roof."
+      },
+      "book": {
+        "title": "The Man Who Spoke Snakish",
+        "creator": "Andrus Kivirähk",
+        "year": 2007,
+        "note": "A wildly imaginative, darkly funny fantasy novel about the last forest-dwelling Estonian who remembers the ancient language of snakes."
+      },
+      "song": {
+        "title": "Spiegel im Spiegel",
+        "creator": "Arvo Pärt",
+        "year": 1978,
+        "note": "A luminous, minimalist piano-and-violin meditation by Estonia's world-renowned composer that has scored dozens of iconic films."
+      }
+    },
+    "neighbors": ["LV", "RU", "FI"]
+  },
+  {
+    "iso2": "FI",
+    "name": "Finland",
+    "nativeName": "Suomi",
+    "flag": "🇫🇮",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Helsinki",
+    "sovereignty": "Sovereign State",
+    "lat": 61.9241,
+    "lng": 25.7482,
+    "zoomAltitude": 1.15,
+    "officialLanguages": ["Finnish", "Swedish"],
+    "phrases": [
+      {
+        "native": "Moi!",
+        "transliteration": "moy",
+        "english": "Hi!",
+        "context": "Friendly, effortless, and heard everywhere from Helsinki trams to Lapland trails—double it to 'Moi moi!' for goodbye.",
+        "type": "greeting"
+      },
+      {
+        "native": "Kalsarikännit",
+        "transliteration": "KAHL-sah-ree-KAN-neet",
+        "english": "Drinking at home alone in your underwear",
+        "context": "Finland's famously unapologetic word for cozy solo unwinding—mention it and Finns will grin with knowing pride.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Finland has over 3 million saunas for a population of 5.6 million people—including saunas inside Parliament, a Burger King in Helsinki, and even a ski gondola.",
+    "insiderKnowledge": "Finns cherish 'sisu' (stoic grit) and personal space so deeply that bus-stop queues naturally space out by two meters—don't mistake quietness for unfriendliness.",
+    "culture": {
+      "movie": {
+        "title": "Fallen Leaves",
+        "creator": "Aki Kaurismäki",
+        "year": 2023,
+        "note": "A deadpan, achingly sweet Helsinki romance between two lonely souls navigating karaoke bars, lost phone numbers, and dry Finnish wit."
+      },
+      "book": {
+        "title": "The Summer Book",
+        "creator": "Tove Jansson",
+        "year": 1972,
+        "note": "A luminous gem by the Moomins creator chronicling a young girl and her tart, wise grandmother on a tiny Finnish island."
+      },
+      "song": {
+        "title": "Finlandia",
+        "creator": "Jean Sibelius",
+        "year": 1899,
+        "note": "A thunderous, stirring symphonic tone poem written as covert protest against Russian censorship that became Finland's unofficial anthem."
+      }
+    },
+    "neighbors": ["SE", "NO", "RU", "EE"]
+  },
+  {
+    "iso2": "FR",
+    "name": "France",
+    "nativeName": "France",
+    "flag": "🇫🇷",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Paris",
+    "sovereignty": "Sovereign State",
+    "lat": 46.2276,
+    "lng": 2.2137,
+    "zoomAltitude": 1.15,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjour",
+        "transliteration": "bohn-ZHOOR",
+        "english": "Hello / Good day",
+        "context": "In France, saying 'Bonjour' upon entering any shop or before asking a question is non-negotiable social magic that opens every door.",
+        "type": "greeting"
+      },
+      {
+        "native": "Avoir le cafard",
+        "transliteration": "ah-VWAHR luh kah-FAHR",
+        "english": "To feel down (lit. to have the cockroach)",
+        "context": "A wonderfully poetic Baudelaire-era idiom for the blues—locals are delighted when outsiders drop this bit of real French.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Thanks to its overseas departments and territories spanning the Pacific, Indian, and Atlantic oceans, France covers 12 time zones—more than any other country on Earth.",
+    "insiderKnowledge": "Never skip 'Bonjour' before speaking to a shopkeeper, and never cut the tip off a wedge of Brie—take a slice lengthwise so everyone gets an equal share of the creamy heart.",
+    "culture": {
+      "movie": {
+        "title": "Amélie (Le Fabuleux Destin d'Amélie Poulain)",
+        "creator": "Jean-Pierre Jeunet",
+        "year": 2001,
+        "note": "A whimsical, jewel-toned Montmartre fable celebrating small everyday joys and secret acts of kindness."
+      },
+      "book": {
+        "title": "The Little Prince (Le Petit Prince)",
+        "creator": "Antoine de Saint-Exupéry",
+        "year": 1943,
+        "note": "A deceptively simple desert fable about love, loss, and seeing with the heart that became the most translated book in French."
+      },
+      "song": {
+        "title": "La Vie en Rose",
+        "creator": "Édith Piaf",
+        "year": 1947,
+        "note": "Piaf's trembling, defiant ode to love that forever defined the sound of Parisian romance."
+      }
+    },
+    "neighbors": ["BE", "LU", "DE", "CH", "IT", "MC", "ES", "AD"]
+  },
+  {
+    "iso2": "DE",
+    "name": "Germany",
+    "nativeName": "Deutschland",
+    "flag": "🇩🇪",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Berlin",
+    "sovereignty": "Sovereign State",
+    "lat": 51.1657,
+    "lng": 10.4515,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["German"],
+    "phrases": [
+      {
+        "native": "Moin!",
+        "transliteration": "moyn",
+        "english": "Hello! (Northern German)",
+        "context": "Used at any hour of the day or night in northern Germany—don't say 'Moin Moin' unless you want locals to tease you for being chatty.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ich verstehe nur Bahnhof",
+        "transliteration": "ikh fehr-SHTAY-uh noor BAHN-hohf",
+        "english": "It's all Greek to me (lit. I only understand train station)",
+        "context": "A classic German idiom coined by exhausted WWI soldiers who only wanted to hear about the train home—always gets a laugh.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Germany has over 3,000 officially registered varieties of bread and more than 25,000 castles, palaces, and fortified manor houses scattered across its countryside.",
+    "insiderKnowledge": "Sundays are 'Ruhetag' (day of rest): almost all supermarkets are closed, mowing the lawn or tossing glass into recycling bins can earn a stern neighborly scolding, and jaywalking at a red pedestrian light is seriously frowned upon.",
+    "culture": {
+      "movie": {
+        "title": "The Lives of Others (Das Leben der Anderen)",
+        "creator": "Florian Henckel von Donnersmarck",
+        "year": 2006,
+        "note": "A taut, deeply moving Oscar-winner about a Stasi officer in 1984 East Berlin quietly transformed by the artists he is ordered to spy on."
+      },
+      "book": {
+        "title": "All Quiet on the Western Front",
+        "creator": "Erich Maria Remarque",
+        "year": 1929,
+        "note": "One of the most searing anti-war novels ever written, stripping away glory to show the shattered humanity of young soldiers."
+      },
+      "song": {
+        "title": "99 Luftballons",
+        "creator": "Nena",
+        "year": 1983,
+        "note": "An infectious Neue Deutsche Welle synth-pop hit disguising a sharp Cold War anti-nuclear protest."
+      }
+    },
+    "neighbors": ["DK", "PL", "CZ", "AT", "CH", "FR", "LU", "BE", "NL"]
+  },
+  {
+    "iso2": "GR",
+    "name": "Greece",
+    "nativeName": "Ελλάδα",
+    "flag": "🇬🇷",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Athens",
+    "sovereignty": "Sovereign State",
+    "lat": 39.0742,
+    "lng": 21.8243,
+    "zoomAltitude": 0.95,
+    "officialLanguages": ["Greek"],
+    "phrases": [
+      {
+        "native": "Γεια σας",
+        "transliteration": "YAH-sahs",
+        "english": "Hello (lit. To your health)",
+        "context": "Warm, melodic, and polite—saying 'Yia sas' when entering a taverna or bakery instantly makes you feel like a welcome guest.",
+        "type": "greeting"
+      },
+      {
+        "native": "Σιγά τα λάχανα!",
+        "transliteration": "see-GHAH tah LAH-khah-nah",
+        "english": "Big deal! (lit. Slowly with the cabbages!)",
+        "context": "A cheeky, beloved Greek comeback to deflate anyone bragging—locals will howl with laughter if you time it right.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Greece has around 6,000 islands and islets scattered across the Aegean and Ionian seas, yet only about 227 of them are inhabited.",
+    "insiderKnowledge": "Never flash an open palm with spread fingers toward someone's face—that's the 'moutza', an ancient insult dating back to Byzantine times—and expect dinner to start after 9 PM.",
+    "culture": {
+      "movie": {
+        "title": "Zorba the Greek",
+        "creator": "Michael Cacoyannis",
+        "year": 1964,
+        "note": "A sun-bleached Cretan classic celebrating wild joy, heartbreak, and the unforgettable sirtaki dance on the beach."
+      },
+      "book": {
+        "title": "The Odyssey",
+        "creator": "Homer",
+        "year": -700,
+        "note": "The foundational Mediterranean epic of cunning, wanderlust, and the fierce pull of home."
+      },
+      "song": {
+        "title": "Misirlou",
+        "creator": "Michalis Patrinos",
+        "year": 1927,
+        "note": "A smoldering rebetiko folk tune from Athens and Smyrna that later conquered the world as a surf-rock anthem."
+      }
+    },
+    "neighbors": ["AL", "MK", "BG", "TR", "CY"]
+  },
+  {
+    "iso2": "HU",
+    "name": "Hungary",
+    "nativeName": "Magyarország",
+    "flag": "🇭🇺",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Budapest",
+    "sovereignty": "Sovereign State",
+    "lat": 47.1625,
+    "lng": 19.5033,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Hungarian"],
+    "phrases": [
+      {
+        "native": "Szia!",
+        "transliteration": "SEE-ah",
+        "english": "Hi! / Bye!",
+        "context": "Crisp, upbeat, and used for both arriving and leaving among friends and peers all over Hungary.",
+        "type": "greeting"
+      },
+      {
+        "native": "Egészségedre!",
+        "transliteration": "eh-GAYS-shay-ged-reh",
+        "english": "Cheers! / Bless you!",
+        "context": "A notoriously tongue-twisting toast—pulling it off cleanly over a glass of Tokaji wine wins instant applause.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Hungarians invented the Rubik's Cube, the ballpoint pen (László Bíró), holography, and the first modern electric motor—and Budapest sits atop over 120 natural thermal hot springs.",
+    "insiderKnowledge": "Many Hungarians still avoid clinking beer glasses together, a tradition born after the 1848 revolution when Austrian generals reportedly toasted Hungarian martyrs' executions with beer.",
+    "culture": {
+      "movie": {
+        "title": "Son of Saul",
+        "creator": "László Nemes",
+        "year": 2015,
+        "note": "A harrowing, Oscar-winning tour de force following a Sonderkommando prisoner's desperate mission to bury a boy with dignity."
+      },
+      "book": {
+        "title": "The Door",
+        "creator": "Magda Szabó",
+        "year": 1987,
+        "note": "An unforgettable psychological duel between a Budapest writer and her fiercely enigmatic, proud housekeeper Emerence."
+      },
+      "song": {
+        "title": "Gyöngyhajú lány (Pearls in Her Hair)",
+        "creator": "Omega",
+        "year": 1969,
+        "note": "A haunting Hungarian progressive-rock classic so iconic it was later sampled by Kanye West."
+      }
+    },
+    "neighbors": ["SK", "UA", "RO", "RS", "HR", "SI", "AT"]
+  },
+  {
+    "iso2": "IS",
+    "name": "Iceland",
+    "nativeName": "Ísland",
+    "flag": "🇮🇸",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Reykjavík",
+    "sovereignty": "Sovereign State",
+    "lat": 64.9631,
+    "lng": -19.0208,
+    "zoomAltitude": 0.95,
+    "officialLanguages": ["Icelandic"],
+    "phrases": [
+      {
+        "native": "Halló / Góðan daginn",
+        "transliteration": "HAH-loh / GOH-thahn DAH-yin",
+        "english": "Hello / Good day",
+        "context": "Friendly and egalitarian—Icelanders address everyone, even the Prime Minister, by their first name.",
+        "type": "greeting"
+      },
+      {
+        "native": "Þetta reddast",
+        "transliteration": "THEH-tah REH-dahst",
+        "english": "It will all work out somehow",
+        "context": "Iceland's unofficial national motto for surviving volcanoes, blizzards, and chaos—say it during sudden sleet and locals will grin.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Iceland is one of the only habitable places on Earth completely free of mosquitoes, and its parliament, the Alþingi, was founded at Þingvellir in 930 CE.",
+    "insiderKnowledge": "Before entering any public geothermal pool, you must shower completely naked with soap—pool attendants actually check, and the hot tub ('heitur pottur') is where real community gossip happens.",
+    "culture": {
+      "movie": {
+        "title": "Rams (Hrútar)",
+        "creator": "Grímur Hákonarson",
+        "year": 2015,
+        "note": "A wry, deeply moving Cannes prize-winner about two feuding sheep-farmer brothers who haven't spoken in 40 years uniting to save their flock."
+      },
+      "book": {
+        "title": "Independent People",
+        "creator": "Halldór Laxness",
+        "year": 1934,
+        "note": "A towering Nobel Prize-winning saga of a stubborn Icelandic crofter's fierce, tragic battle for autonomy against harsh nature."
+      },
+      "song": {
+        "title": "Hoppípolla",
+        "creator": "Sigur Rós",
+        "year": 2005,
+        "note": "A euphoric, orchestral post-rock crescendo about jumping in puddles that captures Iceland's luminous summer spirit."
+      }
+    },
+    "neighbors": ["NO", "GB", "IE", "DK"]
+  },
+  {
+    "iso2": "IE",
+    "name": "Ireland",
+    "nativeName": "Éire",
+    "flag": "🇮🇪",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Dublin",
+    "sovereignty": "Sovereign State",
+    "lat": 53.1424,
+    "lng": -7.6921,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Irish", "English"],
+    "phrases": [
+      {
+        "native": "Dia duit",
+        "transliteration": "DEE-ah gwit",
+        "english": "Hello (lit. God be with you)",
+        "context": "The classic Irish-language greeting—expect the traditional reply 'Dia is Muire duit' (God and Mary be with you).",
+        "type": "greeting"
+      },
+      {
+        "native": "What's the craic?",
+        "transliteration": "wahts thuh krak",
+        "english": "What's the news / fun?",
+        "context": "Ireland's signature icebreaker—asking about 'the craic' means checking in on gossip, good company, and lively banter.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Ireland is the only country in the world whose official national symbol is a musical instrument—the Celtic harp—and Halloween originated from the ancient Irish festival of Samhain.",
+    "insiderKnowledge": "When an Irish friend says 'I will, yeah', it almost always means 'no chance'—and when leaving a pub, expect to buy your round and endure a 15-minute 'Irish goodbye' of saying bye ten times.",
+    "culture": {
+      "movie": {
+        "title": "The Banshees of Inisherin",
+        "creator": "Martin McDonagh",
+        "year": 2022,
+        "note": "A darkly comic, devastating fable about a sudden friendship breakup on a windswept Irish island during the 1923 Civil War."
+      },
+      "book": {
+        "title": "Dubliners",
+        "creator": "James Joyce",
+        "year": 1914,
+        "note": "Fifteen luminous short stories capturing the wit, longing, and quiet epiphanies of early 20th-century Dublin."
+      },
+      "song": {
+        "title": "Fairytale of New York",
+        "creator": "The Pogues feat. Kirsty MacColl",
+        "year": 1987,
+        "note": "A raucous, heartbreaking Irish-immigrant duet that became the most beloved holiday anthem in Ireland and Britain."
+      }
+    },
+    "neighbors": ["GB", "IS", "FR"]
+  },
+  {
+    "iso2": "IT",
+    "name": "Italy",
+    "nativeName": "Italia",
+    "flag": "🇮🇹",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Rome",
+    "sovereignty": "Sovereign State",
+    "lat": 41.8719,
+    "lng": 12.5674,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["Italian"],
+    "phrases": [
+      {
+        "native": "Ciao / Buongiorno",
+        "transliteration": "chow / bwohn-JOHR-noh",
+        "english": "Hi / Good morning",
+        "context": "Use 'Buongiorno' with strangers and shopkeepers, and save 'Ciao' for friends—switching to 'Buonasera' by late afternoon.",
+        "type": "greeting"
+      },
+      {
+        "native": "In bocca al lupo!",
+        "transliteration": "een BOHK-kah ahl LOO-poh",
+        "english": "Good luck! (lit. Into the wolf's mouth!)",
+        "context": "Never reply 'Grazie'—the authentic Italian answer is 'Crepi!' (May it die!) or 'Viva il lupo!' (Long live the wolf!).",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Italy holds more UNESCO World Heritage Sites (60) than any other country on Earth and is home to Europe's only three active volcanoes: Etna, Stromboli, and Vesuvius.",
+    "insiderKnowledge": "Ordering a cappuccino after 11 AM instantly marks you as a tourist—Italians consider milky coffee strictly a breakfast drink, switching to straight espresso after meals.",
+    "culture": {
+      "movie": {
+        "title": "Cinema Paradiso",
+        "creator": "Giuseppe Tornatore",
+        "year": 1988,
+        "note": "A transcendent Sicilian love letter to film, childhood, and the projectionist who shapes a boy's destiny."
+      },
+      "book": {
+        "title": "My Brilliant Friend",
+        "creator": "Elena Ferrante",
+        "year": 2011,
+        "note": "The electrifying opening of the Neapolitan Novels, tracing a fierce, lifelong friendship forged in postwar Naples."
+      },
+      "song": {
+        "title": "Nel blu, dipinto di blu (Volare)",
+        "creator": "Domenico Modugno",
+        "year": 1958,
+        "note": "The soaring Italian classic that won the very first Grammy for Record of the Year and taught the whole world to sing 'Volare!'"
+      }
+    },
+    "neighbors": ["FR", "CH", "AT", "SI", "SM", "VA"]
+  },
+  {
+    "iso2": "XK",
+    "name": "Kosovo",
+    "nativeName": "Kosova / Косово",
+    "flag": "🇽🇰",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Pristina",
+    "sovereignty": "Sovereign State",
+    "lat": 42.6026,
+    "lng": 20.903,
+    "zoomAltitude": 0.65,
+    "officialLanguages": ["Albanian", "Serbian"],
+    "phrases": [
+      {
+        "native": "Mirëdita!",
+        "transliteration": "mee-ruh-DEE-tah",
+        "english": "Good day!",
+        "context": "A warm everyday greeting across Pristina's buzzing pedestrian boulevards and Prizren's historic riverside cafés.",
+        "type": "greeting"
+      },
+      {
+        "native": "Hajde një macchiato!",
+        "transliteration": "HY-deh nyuh mah-kee-AH-toh",
+        "english": "Come on, let's grab a macchiato!",
+        "context": "Pristina's unofficial social glue—Kosovo is famously obsessed with macchiatos, and locals proudly claim theirs rivals Italy's.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Kosovo has Europe's youngest population—with a median age around 31—and Pristina's iconic NEWBORN monument is repainted every February 17th to mark Independence Day with a new theme.",
+    "insiderKnowledge": "Coffee culture here is a full-time social sport: a single macchiato easily turns into a two-hour catch-up, and arguing passionately over who gets to pay the bill is practically a civic duty.",
+    "culture": {
+      "movie": {
+        "title": "Hive (Zgjoi)",
+        "creator": "Blerta Basholli",
+        "year": 2021,
+        "note": "A Sundance triple-winner telling the true story of a widowed Kosovar woman who builds an ajvar-making cooperative against patriarchal resistance."
+      },
+      "book": {
+        "title": "Sworn Virgin",
+        "creator": "Elvira Dones",
+        "year": 2007,
+        "note": "A compelling novel exploring the highland Albanian tradition of 'burrnesha'—women who take a vow of celibacy to live as men."
+      },
+      "song": {
+        "title": "Baresha",
+        "creator": "Nexhmije Pagarusha",
+        "year": 1966,
+        "note": "A breathtaking orchestral folk masterpiece by the 'Nightingale of Kosovo', blending classical vocals with traditional Balkan motifs."
+      }
+    },
+    "neighbors": ["AL", "ME", "RS", "MK"]
+  },
+  {
+    "iso2": "LV",
+    "name": "Latvia",
+    "nativeName": "Latvija",
+    "flag": "🇱🇻",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Riga",
+    "sovereignty": "Sovereign State",
+    "lat": 56.8796,
+    "lng": 24.6032,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Latvian"],
+    "phrases": [
+      {
+        "native": "Sveiki!",
+        "transliteration": "SVAY-kee",
+        "english": "Hello!",
+        "context": "Friendly and polite for almost any situation, literally wishing someone health and wholeness.",
+        "type": "greeting"
+      },
+      {
+        "native": "Šaursliežu dzelzceļš",
+        "transliteration": "SHAH-oor-slee-zhoo DZELZ-tselysh",
+        "english": "Narrow-gauge railway",
+        "context": "Latvia's favorite linguistic obstacle course for travelers—attempt it and locals will cheer your bravery.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Riga claims the world's first documented decorated public Christmas tree in 1510, and the city boasts the highest concentration of Art Nouveau architecture anywhere in Europe.",
+    "insiderKnowledge": "Always gift an odd number of flowers in Latvia (even numbers are strictly for funerals), and never miss Jāņi (Midsummer)—the entire country vanishes into the woods to leap over bonfires and hunt for the mythical fern flower.",
+    "culture": {
+      "movie": {
+        "title": "Flow",
+        "creator": "Gints Zilbalodis",
+        "year": 2024,
+        "note": "A dialogue-free, Oscar-winning Latvian animated marvel following a solitary black cat and unlikely animal companions surviving a great flood."
+      },
+      "book": {
+        "title": "Soviet Milk",
+        "creator": "Nora Ikstena",
+        "year": 2015,
+        "note": "A fiercely moving international bestseller about three generations of Latvian women surviving Soviet occupation through silent resilience."
+      },
+      "song": {
+        "title": "Saule, Pērkons, Daugava",
+        "creator": "Mārtiņš Brauns",
+        "year": 1988,
+        "note": "A spine-tingling choral anthem sung by tens of thousands in unison at Latvia's legendary Song and Dance Festival."
+      }
+    },
+    "neighbors": ["EE", "RU", "BY", "LT"]
+  },
+  {
+    "iso2": "LI",
+    "name": "Liechtenstein",
+    "nativeName": "Liechtenstein",
+    "flag": "🇱🇮",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Vaduz",
+    "sovereignty": "Sovereign State",
+    "lat": 47.166,
+    "lng": 9.5554,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["German"],
+    "phrases": [
+      {
+        "native": "Hoi!",
+        "transliteration": "hoy",
+        "english": "Hi! / Hello!",
+        "context": "Liechtenstein's warm, unmistakable local greeting—using 'Hoi' instead of formal German immediately signals you know the principality.",
+        "type": "greeting"
+      },
+      {
+        "native": "Hoi zäma!",
+        "transliteration": "hoy TSAY-mah",
+        "english": "Hello everyone!",
+        "context": "The cheerful Alemannic greeting for walking into a mountain hut or village bakery in the Rhine Valley.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Liechtenstein is one of only two doubly landlocked countries on Earth (alongside Uzbekistan), and it is the world's largest producer of false teeth.",
+    "insiderKnowledge": "Every August 15th on National Day, the Prince opens the gardens of Vaduz Castle and invites the entire country over for free drinks and fireworks.",
+    "culture": {
+      "movie": {
+        "title": "Kinder des Krieges",
+        "creator": "Arno Oehri",
+        "year": 2014,
+        "note": "An acclaimed documentary by Liechtenstein filmmaker Arno Oehri examining the principality's complex history on the neutral Alpine border during World War II."
+      },
+      "book": {
+        "title": "Die dunkle Muse",
+        "creator": "Armin Öhri",
+        "year": 2012,
+        "note": "An EU Literature Prize-winning historical mystery by Liechtenstein's premier novelist set in 1860s Berlin."
+      },
+      "song": {
+        "title": "Oben am jungen Rhein",
+        "creator": "Jakob Josef Jauch",
+        "year": 1850,
+        "note": "Liechtenstein's national anthem, famously sung to the exact same melody as Britain's 'God Save the King'."
+      }
+    },
+    "neighbors": ["CH", "AT"]
+  },
+  {
+    "iso2": "LT",
+    "name": "Lithuania",
+    "nativeName": "Lietuva",
+    "flag": "🇱🇹",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Vilnius",
+    "sovereignty": "Sovereign State",
+    "lat": 55.1694,
+    "lng": 23.8813,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Lithuanian"],
+    "phrases": [
+      {
+        "native": "Labas!",
+        "transliteration": "LAH-bahs",
+        "english": "Hi! / Hello!",
+        "context": "Literally meaning 'good', it is the friendly, everyday Lithuanian greeting heard across Vilnius and Kaunas.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ačiū labai",
+        "transliteration": "AH-choo lah-BY",
+        "english": "Thank you very much",
+        "context": "Sounds just like a sneeze to English ears—locals smile warmly when visitors giggle and still say it with heart.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Lithuanian is one of the oldest surviving Indo-European languages, preserving ancient grammar so close to Sanskrit that linguists study it to reconstruct humanity's earliest European tongue.",
+    "insiderKnowledge": "Basketball isn't just a sport here—it's practically a second religion, and Vilnius even contains Užupis, a bohemian artists' 'republic' with its own playful constitution declaring every dog's right to be a dog.",
+    "culture": {
+      "movie": {
+        "title": "Slow",
+        "creator": "Marija Kavtaradze",
+        "year": 2023,
+        "note": "A Sundance directing-award winner exploring intimacy and connection between a dancer and a sign-language interpreter in Vilnius."
+      },
+      "book": {
+        "title": "Vilnius Poker",
+        "creator": "Ričardas Gavelis",
+        "year": 1989,
+        "note": "A dazzling, subversive late-Soviet cult novel turning the streets of Vilnius into a labyrinth of paranoia and dark humor."
+      },
+      "song": {
+        "title": "Laisvė",
+        "creator": "Eurika Masytė",
+        "year": 1989,
+        "note": "The haunting, electric freedom ballad that became the soundtrack of Lithuania's Singing Revolution."
+      }
+    },
+    "neighbors": ["LV", "BY", "PL", "RU"]
+  },
+  {
+    "iso2": "LU",
+    "name": "Luxembourg",
+    "nativeName": "Lëtzebuerg",
+    "flag": "🇱🇺",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Luxembourg City",
+    "sovereignty": "Sovereign State",
+    "lat": 49.8153,
+    "lng": 6.1296,
+    "zoomAltitude": 0.55,
+    "officialLanguages": ["Luxembourgish", "French", "German"],
+    "phrases": [
+      {
+        "native": "Moien!",
+        "transliteration": "MOY-en",
+        "english": "Hello!",
+        "context": "Used all day long in Luxembourgish—greeting someone with 'Moien' instead of French or German instantly wins local respect.",
+        "type": "greeting"
+      },
+      {
+        "native": "Äddi!",
+        "transliteration": "AH-dee",
+        "english": "Goodbye!",
+        "context": "A charmingly compact farewell derived from French 'adieu' that locals use everywhere from bakeries to boardrooms.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "In 2020, Luxembourg became the first country in the world to make all public transportation—trains, trams, and buses—completely free for everyone, residents and tourists alike.",
+    "insiderKnowledge": "Nearly half of Luxembourg's residents are foreign nationals and hundreds of thousands commute in daily from neighboring countries, so locals casually switch between three or four languages mid-conversation.",
+    "culture": {
+      "movie": {
+        "title": "Mr Hublot",
+        "creator": "Laurent Witz & Alexandre Espigares",
+        "year": 2013,
+        "note": "Luxembourg's Oscar-winning animated short about a quirky, OCD-prone mechanical man whose tidy life is upended by a stray robot dog."
+      },
+      "book": {
+        "title": "De Renert",
+        "creator": "Michel Rodange",
+        "year": 1872,
+        "note": "Luxembourg's satirical national epic, retelling the Reynard the Fox fables in rich regional Luxembourgish dialects."
+      },
+      "song": {
+        "title": "Poupée de cire, poupée de son",
+        "creator": "France Gall",
+        "year": 1965,
+        "note": "Written by Serge Gainsbourg, this effervescent yé-yé classic won Eurovision for Luxembourg and revolutionized pop songwriting."
+      }
+    },
+    "neighbors": ["BE", "DE", "FR"]
+  },
+  {
+    "iso2": "MT",
+    "name": "Malta",
+    "nativeName": "Malta",
+    "flag": "🇲🇹",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Valletta",
+    "sovereignty": "Sovereign State",
+    "lat": 35.9375,
+    "lng": 14.3754,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Maltese", "English"],
+    "phrases": [
+      {
+        "native": "Bonġu!",
+        "transliteration": "BOHN-joo",
+        "english": "Good morning!",
+        "context": "Maltese is the only Semitic language written in the Latin alphabet, laced with Italian—'Bonġu' opens every morning with Mediterranean warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "Mela!",
+        "transliteration": "MEH-lah",
+        "english": "Of course! / So... / Well then!",
+        "context": "Malta's all-purpose magic word—it can mean yes, obviously, let's go, or 'here we go again', and locals adore when visitors nail it.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Malta's Ġgantija temples on Gozo are over 5,500 years old—older than both Stonehenge and the Great Pyramids of Giza—and Valletta is Europe's smallest national capital.",
+    "insiderKnowledge": "Every village has its own summer 'festa' with rival band clubs and thunderous daytime fireworks—and yes, you really can hear those daytime petards echoing across the entire island.",
+    "culture": {
+      "movie": {
+        "title": "Luzzu",
+        "creator": "Alex Camilleri",
+        "year": 2021,
+        "note": "A luminous, Sundance-honored neorealist drama starring a real Maltese fisherman fighting to preserve his family's traditional painted boat."
+      },
+      "book": {
+        "title": "In the Name of the Father (and of the Son)",
+        "creator": "Immanuel Mifsud",
+        "year": 2010,
+        "note": "An EU Literature Prize-winning meditation on memory, fathers, and growing up in postcolonial Malta."
+      },
+      "song": {
+        "title": "L-Aħħar Bidwi f'Wied il-Għasel",
+        "creator": "New Cuorey",
+        "year": 1973,
+        "note": "A beloved Maltese rock-folk lament about the last farmer in Honey Valley, sung at gatherings across the islands."
+      }
+    },
+    "neighbors": ["IT", "TN", "LY"]
+  },
+  {
+    "iso2": "MD",
+    "name": "Moldova",
+    "nativeName": "Moldova",
+    "flag": "🇲🇩",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Chișinău",
+    "sovereignty": "Sovereign State",
+    "lat": 47.4116,
+    "lng": 28.3699,
+    "zoomAltitude": 0.75,
+    "officialLanguages": ["Romanian"],
+    "phrases": [
+      {
+        "native": "Bună ziua!",
+        "transliteration": "BOO-nuh ZEE-wah",
+        "english": "Good day!",
+        "context": "Warm and welcoming—paired with a smile, it's the standard greeting in Chișinău's leafy parks and rural vineyards.",
+        "type": "greeting"
+      },
+      {
+        "native": "Noroc!",
+        "transliteration": "noh-ROHK",
+        "english": "Cheers! / Good luck!",
+        "context": "Used both as a casual 'hi' among friends and when raising a glass of Moldovan Cabernet—you'll hear it constantly.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Moldova's Mileștii Mici winery holds the Guinness World Record for the largest wine collection on Earth—over 1.5 million bottles stored in 200 kilometers of underground limestone tunnels you drive through by car.",
+    "insiderKnowledge": "Every rural family makes its own 'vin de casă' (homemade wine) and refuses to let guests leave without tasting at least three vintages alongside warm plăcinte pastries.",
+    "culture": {
+      "movie": {
+        "title": "Carbon",
+        "creator": "Ion Borș",
+        "year": 2022,
+        "note": "A razor-sharp, darkly hilarious Moldovan road-movie satire set in 1992 that became a massive domestic box-office phenomenon."
+      },
+      "book": {
+        "title": "The Good Life Elsewhere",
+        "creator": "Vladimir Lorchenkov",
+        "year": 2008,
+        "note": "A wildly absurd, tender satire about a Moldovan village so eager to emigrate to Italy that they try to build a submarine out of a tractor."
+      },
+      "song": {
+        "title": "Dragostea Din Tei",
+        "creator": "O-Zone",
+        "year": 2003,
+        "note": "Moldova's unstoppable Eurodance juggernaut—better known worldwide as the 'Numa Numa' song."
+      }
+    },
+    "neighbors": ["RO", "UA"]
+  },
+  {
+    "iso2": "MC",
+    "name": "Monaco",
+    "nativeName": "Monaco",
+    "flag": "🇲🇨",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Monaco",
+    "sovereignty": "Sovereign State",
+    "lat": 43.7384,
+    "lng": 7.4246,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["French"],
+    "phrases": [
+      {
+        "native": "Bonjour / Bongiurnu",
+        "transliteration": "bohn-ZHOOR / bohn-JOOR-noo",
+        "english": "Good day",
+        "context": "French is everyday currency, while 'Bongiurnu' in traditional Monégasque dialect delights native residents on Le Rocher.",
+        "type": "greeting"
+      },
+      {
+        "native": "Daghe Munegu!",
+        "transliteration": "DAH-geh moo-NEH-goo",
+        "english": "Go Monaco!",
+        "context": "The spirited local rally cry heard at AS Monaco football matches and along the Grand Prix hairpins.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Native Monégasque citizens are legally forbidden from gambling inside the famous Monte Carlo Casino—and Monaco's national orchestra actually has more musicians than its army has soldiers.",
+    "insiderKnowledge": "Skip the stairs: the tiny, cliffside principality is knitted together by a hidden network of spotless public elevators and escalators tucked inside the rock.",
+    "culture": {
+      "movie": {
+        "title": "To Catch a Thief",
+        "creator": "Alfred Hitchcock",
+        "year": 1955,
+        "note": "Sun-kissed Riviera glamour starring Cary Grant and Grace Kelly—who fell in love with Monaco during filming and became its Princess."
+      },
+      "book": {
+        "title": "Rebecca",
+        "creator": "Daphne du Maurier",
+        "year": 1938,
+        "note": "The gothic suspense classic whose fateful romance begins in the grand hotels and cliffside drives of Monte Carlo."
+      },
+      "song": {
+        "title": "Hymne Monégasque",
+        "creator": "Louis Notari & Théophile Bellando de Castro",
+        "year": 1848,
+        "note": "The proud national anthem sung in the endangered Monégasque language, celebrating the tiny state's unbroken independence."
+      }
+    },
+    "neighbors": ["FR", "IT"]
+  },
+  {
+    "iso2": "ME",
+    "name": "Montenegro",
+    "nativeName": "Crna Gora / Црна Гора",
+    "flag": "🇲🇪",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Podgorica",
+    "sovereignty": "Sovereign State",
+    "lat": 42.7087,
+    "lng": 19.3744,
+    "zoomAltitude": 0.65,
+    "officialLanguages": ["Montenegrin"],
+    "phrases": [
+      {
+        "native": "Zdravo / Đe si?",
+        "transliteration": "ZDRAH-voh / JEH-see",
+        "english": "Hello / Where are you? (What's up?)",
+        "context": "'Đe si?' is Montenegro's breezy, unmistakable dialect greeting—locals instantly smile when they hear a visitor use it.",
+        "type": "greeting"
+      },
+      {
+        "native": "Polako, ima vremena",
+        "transliteration": "poh-LAH-koh, EE-mah VREH-meh-nah",
+        "english": "Slowly, there's plenty of time",
+        "context": "Montenegrins even joke about their own love of leisure—the country hosts an annual 'Lying Down Championship' where winners lounge for weeks.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Montenegro's Tara River Canyon is Europe's deepest gorge (up to 1,300 meters), and the country uses the Euro unilaterally despite not being in the European Union.",
+    "insiderKnowledge": "Every Montenegrin village is fiercely proud of its mountain clan roots, and Kotor's winding medieval alleys are practically ruled by hundreds of pampered resident cats.",
+    "culture": {
+      "movie": {
+        "title": "The Beauty of Vice (Lepota poroka)",
+        "creator": "Živko Nikolić",
+        "year": 1986,
+        "note": "A razor-sharp, beloved cult comedy contrasting rigid highland Montenegrin traditions with a carefree coastal nudist resort."
+      },
+      "book": {
+        "title": "The Mountain Wreath",
+        "creator": "Petar II Petrović-Njegoš",
+        "year": 1847,
+        "note": "The towering poetic drama by Montenegro's prince-bishop that shaped the nation's literary soul."
+      },
+      "song": {
+        "title": "Još ne sviće rujna zora",
+        "creator": "Traditional",
+        "year": 1850,
+        "note": "A stirring, melancholic Montenegrin folk ballad sung late into the night whenever friends gather over local Vranac wine."
+      }
+    },
+    "neighbors": ["HR", "BA", "RS", "XK", "AL"]
+  },
+  {
+    "iso2": "NL",
+    "name": "Netherlands",
+    "nativeName": "Nederland",
+    "flag": "🇳🇱",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Amsterdam",
+    "sovereignty": "Sovereign State",
+    "lat": 52.1326,
+    "lng": 5.2913,
+    "zoomAltitude": 0.75,
+    "officialLanguages": ["Dutch"],
+    "phrases": [
+      {
+        "native": "Hoi! / Goedendag",
+        "transliteration": "hoy / KHOO-duhn-dahkh",
+        "english": "Hi! / Good day",
+        "context": "Dutch warmth is refreshingly casual—'Hoi' works almost everywhere from canal-side cafés to offices.",
+        "type": "greeting"
+      },
+      {
+        "native": "Gezellig!",
+        "transliteration": "kheh-ZEL-ikh",
+        "english": "Cozy / Convivial / Great vibes",
+        "context": "The untranslatable heart of Dutch culture—use it to describe a candlelit pub or a good chat and locals will beam.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The Netherlands has more bicycles than people (over 23 million bikes for 18 million residents), and roughly a third of the country lies below sea level.",
+    "insiderKnowledge": "Dutch directness can feel blunt to outsiders, but it's meant as honesty, not rudeness—and at a traditional Dutch birthday party, you congratulate not just the birthday person, but their whole family sitting in a circle.",
+    "culture": {
+      "movie": {
+        "title": "Character (Karakter)",
+        "creator": "Mike van Diem",
+        "year": 1997,
+        "note": "An Oscar-winning Rotterdam drama charting a fiercely driven young man's shadowed battle of wills with his ruthless bailiff father."
+      },
+      "book": {
+        "title": "The Diary of a Young Girl",
+        "creator": "Anne Frank",
+        "year": 1947,
+        "note": "One of the world's most enduring testaments to hope and humanity, written in a hidden Amsterdam canal-house annex."
+      },
+      "song": {
+        "title": "Radar Love",
+        "creator": "Golden Earring",
+        "year": 1973,
+        "note": "The Hague's legendary driving-rock anthem that conquered highways around the planet."
+      }
+    },
+    "neighbors": ["BE", "DE", "GB"]
+  },
+  {
+    "iso2": "MK",
+    "name": "North Macedonia",
+    "nativeName": "Северна Македонија",
+    "flag": "🇲🇰",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Skopje",
+    "sovereignty": "Sovereign State",
+    "lat": 41.6086,
+    "lng": 21.7453,
+    "zoomAltitude": 0.7,
+    "officialLanguages": ["Macedonian", "Albanian"],
+    "phrases": [
+      {
+        "native": "Здраво!",
+        "transliteration": "ZDRAH-voh",
+        "english": "Hello!",
+        "context": "Warm, direct, and universal from Skopje's Old Bazaar to the lakeside promenade of Ohrid.",
+        "type": "greeting"
+      },
+      {
+        "native": "Кај си бе, брат?",
+        "transliteration": "ky see beh braht",
+        "english": "Where've you been, brother?",
+        "context": "The quintessential affectionate street greeting among friends—hearing it from a visitor sparks instant smiles.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Lake Ohrid is one of Europe's oldest and deepest lakes—estimated at over 1.3 million years old—housing over 200 endemic species found nowhere else on Earth.",
+    "insiderKnowledge": "Locals take extreme pride in ajvar (slow-roasted red pepper spread); every autumn, neighborhoods fill with the smoky aroma of families roasting hundreds of peppers outdoors.",
+    "culture": {
+      "movie": {
+        "title": "Honeyland",
+        "creator": "Tamara Kotevska & Ljubomir Stefanov",
+        "year": 2019,
+        "note": "A breathtaking, double Oscar-nominated documentary about Europe's last female wild beekeeper living by the rule: take half, leave half for the bees."
+      },
+      "book": {
+        "title": "Pirej (Couch Grass)",
+        "creator": "Petre M. Andreevski",
+        "year": 1980,
+        "note": "A beloved, poetic Macedonian epic comparing the resilience of ordinary people in wartime to indestructible wild grass."
+      },
+      "song": {
+        "title": "Jovano, Jovanke",
+        "creator": "Traditional (performed by Esma Redžepova / Vlatko Stefanovski)",
+        "year": 1960,
+        "note": "A haunting 7/8-rhythm love song across the Vardar River that every Balkan musician knows by heart."
+      }
+    },
+    "neighbors": ["RS", "XK", "BG", "GR", "AL"]
+  },
+  {
+    "iso2": "NO",
+    "name": "Norway",
+    "nativeName": "Norge / Noreg",
+    "flag": "🇳🇴",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Oslo",
+    "sovereignty": "Sovereign State",
+    "lat": 60.472,
+    "lng": 8.4689,
+    "zoomAltitude": 1.25,
+    "officialLanguages": ["Norwegian", "Sámi"],
+    "phrases": [
+      {
+        "native": "Hei!",
+        "transliteration": "hay",
+        "english": "Hi! / Hello!",
+        "context": "Friendly and unpretentious—even hikers passing on a remote fjord ridge will always offer a cheerful 'Hei!'",
+        "type": "greeting"
+      },
+      {
+        "native": "Ut på tur, aldri sur!",
+        "transliteration": "oot poh toor, AHL-dree soor",
+        "english": "Out on a hike, never grumpy!",
+        "context": "Norway's beloved rhyming mantra for embracing rain, snow, and mountain trails with a thermos of coffee and a Kvikk Lunsj chocolate bar.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Norway's 'allemannsretten' (right to roam) legally lets anyone camp, hike, and forage wild berries almost anywhere in nature—and Norway even knighted a king penguin named Nils Olav at Edinburgh Zoo.",
+    "insiderKnowledge": "Every Friday night is 'Tacofredag' (Taco Friday)—Tex-Mex tacos are practically a sacred Norwegian family ritual, right alongside Sunday hikes and brown caramel cheese (brunost).",
+    "culture": {
+      "movie": {
+        "title": "The Worst Person in the World",
+        "creator": "Joachim Trier",
+        "year": 2021,
+        "note": "A dazzling, bittersweet Oslo romance capturing the messy beauty of turning 30 and trying to choose a life."
+      },
+      "book": {
+        "title": "A Doll's House",
+        "creator": "Henrik Ibsen",
+        "year": 1879,
+        "note": "The groundbreaking Norwegian play whose final door slam echoed around the world and birthed modern drama."
+      },
+      "song": {
+        "title": "Take On Me",
+        "creator": "a-ha",
+        "year": 1985,
+        "note": "Oslo's synth-pop lightning bolt with a legendary pencil-sketch music video and one of pop's highest falsettos."
+      }
+    },
+    "neighbors": ["SE", "FI", "RU", "DK"]
+  },
+  {
+    "iso2": "PL",
+    "name": "Poland",
+    "nativeName": "Polska",
+    "flag": "🇵🇱",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Warsaw",
+    "sovereignty": "Sovereign State",
+    "lat": 51.9194,
+    "lng": 19.1451,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["Polish"],
+    "phrases": [
+      {
+        "native": "Cześć!",
+        "transliteration": "cheshch",
+        "english": "Hi! / Bye!",
+        "context": "The go-to informal greeting and farewell among friends—nails four consonants in a single breezy syllable.",
+        "type": "greeting"
+      },
+      {
+        "native": "Nie mój cyrk, nie moje małpy",
+        "transliteration": "nyeh mooy tseerk, nyeh MOY-eh MOW-pih",
+        "english": "Not my circus, not my monkeys",
+        "context": "This globally famous phrase actually originated in Poland—using it in Polish gets a huge grin from locals.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Poland is home to the world's largest castle by land area (Malbork Castle) and the Wieliczka Salt Mine, where miners carved an entire underground cathedral—complete with salt chandeliers—100 meters below ground.",
+    "insiderKnowledge": "Poles rarely smile at strangers on the street—smiling without reason is seen as insincere—yet once you cross a Polish doorstep, expect overwhelming hospitality and endless pierogi.",
+    "culture": {
+      "movie": {
+        "title": "Cold War (Zimna wojna)",
+        "creator": "Paweł Pawlikowski",
+        "year": 2018,
+        "note": "A ravishing black-and-white jazz-and-folk romance spanning 1950s Poland and Paris between two impossible lovers."
+      },
+      "book": {
+        "title": "Drive Your Plow Over the Bones of the Dead",
+        "creator": "Olga Tokarczuk",
+        "year": 2009,
+        "note": "Nobel laureate Tokarczuk's darkly comic, Blake-quoting murder mystery set in a snowbound Polish mountain village."
+      },
+      "song": {
+        "title": "Nocturne in E-flat major, Op. 9, No. 2",
+        "creator": "Frédéric Chopin",
+        "year": 1832,
+        "note": "The sublime piano poetry of Poland's beloved composer, whose heart is physically enshrined inside a pillar of Warsaw's Holy Cross Church."
+      }
+    },
+    "neighbors": ["DE", "CZ", "SK", "UA", "BY", "LT", "RU"]
+  },
+  {
+    "iso2": "PT",
+    "name": "Portugal",
+    "nativeName": "Portugal",
+    "flag": "🇵🇹",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Lisbon",
+    "sovereignty": "Sovereign State",
+    "lat": 39.3999,
+    "lng": -8.2245,
+    "zoomAltitude": 0.9,
+    "officialLanguages": ["Portuguese"],
+    "phrases": [
+      {
+        "native": "Olá / Bom dia",
+        "transliteration": "oh-LAH / bohn DEE-ah",
+        "english": "Hello / Good morning",
+        "context": "Soft, musical, and polite—remember that 'obrigado' is said by men and 'obrigada' by women.",
+        "type": "greeting"
+      },
+      {
+        "native": "Saudade",
+        "transliteration": "sow-DAH-deh",
+        "english": "Bittersweet longing",
+        "context": "Portugal's signature untranslatable emotion—a tender ache for a person, place, or time that is gone, yet cherished.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Lisbon's Livraria Bertrand, opened in 1732, is the oldest continuously operating bookstore in the world, and Portugal produces roughly half of the world's natural cork.",
+    "insiderKnowledge": "Those little olives, bread, and cheeses placed on your restaurant table before you order aren't free—you only pay for what you touch, so it's totally fine to politely decline them.",
+    "culture": {
+      "movie": {
+        "title": "Tabu",
+        "creator": "Miguel Gomes",
+        "year": 2012,
+        "note": "A hypnotic black-and-white cinema poem drifting from modern Lisbon into a vanished colonial love affair."
+      },
+      "book": {
+        "title": "The Book of Disquiet",
+        "creator": "Fernando Pessoa",
+        "year": 1982,
+        "note": "A mesmerizing mosaic of daydreams and reflections discovered in a trunk after the death of Lisbon's greatest poet."
+      },
+      "song": {
+        "title": "Estranha Forma de Vida",
+        "creator": "Amália Rodrigues",
+        "year": 1962,
+        "note": "The Queen of Fado pouring pure, shimmering saudade into Portugal's most iconic Lisbon ballad."
+      }
+    },
+    "neighbors": ["ES"]
+  },
+  {
+    "iso2": "RO",
+    "name": "Romania",
+    "nativeName": "România",
+    "flag": "🇷🇴",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Bucharest",
+    "sovereignty": "Sovereign State",
+    "lat": 45.9432,
+    "lng": 24.9668,
+    "zoomAltitude": 1.0,
+    "officialLanguages": ["Romanian"],
+    "phrases": [
+      {
+        "native": "Bună!",
+        "transliteration": "BOO-nuh",
+        "english": "Hi! / Hello!",
+        "context": "A Romance language island in Eastern Europe—Romanian sounds delightfully melodic, and 'Bună!' works almost everywhere.",
+        "type": "greeting"
+      },
+      {
+        "native": "A freca menta",
+        "transliteration": "ah freh-KAH MEN-tah",
+        "english": "To waste time (lit. to rub the mint)",
+        "context": "A hilarious Romanian idiom for slacking off—locals will burst out laughing if you confess to rubbing the mint on vacation.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Romania's Merry Cemetery in Săpânța features over 800 brightly painted wooden tombstones decorated with witty, brutally honest poems teasing the deceased about their life quirks.",
+    "insiderKnowledge": "Romanians fear 'curent' (indoor drafts) as intensely as their Balkan neighbors, and Dracula tourism is mostly for visitors—locals revere Vlad the Impaler as a stern historical ruler, not a vampire.",
+    "culture": {
+      "movie": {
+        "title": "4 Months, 3 Weeks and 2 Days",
+        "creator": "Cristian Mungiu",
+        "year": 2007,
+        "note": "A gripping Palme d'Or winner set in late-communist Romania that launched the acclaimed Romanian New Wave."
+      },
+      "book": {
+        "title": "Solenoid",
+        "creator": "Mircea Cărtărescu",
+        "year": 2015,
+        "note": "A visionary, surrealist masterpiece turning 1970s Bucharest into a dreamlike portal of alternate dimensions."
+      },
+      "song": {
+        "title": "Ciocârlia (The Skylark)",
+        "creator": "Gheorghe Zamfir",
+        "year": 1970,
+        "note": "A dazzling, bird-like pan-flute showcase that turns Romanian folk virtuosity into pure electricity."
+      }
+    },
+    "neighbors": ["UA", "MD", "BG", "RS", "HU"]
+  },
+  {
+    "iso2": "RU",
+    "name": "Russia",
+    "nativeName": "Россия",
+    "flag": "🇷🇺",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Moscow",
+    "sovereignty": "Sovereign State",
+    "lat": 61.524,
+    "lng": 105.3188,
+    "zoomAltitude": 1.85,
+    "officialLanguages": ["Russian"],
+    "phrases": [
+      {
+        "native": "Привет!",
+        "transliteration": "pree-VYET",
+        "english": "Hi! / Hello!",
+        "context": "Warm and friendly for peers and friends; use 'Здравствуйте' (ZDRAHST-vooy-tyeh) to show polite respect to elders or strangers.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ни пуха, ни пера!",
+        "transliteration": "nee POO-khah, nee peh-RAH",
+        "english": "Good luck! (lit. Neither down nor feathers!)",
+        "context": "An old hunters' superstition—the only proper reply is 'К чёрту!' (To the devil!), never 'thank you'.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Spanning 11 time zones and covering more surface area than the dwarf planet Pluto, Russia contains Lake Baikal—the deepest lake on Earth, holding 20% of the planet's unfrozen freshwater.",
+    "insiderKnowledge": "Never shake hands or pass an item across a doorway threshold (bad luck!), and before departing on a long journey, families sit together in complete silence for a few seconds ('присесть на дорожку').",
+    "culture": {
+      "movie": {
+        "title": "Stalker",
+        "creator": "Andrei Tarkovsky",
+        "year": 1979,
+        "note": "A hypnotic, philosophical sci-fi masterwork about a guide leading two men into a forbidden Zone where a room grants deepest desires."
+      },
+      "book": {
+        "title": "The Master and Margarita",
+        "creator": "Mikhail Bulgakov",
+        "year": 1967,
+        "note": "A riotous, magical-realist satire in which the Devil and a vodka-drinking giant black cat descend on 1930s Moscow."
+      },
+      "song": {
+        "title": "Gruppa Krovi (Blood Type)",
+        "creator": "Kino",
+        "year": 1988,
+        "note": "Viktor Tsoi's brooding post-punk anthem that became the voice of a generation yearning for change."
+      }
+    },
+    "neighbors": ["NO", "FI", "EE", "LV", "BY", "UA", "GE", "KZ", "CN", "MN"]
+  },
+  {
+    "iso2": "SM",
+    "name": "San Marino",
+    "nativeName": "San Marino",
+    "flag": "🇸🇲",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "City of San Marino",
+    "sovereignty": "Sovereign State",
+    "lat": 43.9424,
+    "lng": 12.4578,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Italian"],
+    "phrases": [
+      {
+        "native": "Buongiorno!",
+        "transliteration": "bwohn-JOHR-noh",
+        "english": "Good day!",
+        "context": "Echoing along the medieval limestone alleys of Mount Titano, always paired with pride in Europe's oldest republic.",
+        "type": "greeting"
+      },
+      {
+        "native": "Benvenuti nell'antica terra della libertà",
+        "transliteration": "ben-veh-NOO-tee nel-lahn-TEE-kah TEHR-rah DEL-lah lee-behr-TAH",
+        "english": "Welcome to the ancient land of liberty",
+        "context": "Inscribed on the border arch welcoming travelers—Sammarinesi have fiercely guarded their independence since 301 CE.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Founded in 301 CE by a stonemason named Saint Marinus, San Marino is the world's oldest surviving republic and still elects two co-equal Captains Regent every six months—just like ancient Rome's consuls.",
+    "insiderKnowledge": "San Marino actually has more registered vehicles than people, and its residents politely remind visitors that they are Sammarinesi, not Italians—even though they share a language and love of pasta.",
+    "culture": {
+      "movie": {
+        "title": "Il principe delle volpi (Prince of Foxes)",
+        "creator": "Henry King",
+        "year": 1949,
+        "note": "A classic Renaissance swashbuckler partly filmed on Mount Titano's dramatic cliffside fortresses."
+      },
+      "book": {
+        "title": "The Republic of San Marino",
+        "creator": "William Miller",
+        "year": 1901,
+        "note": "A charming historical chronicle of how a tiny mountaintop commune outlasted Napoleon, empires, and popes."
+      },
+      "song": {
+        "title": "Inno Nazionale della Repubblica",
+        "creator": "Federico Consolo",
+        "year": 1894,
+        "note": "One of the world's few official national anthems with no official lyrics, inspired by a 10th-century monastic chorale."
+      }
+    },
+    "neighbors": ["IT"]
+  },
+  {
+    "iso2": "RS",
+    "name": "Serbia",
+    "nativeName": "Србија / Srbija",
+    "flag": "🇷🇸",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Belgrade",
+    "sovereignty": "Sovereign State",
+    "lat": 44.0165,
+    "lng": 21.0059,
+    "zoomAltitude": 0.85,
+    "officialLanguages": ["Serbian"],
+    "phrases": [
+      {
+        "native": "Ćao / Zdravo!",
+        "transliteration": "chow / ZDRAH-voh",
+        "english": "Hi! / Hello!",
+        "context": "Warm and energetic—Belgrade's famous floating river clubs (splavovi) and kafanas practically run on this greeting.",
+        "type": "greeting"
+      },
+      {
+        "native": "Živeli!",
+        "transliteration": "ZHEE-veh-lee",
+        "english": "Cheers! (lit. May we live!)",
+        "context": "Raise your glass of homemade plum rakija and lock eyes—refusing a second toast is nearly impossible.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Serbia is one of the world's top raspberry exporters, gave the world the word 'vampire' (vampir), and is the birthplace of 17 Roman emperors—nearly a fifth of them all, including Constantine the Great.",
+    "insiderKnowledge": "Every Serbian family celebrates a unique patron saint's day called 'Slava'—an open-house feast that requires no formal invitation for friends, and where leaving hungry is considered a host's failure.",
+    "culture": {
+      "movie": {
+        "title": "Underground",
+        "creator": "Emir Kusturica",
+        "year": 1995,
+        "note": "A wild, brass-band-fueled Palme d'Or winner blending magic realism and dark comedy across fifty turbulent years of Yugoslav history."
+      },
+      "book": {
+        "title": "Dictionary of the Khazars",
+        "creator": "Milorad Pavić",
+        "year": 1984,
+        "note": "An inventive labyrinth-novel structured as an encyclopedia that can be read in any order—even published in 'male' and 'female' editions."
+      },
+      "song": {
+        "title": "Đurđevdan",
+        "creator": "Bijelo Dugme",
+        "year": 1988,
+        "note": "A thunderous, heart-wrenching Balkan brass anthem that brings entire stadiums and taverns to their feet."
+      }
+    },
+    "neighbors": ["HU", "RO", "BG", "MK", "XK", "ME", "BA", "HR"]
+  },
+  {
+    "iso2": "SK",
+    "name": "Slovakia",
+    "nativeName": "Slovensko",
+    "flag": "🇸🇰",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Bratislava",
+    "sovereignty": "Sovereign State",
+    "lat": 48.669,
+    "lng": 19.699,
+    "zoomAltitude": 0.8,
+    "officialLanguages": ["Slovak"],
+    "phrases": [
+      {
+        "native": "Ahoj!",
+        "transliteration": "ah-HOY",
+        "english": "Hi! / Bye!",
+        "context": "Just like in neighboring Czechia, this cheerful nautical hail is Slovakia's favorite casual greeting among friends.",
+        "type": "greeting"
+      },
+      {
+        "native": "Na zdravie!",
+        "transliteration": "nah ZDRAH-vyeh",
+        "english": "Cheers! / To your health!",
+        "context": "Essential when clinking glasses of juniper-infused Borovička or High Tatras herbal tea after a mountain hike.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Slovakia has more castles and châteaux per capita than any other country in the world (over 180 castles and 425 châteaux), and produces more cars per capita than anywhere else on Earth.",
+    "insiderKnowledge": "Never confuse Slovakia with Slovenia—locals hear it constantly—and don't miss bryndzové halušky (potato dumplings with tangy sheep cheese and crispy bacon), the ultimate comfort dish.",
+    "culture": {
+      "movie": {
+        "title": "The Shop on Main Street",
+        "creator": "Ján Kadár & Elmar Klos",
+        "year": 1965,
+        "note": "A devastating, Oscar-winning tragicomedy about a meek Slovak carpenter appointed 'Aryan controller' of an elderly Jewish woman's button shop."
+      },
+      "book": {
+        "title": "Rivers of Babylon",
+        "creator": "Peter Pišťanek",
+        "year": 1991,
+        "note": "A biting, darkly funny cult novel satirizing Bratislava's wild post-communist 1990s through a village boiler-room worker's rise to power."
+      },
+      "song": {
+        "title": "Voda, čo ma drží nad vodou",
+        "creator": "Jožo Ráž (Elán)",
+        "year": 1999,
+        "note": "A soaring Slovak rock ballad about love as the water that keeps you afloat, belted out at every campfire and wedding."
+      }
+    },
+    "neighbors": ["PL", "UA", "HU", "AT", "CZ"]
+  },
+  {
+    "iso2": "SI",
+    "name": "Slovenia",
+    "nativeName": "Slovenija",
+    "flag": "🇸🇮",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Ljubljana",
+    "sovereignty": "Sovereign State",
+    "lat": 46.1512,
+    "lng": 14.9955,
+    "zoomAltitude": 0.7,
+    "officialLanguages": ["Slovene"],
+    "phrases": [
+      {
+        "native": "Živjo!",
+        "transliteration": "ZHEEV-yoh",
+        "english": "Hi! / Cheers!",
+        "context": "Breezy, friendly, and heard everywhere along Ljubljana's dragon-guarded bridges and Lake Bled's shores.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ljubim te (midva)",
+        "transliteration": "LYOO-beem teh (MEED-vah)",
+        "english": "I love you (the two of us)",
+        "context": "Slovene is one of the rare modern languages with a special 'dual' grammatical form just for two people—making romance extra poetic.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Over 60% of Slovenia is covered in lush forest, and the country boasts roughly one beekeeper for every 200 residents—it even spearheaded the UN's creation of World Bee Day.",
+    "insiderKnowledge": "Every Slovenian is expected to climb Mount Triglav (2,864m) at least once in their lifetime to become a 'true Slovenian', and at the summit first-timers get a playful ceremonial swat with a climbing rope.",
+    "culture": {
+      "movie": {
+        "title": "Bread and Milk (Kruh in mleko)",
+        "creator": "Jan Cvitkovič",
+        "year": 2001,
+        "note": "A Venice Lion of the Future-winning black-and-white gem blending stark realism with tender, deadpan Slovenian humor."
+      },
+      "book": {
+        "title": "Alamut",
+        "creator": "Vladimir Bartol",
+        "year": 1938,
+        "note": "A thrilling philosophical novel about the medieval fortress of the Assassins that later inspired the 'Assassin's Creed' video game series."
+      },
+      "song": {
+        "title": "Na Golici",
+        "creator": "Slavko Avsenik",
+        "year": 1955,
+        "note": "The joyous Alpine polka from Slovenia that became one of the most frequently played instrumental tracks in the entire world."
+      }
+    },
+    "neighbors": ["IT", "AT", "HU", "HR"]
+  },
+  {
+    "iso2": "ES",
+    "name": "Spain",
+    "nativeName": "España",
+    "flag": "🇪🇸",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Madrid",
+    "sovereignty": "Sovereign State",
+    "lat": 40.4637,
+    "lng": -3.7492,
+    "zoomAltitude": 1.1,
+    "officialLanguages": ["Spanish"],
+    "phrases": [
+      {
+        "native": "¡Hola! ¿Qué tal?",
+        "transliteration": "OH-lah, keh tahl",
+        "english": "Hello! How's it going?",
+        "context": "Warm, lively, and often accompanied by two light cheek kisses (right cheek first) when meeting friends of friends.",
+        "type": "greeting"
+      },
+      {
+        "native": "Sobremesa",
+        "transliteration": "soh-breh-MEH-sah",
+        "english": "Lingering conversation after a meal",
+        "context": "Spain's treasured art of staying at the table long after the plates are cleared—mentioning it shows you truly get Spanish life.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Spain's national anthem ('Marcha Real') is one of only four in the world with no official lyrics, and Madrid's Sobrino de Botín—operating continuously since 1725—is the oldest restaurant on Earth.",
+    "insiderKnowledge": "Dinner rarely starts before 9:30 PM, and in many traditional tapas bars, tossing used napkins onto the floor used to be a sign that the place was bustling and delicious.",
+    "culture": {
+      "movie": {
+        "title": "All About My Mother (Todo sobre mi madre)",
+        "creator": "Pedro Almodóvar",
+        "year": 1999,
+        "note": "A vibrant, deeply compassionate Oscar-winning melodrama celebrating sisterhood, theater, and resilience across Madrid and Barcelona."
+      },
+      "book": {
+        "title": "Don Quixote",
+        "creator": "Miguel de Cervantes",
+        "year": 1605,
+        "note": "Widely hailed as the first modern novel—a hilarious, heartbreaking quest by a dreamer tilting at La Mancha's windmills."
+      },
+      "song": {
+        "title": "Entre dos aguas",
+        "creator": "Paco de Lucía",
+        "year": 1973,
+        "note": "A dazzling, improvised flamenco rumba that revolutionized Spanish guitar forever."
+      }
+    },
+    "neighbors": ["PT", "FR", "AD", "MA"]
+  },
+  {
+    "iso2": "SE",
+    "name": "Sweden",
+    "nativeName": "Sverige",
+    "flag": "🇸🇪",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "Stockholm",
+    "sovereignty": "Sovereign State",
+    "lat": 60.1282,
+    "lng": 18.6435,
+    "zoomAltitude": 1.2,
+    "officialLanguages": ["Swedish"],
+    "phrases": [
+      {
+        "native": "Hej!",
+        "transliteration": "hay",
+        "english": "Hi! / Hello!",
+        "context": "Simple, warm, and egalitarian—used with everyone from baristas to CEOs, and doubled to 'Hej då!' for goodbye.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ska vi fika?",
+        "transliteration": "skah vee FEE-kah",
+        "english": "Shall we have coffee and a pastry?",
+        "context": "The ultimate Swedish icebreaker—'fika' is a sacred daily pause for cinnamon buns, coffee, and genuine human connection.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Sweden has more islands than any other country on Earth—over 267,500—and recycles its household waste so efficiently that it actually imports trash from other nations to power heating plants.",
+    "insiderKnowledge": "Never take the very last piece of cake on a shared plate ('svenskbiten'—the Swedish piece); polite guests will keep slicing it in half until only a microscopic crumb remains.",
+    "culture": {
+      "movie": {
+        "title": "The Seventh Seal",
+        "creator": "Ingmar Bergman",
+        "year": 1957,
+        "note": "An iconic, stark medieval allegory in which a weary knight plays a game of chess with Death on a rocky Baltic shore."
+      },
+      "book": {
+        "title": "Pippi Longstocking",
+        "creator": "Astrid Lindgren",
+        "year": 1945,
+        "note": "The anarchic, joyful red-haired hero who taught generations of children across the globe to question rules with kindness."
+      },
+      "song": {
+        "title": "Dancing Queen",
+        "creator": "ABBA",
+        "year": 1976,
+        "note": "Pure Scandinavian pop perfection—a shimmering disco symphony that still packs every dance floor on Earth."
+      }
+    },
+    "neighbors": ["NO", "FI", "DK"]
+  },
+  {
+    "iso2": "CH",
+    "name": "Switzerland",
+    "nativeName": "Schweiz / Suisse / Svizzera / Svizra",
+    "flag": "🇨🇭",
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "capital": "Bern",
+    "sovereignty": "Sovereign State",
+    "lat": 46.8182,
+    "lng": 8.2275,
+    "zoomAltitude": 0.75,
+    "officialLanguages": ["German", "French", "Italian", "Romansh"],
+    "phrases": [
+      {
+        "native": "Grüezi!",
+        "transliteration": "GROO-et-see",
+        "english": "Hello! (Swiss German)",
+        "context": "Say 'Grüezi' in Zurich or Lucerne, 'Bonjour' in Geneva, and 'Buongiorno' in Lugano—locals notice and appreciate the regional switch.",
+        "type": "greeting"
+      },
+      {
+        "native": "Chuchichäschtli",
+        "transliteration": "KHOO-khee-khesh-tlee",
+        "english": "Little kitchen cupboard",
+        "context": "Switzerland's legendary guttural shibboleth—trying to pronounce it in Swiss German guarantees instant laughter at any fondue table.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Switzerland has enough underground nuclear fallout shelters to house more than 100% of its entire population, and it is illegal to own just one guinea pig because they get lonely.",
+    "insiderKnowledge": "Punctuality is practically a moral virtue—if a train is two minutes late, commuters visibly sigh—and never drop your bread into the communal fondue pot unless you're ready to buy the next round of wine.",
+    "culture": {
+      "movie": {
+        "title": "My Life as a Zucchini (Ma vie de Courgette)",
+        "creator": "Claude Barras",
+        "year": 2016,
+        "note": "An Oscar-nominated stop-motion treasure about resilience and found family inside a small Swiss foster home."
+      },
+      "book": {
+        "title": "Heidi",
+        "creator": "Johanna Spyri",
+        "year": 1881,
+        "note": "The timeless Alpine tale of an orphan girl whose spirit heals her gruff grandfather and brings mountain air to the world."
+      },
+      "song": {
+        "title": "W. Nuss vo Bümpliz",
+        "creator": "Patent Ochsner",
+        "year": 1995,
+        "note": "Bern's beloved Swiss-German indie rock classic about the most dazzling woman in a quiet suburb."
+      }
+    },
+    "neighbors": ["DE", "AT", "LI", "IT", "FR"]
+  },
+  {
+    "iso2": "UA",
+    "name": "Ukraine",
+    "nativeName": "Україна",
+    "flag": "🇺🇦",
+    "region": "Europe",
+    "subregion": "Eastern Europe",
+    "capital": "Kyiv",
+    "sovereignty": "Sovereign State",
+    "lat": 48.3794,
+    "lng": 31.1656,
+    "zoomAltitude": 1.15,
+    "officialLanguages": ["Ukrainian"],
+    "phrases": [
+      {
+        "native": "Привіт! / Добрий день",
+        "transliteration": "prih-VEET / DOH-brih den",
+        "english": "Hi! / Good day",
+        "context": "Warm and heartfelt—using Ukrainian (and saying 'Kyiv' rather than 'Kiev') carries deep respect and warmth.",
+        "type": "greeting"
+      },
+      {
+        "native": "Паляниця",
+        "transliteration": "pah-lyah-NIH-tsyah",
+        "english": "Traditional hearth bread",
+        "context": "A soft-voweled Ukrainian word famous as a tongue-twister for non-speakers—nailing it makes Ukrainians break into proud smiles.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Kyiv's Arsenalna metro station is one of the deepest subway stations on Earth (105.5 meters underground), and the globally beloved Christmas carol 'Carol of the Bells' is adapted from Mykola Leontovych's Ukrainian New Year's folk chant 'Shchedryk'.",
+    "insiderKnowledge": "Every Ukrainian family has a fiercely defended secret recipe for borscht (recognized by UNESCO as Intangible Cultural Heritage), and embroidered vyshyvanka shirts are worn with pride at both festivals and everyday cafés.",
+    "culture": {
+      "movie": {
+        "title": "Shadows of Forgotten Ancestors",
+        "creator": "Sergei Parajanov",
+        "year": 1965,
+        "note": "A deliriously colorful, poetic masterpiece of Carpathian Hutsul folklore, love, and grief."
+      },
+      "book": {
+        "title": "Kobzar",
+        "creator": "Taras Shevchenko",
+        "year": 1840,
+        "note": "The foundational poetry collection by Ukraine's national bard that forged modern Ukrainian literary identity."
+      },
+      "song": {
+        "title": "Stefania",
+        "creator": "Kalush Orchestra",
+        "year": 2022,
+        "note": "A fierce, tender fusion of Carpathian sopilka flute and hip-hop that won Eurovision and became an anthem of resilience."
+      }
+    },
+    "neighbors": ["PL", "SK", "HU", "RO", "MD", "BY", "RU"]
+  },
+  {
+    "iso2": "GB",
+    "name": "United Kingdom",
+    "nativeName": "United Kingdom",
+    "flag": "🇬🇧",
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "capital": "London",
+    "sovereignty": "Sovereign State",
+    "lat": 55.3781,
+    "lng": -3.436,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "You alright?",
+        "transliteration": "yoo awl-RYT",
+        "english": "Hi! / How's it going?",
+        "context": "It's a greeting, not a medical inquiry—the expected British reply is simply 'Yeah, alright, you?'",
+        "type": "greeting"
+      },
+      {
+        "native": "Not too bad",
+        "transliteration": "not too bad",
+        "english": "Absolutely fantastic",
+        "context": "Masterpiece of British understatement: 'quite good' means disappointing, 'interesting' means bizarre, and 'not bad' is high praise.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The United Kingdom has no single written constitution, and the London Underground—opened in 1863—is the oldest subterranean railway network in the world.",
+    "insiderKnowledge": "Queuing is a sacred moral code (jumping a line triggers silent, lethal tutting), and offering someone a cup of tea is the universal British response to triumph, heartbreak, or mild drizzle.",
+    "culture": {
+      "movie": {
+        "title": "Paddington 2",
+        "creator": "Paul King",
+        "year": 2017,
+        "note": "A marmalade-soaked modern classic of kindness, visual wit, and cozy London charm beloved by critics and families alike."
+      },
+      "book": {
+        "title": "Pride and Prejudice",
+        "creator": "Jane Austen",
+        "year": 1813,
+        "note": "Razor-sharp social comedy and timeless romance that still sets the gold standard for British irony."
+      },
+      "song": {
+        "title": "Bohemian Rhapsody",
+        "creator": "Queen",
+        "year": 1975,
+        "note": "A six-minute operatic rock odyssey that broke every radio rule and became Britain's ultimate sing-along."
+      }
+    },
+    "neighbors": ["IE", "FR", "NL", "NO"]
+  },
+  {
+    "iso2": "VA",
+    "name": "Vatican City",
+    "nativeName": "Status Civitatis Vaticanae / Stato della Città del Vaticano",
+    "flag": "🇻🇦",
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "capital": "Vatican City",
+    "sovereignty": "Sovereign State",
+    "lat": 41.9029,
+    "lng": 12.4534,
+    "zoomAltitude": 0.45,
+    "isMicrostate": true,
+    "officialLanguages": ["Italian", "Latin"],
+    "phrases": [
+      {
+        "native": "Salve!",
+        "transliteration": "SAHL-veh",
+        "english": "Hello! (lit. Be well!)",
+        "context": "Works seamlessly in both modern Italian and classical Latin—a timeless greeting in St. Peter's Square.",
+        "type": "greeting"
+      },
+      {
+        "native": "Habemus Papam!",
+        "transliteration": "hah-BEH-moos PAH-pahm",
+        "english": "We have a Pope!",
+        "context": "The historic Latin proclamation announced from St. Peter's balcony whenever white smoke rises from the Sistine Chapel.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "At just 0.49 square kilometers, Vatican City is the world's smallest independent state—yet it has its own postal service, railway station, radio station, and the only ATMs on Earth offering instructions in Latin.",
+    "insiderKnowledge": "Its postal service is so famously faster and more reliable than Italy's that many Romans walk across the border into St. Peter's Square just to mail their letters.",
+    "culture": {
+      "movie": {
+        "title": "The Two Popes",
+        "creator": "Fernando Meirelles",
+        "year": 2019,
+        "note": "A witty, deeply human duel of conscience, pizza, and football between Pope Benedict XVI and the future Pope Francis."
+      },
+      "book": {
+        "title": "The Agony and the Ecstasy",
+        "creator": "Irving Stone",
+        "year": 1961,
+        "note": "A vivid biographical novel immortalizing Michelangelo's grueling four-year triumph painting the Sistine Chapel ceiling."
+      },
+      "song": {
+        "title": "Miserere mei, Deus",
+        "creator": "Gregorio Allegri",
+        "year": 1638,
+        "note": "A heavenly choral work kept strictly secret inside the Sistine Chapel for over a century until a 14-year-old Mozart transcribed it from memory."
+      }
+    },
+    "neighbors": ["IT"]
+  }
+]
