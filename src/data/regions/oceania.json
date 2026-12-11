@@ -1,0 +1,755 @@
+[
+  {
+    "iso2": "AU",
+    "name": "Australia",
+    "nativeName": "Australia",
+    "flag": "🇦🇺",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capital": "Canberra",
+    "sovereignty": "Sovereign State",
+    "lat": -25.2744,
+    "lng": 133.7751,
+    "zoomAltitude": 1.65,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "G'day, how ya going?",
+        "transliteration": "guh-DAY, how yah GO-in",
+        "english": "Hello, how are you?",
+        "context": "Notice it is 'how are you going', not 'doing'—say it with a relaxed upward lilt and you sound instantly friendly.",
+        "type": "greeting"
+      },
+      {
+        "native": "Yeah, nah, she'll be right!",
+        "transliteration": "yeah nah, sheel bee RYT",
+        "english": "No worries, everything will turn out fine!",
+        "context": "In Australian English, 'yeah, nah' means no and 'nah, yeah' means yes, while 'she'll be right' is the national mantra of optimism.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "The Australian Alps receive more annual snowfall than the Swiss Alps, and the continent is drifting northward at about 7 centimeters per year—fast enough that Australia had to update its GPS coordinates in 2017.",
+    "insiderKnowledge": "Never underestimate the unwritten law of 'Tall Poppy Syndrome': boasting about wealth or achievements invites instant teasing, and sitting in the front seat of a taxi (especially solo) is the egalitarian norm rather than riding in the back.",
+    "culture": {
+      "movie": {
+        "title": "The Castle",
+        "creator": "Rob Sitch",
+        "year": 1997,
+        "note": "A razor-sharp, endlessly quoted suburban comedy about a working-class Melbourne family fighting compulsory acquisition of their beloved home next to an airport."
+      },
+      "book": {
+        "title": "Cloudstreet",
+        "creator": "Tim Winton",
+        "year": 1991,
+        "note": "A sweeping, luminous saga of two very different families sharing a sprawling, haunted house in postwar Perth."
+      },
+      "song": {
+        "title": "Treaty",
+        "creator": "Yothu Yindi",
+        "year": 1991,
+        "note": "The groundbreaking Yolŋu-and-English rock anthem that brought Aboriginal land rights and didgeridoo grooves to the top of the global charts."
+      }
+    },
+    "neighbors": ["NZ", "PG", "ID", "TL", "SB"]
+  },
+  {
+    "iso2": "FJ",
+    "name": "Fiji",
+    "nativeName": "Viti / फ़िजी",
+    "flag": "🇫🇯",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Suva",
+    "sovereignty": "Sovereign State",
+    "lat": -17.7134,
+    "lng": 178.065,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["English", "Fijian", "Fiji Hindi"],
+    "phrases": [
+      {
+        "native": "Bula vinaka!",
+        "transliteration": "MBOO-lah vee-NAH-kah",
+        "english": "Hello / Wishing you good life!",
+        "context": "In Fijian, 'b' is pronounced 'mb', and shouting 'Bula!' to passersby is returned with a beaming smile almost everywhere.",
+        "type": "greeting"
+      },
+      {
+        "native": "Sega na leqa",
+        "transliteration": "SENG-ah nah LENG-ah",
+        "english": "No problem / Don't worry about it",
+        "context": "Pronounced with 'ng' for the letter 'g', this laid-back phrase captures the spirit of 'Fiji time' when schedules gently bend.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "The 180th meridian—the exact opposite side of Earth from Greenwich—runs straight through Fiji's island of Taveuni, where you can stand with one foot in today and the other in yesterday.",
+    "insiderKnowledge": "When entering a traditional Fijian village, remove your hat and sunglasses as a sign of respect, and if invited to a kava (yaqona) ceremony, clap once with cupped hands ('cobo') before drinking the whole coconut shell in one go, then clap three times after.",
+    "culture": {
+      "movie": {
+        "title": "Pear ta ma 'on maf (The Land Has Eyes)",
+        "creator": "Vilsoni Hereniko",
+        "year": 2004,
+        "note": "The first feature film directed by an indigenous Rotuman Fijian, blending coming-of-age drama with island folklore."
+      },
+      "book": {
+        "title": "The Wounded Sea",
+        "creator": "Satendra Nandan",
+        "year": 1991,
+        "note": "A poetic, deeply personal novel tracing Indo-Fijian history, identity, and the emotional shockwaves of Fiji's 1987 coups."
+      },
+      "song": {
+        "title": "Isa Lei",
+        "creator": "Ratu Tevita Uluilakeba (traditional)",
+        "year": 1916,
+        "note": "Fiji's hauntingly tender farewell song, sung in four-part harmony whenever friends or travelers depart the islands."
+      }
+    },
+    "neighbors": ["TO", "WS", "VU", "TV", "NZ"]
+  },
+  {
+    "iso2": "KI",
+    "name": "Kiribati",
+    "nativeName": "Kiribati",
+    "flag": "🇰🇮",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "South Tarawa",
+    "sovereignty": "Sovereign State",
+    "lat": 1.4518,
+    "lng": 172.9717,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Gilbertese", "English"],
+    "phrases": [
+      {
+        "native": "Mauri!",
+        "transliteration": "MOW-ree",
+        "english": "Hello / Blessings to you!",
+        "context": "Used at any time of day, 'Mauri' literally invokes health and peace, and locals love hearing visitors pronounce 'Kiribati' correctly as 'Kee-ree-bahss'.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ko rabwa!",
+        "transliteration": "koh RAH-bwah",
+        "english": "Thank you!",
+        "context": "A warm expression of gratitude that immediately opens doors in the communal maneaba meeting houses.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Kiribati is the only country on Earth that sits in all four hemispheres—Northern, Southern, Eastern, and Western—and its Kiritimati (Christmas) Island is the very first inhabited place to ring in the New Year at UTC+14.",
+    "insiderKnowledge": "Every village revolves around the maneaba, a grand open-sided meeting house with a soaring thatched roof where each clan has a hereditary sitting post; never walk across the center of the floor during a gathering without bowing low.",
+    "culture": {
+      "movie": {
+        "title": "Anote's Ark",
+        "creator": "Matthieu Rytz",
+        "year": 2018,
+        "note": "An intimate, visually arresting documentary following former President Anote Tong and I-Kiribati families confronting rising Pacific seas."
+      },
+      "book": {
+        "title": "A Pattern of Islands",
+        "creator": "Arthur Grimble",
+        "year": 1952,
+        "note": "A vivid classic memoir of life, oral mythology, and reef-fishing lore in the Gilbert Islands (modern Kiribati)."
+      },
+      "song": {
+        "title": "Teirake Kaini Kiribati",
+        "creator": "Urium Tamuera Ioteba",
+        "year": 1979,
+        "note": "The stirring choral anthem of Kiribati, traditionally sung in rich unaccompanied island harmonies."
+      }
+    },
+    "neighbors": ["MH", "NR", "TV", "FM", "WS"]
+  },
+  {
+    "iso2": "MH",
+    "name": "Marshall Islands",
+    "nativeName": "Aolepān Aorōkin Ṃajeḷ",
+    "flag": "🇲🇭",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "Majuro",
+    "sovereignty": "Sovereign State",
+    "lat": 7.1315,
+    "lng": 171.1845,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Marshallese", "English"],
+    "phrases": [
+      {
+        "native": "Iokwe!",
+        "transliteration": "yahk-WAY",
+        "english": "Hello / Love to you / Goodbye!",
+        "context": "Literally meaning 'you are a rainbow', this all-purpose greeting is spoken with genuine warmth from Majuro to the outer atolls.",
+        "type": "greeting"
+      },
+      {
+        "native": "Kommool tata!",
+        "transliteration": "kohm-MOHL TAH-tah",
+        "english": "Thank you very much!",
+        "context": "Adding 'tata' amplifies your thanks and always wins an appreciative grin from Marshallese hosts.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Centuries before modern oceanography, Marshallese navigators built intricate 'rebbelib' stick charts from coconut palm ribs and cowrie shells to map ocean swell refractions between 29 coral atolls—memorizing them before setting sail without a compass.",
+    "insiderKnowledge": "Society is traditionally matrilineal, meaning land rights and clan lineage pass through the mother's line; on outer atolls, a single nod and shared plate of freshly pounded breadfruit or fish cements trust faster than any formal introduction.",
+    "culture": {
+      "movie": {
+        "title": "The Sound of Crickets at Night",
+        "creator": "Jack Niedenthal & Suzanne Chutaro",
+        "year": 2012,
+        "note": "A locally produced Marshallese drama rooted in Majuro everyday life, family ties, and resilience."
+      },
+      "book": {
+        "title": "Iep Jāltok: Poems from a Marshallese Daughter",
+        "creator": "Kathy Jetñil-Kijiner",
+        "year": 2017,
+        "note": "A landmark poetry collection weaving Marshallese folklore, nuclear-testing memory, and climate urgency."
+      },
+      "song": {
+        "title": "Iokwe Aelōñ Eo Aō",
+        "creator": "Traditional Marshallese",
+        "year": 1970,
+        "note": "A beloved island ballad celebrating love for the atolls, sung with acoustic guitars and ukulele harmonies."
+      }
+    },
+    "neighbors": ["FM", "KI", "NR", "PW"]
+  },
+  {
+    "iso2": "FM",
+    "name": "Micronesia",
+    "nativeName": "Federated States of Micronesia",
+    "flag": "🇫🇲",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "Palikir",
+    "sovereignty": "Sovereign State",
+    "lat": 6.9248,
+    "lng": 158.161,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Kaselehlie!",
+        "transliteration": "kah-seh-LEH-lee-eh",
+        "english": "Hello! (Pohnpeian)",
+        "context": "The signature greeting on Pohnpei (home to the capital Palikir); on Yap say 'Mogethin', on Chuuk 'Ran annim', and on Kosrae 'Len wo'.",
+        "type": "greeting"
+      },
+      {
+        "native": "Kalahngan!",
+        "transliteration": "kah-lahng-AHN",
+        "english": "Thank you! (Pohnpeian)",
+        "context": "Used after sharing sakau (Pohnpeian kava) or a meal, it signals genuine gratitude and respect for island custom.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "On the island of Pohnpei stands Nan Madol—a 'Venice of the Pacific' built around 1200 CE from 92 artificial islets stacked with multi-ton prismatic basalt logs, while Yap is famous for Rai, giant carved limestone discs up to 4 meters wide used as ceremonial currency.",
+    "insiderKnowledge": "Each of the four states (Yap, Chuuk, Pohnpei, Kosrae) has its own distinct language and cultural etiquette; on Pohnpei, evening social life centers around sakau bars where pounded hibiscus bark and kava root are squeezed into a thick, earthy drink passed in silence.",
+    "culture": {
+      "movie": {
+        "title": "Island Soldier",
+        "creator": "Nathan Fitch",
+        "year": 2017,
+        "note": "A deeply moving documentary filmed on Kosrae exploring why citizens of Micronesia enlist in the U.S. military at higher per-capita rates than any U.S. state."
+      },
+      "book": {
+        "title": "The Book of Luelen",
+        "creator": "Luelen Bernart",
+        "year": 1977,
+        "note": "The first book written by a Micronesian, recording centuries of Pohnpeian oral history, clan lineages, and legends of Nan Madol."
+      },
+      "song": {
+        "title": "Pohnpei Men",
+        "creator": "Nahnken & Island Roots artists",
+        "year": 1995,
+        "note": "An upbeat reggae-infused Micronesian classic played at family gatherings and lagoon ferries across the islands."
+      }
+    },
+    "neighbors": ["PW", "MH", "PG", "NR", "KI"]
+  },
+  {
+    "iso2": "NR",
+    "name": "Nauru",
+    "nativeName": "Naoero",
+    "flag": "🇳🇷",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "Yaren (de facto)",
+    "sovereignty": "Sovereign State",
+    "lat": -0.5228,
+    "lng": 166.9315,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Nauruan", "English"],
+    "phrases": [
+      {
+        "native": "Ekamowir omo!",
+        "transliteration": "eh-kah-MOH-weer OH-moh",
+        "english": "Welcome / Good day!",
+        "context": "Nauruan is a linguistic isolate within Micronesian languages, so even attempting this warm welcome delights locals.",
+        "type": "greeting"
+      },
+      {
+        "native": "Tubwa kor!",
+        "transliteration": "TOOB-wah kor",
+        "english": "Thank you very much!",
+        "context": "A crisp, heartfelt way to thank someone after a ride along the single 19-kilometer ring road that circles the entire nation.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Nauru is the world's smallest island nation (just 21 square kilometers), has no official capital city, and its single airport runway crosses the main coastal road—requiring traffic lights to stop cars whenever a plane lands.",
+    "insiderKnowledge": "Frigatebird catching ('itsibab') is a centuries-old Nauruan passion: at dusk, men stand on the beach swinging weighted lasso lines ('kibwe') to snare descending seabirds, which are tamed, fed fresh fish, and kept on wooden perches as prized companions.",
+    "culture": {
+      "movie": {
+        "title": "Nauru: An Island Country",
+        "creator": "Silas M. & Pacific Archivists",
+        "year": 2009,
+        "note": "A rare documentary portrait capturing the stark coral pinnacles of Topside and the tight-knit community life of the island."
+      },
+      "book": {
+        "title": "Paradise for Sale: A Parable of Nature",
+        "creator": "Carl N. McDaniel & John M. Gowdy",
+        "year": 2000,
+        "note": "A gripping account of how phosphate wealth briefly made Nauru one of the richest nations per capita on Earth and reshaped its landscape."
+      },
+      "song": {
+        "title": "Nauru Bwiema",
+        "creator": "Margaret Hendrie & Laurence Henry Hicks",
+        "year": 1968,
+        "note": "Nauru's lyrical national song, celebrating the island homeland surrounded by the endless Pacific."
+      }
+    },
+    "neighbors": ["KI", "MH", "FM", "SB", "TV"]
+  },
+  {
+    "iso2": "NZ",
+    "name": "New Zealand",
+    "nativeName": "Aotearoa / New Zealand",
+    "flag": "🇳🇿",
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "capital": "Wellington",
+    "sovereignty": "Sovereign State",
+    "lat": -40.9006,
+    "lng": 174.886,
+    "zoomAltitude": 1.05,
+    "officialLanguages": ["English", "Māori", "New Zealand Sign Language"],
+    "phrases": [
+      {
+        "native": "Kia ora!",
+        "transliteration": "kee-ah OR-ah",
+        "english": "Hello / Be well / Thank you!",
+        "context": "Used daily by New Zealanders of all backgrounds—from supermarket checkouts to airline cabins—as a greeting, toast, or heartfelt thanks.",
+        "type": "greeting"
+      },
+      {
+        "native": "Sweet as, bro!",
+        "transliteration": "sweet AZ, broh",
+        "english": "Awesome / All good!",
+        "context": "Kiwis cheerfully leave 'as' hanging at the end of adjectives ('choice as', 'chilly as')—just don't confuse 'chilly bin' (cooler) with 'jandals' (flip-flops).",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "New Zealand was the first self-governing country in the world to grant all women the right to vote (in 1893), and it is one of the very few countries where a sign language (NZSL) is an official national language.",
+    "insiderKnowledge": "Never sit on a table or put a hat on a dining surface—in Māori tikanga (custom), the head is tapu (sacred) and food surfaces must stay strictly separate from anything touching the head or body; also, walking barefoot into a beach-town supermarket is completely normal.",
+    "culture": {
+      "movie": {
+        "title": "Hunt for the Wilderpeople",
+        "creator": "Taika Waititi",
+        "year": 2016,
+        "note": "A hilarious, big-hearted bush adventure about a rebellious foster kid and his gruff uncle sparking a nationwide manhunt."
+      },
+      "book": {
+        "title": "The Bone People",
+        "creator": "Keri Hulme",
+        "year": 1984,
+        "note": "The Booker Prize-winning masterpiece weaving Māori spirituality, coastal solitude, and fierce human tenderness."
+      },
+      "song": {
+        "title": "Poi E",
+        "creator": "Pātea Māori Club",
+        "year": 1984,
+        "note": "An infectious te reo Māori breakdance-meets-kapa-haka anthem that became New Zealand's unofficial national party song."
+      }
+    },
+    "neighbors": ["AU", "FJ", "TO", "WS", "VU"]
+  },
+  {
+    "iso2": "PW",
+    "name": "Palau",
+    "nativeName": "Belau",
+    "flag": "🇵🇼",
+    "region": "Oceania",
+    "subregion": "Micronesia",
+    "capital": "Ngerulmud",
+    "sovereignty": "Sovereign State",
+    "lat": 7.515,
+    "lng": 134.5825,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Palauan", "English"],
+    "phrases": [
+      {
+        "native": "Alii!",
+        "transliteration": "ah-LEE",
+        "english": "Hello! / Welcome!",
+        "context": "A warm, breezy greeting heard from Koror's docks to the mushroom-shaped Rock Islands.",
+        "type": "greeting"
+      },
+      {
+        "native": "Ke mesaul!",
+        "transliteration": "keh meh-SOWL",
+        "english": "Thank you!",
+        "context": "Literally acknowledging someone's effort ('you are tired for my sake'), it carries deep Palauan warmth and gratitude.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Palau became the first country in the world to require every arriving visitor to sign an eco-pledge stamped directly into their passport—promising the children of Palau to 'tread lightly, act kindly, and explore mindfully'—and established the world's first shark sanctuary.",
+    "insiderKnowledge": "Palau's capital Ngerulmud is the least populous national capital on Earth (a striking neoclassical capitol complex surrounded by jungle rather than a city), while nearly all daily life, restaurants, and boat trips buzz in Koror.",
+    "culture": {
+      "movie": {
+        "title": "An Ocean Story: Palau",
+        "creator": "Palauan & Pacific Filmmakers Collective",
+        "year": 2019,
+        "note": "A lush visual chronicle of traditional 'bul' marine conservation laws passed down by Palauan chiefs."
+      },
+      "book": {
+        "title": "Storyboards of Palau",
+        "creator": "C. Bruce & Palauan Master Carvers",
+        "year": 1992,
+        "note": "An illustrated journey into Palau's famed carved wooden storyboards that preserve ancient myths of breadfruit trees, gods, and sea voyages."
+      },
+      "song": {
+        "title": "Belau rekid",
+        "creator": "Ymesei O. Ezekiel",
+        "year": 1980,
+        "note": "Palau's dignified national anthem, celebrating the harmony of its islands, reefs, and people."
+      }
+    },
+    "neighbors": ["FM", "PH", "ID", "PG"]
+  },
+  {
+    "iso2": "PG",
+    "name": "Papua New Guinea",
+    "nativeName": "Papua Niugini",
+    "flag": "🇵🇬",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Port Moresby",
+    "sovereignty": "Sovereign State",
+    "lat": -6.315,
+    "lng": 143.9555,
+    "zoomAltitude": 0.9,
+    "officialLanguages": ["Tok Pisin", "English", "Hiri Motu", "PNG Sign Language"],
+    "phrases": [
+      {
+        "native": "Apinun, yu orait?",
+        "transliteration": "ah-pee-NOON, yoo oh-RYT",
+        "english": "Good afternoon, are you well?",
+        "context": "Tok Pisin is the joyful creole lingua franca uniting a country of over 800 languages, and locals beam when visitors try it.",
+        "type": "greeting"
+      },
+      {
+        "native": "Bikpela tenkyu tru!",
+        "transliteration": "beek-PEH-lah teng-kyoo TROO",
+        "english": "A huge, sincere thank you!",
+        "context": "Literally 'big-fellow thank you true', it reflects the expressive, big-hearted rhythm of Tok Pisin.",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Papua New Guinea is the most linguistically diverse country on Earth, with over 840 living languages—roughly 12% of all human languages spoken on the planet—alongside birds of paradise found almost nowhere else.",
+    "insiderKnowledge": "The 'wantok' system (literally 'one talk', meaning people who share a language or clan) is the bedrock social safety net: if your wantok is in need, you share food, shelter, or support without keeping a ledger.",
+    "culture": {
+      "movie": {
+        "title": "Tukana: Husat i Asua",
+        "creator": "Albert Toro",
+        "year": 1983,
+        "note": "Papua New Guinea's pioneering first locally directed feature film, following a Bougainville youth torn between university life and village roots."
+      },
+      "book": {
+        "title": "The Crocodile",
+        "creator": "Vincent Eri",
+        "year": 1970,
+        "note": "The first published novel by a Papua New Guinean, following a young Gulf Province man caught between ancestral village life and colonial World War II."
+      },
+      "song": {
+        "title": "Sori Mama",
+        "creator": "George Telek",
+        "year": 1997,
+        "note": "A soaring Tolai string-band and rock fusion classic by PNG's most celebrated singer-songwriter."
+      }
+    },
+    "neighbors": ["ID", "AU", "SB", "FM", "PW"]
+  },
+  {
+    "iso2": "WS",
+    "name": "Samoa",
+    "nativeName": "Sāmoa",
+    "flag": "🇼🇸",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Apia",
+    "sovereignty": "Sovereign State",
+    "lat": -13.759,
+    "lng": -172.1046,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Samoan", "English"],
+    "phrases": [
+      {
+        "native": "Talofa lava!",
+        "transliteration": "tah-LOH-fah LAH-vah",
+        "english": "Hello! (Warmest greetings)",
+        "context": "Literally 'love to you', adding 'lava' makes it extra polite and heartfelt across Upolu and Savai'i.",
+        "type": "greeting"
+      },
+      {
+        "native": "Fa'afetai tele lava!",
+        "transliteration": "fah-ah-feh-TY TEH-leh LAH-vah",
+        "english": "Thank you so very much!",
+        "context": "Spoken after a Sunday to'ona'i feast cooked in an underground umu oven, it honors the generosity of Fa'a Samoa.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "In December 2011, Samoa jumped west across the International Date Line, completely skipping Friday, December 30, 2011 so its business week would align with Australia and New Zealand—while neighboring American Samoa just 70 km away stayed 24 hours behind.",
+    "insiderKnowledge": "Every evening around dusk, villages observe 'sa'—a brief curfew signaled by a bell or conch shell for family prayers—during which you should pause walking through a village until the second chime sounds.",
+    "culture": {
+      "movie": {
+        "title": "The Orator (O Le Tulafale)",
+        "creator": "Tusi Tamasese",
+        "year": 2011,
+        "note": "Samoa's first feature film, a luminous, dignified drama about a small-statured taro farmer claiming his voice as a village chief."
+      },
+      "book": {
+        "title": "Where We Once Belonged",
+        "creator": "Sia Figiel",
+        "year": 1996,
+        "note": "A vibrant, funny, and unflinching coming-of-age novel told in the rhythmic voice of a teenage girl in rural Samoa."
+      },
+      "song": {
+        "title": "Minoi Minoi",
+        "creator": "Punialava'a",
+        "year": 1998,
+        "note": "A joyful Samoan family-band anthem that gets every generation up dancing at weddings and community halls."
+      }
+    },
+    "neighbors": ["TO", "FJ", "TV", "KI", "NZ"]
+  },
+  {
+    "iso2": "SB",
+    "name": "Solomon Islands",
+    "nativeName": "Solomon Islands",
+    "flag": "🇸🇧",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Honiara",
+    "sovereignty": "Sovereign State",
+    "lat": -9.6457,
+    "lng": 160.1562,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["English"],
+    "phrases": [
+      {
+        "native": "Halo oloketa!",
+        "transliteration": "HAH-loh oh-loh-KEH-tah",
+        "english": "Hello everyone!",
+        "context": "Solomon Islands Pijin connects nearly 1,000 islands and over 70 indigenous languages, and greeting a whole group together is warm local style.",
+        "type": "greeting"
+      },
+      {
+        "native": "Tagio tumas!",
+        "transliteration": "TAH-gyoh too-MAHSS",
+        "english": "Thank you very much!",
+        "context": "A cheerful Pijin expression of gratitude that earns big smiles in Honiara's Central Market and lagoon villages alike.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "On Malaita's Langa Langa Lagoon, artisans still craft traditional shell money ('tafuliae') by hand-drilling and polishing thousands of tiny red and white shell discs into long strands used for bride price, peacemaking, and land transactions.",
+    "insiderKnowledge": "Almost 90% of land in the Solomon Islands is held under customary clan ownership, so before hiking to a waterfall or swimming off a secluded beach, always ask the local village chief for permission and offer a modest custom fee.",
+    "culture": {
+      "movie": {
+        "title": "The Thin Red Line",
+        "creator": "Terrence Malick",
+        "year": 1998,
+        "note": "A meditative cinematic classic depicting the 1942 Battle of Guadalcanal, contrasting the island's serene Melanesian villages with wartime chaos."
+      },
+      "book": {
+        "title": "Suremada: Faces from a Solomon Island Village",
+        "creator": "Rexford Orotaloa",
+        "year": 1989,
+        "note": "A collection of vivid short stories by one of the Solomon Islands' pioneering writers capturing village humor and tradition."
+      },
+      "song": {
+        "title": "Walkabout Long Chinatown",
+        "creator": "Sharzy",
+        "year": 2002,
+        "note": "A beloved island-reggae classic celebrating everyday street life and camaraderie in Honiara."
+      }
+    },
+    "neighbors": ["PG", "VU", "AU", "NR", "FJ"]
+  },
+  {
+    "iso2": "TO",
+    "name": "Tonga",
+    "nativeName": "Pule'anga Fakatu'i 'o Tonga",
+    "flag": "🇹🇴",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Nuku'alofa",
+    "sovereignty": "Sovereign State",
+    "lat": -21.1789,
+    "lng": -175.1982,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Tongan", "English"],
+    "phrases": [
+      {
+        "native": "Mālō e lelei!",
+        "transliteration": "mah-LOH eh leh-LAY",
+        "english": "Hello! (Thank you for being well)",
+        "context": "The universal Tongan greeting, often paired with a quick eyebrow raise that locals use as a friendly 'yes' or hello.",
+        "type": "greeting"
+      },
+      {
+        "native": "Mālō 'aupito!",
+        "transliteration": "mah-LOH ow-PEE-toh",
+        "english": "Thank you very much!",
+        "context": "Saying this after being handed a plate at a Sunday feast—or a ride in town—shows genuine appreciation for Tongan hospitality.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Tonga is the only Pacific island nation that was never formally colonized by a European power and remains Oceania's sole surviving indigenous monarchy, with royal lineages stretching back over a millennium.",
+    "insiderKnowledge": "Sunday in Tonga is strictly sacred by constitutional law: shops, flights, and commercial activities shut down completely, swimming in public is frowned upon, and the whole kingdom gathers for soaring a cappella church choirs and epic family 'umu' feasts.",
+    "culture": {
+      "movie": {
+        "title": "Red, White & Brass",
+        "creator": "Damon Fepulea'i",
+        "year": 2023,
+        "note": "A wildly joyful, true-story comedy about a Tongan community forming a brass band from scratch to score tickets to the Rugby World Cup."
+      },
+      "book": {
+        "title": "Tales of the Tikongs",
+        "creator": "Epeli Hau'ofa",
+        "year": 1983,
+        "note": "Razor-sharp, hilarious satirical stories by the revered Tongan-Fijian thinker who redefined the Pacific as 'a sea of islands'."
+      },
+      "song": {
+        "title": "Hiva Kakala",
+        "creator": "Queen Sālote Tupou III",
+        "year": 1950,
+        "note": "Poetic Tongan love and flower songs composed by the beloved monarch, still performed at royal and family celebrations."
+      }
+    },
+    "neighbors": ["FJ", "WS", "NZ", "VU"]
+  },
+  {
+    "iso2": "TV",
+    "name": "Tuvalu",
+    "nativeName": "Tuvalu",
+    "flag": "🇹🇻",
+    "region": "Oceania",
+    "subregion": "Polynesia",
+    "capital": "Funafuti",
+    "sovereignty": "Sovereign State",
+    "lat": -7.1095,
+    "lng": 177.6493,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Tuvaluan", "English"],
+    "phrases": [
+      {
+        "native": "Talofa!",
+        "transliteration": "tah-LOH-fah",
+        "english": "Hello!",
+        "context": "Spoken with a warm smile across Funafuti, where nearly everyone knows everyone else by name.",
+        "type": "greeting"
+      },
+      {
+        "native": "Fakafetai lasi!",
+        "transliteration": "fah-kah-feh-TY LAH-see",
+        "english": "Thank you very much!",
+        "context": "A heartfelt thank-you that locals love hearing from the rare travelers who make it to one of the world's least-visited nations.",
+        "type": "icebreaker"
+      }
+    ],
+    "curiousFact": "Tuvalu earns a significant share of its national government revenue by licensing its coveted '.tv' internet country-code domain to global television networks and streaming platforms like Twitch.",
+    "insiderKnowledge": "Because flat land is scarce on Funafuti atoll, the international airport's tarmac runway doubles as the nation's main town square every evening—filled with volleyball matches, motorcycle rides, and families picnicking until a siren clears the strip for the twice-weekly flight.",
+    "culture": {
+      "movie": {
+        "title": "ThuleTuvalu",
+        "creator": "Matthias von Gunten",
+        "year": 2014,
+        "note": "A poetic documentary pairing daily life on Tuvalu's coral atolls with Arctic Greenland to show two frontlines of a changing planet."
+      },
+      "book": {
+        "title": "Tuvalu: A History",
+        "creator": "Simati Faaniu & Tuvaluan Historians",
+        "year": 1983,
+        "note": "Written collaboratively by Tuvaluan scholars, preserving the genealogies, navigation lore, and island histories of all nine atolls."
+      },
+      "song": {
+        "title": "Tuvalu mo te Atua",
+        "creator": "Afaese Manoa",
+        "year": 1978,
+        "note": "Tuvalu's uplifting national anthem, echoing the polyphonic fatele dance-songs that bring every island community together."
+      }
+    },
+    "neighbors": ["KI", "FJ", "WS", "NR", "SB"]
+  },
+  {
+    "iso2": "VU",
+    "name": "Vanuatu",
+    "nativeName": "Ripablik blong Vanuatu",
+    "flag": "🇻🇺",
+    "region": "Oceania",
+    "subregion": "Melanesia",
+    "capital": "Port Vila",
+    "sovereignty": "Sovereign State",
+    "lat": -15.3767,
+    "lng": 166.9592,
+    "zoomAltitude": 0.55,
+    "isMicrostate": true,
+    "officialLanguages": ["Bislama", "English", "French"],
+    "phrases": [
+      {
+        "native": "Halo, yu stap gud?",
+        "transliteration": "HAH-loh, yoo stahp GOOD",
+        "english": "Hello, are you doing well?",
+        "context": "Bislama is Vanuatu's wonderfully expressive creole national language, and locals grin ear to ear when visitors speak it.",
+        "type": "greeting"
+      },
+      {
+        "native": "Tankyu tumas!",
+        "transliteration": "TAHNG-kyoo too-MAHSS",
+        "english": "Thank you very much!",
+        "context": "Simple, musical, and universal across all 83 islands—and if you hear 'nambawan', it means 'number one / fantastic!'",
+        "type": "funny"
+      }
+    ],
+    "curiousFact": "Modern bungee jumping was inspired by Vanuatu's ancient 'Naghol' (land diving) ritual on Pentecost Island, where men leap from 30-meter wooden towers with only forest vines tied to their ankles to bless the yam harvest—and Vanuatu also operates the world's only underwater post office.",
+    "insiderKnowledge": "Evening nakamals (kava bars) are marked by a glowing colored lightbulb outside (red or green means fresh kava is ready); Vanuatu kava is the strongest in the Pacific, drunk quietly in dim light because loud chatter is said to spoil the mellow 'listening to the kava' buzz.",
+    "culture": {
+      "movie": {
+        "title": "Tanna",
+        "creator": "Martin Butler & Bentley Dean",
+        "year": 2015,
+        "note": "An Oscar-nominated romance acted entirely by the Yakel tribe of Tanna Island beneath the glowing ash plumes of Mount Yasur volcano."
+      },
+      "book": {
+        "title": "Black Stone",
+        "creator": "Grace Mera Molisa",
+        "year": 1983,
+        "note": "A fierce, lyrical poetry collection by Vanuatu's pioneering stateswoman and independence leader."
+      },
+      "song": {
+        "title": "Wokabaot Long Port Vila",
+        "creator": "Vanessa Quai",
+        "year": 2005,
+        "note": "A radiant Pacific pop anthem by Vanuatu's beloved vocalist, blending island guitar rhythms with heartfelt island pride."
+      }
+    },
+    "neighbors": ["FJ", "SB", "AU", "NZ", "TO"]
+  }
+]

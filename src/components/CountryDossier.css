@@ -1,0 +1,253 @@
+.country-page {
+  --rule: #18293833;
+  --gutter: 24px;
+  position: fixed;
+  inset: 16px 16px 16px auto;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: 15px;
+  box-shadow: 0 14px 50px #0309174d;
+  font: 15px/1.6 var(--sans);
+  overflow-wrap: anywhere;
+  color-scheme: light;
+}
+.country-page button,
+.country-page a {
+  cursor: pointer;
+  font: 600 14px/1.4 var(--sans);
+}
+.country-page :is(a, button):focus-visible {
+  outline: 3px solid var(--country-ink);
+  outline-offset: 2px;
+}
+.country-page button:disabled { opacity: .3; cursor: default; }
+.country-page button:not(:disabled):hover { background-color: #1829380d; }
+.country-page .sheet-summary, .country-page .sheet-controls { display: none; }
+.country-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 12px 6px var(--gutter);
+}
+.country-bar > span { font-size: 23px; }
+.country-bar strong {
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.country-bar button, .phrase-actions button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.country-bar svg { width: 19px; }
+.country-content {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.country-content > section, .country-info {
+  margin-inline: var(--gutter);
+  padding-block: 22px;
+  border-bottom: 1px solid var(--rule);
+}
+.country-content > section:focus { outline: none; }
+.country-content > .country-title { padding-block: 18px 0; text-align: center; }
+.country-title h2 {
+  font: 600 var(--name-size)/1.12 var(--serif);
+  color: var(--country-ink);
+  text-wrap: balance;
+}
+.country-title p { font-size: 14px; margin: 6px 0 16px; }
+.country-landscape { border-radius: 5px; overflow: hidden; }
+.country-title nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px;
+  padding-block: 4px;
+}
+.country-title button { min-height: 42px; padding: 0 6px; border-radius: 5px; }
+.country-content h3, .country-content h4 {
+  font: 600 25px/1.14 var(--serif);
+  text-wrap: balance;
+}
+.country-content h3 { color: var(--country-ink); }
+.atlas-phrase + .atlas-phrase {
+  border-top: 1px dashed var(--rule);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.phrase-actions, .phrase-audio { display: flex; align-items: center; }
+.phrase-actions { justify-content: space-between; }
+.phrase-original {
+  font: 600 27px/1.35 var(--sans);
+  margin: 8px 0 4px;
+  text-align: left;
+}
+.phrase-original mark { color: #182938; background: #ffce87; }
+.phrase-reply { margin-top: 14px; border-left: 2px solid var(--country-ink); padding-left: 12px; }
+.phrase-reply strong { display: block; font-size: 13px; color: var(--country-ink); }
+.phrase-reply bdi { font-weight: 600; font-size: 18px; }
+.spoken-syllable { animation: read-along 280ms ease-out; }
+@keyframes read-along { 0%, 60% { background: #ffce87; } }
+.phrase-guide { font: 500 14px/1.5 var(--mono); color: var(--country-ink); }
+.phrase-meaning { font-weight: 600; margin: 4px 0 10px; }
+.phrase-audio { gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.phrase-audio button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 50px;
+  border: 1px solid var(--rule);
+  min-height: 40px;
+  padding-inline: 14px;
+}
+.phrase-audio button:first-child {
+  background: var(--country-ink);
+  color: white;
+}
+.country-page .phrase-audio button:first-child:hover { background: #182938; }
+.phrase-audio small, .phrase-status, .country-info {
+  font-size: 13px;
+  color: #51585d;
+}
+.phrase-status:not(:empty) { margin: 4px 0 10px; }
+.country-languages { font-size: 14px; margin-top: 18px; }
+.country-languages strong { display: block; }
+.country-stories h3 { margin-bottom: 12px; }
+.country-stories div + div { margin-top: 22px; }
+.country-stories div:first-child p {
+  font: 400 20px/1.48 var(--serif);
+  border-inline-start: 2px solid var(--country-ink);
+  padding-left: 15px;
+}
+.country-covers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin: 18px 0;
+}
+.country-covers button { text-align: left; padding-bottom: 8px; border-bottom: 3px solid transparent; }
+.country-covers button[aria-pressed=true] { border-color: var(--country-ink); }
+.country-covers button > span:first-child {
+  display: flex;
+  align-items: end;
+  aspect-ratio: 2 / 3;
+}
+.country-covers span > svg { box-shadow: 1px 3px 5px #17203030; }
+.country-covers strong { display: block; margin-block: 9px 3px; color: var(--country-ink); }
+.country-covers button > span:last-child {
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#country-pick p:first-of-type { font-size: 14px; margin: 5px 0 10px; }
+#country-pick a, .country-info button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  min-height: 40px;
+  color: var(--country-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.country-next { display: flex; flex-wrap: wrap; gap: 8px; }
+.country-next h3 { width: 100%; margin-bottom: 8px; }
+.country-next button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding-inline: 10px;
+}
+.country-info { border: none; text-align: center; }
+@media (width < 760px) {
+  .country-page {
+    --gutter: clamp(15px, 5vw, 24px);
+    --sheet: 49dvh;
+    inset: auto 0 0;
+    width: auto;
+    height: clamp(23dvh, var(--drag-height, var(--sheet)), 90dvh);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 20px 20px 0 0;
+  }
+  .country-page[data-position=expanded] { --sheet: 90dvh; }
+  .country-page[data-position=collapsed] { --sheet: 23dvh; }
+  .country-page[data-position=collapsed] .country-content { display: none; }
+  .country-page[data-position=collapsed] .sheet-summary {
+    display: block;
+    padding: 0 var(--gutter);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    text-align: left;
+  }
+  .sheet-summary > * { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .sheet-summary bdi { color: var(--country-ink); font-size: 21px; }
+  .country-page .sheet-controls { display: flex; }
+  .country-bar {
+    position: relative;
+    touch-action: none;
+    user-select: none;
+    gap: 4px;
+    padding: 10px 10px 2px var(--gutter);
+    cursor: grab;
+  }
+  .country-bar::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: calc(50% - 23px);
+    width: 46px;
+    height: 4px;
+    background: #18293855;
+    border-radius: 4px;
+  }
+  .country-bar:active { cursor: grabbing; }
+  .country-title h2 { font-size: min(var(--name-size), 11vw); }
+  .country-title button { padding-inline: 3px; font-size: 13px; }
+  .country-page[data-position=half] .country-title {
+    display: grid;
+    grid-template-columns: 1fr 42%;
+    align-items: center;
+    text-align: left;
+    gap: 0 10px;
+    padding-top: 12px;
+  }
+  .country-page[data-position=half] h2 { font-size: min(var(--name-size), 30px); }
+  .country-page[data-position=half] .country-title p { font-size: 13px; margin: 3px 0; }
+  .country-page[data-position=half] .country-landscape { grid-column: 2; grid-row: 1 / 3; }
+  .country-page[data-position=half] .country-title nav { grid-column: 1 / 3; }
+  .country-content > section:not(.country-title) { padding-block: 14px; }
+  .country-content h3, .country-content h4 { font-size: 22px; }
+  .phrase-original { font-size: 22px; margin-top: 3px; }
+  .country-covers { gap: 10px; }
+  .country-covers button > span:last-child { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .country-page { animation: page-open 240ms ease-out; }
+  .country-covers span > svg { transition: transform 180ms; }
+  .country-covers button:hover span > svg { transform: translateY(-4px); }
+}
+@keyframes page-open {
+  from { opacity: 0; transform: translateY(14px); }
+}
