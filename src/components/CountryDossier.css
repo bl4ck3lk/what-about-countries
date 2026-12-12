@@ -1,18 +1,18 @@
 .country-page {
   --rule: #18293833;
-  --gutter: 24px;
+  --gutter: clamp(24px, 2.25vw, 36px);
   position: fixed;
   inset: 16px 16px 16px auto;
   z-index: 30;
   display: flex;
   flex-direction: column;
-  width: 440px;
+  width: var(--dossier-width);
   overflow: hidden;
   background: var(--ivory);
   color: var(--ink);
   border-radius: 15px;
   box-shadow: 0 14px 50px #0309174d;
-  font: 15px/1.6 var(--sans);
+  font: clamp(15px, 1.2vw, 16px)/1.6 var(--sans);
   overflow-wrap: anywhere;
   color-scheme: light;
 }

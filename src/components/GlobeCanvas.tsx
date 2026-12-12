@@ -10,6 +10,7 @@ import Globe from 'globe.gl';
 import * as THREE from 'three';
 import { feature } from 'topojson-client';
 import { createAtlasSurface } from './atlasSurface';
+import { frame, DEFAULT_POV, MAX_ALTITUDE, type SheetPosition } from './globeFrame';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import type { CountryDossier, GlobeHandle, Region, RegionFilter } from '../types/country';
@@ -19,7 +20,7 @@ export interface GlobeCanvasProps {
   selectedCountry: CountryDossier | null;
   previewCountry?: CountryDossier | null;
   journey?: readonly CountryDossier[];
-  sheetPosition?: 'collapsed' | 'half' | 'expanded';
+  sheetPosition?: SheetPosition;
   exploredIso2s: Set<string>;
   regionFilter: RegionFilter;
   autoRotate: boolean;
@@ -119,9 +120,7 @@ interface GlobeInstance {
   _destructor?: () => void;
 }
 
-const DEFAULT_POV: PointOfView = { lat: 20, lng: 10, altitude: 2.35 };
 const MIN_ALTITUDE = 0.35;
-const MAX_ALTITUDE = 8;
 
 /**
  * Three ink shades per region separate neighboring countries.
@@ -134,38 +133,6 @@ const REGION_PALETTE: Record<Region, [string, string, string]> = {
   Oceania: ['#87b0a8', '#80b7b4', '#79a597'],
   Antarctica: ['#bed4d7', '#bed4d7', '#bed4d7'],
 };
-
-function frame(
-  width: number, height: number,
-  selected: CountryDossier | null,
-  preview: CountryDossier | null,
-  sheet: NonNullable<GlobeCanvasProps['sheetPosition']>
-) {
-  const phone = width < 760;
-  const desktop = width >= 1100;
-  const left = desktop ? 310 : 0;
-  const right = selected ? (phone ? 0 : 460) : (desktop && preview ? 348 : 0);
-  const top = selected ? (phone ? 76 : 32) : desktop ? 64 : 124;
-  const bottom = selected && phone
-    ? height * { collapsed: .23, half: .49, expanded: .9 }[sheet]
-    : desktop || selected ? 64 : 182;
-  const w = width - right - left;
-  const h = Math.max(0, height - top - bottom);
-  const offset: [number, number] = [(left - right) / 2, (top - bottom) / 2];
-  // Project a sphere inside the space between panels at a 50° vertical FOV.
-  const diameter = Math.max(160, Math.min(w * (desktop ? 1.06 : .94), h * .96));
-  const worldAltitude = Math.min(MAX_ALTITUDE, Math.hypot(1, height / (diameter * Math.tan(25 * Math.PI / 180))) - 1);
-  const pov = selected ? {
-    lat: selected.lat,
-    lng: selected.lng,
-    altitude: Math.min(worldAltitude, selected.zoomAltitude * Math.max(.85, height / (1.54 * Math.min(w, h || 1)))),
-  } : {
-    lat: preview ? Math.max(-80, Math.min(80, preview.lat - 5)) : DEFAULT_POV.lat,
-    lng: preview ? preview.lng - 10 : DEFAULT_POV.lng,
-    altitude: worldAltitude,
-  };
-  return { offset, pov };
-}
 
 function hashIso2(iso2: string): number {
   let h = 0;
@@ -464,6 +431,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     selectedCountry,
     previewCountry,
     sheetPosition,
+    journey,
     exploredIso2s,
     regionFilter,
     reducedMotion,
@@ -758,9 +726,11 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     controls.addEventListener('change', handleControlsChange);
 
     fitRef.current = (animate) => {
-      const { selectedCountry, previewCountry, sheetPosition, reducedMotion } = stateRef.current;
+      const { selectedCountry, previewCountry, sheetPosition, journey, reducedMotion } = stateRef.current;
+      const panel = selectedCountry && container.closest('.atlas')?.querySelector<HTMLElement>('.country-page');
       const { offset, pov } = frame(
-        container.clientWidth, container.clientHeight, selectedCountry, previewCountry, sheetPosition
+        container.clientWidth, container.clientHeight, selectedCountry, previewCountry, sheetPosition,
+        panel?.offsetLeft ?? container.clientWidth, !!journey
       );
       globe.globeOffset(offset).pointOfView(pov, animate && !reducedMotion ? 890 : 0);
       handleControlsChange();
@@ -868,7 +838,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
       globe.ringsData([]);
     }
     fitRef.current(true);
-  }, [selectedCountry, previewCountry, sheetPosition, reducedMotion]);
+  }, [selectedCountry, previewCountry, sheetPosition, journey, reducedMotion]);
 
   // Toggle auto-rotation
   useEffect(() => {
