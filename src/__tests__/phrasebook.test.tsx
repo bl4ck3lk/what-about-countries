@@ -54,7 +54,7 @@ describe('Discovery answers', () => {
   it('shows the selected song and external link before the phrasebook', () => {
     const pageHtml = page('CV', 'song');
     expect(pageHtml).toContain('<h4>Sodade</h4>');
-    expect(pageHtml).toContain('https://www.youtube.com/results?search_query=Sodade');
-    expect(pageHtml.indexOf('Search YouTube')).toBeLessThan(pageHtml.indexOf('Say hello'));
+    expect(pageHtml).toContain('https://music.youtube.com/watch?v=ku_WZoTtT8Q');
+    expect(pageHtml.indexOf('YouTube Music')).toBeLessThan(pageHtml.indexOf('Say hello'));
   });
 });

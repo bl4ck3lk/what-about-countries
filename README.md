@@ -34,7 +34,8 @@ For automatic builds, connect the repository to Workers Builds. Use `main` as th
 
 ## Data and privacy
 
-- Your passport stays in the browser's local storage. Clearing site data removes saved stamps.
+- Your passport and last used music service stay in the browser's local storage. Clearing site data removes both.
 - The site requests fonts from Google Fonts. Optional pronunciation uses the browser's speech service. Some voices may use a network service. The phonetic guide remains available without audio.
-- The film, book and music links open searches on external sites. The illustrations are original interpretations.
+- The atlas loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. Original illustrations remain visible when artwork is missing.
+- Watch, Read and Listen open matched titles or searches on external sites. Playback depends on the service and region. When you change a pick, update or remove its catalog IDs in `src/data/media.json`.
 - The map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries. The relief and lighting are illustrative. The bundled map is ready to use. Run `bun run fetch:topo` only to refresh it.

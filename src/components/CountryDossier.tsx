@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
-import { ArrowUpRight, Check, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
 import type { CountryDossier as Country } from '../types/country';
 import type { FocusSection } from '../data/explore';
 import { getNearbyCountries } from '../data/countries';
-import { CountryArt, MediaArt, countryInk } from './CountryArt';
+import { CountryArt, countryInk } from './CountryArt';
+import { CulturalPicks, picks } from './CulturalPicks';
 import { PhraseBook } from './PhraseBook';
 import './CountryDossier.css';
 
@@ -22,12 +23,6 @@ interface CountryDossierProps {
   focusSection?: FocusSection;
 }
 
-const picks = [
-  { kind: 'movie', label: 'Watch', source: 'Letterboxd', url: 'https://letterboxd.com/search/' },
-  { kind: 'book', label: 'Read', source: 'Open Library', url: 'https://openlibrary.org/search?q=' },
-  { kind: 'song', label: 'Listen', source: 'YouTube', url: 'https://www.youtube.com/results?search_query=' },
-] as const;
-
 function formatCoord(value: number, pos: string, neg: string) {
   return `${Math.abs(value).toFixed(2)}°${value >= 0 ? pos : neg}`;
 }
@@ -42,9 +37,6 @@ function CountryPage({
   sheetPosition, onSheetPositionChange, focusSection,
 }: CountryDossierProps & { country: Country }) {
   const [kind, setKind] = useState<Pick>(focusSection === 'song' ? 'song' : 'movie');
-  const chosen = picks.find(item => item.kind === kind)!;
-  const pick = country.culture[kind];
-  const query = encodeURIComponent(`${pick.title} ${kind === 'movie' ? pick.year : pick.creator}`);
   const nearby = getNearbyCountries(country);
   const panel = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -117,29 +109,7 @@ function CountryPage({
     </section>
   );
 
-  const media = (
-    <section key="picks" tabIndex={-1} data-section="picks" aria-label="Cultural picks">
-      <h3>Watch, read &amp; listen</h3>
-      <div className="country-covers">
-        {picks.map(item => (
-          <button key={item.kind} type="button" aria-pressed={kind === item.kind}
-            aria-controls="country-pick" onClick={() => setKind(item.kind)}>
-            <span><MediaArt country={country} kind={item.kind} /></span>
-            <strong>{item.label}</strong>
-            <span>{country.culture[item.kind].title}</span>
-          </button>
-        ))}
-      </div>
-      <div id="country-pick" aria-live="polite">
-        <h4>{pick.title}</h4>
-        <p>{pick.creator} · {pick.year}</p>
-        <p>{pick.note}</p>
-        <a target="_blank" rel="noopener noreferrer" href={chosen.url + query}>
-          Search {chosen.source} <ArrowUpRight size={16} />
-        </a>
-      </div>
-    </section>
-  );
+  const media = <CulturalPicks key="picks" country={country} kind={kind} onSelect={setKind} />;
 
   return (
     <aside ref={panel} className="country-page" data-position={sheetPosition}
