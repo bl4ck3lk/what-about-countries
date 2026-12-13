@@ -304,11 +304,30 @@
   .music-services small { display: block; margin-left: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .country-page { animation: page-open 240ms ease-out; }
+  .country-page {
+    --entry: translateX(42px);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 240ms ease-out, transform 380ms var(--ease), height 340ms var(--ease);
+  }
+  @media (width < 760px) {
+    .country-page { --entry: translateY(48px); }
+    .country-page:has(.country-bar:active) { transition-property: opacity, transform; }
+  }
+  @starting-style {
+    .country-page { opacity: 0; transform: var(--entry); }
+  }
+  .country-page[inert] {
+    opacity: 0;
+    transform: var(--entry);
+    transition: opacity 200ms ease-in, transform 240ms ease-in;
+  }
+  .country-content, .country-bar > :is(span, strong) {
+    animation: turn-page 300ms var(--ease);
+  }
   .pick-cover { transition: transform 180ms; }
   .pick-cover img { transition: opacity 200ms; }
   .country-covers button:is(:hover, :focus-visible) .pick-cover { transform: translateY(-4px); }
 }
-@keyframes page-open {
-  from { opacity: 0; transform: translateY(14px); }
+@keyframes turn-page {
+  from { opacity: .15; transform: translateY(8px); }
 }

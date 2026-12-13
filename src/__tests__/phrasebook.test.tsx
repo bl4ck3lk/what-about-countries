@@ -12,7 +12,7 @@ function voice(lang: string): SpeechSynthesisVoice {
 function page(code: string, focusSection?: FocusSection) {
   return renderToStaticMarkup(
     <CountryDossier country={getCountryByIso2(code)!} exploredIso2s={new Set([code])}
-      isExplored onClose={() => {}} onSelectCountry={() => {}}
+      onClose={() => {}} onSelectCountry={() => {}}
       sheetPosition="half" onSheetPositionChange={() => {}} focusSection={focusSection} />
   );
 }

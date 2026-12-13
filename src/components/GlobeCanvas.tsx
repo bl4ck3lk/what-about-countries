@@ -63,7 +63,10 @@ interface OrbitControlsLike {
 }
 
 interface GlobeInstance {
-  globeOffset: (offset: [number, number]) => GlobeInstance;
+  globeOffset: {
+    (): [number, number];
+    (offset: [number, number]): GlobeInstance;
+  };
   getScreenCoords: (lat: number, lng: number, altitude: number) => { x: number; y: number };
   arcsData: (data: { startLat: number; startLng: number; endLat: number; endLng: number }[]) => GlobeInstance;
   arcColor: (color: string) => GlobeInstance;
@@ -725,6 +728,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     };
     controls.addEventListener('change', handleControlsChange);
 
+    let offsetFrame = 0;
     fitRef.current = (animate) => {
       const { selectedCountry, previewCountry, sheetPosition, journey, reducedMotion } = stateRef.current;
       const panel = selectedCountry && container.closest('.atlas')?.querySelector<HTMLElement>('.country-page');
@@ -732,7 +736,31 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
         container.clientWidth, container.clientHeight, selectedCountry, previewCountry, sheetPosition,
         panel?.offsetLeft ?? container.clientWidth, !!journey
       );
-      globe.globeOffset(offset).pointOfView(pov, animate && !reducedMotion ? 890 : 0);
+      const duration = selectedCountry || previewCountry ? 760 : 460;
+      const moving = animate && !reducedMotion;
+      // Stop an interrupted flight at its current position. Otherwise globe.gl
+      // shows the old destination for one frame before starting the next flight.
+      if (moving) globe.pointOfView(globe.pointOfView(), 0);
+      globe.pointOfView(pov, moving ? duration : 0);
+
+      // globe.gl animates zoom and rotation, but applies screen offsets instantly.
+      cancelAnimationFrame(offsetFrame);
+      const [x, y] = globe.globeOffset();
+      const dx = offset[0] - x;
+      const dy = offset[1] - y;
+      if (moving && (dx || dy)) {
+        const start = performance.now();
+        const slideDuration = Math.min(duration, 480);
+        const slide = (now: number) => {
+          const t = Math.max(0, Math.min(1, (now - start) / slideDuration));
+          const progress = t * t * (3 - 2 * t);
+          globe.globeOffset([x + dx * progress, y + dy * progress]);
+          if (t < 1) offsetFrame = requestAnimationFrame(slide);
+        };
+        offsetFrame = requestAnimationFrame(slide);
+      } else {
+        globe.globeOffset(offset);
+      }
       handleControlsChange();
     };
     fitRef.current(false);
@@ -756,6 +784,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
         window.cancelAnimationFrame(rafId);
       }
       resizeObserver.disconnect();
+      cancelAnimationFrame(offsetFrame);
       cancelAnimationFrame(tapFrame);
       container.removeEventListener('pointerdown', beginTap, true);
       tapEvents.forEach(type => container.removeEventListener(type, checkTap, true));
