@@ -122,9 +122,9 @@ export default function App() {
       </button>}
       <TelemetryBar globe={globe} coordinates={coordinates} reset={reset}
         orbit={orbit} grid={grid} toggleOrbit={() => setOrbit(!orbit)} toggleGrid={() => setGrid(!grid)} />
-      {selected && <CountryDossier country={selected} isExplored={explored.has(selected.iso2)}
+      <CountryDossier country={selected}
         exploredIso2s={explored} onClose={close} onSelectCountry={visit}
-        sheetPosition={sheet} onSheetPositionChange={setSheet} focusSection={focus} />}
+        sheetPosition={sheet} onSheetPositionChange={setSheet} focusSection={focus} />
       {trip && <JourneyBar {...trip} onEnd={close}
         onMove={step => goToStop(trip.route, step)} />}
       {book && <Collection kind={book} visits={visits} saved={saved} onChoose={visit}

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
 import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
 import type { CountryDossier as Country } from '../types/country';
 import type { FocusSection } from '../data/explore';
@@ -14,7 +14,6 @@ type Pick = keyof Country['culture'];
 
 interface CountryDossierProps {
   country: Country | null;
-  isExplored: boolean;
   exploredIso2s: Set<string>;
   onClose: () => void;
   onSelectCountry: (country: Country) => void;
@@ -28,17 +27,47 @@ function formatCoord(value: number, pos: string, neg: string) {
 }
 
 export function CountryDossier(props: CountryDossierProps) {
-  const { country } = props;
-  return country && <CountryPage key={country.iso2 + (props.focusSection ?? '')} {...props} country={country} />;
+  const panel = useRef<HTMLElement>(null);
+  const [last, setLast] = useState(props.country);
+  const country = props.country ?? last;
+
+  // Keep the departing page visible but inert. A new selection cancels its removal.
+  useLayoutEffect(() => {
+    if (props.country) {
+      setLast(props.country);
+      const element = panel.current;
+      return () => { element?.style.removeProperty('--drag-height'); };
+    }
+    const transitions = panel.current?.getAnimations() ?? [];
+    if (!transitions.length) {
+      setLast(null);
+      return;
+    }
+    let cancelled = false;
+    Promise.allSettled(transitions.map(t => t.finished)).then(() => {
+      if (!cancelled) setLast(null);
+    });
+    return () => { cancelled = true; };
+  }, [props.country]);
+
+  if (!country) return null;
+  const name = country.nativeName || country.name;
+  const titleSize = name.length > 28 ? 29 : name.length > 13 ? 37 : 54;
+  return (
+    <aside ref={panel} className="country-page" data-position={props.sheetPosition}
+      inert={!props.country} aria-label={`Cultural dossier for ${country.name}`}
+      style={{ '--country-ink': countryInk(country), '--name-size': `${titleSize}px` } as CSSProperties}>
+      <CountryPage key={country.iso2 + (props.focusSection ?? '')} {...props} country={country} panel={panel} />
+    </aside>
+  );
 }
 
 function CountryPage({
-  country, isExplored, exploredIso2s, onClose, onSelectCountry,
+  country, panel, exploredIso2s, onClose, onSelectCountry,
   sheetPosition, onSheetPositionChange, focusSection,
-}: CountryDossierProps & { country: Country }) {
+}: CountryDossierProps & { country: Country; panel: RefObject<HTMLElement | null> }) {
   const [kind, setKind] = useState<Pick>(focusSection === 'song' ? 'song' : 'movie');
   const nearby = getNearbyCountries(country);
-  const panel = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointer: number; y: number; height: number } | null>(null);
   const position = positions.indexOf(sheetPosition);
@@ -82,9 +111,6 @@ function CountryPage({
     onSheetPositionChange(positions[Math.max(0, Math.min(2, position + Math.sign(dy) * next))]);
   }
 
-  const name = country.nativeName || country.name;
-  const titleSize = name.length > 28 ? 29 : name.length > 13 ? 37 : 54;
-
   const storiesByTopic = [
     ['Through local eyes', country.insiderKnowledge],
     ['Did you know?', country.curiousFact],
@@ -112,9 +138,7 @@ function CountryPage({
   const media = <CulturalPicks key="picks" country={country} kind={kind} onSelect={setKind} />;
 
   return (
-    <aside ref={panel} className="country-page" data-position={sheetPosition}
-      aria-label={`Cultural dossier for ${country.name}`}
-      style={{ '--country-ink': countryInk(country), '--name-size': `${titleSize}px` } as CSSProperties}>
+    <>
       <header className="country-bar" onPointerDown={beginDrag} onPointerMove={moveDrag}
         onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
         <span aria-hidden="true">{country.flag}</span>
@@ -133,7 +157,7 @@ function CountryPage({
       </button>
       <div ref={body} className="country-content">
         <section className="country-title" tabIndex={-1} data-section="top">
-          <h2 dir="auto">{name}</h2>
+          <h2 dir="auto">{country.nativeName || country.name}</h2>
           <p>{country.capital} · {country.subregion}</p>
           <div className="country-landscape"><CountryArt country={country} /></div>
           <nav aria-label="Jump to a country section">
@@ -157,11 +181,11 @@ function CountryPage({
           ))}
         </section>
         <footer className="country-info">
-          <p>{country.sovereignty}{isExplored && ' · Explored'}</p>
+          <p>{country.sovereignty}{exploredIso2s.has(country.iso2) && ' · Explored'}</p>
           <p>{formatCoord(country.lat, 'N', 'S')}, {formatCoord(country.lng, 'E', 'W')}</p>
           <button type="button" onClick={() => jump('top')}>Back to top <ChevronUp size={15} /></button>
         </footer>
       </div>
-    </aside>
+    </>
   );
 }
