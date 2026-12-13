@@ -23,7 +23,7 @@ export function Postcard({ index, onTurn, onOpen, onDismiss }: {
         <span className="postcard-art"><CountryArt country={country} /></span>
         <span className="postcard-copy">
           <span className="postcard-title" style={{ color: countryInk(country) }}>
-            {country.name} <span dir="auto">{country.nativeName}</span>
+            {country.name}{country.nativeName !== country.name && <span dir="auto">{country.nativeName}</span>}
           </span>
           <span className="postcard-question">{question}</span>
           <span className="discover-link">Discover {country.name} <ArrowRight /></span>

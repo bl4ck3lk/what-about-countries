@@ -7,7 +7,7 @@ import { TelemetryBar } from './components/TelemetryBar';
 import { Collection, JourneyBar, Postcard } from './components/Explorer';
 import { StampArt } from './components/CountryArt';
 import { ALL_COUNTRIES, getCountryByIso2, getRandomCountry } from './data/countries';
-import { discoveries, loadVisits, passportKey, stampDate, type FocusSection, type Journey, type Visit } from './data/explore';
+import { discoveries, loadVisits, passportKey, randomDiscoveryIndex, stampDate, type FocusSection, type Journey, type Visit } from './data/explore';
 import type { CountryDossier as Place, GlobeHandle, RegionFilter } from './types/country';
 
 export default function App() {
@@ -19,14 +19,14 @@ export default function App() {
   const [region, setRegion] = useState<RegionFilter>('All');
   const [orbit, setOrbit] = useState(false);
   const [grid, setGrid] = useState(true);
-  const [feature, setFeature] = useState<number | null>(0);
+  const [feature, setFeature] = useState<number | null>(randomDiscoveryIndex);
   const [book, setBook] = useState<'journeys' | 'passport' | null>(null);
   const [trip, setTrip] = useState<{ route: Journey; step: number }>();
   const [visits, setVisits] = useState(loadVisits);
   const [saved, setSaved] = useState(true);
   const [stamp, setStamp] = useState<Visit>();
   const explored = useMemo(() => new Set(visits.map(v => v.country.iso2)), [visits]);
-  const preview = !selected && feature !== null ? discoveries[feature] : null;
+  const preview = feature !== null ? discoveries[feature] : null;
 
   useEffect(() => {
     if (!stamp) return;
@@ -36,6 +36,7 @@ export default function App() {
 
   function visit(country: Place, section?: FocusSection, route?: Journey, step = 0) {
     setBook(null);
+    setFeature(null);
     setSelected(country);
     setTrip(route && { route, step });
     setFocus(section);
@@ -76,9 +77,10 @@ export default function App() {
 
   function reset() {
     close();
-    setFeature(0);
+    const next = randomDiscoveryIndex();
+    setFeature(next);
     setRegion('All');
-    globe.current?.resetView();
+    if (next === feature) globe.current?.resetView();
   }
 
   useEffect(() => {
@@ -115,7 +117,7 @@ export default function App() {
         onTurn={i => { setOrbit(false); setFeature(i); }}
         onOpen={() => visit(preview.country, preview.section)}
         onDismiss={() => setFeature(null)} />}
-      {!selected && !preview && <button className="restore-notes night-glass" onClick={() => setFeature(0)}>
+      {!selected && !preview && <button className="restore-notes night-glass" onClick={() => setFeature(randomDiscoveryIndex())}>
         <BookOpen size={16} /> Field notes
       </button>}
       <TelemetryBar globe={globe} coordinates={coordinates} reset={reset}
