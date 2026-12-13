@@ -11,6 +11,9 @@ const keep = ['iso2', 'name', 'nativeName', 'flag', 'region', 'subregion', 'capi
 
 export async function buildPlaces() {
   const aliases = await read('aliases.json');
+  // Small places have no shape in the bundled map. The globe shows them as a dot.
+  const map = await read('../../public/data/world-50m.topo.json');
+  const drawn = new Set(map.objects.countries.geometries.map(shape => shape.properties.iso2?.toUpperCase()));
   const places = new Map();
   // The first file that names a code wins, in this order.
   for (const file of ['europe', 'americas', 'asia', 'oceania', 'africa', 'territories']) {
@@ -22,6 +25,7 @@ export async function buildPlaces() {
         ...Object.fromEntries(keep.filter(key => entry[key] !== undefined).map(key => [key, entry[key]])),
         iso2, hello: { native, transliteration, english }, file,
         ...(aliases[iso2] && { aliases: aliases[iso2] }),
+        ...(!drawn.has(iso2) && { noOutline: true }),
       });
     }
   }

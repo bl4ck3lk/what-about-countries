@@ -21,6 +21,11 @@ describe('Places index', () => {
     expect(JSON.parse(await buildPlaces()), 'Run `bun run build:places`').toEqual(ALL_COUNTRIES);
   });
 
+  it('marks the places that the map draws as a dot, which have no outline to compare', () => {
+    expect(place('GI').noOutline).toBe(true);
+    expect(place('JP').noOutline).toBeUndefined();
+  });
+
   it('finds places by their other names', () => {
     const first = (query: string) => filterCountries(query, 'All').map(c => c.iso2);
     expect(first('USA')).toContain('US');

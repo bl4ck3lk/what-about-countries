@@ -55,6 +55,8 @@ export interface Place {
   hello: Pick<Phrase, 'native' | 'transliteration' | 'english'>;
   /** Other names that people search for */
   aliases?: string[];
+  /** True when the bundled map has no shape for this place, so the globe shows a dot */
+  noOutline?: boolean;
   /** The region file that holds the full page */
   file: string;
 }

@@ -75,7 +75,7 @@ export function Facts({ place, all, visas, passport, onCompare }: {
         <div key={label}><dt>{label}</dt><dd>{value}{note && <small>{note}</small>}</dd></div>
       ))}</dl>
       {rule && <p className="visa-rule">With a passport from {passport!.name}, {rule}. Check official advice before you travel.</p>}
-      {facts.area && <button type="button" className="outline-action" onClick={onCompare}>
+      {facts.area && !place.noOutline && <button type="button" className="outline-action" onClick={onCompare}>
         <Scaling aria-hidden="true" /> Compare size on the globe
       </button>}
       <p className="source">World Bank Open Data{facts.year ? `, ${facts.year}` : ''}.{rule && ` Visa rules: Passport Index, ${visas!.fetched}.`}</p>
