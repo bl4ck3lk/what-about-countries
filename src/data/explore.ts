@@ -1,5 +1,5 @@
 import { ALL_COUNTRIES, getCountryByIso2 } from './countries';
-import type { CountryDossier } from '../types/country';
+import type { Place } from '../types/country';
 
 export type FocusSection = 'story' | 'song' | 'movie' | 'phrases' | 'icebreaker' | 'fact';
 
@@ -20,7 +20,7 @@ export const discoveries = [
   ...featured,
   ...ALL_COUNTRIES
     .filter(country => !featured.some(note => note.country === country))
-    .map(country => discovery(country.iso2, `“${country.phrases[0].native}”`, 'phrases')),
+    .map(country => discovery(country.iso2, `“${country.hello.native}”`, 'phrases')),
 ];
 
 export function randomDiscoveryIndex() {
@@ -29,6 +29,25 @@ export function randomDiscoveryIndex() {
 
 function journey(title: string, section: FocusSection, codes: string, description: string) {
   return { title, section, description, stops: codes.split(' ').map(code => getCountryByIso2(code)!) };
+}
+
+// A language route visits at most eight places, spread from west to east.
+function languageRoutes() {
+  const speakers = new Map<string, Place[]>();
+  for (const place of ALL_COUNTRIES) {
+    for (const language of place.officialLanguages) speakers.set(language, [...speakers.get(language) ?? [], place]);
+  }
+  return [...speakers].filter(([language, places]) => places.length >= 4 && language !== 'Portuguese')
+    .sort((a, b) => b[1].length - a[1].length)
+    .map(([language, places]) => {
+      const sorted = [...places].sort((a, b) => a.lng - b.lng);
+      const count = Math.min(8, sorted.length);
+      const stops = Array.from({ length: count }, (_, i) => sorted[Math.round(i * (sorted.length - 1) / (count - 1))]);
+      return {
+        title: `Connected by ${language}`, section: 'phrases' as FocusSection, stops,
+        description: `${language} is an official language in ${places.length} places. Visit ${count} of them, from ${stops[0].name} to ${stops[count - 1].name}.`,
+      };
+    });
 }
 
 export const journeys = [
@@ -45,9 +64,10 @@ export const journeys = [
   journey('A world of cinema', 'movie', 'MX FR IR IN KR JP',
     'Visit six countries through the eyes of their filmmakers.'),
 ];
+export const languageJourneys = languageRoutes();
 
 export type Journey = typeof journeys[number];
-export type Visit = { country: CountryDossier; date?: string };
+export type Visit = { country: Place; date?: string };
 export const passportKey = 'wac_passport';
 export const legacyKey = 'wac_explored_iso2s';
 

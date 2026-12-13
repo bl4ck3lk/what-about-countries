@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookMarked, ChevronDown, Globe2, Route, Search, Shuffle, X } from 'lucide-react';
+import { BookMarked, CalendarCheck, ChevronDown, Globe2, Route, Search, Shuffle, X } from 'lucide-react';
 import { filterCountries, getCountryByIso2 } from '../data/countries';
-import type { CountryDossier, RegionFilter } from '../types/country';
+import type { Place, RegionFilter } from '../types/country';
+import { Flag } from './Flag';
 
 const regions: RegionFilter[] = ['All', 'Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Antarctica', 'Territories'];
 const suggestions = ['JP', 'IS', 'NZ'].map(code => getCountryByIso2(code)!);
@@ -10,9 +11,9 @@ interface Props {
   explored: Set<string>;
   region: RegionFilter;
   setRegion: (value: RegionFilter) => void;
-  select: (country: CountryDossier) => void;
+  select: (country: Place) => void;
   surprise: () => void;
-  openBook: (kind: 'passport' | 'journeys') => void;
+  openBook: (kind: 'passport' | 'journeys' | 'daily') => void;
   reset: () => void;
 }
 
@@ -27,7 +28,7 @@ export function LeftHudRail({ explored, region, setRegion, select, surprise, ope
   const results = useMemo(() => {
     if (!filtering) return suggestions;
     const exact = query.trim().toLowerCase();
-    const rank = (country: CountryDossier) => {
+    const rank = (country: Place) => {
       const name = country.name.toLowerCase();
       if (name === exact || country.iso2.toLowerCase() === exact) return 0;
       return name.startsWith(exact) ? 1 : 2;
@@ -41,7 +42,7 @@ export function LeftHudRail({ explored, region, setRegion, select, surprise, ope
     setIndex(0);
     field.current?.blur();
   }
-  function choose(country: CountryDossier) {
+  function choose(country: Place) {
     close();
     select(country);
   }
@@ -82,6 +83,7 @@ export function LeftHudRail({ explored, region, setRegion, select, surprise, ope
       </button></h1>
       <nav className="atlas-nav" aria-label="Explore">
         <button className="compact-search" title="Search" aria-label="Open search" onClick={() => setOpen(true)}><Search /></button>
+        <button title="Daily challenge" aria-label="Daily challenge" onClick={() => openBook('daily')}><CalendarCheck /><span>Daily</span></button>
         <button title="Journeys" aria-label="Journeys" onClick={() => openBook('journeys')}><Route /><span>Journeys</span></button>
         <button title="My passport" aria-label={`My passport, ${explored.size} stamps`} onClick={() => openBook('passport')}>
           <BookMarked /><span>Passport</span><b>{explored.size}</b>
@@ -120,7 +122,7 @@ export function LeftHudRail({ explored, region, setRegion, select, surprise, ope
             {results.map((country, i) => <button role="option" tabIndex={-1} type="button"
               key={country.iso2} ref={i === index ? active : null} id={'place-' + country.iso2}
               aria-selected={i === index} onClick={() => choose(country)}>
-              <span>{country.flag}</span>
+              <span><Flag place={country} /></span>
               <span>{country.name}<small dir="auto">{country.nativeName}</small></span>
               {explored.has(country.iso2) && <BookMarked aria-label="Explored" size={16} />}
             </button>)}

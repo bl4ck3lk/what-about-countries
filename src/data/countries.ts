@@ -1,48 +1,46 @@
-import type { CountryDossier, RegionFilter } from '../types/country';
-import africaData from './regions/africa.json';
-import americasData from './regions/americas.json';
-import asiaData from './regions/asia.json';
-import europeData from './regions/europe.json';
-import oceaniaData from './regions/oceania.json';
-import territoriesData from './regions/territories.json';
+import type { CountryDossier, Place, RegionFilter } from '../types/country';
+import places from './places.json';
 
-const rawAll: CountryDossier[] = [
-  ...(europeData as CountryDossier[]),
-  ...(americasData as CountryDossier[]),
-  ...(asiaData as CountryDossier[]),
-  ...(oceaniaData as CountryDossier[]),
-  ...(africaData as CountryDossier[]),
-  ...(territoriesData as CountryDossier[]),
-];
+/** Every place, sorted by name. */
+export const ALL_COUNTRIES = places as Place[];
+export const COUNTRY_BY_ISO2 = new Map(ALL_COUNTRIES.map(place => [place.iso2, place]));
 
-// Deduplicate by ISO2 (first entry wins) and sort alphabetically by name
-const dedupedMap = new Map<string, CountryDossier>();
-for (const entry of rawAll) {
-  const code = entry.iso2.toUpperCase();
-  if (!dedupedMap.has(code)) {
-    dedupedMap.set(code, { ...entry, iso2: code });
+const regionFiles = import.meta.glob<Omit<CountryDossier, 'hello' | 'file'>[]>('./regions/*.json', { import: 'default' });
+const dossiers = new Map<string, CountryDossier>();
+const loading = new Map<string, Promise<void>>();
+
+/** Loads the region file that holds the full page of a place. */
+export function loadDossier(place: Place): Promise<CountryDossier> {
+  let pending = loading.get(place.file);
+  if (!pending) {
+    const started = regionFiles[`./regions/${place.file}.json`]().then(entries => {
+      for (const entry of entries) if (COUNTRY_BY_ISO2.get(entry.iso2)?.file === place.file) dossiers.set(entry.iso2, { ...COUNTRY_BY_ISO2.get(entry.iso2)!, ...entry });
+    });
+    // A failed download must not block a later attempt.
+    started.catch(() => loading.delete(place.file));
+    loading.set(place.file, pending = started);
   }
+  return pending.then(() => dossiers.get(place.iso2)!);
 }
 
-export const COUNTRY_BY_ISO2: Map<string, CountryDossier> = dedupedMap;
+/** The full page, if its region file has loaded. */
+export function peekDossier(place: Place) {
+  return dossiers.get(place.iso2);
+}
 
-export const ALL_COUNTRIES: CountryDossier[] = Array.from(dedupedMap.values()).sort(
-  (a, b) => a.name.localeCompare(b.name)
-);
-
-export function getCountryByIso2(iso2: string | null | undefined): CountryDossier | undefined {
+export function getCountryByIso2(iso2: string | null | undefined): Place | undefined {
   if (!iso2) return undefined;
   return COUNTRY_BY_ISO2.get(iso2.toUpperCase());
 }
 
-export function isTerritory(country: CountryDossier): boolean {
+export function isTerritory(country: Place): boolean {
   return country.sovereignty.toLowerCase() !== 'sovereign state';
 }
 
 export function filterCountries(
   query: string,
   regionFilter: RegionFilter
-): CountryDossier[] {
+): Place[] {
   const q = query.trim().toLowerCase();
 
   return ALL_COUNTRIES.filter((c) => {
@@ -60,7 +58,8 @@ export function filterCountries(
       c.iso2.toLowerCase() === q ||
       c.capital.toLowerCase().includes(q) ||
       c.subregion.toLowerCase().includes(q) ||
-      c.officialLanguages.some((lang) => lang.toLowerCase().includes(q))
+      c.officialLanguages.some((lang) => lang.toLowerCase().includes(q)) ||
+      !!c.aliases?.some((alias) => alias.toLowerCase().includes(q))
     );
   });
 }
@@ -68,7 +67,7 @@ export function filterCountries(
 export function getRandomCountry(
   exploredIso2s: Set<string>,
   currentIso2?: string | null
-): CountryDossier | undefined {
+): Place | undefined {
   if (ALL_COUNTRIES.length === 0) return undefined;
   const unvisited = ALL_COUNTRIES.filter(
     (c) => !exploredIso2s.has(c.iso2) && c.iso2 !== currentIso2
@@ -81,17 +80,17 @@ export function getRandomCountry(
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
-export function getNearbyCountries(country: CountryDossier, limit = 5): CountryDossier[] {
+export function getNearbyCountries(country: Place, limit = 5): Place[] {
   if (country.neighbors && country.neighbors.length > 0) {
     const resolved = country.neighbors
       .map((code) => getCountryByIso2(code))
-      .filter((c): c is CountryDossier => Boolean(c && c.iso2 !== country.iso2));
+      .filter((c): c is Place => Boolean(c && c.iso2 !== country.iso2));
     if (resolved.length > 0) return resolved.slice(0, limit);
   }
 
   // Fallback: closest by great-circle distance
   const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const dist = (a: CountryDossier, b: CountryDossier) => {
+  const dist = (a: Place, b: Place) => {
     const dLat = toRad(b.lat - a.lat);
     const dLng = toRad(b.lng - a.lng);
     const sinLat = Math.sin(dLat / 2);

@@ -10,24 +10,41 @@ import Globe from 'globe.gl';
 import * as THREE from 'three';
 import { feature } from 'topojson-client';
 import { createAtlasSurface } from './atlasSurface';
+import ConicPolygonGeometry from 'three-conic-polygon-geometry';
+import GeoJsonGeometry from 'three-geojson-geometry';
 import { createCountryMesh } from './countryMesh';
+import { carry, separation, toVector } from './ghost';
+import { subsolarPoint } from '../data/sun';
+import { flagUrl } from './Flag';
 import { frame, DEFAULT_POV, MAX_ALTITUDE, type SheetPosition } from './globeFrame';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
-import type { CountryDossier, GlobeHandle, Region, RegionFilter } from '../types/country';
+import type { Place, GlobeHandle, Region, RegionFilter } from '../types/country';
 
 export interface GlobeCanvasProps {
-  countries: CountryDossier[];
-  selectedCountry: CountryDossier | null;
-  previewCountry?: CountryDossier | null;
-  journey?: readonly CountryDossier[];
+  countries: Place[];
+  selectedCountry: Place | null;
+  previewCountry?: Place | null;
+  journey?: readonly Place[];
   sheetPosition?: SheetPosition;
   exploredIso2s: Set<string>;
   regionFilter: RegionFilter;
   autoRotate: boolean;
   showGrid: boolean;
+  /** Shade the half of the Earth where it is night */
+  showDaylight?: boolean;
+  /** Markers for the open place: id, name, latitude, longitude */
+  pins?: [number, string, number, number][];
+  /** A place whose outline the reader moves over other places to compare sizes */
+  ghost?: Place | null;
+  /** The place that the outline currently lies over */
+  ghostOver?: Place | null;
+  /** The reader moved the outline by hand, so it no longer lies over that place */
+  onGhostDrag?: () => void;
+  /** Colours places by the visa rule for one passport */
+  reach?: { home: string; free: Set<string>; easy: Set<string> } | null;
   onSelectCountry: (iso2: string) => void;
-  onHoverCountry?: (country: CountryDossier | null) => void;
+  onHoverCountry?: (country: Place | null) => void;
   onCameraMove?: (coords: { lat: number; lng: number; altitude: number }) => void;
 }
 
@@ -54,6 +71,7 @@ interface PointOfView {
 }
 
 interface OrbitControlsLike {
+  enabled: boolean;
   autoRotate: boolean;
   autoRotateSpeed: number;
   enableDamping: boolean;
@@ -70,6 +88,7 @@ interface GlobeInstance {
     (offset: [number, number]): GlobeInstance;
   };
   getScreenCoords: (lat: number, lng: number, altitude: number) => { x: number; y: number };
+  toGlobeCoords: (x: number, y: number) => { lat: number; lng: number } | null;
   arcsData: (data: { startLat: number; startLng: number; endLat: number; endLng: number }[]) => GlobeInstance;
   arcColor: (color: string) => GlobeInstance;
   arcAltitudeAutoScale: (scale: number) => GlobeInstance;
@@ -91,17 +110,17 @@ interface GlobeInstance {
   customLayerLabel: (fn: (d: Land) => string) => GlobeInstance;
   onCustomLayerClick: (fn: (d: Land | null, event: MouseEvent) => void) => GlobeInstance;
   onCustomLayerHover: (fn: (d: Land | null) => void) => GlobeInstance;
-  pointsData: (data: CountryDossier[]) => GlobeInstance;
-  pointLat: (fn: (d: CountryDossier) => number) => GlobeInstance;
-  pointLng: (fn: (d: CountryDossier) => number) => GlobeInstance;
-  pointAltitude: (fn: (d: CountryDossier) => number) => GlobeInstance;
-  pointRadius: (fn: (d: CountryDossier) => number) => GlobeInstance;
-  pointColor: (fn: (d: CountryDossier) => string) => GlobeInstance;
-  pointLabel: (fn: (d: CountryDossier) => string) => GlobeInstance;
+  pointsData: (data: Place[]) => GlobeInstance;
+  pointLat: (fn: (d: Place) => number) => GlobeInstance;
+  pointLng: (fn: (d: Place) => number) => GlobeInstance;
+  pointAltitude: (fn: (d: Place) => number) => GlobeInstance;
+  pointRadius: (fn: (d: Place) => number) => GlobeInstance;
+  pointColor: (fn: (d: Place) => string) => GlobeInstance;
+  pointLabel: (fn: (d: Place) => string) => GlobeInstance;
   pointsMerge: (merge: boolean) => GlobeInstance;
   pointsTransitionDuration: (ms: number) => GlobeInstance;
-  onPointClick: (fn: (d: CountryDossier | null, event: MouseEvent) => void) => GlobeInstance;
-  onPointHover: (fn: (d: CountryDossier | null) => void) => GlobeInstance;
+  onPointClick: (fn: (d: Place | null, event: MouseEvent) => void) => GlobeInstance;
+  onPointHover: (fn: (d: Place | null) => void) => GlobeInstance;
   ringsData: (data: RingDatum[]) => GlobeInstance;
   ringLat: (fn: (d: RingDatum) => number) => GlobeInstance;
   ringLng: (fn: (d: RingDatum) => number) => GlobeInstance;
@@ -153,7 +172,7 @@ function escapeHtml(text: string): string {
 }
 
 function matchesRegionFilter(
-  country: CountryDossier | undefined,
+  country: Place | undefined,
   regionFilter: RegionFilter
 ): boolean {
   if (regionFilter === 'All') return true;
@@ -165,11 +184,12 @@ function matchesRegionFilter(
 }
 
 function buildTooltipHtml(
-  country: CountryDossier | undefined,
+  country: Place | undefined,
   fallbackName: string,
   iso2: string
 ): string {
-  const flag = country?.flag ? escapeHtml(country.flag) : '🌐';
+  const src = flagUrl(iso2);
+  const flag = src ? `<img src="${escapeHtml(src)}" alt="" style="width:27px;height:20px;border-radius:2px;">` : '';
   const name = escapeHtml(country?.name ?? fallbackName);
   const nativeName =
     country?.nativeName && country.nativeName !== country.name
@@ -192,7 +212,7 @@ function buildTooltipHtml(
       pointer-events: none;
     ">
       <div style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:20px;line-height:1;">${flag}</span>
+        ${flag}
         <div>
           <div style="font-size:13px;font-weight:600;color:#f8fafc;letter-spacing:0.01em;">${name}</div>
           ${nativeName}
@@ -334,6 +354,32 @@ function createStarfield(count = 1400): THREE.Points {
   return points;
 }
 
+/** Six stacked caps darken the night side and soften the edge into a band of twilight. */
+function createNightShade(radius: number): THREE.Group {
+  const group = new THREE.Group();
+  group.name = 'night-shade';
+  for (const degrees of [83, 85.8, 88.6, 91.4, 94.2, 97]) {
+    const cap = new THREE.SphereGeometry(radius, 64, 24, 0, Math.PI * 2, 0, degrees * Math.PI / 180);
+    const material = new THREE.MeshBasicMaterial({ color: 0x020a17, transparent: true, opacity: .085, depthWrite: false });
+    group.add(new THREE.Mesh(cap, material));
+  }
+  return group;
+}
+
+function dotTexture(): THREE.Texture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  const context = canvas.getContext('2d')!;
+  context.beginPath();
+  context.arc(16, 16, 11, 0, Math.PI * 2);
+  context.fillStyle = '#ff7b54';
+  context.fill();
+  context.lineWidth = 4;
+  context.strokeStyle = '#fff6e5';
+  context.stroke();
+  return new THREE.CanvasTexture(canvas);
+}
+
 function disposeObject3D(obj: THREE.Object3D): void {
   obj.traverse((child) => {
     if (
@@ -359,6 +405,11 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     previewCountry = null,
     journey,
     sheetPosition = 'half',
+    showDaylight = true,
+    pins,
+    ghost = null,
+    ghostOver = null,
+    reach = null,
     exploredIso2s,
     regionFilter,
     autoRotate,
@@ -366,6 +417,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     onSelectCountry,
     onHoverCountry,
     onCameraMove,
+    onGhostDrag,
   },
   ref
 ) {
@@ -378,6 +430,9 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   const globeRef = useRef<GlobeInstance | null>(null);
   const gridRef = useRef<THREE.Group | null>(null);
   const hoveredIso2Ref = useRef<string | null>(null);
+  const shadeRef = useRef<THREE.Group | null>(null);
+  const ghostRef = useRef<{ group: THREE.Group; home: { lat: number; lng: number };
+    at: { lat: number; lng: number }; reach: number } | null>(null);
 
   const [polygons, setPolygons] = useState<CountryFeature[]>([]);
   const [reducedMotion, setReducedMotion] = useState(
@@ -390,9 +445,9 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     return () => query.removeEventListener('change', sync);
   }, []);
 
-  // Lookup map: ISO2 -> CountryDossier
+  // Lookup map: ISO2 -> Place
   const countryByIso2 = useMemo(() => {
-    const map = new Map<string, CountryDossier>();
+    const map = new Map<string, Place>();
     for (const c of countries) {
       map.set(c.iso2.toUpperCase(), c);
     }
@@ -425,8 +480,9 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     onSelectCountry,
     onHoverCountry,
     onCameraMove,
+    onGhostDrag,
   });
-  callbacksRef.current = { onSelectCountry, onHoverCountry, onCameraMove };
+  callbacksRef.current = { onSelectCountry, onHoverCountry, onCameraMove, onGhostDrag };
 
   const current = {
     countryByIso2,
@@ -438,6 +494,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     regionFilter,
     reducedMotion,
     autoRotate,
+    reach,
   };
   const stateRef = useRef(current);
   stateRef.current = current;
@@ -527,7 +584,10 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
       const dossier = lookup.get(iso2);
       const matches = matchesRegionFilter(dossier, filter);
       const palette = REGION_PALETTE[dossier?.region ?? 'Europe'];
-      const color = selected ? '#ffb753' : hovered ? '#6be6e4' : !matches ? '#30435a'
+      const visa = stateRef.current.reach;
+      const color = selected ? '#ffb753' : hovered ? '#6be6e4'
+        : visa ? (iso2 === visa.home ? '#ffb753' : visa.free.has(iso2) ? '#5fc98f' : visa.easy.has(iso2) ? '#d9c06a' : '#30435a')
+        : !matches ? '#30435a'
         : visited ? '#45b5ab' : palette[hashIso2(iso2) % palette.length];
       land.mesh.material[1] = surface.material(color);
       land.walls.color.setHex(selected ? 0xfbbf24 : hovered ? 0x22d3ee : visited ? 0x14b8a6 : 0x1c3342);
@@ -540,22 +600,24 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     }
 
     globe
-      .pointAltitude((d: CountryDossier) => {
+      .pointAltitude((d: Place) => {
         const iso2 = d.iso2.toUpperCase();
         if (iso2 === selectedIso2) return 0.019;
         if (iso2 === hoveredIso2) return 0.014;
         return 0.007;
       })
-      .pointRadius((d: CountryDossier) => {
+      .pointRadius((d: Place) => {
         const iso2 = d.iso2.toUpperCase();
         if (iso2 === selectedIso2) return 0.48;
         if (iso2 === hoveredIso2) return 0.52;
         return 0.28;
       })
-      .pointColor((d: CountryDossier) => {
+      .pointColor((d: Place) => {
         const iso2 = d.iso2.toUpperCase();
         if (iso2 === selectedIso2) return '#fbbf24';
         if (iso2 === hoveredIso2) return '#22d3ee';
+        const visa = stateRef.current.reach;
+        if (visa) return visa.free.has(iso2) ? '#5fc98f' : visa.easy.has(iso2) ? '#d9c06a' : 'rgba(100, 159, 178, 0.28)';
         if (!matchesRegionFilter(d, filter)) return 'rgba(100, 159, 178, 0.28)';
         if (explored.has(iso2)) return '#34d399';
         return '#a6eeeb';
@@ -606,14 +668,15 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
         return buildTooltipHtml(dossier, d.properties.name, iso2);
       })
       .onCustomLayerClick((d, event) => {
+        if (moved) return;
         if (!d?.properties?.iso2 || (event instanceof PointerEvent && event.pointerType === 'touch')) return;
         callbacksRef.current.onSelectCountry(d.properties.iso2.toUpperCase());
       })
       .onCustomLayerHover(d => hover(d?.properties.iso2.toUpperCase() ?? null))
       .pointsMerge(false)
-      .pointLat((d: CountryDossier) => d.lat)
-      .pointLng((d: CountryDossier) => d.lng)
-      .pointLabel((d: CountryDossier) => buildTooltipHtml(d, d.name, d.iso2))
+      .pointLat((d: Place) => d.lat)
+      .pointLng((d: Place) => d.lng)
+      .pointLabel((d: Place) => buildTooltipHtml(d, d.name, d.iso2))
       .onPointClick((d, event) => {
         if (!d?.iso2 || (event instanceof PointerEvent && event.pointerType === 'touch')) return;
         callbacksRef.current.onSelectCountry(d.iso2.toUpperCase());
@@ -650,6 +713,42 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
         tapFrame = requestAnimationFrame(selectHit);
       }
     }
+    // Drag the size outline. These listeners run before the orbit controls see the event.
+    let grip: { pointer: number; lat: number; lng: number } | null = null;
+    let moved = false;
+    function under(event: PointerEvent) {
+      const box = container!.getBoundingClientRect();
+      return globe.toGlobeCoords(event.clientX - box.left, event.clientY - box.top);
+    }
+    function grab(event: PointerEvent) {
+      moved = false;
+      const outline = ghostRef.current;
+      const point = outline && event.isPrimary && event.button === 0 && under(event);
+      if (!outline || !point || separation(point, outline.at) > outline.reach) return;
+      grip = { pointer: event.pointerId, lat: outline.at.lat - point.lat, lng: outline.at.lng - point.lng };
+      globe.controls().enabled = false;
+      container!.style.cursor = 'grabbing';
+    }
+    function drag(event: PointerEvent) {
+      const outline = ghostRef.current;
+      const point = grip?.pointer === event.pointerId && outline && under(event);
+      if (!grip || !outline || !point) return;
+      if (!moved) callbacksRef.current.onGhostDrag?.();
+      moved = true;
+      outline.at = { lat: Math.max(-85, Math.min(85, point.lat + grip.lat)), lng: point.lng + grip.lng };
+      outline.group.quaternion.copy(carry(outline.home, outline.at));
+    }
+    function release(event: PointerEvent) {
+      if (grip?.pointer !== event.pointerId) return;
+      grip = null;
+      globe.controls().enabled = true;
+      container!.style.cursor = 'grab';
+    }
+    container.addEventListener('pointerdown', grab, true);
+    container.addEventListener('pointermove', drag, true);
+    window.addEventListener('pointerup', release, true);
+    window.addEventListener('pointercancel', release, true);
+
     container.addEventListener('pointerdown', beginTap, true);
     const tapEvents = ['pointermove', 'pointerup', 'pointercancel'] as const;
     tapEvents.forEach(type => container.addEventListener(type, checkTap, true));
@@ -673,6 +772,16 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     graticuleGrid.visible = showGrid;
     gridRef.current = graticuleGrid;
     scene.add(graticuleGrid);
+
+    // The shade sits above the lifted land. Its pole points away from the sun.
+    const shade = createNightShade(globeRadius * 1.026);
+    shade.visible = showDaylight;
+    shadeRef.current = shade;
+    scene.add(shade);
+    const turnShade = () => shade.quaternion.setFromUnitVectors(
+      new THREE.Vector3(0, 1, 0), toVector(subsolarPoint(new Date())).negate());
+    turnShade();
+    const sunTimer = window.setInterval(turnShade, 60000);
 
     // Throttled camera move listener
     let rafId: number | null = null;
@@ -763,6 +872,14 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
       resizeObserver.disconnect();
       cancelAnimationFrame(offsetFrame);
       cancelAnimationFrame(tapFrame);
+      clearInterval(sunTimer);
+      scene.remove(shade);
+      disposeObject3D(shade);
+      shadeRef.current = null;
+      container.removeEventListener('pointerdown', grab, true);
+      container.removeEventListener('pointermove', drag, true);
+      window.removeEventListener('pointerup', release, true);
+      window.removeEventListener('pointercancel', release, true);
       container.removeEventListener('pointerdown', beginTap, true);
       tapEvents.forEach(type => container.removeEventListener(type, checkTap, true));
       controls.removeEventListener('change', handleControlsChange);
@@ -818,7 +935,63 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   // Update visual styling when selection, explored set, region filter, or country map changes
   useEffect(() => {
     refreshVisualsRef.current();
-  }, [selectedCountry, previewCountry, exploredIso2s, regionFilter, countryByIso2, reducedMotion]);
+  }, [selectedCountry, previewCountry, exploredIso2s, regionFilter, countryByIso2, reducedMotion, reach]);
+
+  useEffect(() => {
+    if (shadeRef.current) shadeRef.current.visible = showDaylight;
+  }, [showDaylight]);
+
+  // Markers for the open place
+  useEffect(() => {
+    const globe = globeRef.current;
+    if (!globe || !pins?.length) return;
+    const radius = globe.getGlobeRadius() * 1.03;
+    const geometry = new THREE.BufferGeometry().setFromPoints(pins.map(([, , lat, lng]) => toVector({ lat, lng }, radius)));
+    const material = new THREE.PointsMaterial({ map: dotTexture(), size: 13, sizeAttenuation: false, transparent: true, depthWrite: false });
+    const points = new THREE.Points(geometry, material);
+    globe.scene().add(points);
+    return () => {
+      globe.scene().remove(points);
+      geometry.dispose();
+      material.map?.dispose();
+      material.dispose();
+    };
+  }, [pins]);
+
+  // The size outline: a copy of one country that keeps its true size wherever it goes
+  useEffect(() => {
+    const globe = globeRef.current;
+    const shape = ghost && polygons.find(f => f.properties.iso2?.toUpperCase() === ghost.iso2)?.geometry;
+    if (!globe || !ghost || !shape) return;
+    const radius = globe.getGlobeRadius() * 1.032;
+    const group = new THREE.Group();
+    const fill = new THREE.MeshBasicMaterial({ color: 0xffb64b, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false });
+    const edge = new THREE.LineBasicMaterial({ color: 0xfff1c9 });
+    for (const polygon of shape.type === 'Polygon' ? [shape.coordinates] : shape.coordinates) {
+      group.add(new THREE.Mesh(new ConicPolygonGeometry(polygon, radius, radius * 1.001, false, true, false, 5), fill));
+    }
+    const outline = new GeoJsonGeometry(shape, radius * 1.001, 5);
+    group.add(new THREE.LineSegments(outline, edge));
+    // Let the reader grab anywhere on the shape, and a little beyond a small one.
+    outline.computeBoundingSphere();
+    const reach = Math.max(7, Math.asin(Math.min(1, outline.boundingSphere!.radius / radius)) * 180 / Math.PI);
+    const home = { lat: ghost.lat, lng: ghost.lng };
+    ghostRef.current = { group, home, at: home, reach };
+    globe.scene().add(group);
+    return () => {
+      ghostRef.current = null;
+      globe.controls().enabled = true;
+      globe.scene().remove(group);
+      disposeObject3D(group);
+    };
+  }, [ghost, polygons]);
+
+  useEffect(() => {
+    const outline = ghostRef.current;
+    if (!outline || !ghostOver) return;
+    outline.at = { lat: ghostOver.lat, lng: ghostOver.lng };
+    outline.group.quaternion.copy(carry(outline.home, outline.at));
+  }, [ghost, ghostOver, polygons]);
 
   useEffect(() => {
     const globe = globeRef.current;

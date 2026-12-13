@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ALL_COUNTRIES } from '../data/countries';
-import { discoveries, journeys, randomDiscoveryIndex, readVisits, stampDate } from '../data/explore';
+import { ALL_COUNTRIES, loadDossier } from '../data/countries';
+import { discoveries, journeys, languageJourneys, randomDiscoveryIndex, readVisits, stampDate } from '../data/explore';
 
 describe('Passport', () => {
   it('retains legacy visits without inventing a date', () => {
@@ -38,11 +38,29 @@ describe('Atlas routes', () => {
     }
   });
 
-  it('uses stops that match the theme', () => {
+  it('uses stops that match the theme', async () => {
     expect(journeys.find(j => j.section === 'song')?.stops).toHaveLength(10);
     const coffee = journeys.find(j => j.title === 'Coffee cultures')!;
-    for (const place of coffee.stops) expect(place.insiderKnowledge + place.curiousFact).toMatch(/coffee/i);
+    for (const place of coffee.stops) {
+      const page = await loadDossier(place);
+      expect(page.insiderKnowledge + page.curiousFact).toMatch(/coffee/i);
+    }
     const portuguese = journeys.find(j => j.title.includes('Portuguese'))!;
     for (const place of portuguese.stops) expect(place.officialLanguages).toContain('Portuguese');
+  });
+
+  it('builds a short west-to-east route for each widely shared language', () => {
+    expect(languageJourneys.map(route => route.title)).toContain('Connected by Arabic');
+    expect(languageJourneys.some(route => route.title.includes('Portuguese'))).toBe(false);
+    for (const route of languageJourneys) {
+      const language = route.title.replace('Connected by ', '');
+      expect(route.stops.length).toBeGreaterThanOrEqual(4);
+      expect(route.stops.length).toBeLessThanOrEqual(8);
+      expect(new Set(route.stops).size).toBe(route.stops.length);
+      for (const [i, place] of route.stops.entries()) {
+        expect(place.officialLanguages).toContain(language);
+        if (i) expect(place.lng).toBeGreaterThanOrEqual(route.stops[i - 1].lng);
+      }
+    }
   });
 });

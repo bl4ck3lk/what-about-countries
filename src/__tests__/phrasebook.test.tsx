@@ -2,8 +2,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CountryDossier } from '../components/CountryDossier';
 import { voiceFor } from '../components/PhraseBook';
-import { getCountryByIso2 } from '../data/countries';
+import { ALL_COUNTRIES, getCountryByIso2, loadDossier } from '../data/countries';
 import type { FocusSection } from '../data/explore';
+
+// The panel shows a page at once only if its region file has loaded.
+await Promise.all(ALL_COUNTRIES.map(loadDossier));
 
 function voice(lang: string): SpeechSynthesisVoice {
   return { lang, default: false, localService: true, name: lang, voiceURI: lang };
@@ -35,7 +38,7 @@ describe('Phrase audio', () => {
     expect(nz).toContain('lang="mi-NZ"');
     expect(nz).toContain('lang="en-NZ"');
     expect(nz).toContain('No matching voice');
-    expect(nz).toContain(getCountryByIso2('NZ')!.phrases[0].transliteration);
+    expect(nz).toContain(getCountryByIso2('NZ')!.hello.transliteration);
     expect(page('CA')).toContain('Audio unavailable for this phrase');
   });
 });
