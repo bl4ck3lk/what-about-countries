@@ -10,9 +10,10 @@ import Globe from 'globe.gl';
 import * as THREE from 'three';
 import { feature } from 'topojson-client';
 import { createAtlasSurface } from './atlasSurface';
+import { createCountryMesh } from './countryMesh';
 import { frame, DEFAULT_POV, MAX_ALTITUDE, type SheetPosition } from './globeFrame';
 import type { Topology, GeometryCollection } from 'topojson-specification';
-import type { Feature, FeatureCollection, Geometry } from 'geojson';
+import type { Feature, FeatureCollection, MultiPolygon, Polygon } from 'geojson';
 import type { CountryDossier, GlobeHandle, Region, RegionFilter } from '../types/country';
 
 export interface GlobeCanvasProps {
@@ -35,7 +36,8 @@ interface CountryPolyProps {
   name: string;
 }
 
-type CountryFeature = Feature<Geometry, CountryPolyProps>;
+type CountryFeature = Feature<Polygon | MultiPolygon, CountryPolyProps>;
+type Land = ReturnType<typeof createCountryMesh> & { properties: CountryPolyProps };
 
 interface RingDatum {
   lat: number;
@@ -84,15 +86,11 @@ interface GlobeInstance {
   showAtmosphere: (show: boolean) => GlobeInstance;
   atmosphereColor: (color: string) => GlobeInstance;
   atmosphereAltitude: (alt: number) => GlobeInstance;
-  polygonsData: (data: CountryFeature[]) => GlobeInstance;
-  polygonAltitude: (fn: (d: CountryFeature) => number) => GlobeInstance;
-  polygonCapMaterial: (fn: (d: CountryFeature) => THREE.Material) => GlobeInstance;
-  polygonSideColor: (fn: (d: CountryFeature) => string) => GlobeInstance;
-  polygonStrokeColor: (fn: (d: CountryFeature) => string) => GlobeInstance;
-  polygonLabel: (fn: (d: CountryFeature) => string) => GlobeInstance;
-  polygonsTransitionDuration: (ms: number) => GlobeInstance;
-  onPolygonClick: (fn: (d: CountryFeature | null, event: MouseEvent) => void) => GlobeInstance;
-  onPolygonHover: (fn: (d: CountryFeature | null) => void) => GlobeInstance;
+  customLayerData: (data: Land[]) => GlobeInstance;
+  customThreeObject: (fn: (d: Land) => THREE.Object3D) => GlobeInstance;
+  customLayerLabel: (fn: (d: Land) => string) => GlobeInstance;
+  onCustomLayerClick: (fn: (d: Land | null, event: MouseEvent) => void) => GlobeInstance;
+  onCustomLayerHover: (fn: (d: Land | null) => void) => GlobeInstance;
   pointsData: (data: CountryDossier[]) => GlobeInstance;
   pointLat: (fn: (d: CountryDossier) => number) => GlobeInstance;
   pointLng: (fn: (d: CountryDossier) => number) => GlobeInstance;
@@ -375,6 +373,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   const pinRef = useRef<SVGGElement | null>(null);
   const connectorRef = useRef<SVGPathElement | null>(null);
   const surfaceRef = useRef<ReturnType<typeof createAtlasSurface> | null>(null);
+  const landRef = useRef<Land[]>([]);
   const fitRef = useRef<(animate: boolean) => void>(() => {});
   const globeRef = useRef<GlobeInstance | null>(null);
   const gridRef = useRef<THREE.Group | null>(null);
@@ -491,7 +490,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
         const fc = feature(
           topo,
           topo.objects.countries
-        ) as unknown as FeatureCollection<Geometry, CountryPolyProps>;
+        ) as unknown as FeatureCollection<Polygon | MultiPolygon, CountryPolyProps>;
         setPolygons(fc.features);
       } catch (err) {
         console.error('[GlobeCanvas] Error loading world-50m.topo.json:', err);
@@ -520,50 +519,27 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     const hoveredIso2 = hoveredIso2Ref.current;
     const selectedIso2 = (sel ?? stateRef.current.previewCountry)?.iso2.toUpperCase() ?? null;
 
+    for (const land of landRef.current) {
+      const iso2 = land.properties.iso2.toUpperCase();
+      const selected = iso2 === selectedIso2;
+      const hovered = iso2 === hoveredIso2;
+      const visited = explored.has(iso2);
+      const dossier = lookup.get(iso2);
+      const matches = matchesRegionFilter(dossier, filter);
+      const palette = REGION_PALETTE[dossier?.region ?? 'Europe'];
+      const color = selected ? '#ffb753' : hovered ? '#6be6e4' : !matches ? '#30435a'
+        : visited ? '#45b5ab' : palette[hashIso2(iso2) % palette.length];
+      land.mesh.material[1] = surface.material(color);
+      land.walls.color.setHex(selected ? 0xfbbf24 : hovered ? 0x22d3ee : visited ? 0x14b8a6 : 0x1c3342);
+      land.walls.opacity = selected ? .58 : hovered ? .45 : visited ? .34 : .45;
+      land.border.color.setHex(selected ? 0xfbbf24 : hovered ? 0x22d3ee : !matches ? 0xd5ebea
+        : visited ? 0x2dd4bf : 0xfaf6dc);
+      land.border.opacity = selected ? 1 : hovered ? .95 : !matches ? .09 : visited ? .9 : .34;
+      land.lift(selected ? .016 : hovered ? .012 : !matches ? .004 : visited ? .007 : .005,
+        stateRef.current.reducedMotion);
+    }
+
     globe
-      .polygonAltitude((d: CountryFeature) => {
-        const iso2 = d.properties.iso2.toUpperCase();
-        if (iso2 === selectedIso2) return 0.016;
-        if (iso2 === hoveredIso2) return 0.012;
-        const dossier = lookup.get(iso2);
-        if (filter !== 'All' && !matchesRegionFilter(dossier, filter)) return 0.004;
-        return explored.has(iso2) ? 0.007 : 0.005;
-      })
-      .polygonCapMaterial((d: CountryFeature) => {
-        const iso2 = d.properties.iso2.toUpperCase();
-        if (iso2 === selectedIso2) return surface.material('#ffb753');
-        if (iso2 === hoveredIso2) return surface.material('#6be6e4');
-
-        const dossier = lookup.get(iso2);
-        const matches = matchesRegionFilter(dossier, filter);
-        if (!matches) return surface.material('#30435a');
-
-        if (explored.has(iso2)) {
-          return surface.material('#45b5ab');
-        }
-
-        const region: Region = dossier?.region ?? 'Europe';
-        const palette = REGION_PALETTE[region];
-        return surface.material(palette[hashIso2(iso2) % palette.length]);
-      })
-      .polygonSideColor((d: CountryFeature) => {
-        const iso2 = d.properties.iso2.toUpperCase();
-        if (iso2 === selectedIso2) return 'rgba(251, 191, 36, 0.58)';
-        if (iso2 === hoveredIso2) return 'rgba(34, 211, 238, 0.45)';
-        if (explored.has(iso2)) return 'rgba(20, 184, 166, 0.34)';
-        return 'rgba(28, 51, 66, 0.45)';
-      })
-      .polygonStrokeColor((d: CountryFeature) => {
-        const iso2 = d.properties.iso2.toUpperCase();
-        if (iso2 === selectedIso2) return 'rgba(251, 191, 36, 1)';
-        if (iso2 === hoveredIso2) return 'rgba(34, 211, 238, 0.95)';
-        const dossier = lookup.get(iso2);
-        if (filter !== 'All' && !matchesRegionFilter(dossier, filter)) {
-          return 'rgba(213, 235, 234, 0.09)';
-        }
-        if (explored.has(iso2)) return 'rgba(45, 212, 191, 0.9)';
-        return 'rgba(250, 246, 220, 0.34)';
-      })
       .pointAltitude((d: CountryDossier) => {
         const iso2 = d.iso2.toUpperCase();
         if (iso2 === selectedIso2) return 0.019;
@@ -623,16 +599,17 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
       .arcEndAltitude(.022)
       .arcDashLength(.09)
       .arcDashGap(.022)
-      .polygonLabel((d: CountryFeature) => {
+      .customThreeObject(d => d.mesh)
+      .customLayerLabel(d => {
         const iso2 = d.properties.iso2.toUpperCase();
         const dossier = stateRef.current.countryByIso2.get(iso2);
         return buildTooltipHtml(dossier, d.properties.name, iso2);
       })
-      .onPolygonClick((d, event) => {
+      .onCustomLayerClick((d, event) => {
         if (!d?.properties?.iso2 || (event instanceof PointerEvent && event.pointerType === 'touch')) return;
         callbacksRef.current.onSelectCountry(d.properties.iso2.toUpperCase());
       })
-      .onPolygonHover(d => hover(d?.properties.iso2.toUpperCase() ?? null))
+      .onCustomLayerHover(d => hover(d?.properties.iso2.toUpperCase() ?? null))
       .pointsMerge(false)
       .pointLat((d: CountryDossier) => d.lat)
       .pointLng((d: CountryDossier) => d.lng)
@@ -817,8 +794,17 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   useEffect(() => {
     const globe = globeRef.current;
     if (!globe || polygons.length === 0) return;
-    globe.polygonsData(polygons);
+    const radius = globe.getGlobeRadius();
+    const land = polygons.map(({ properties, geometry }) => ({
+      properties, ...createCountryMesh(geometry, radius),
+    }));
+    landRef.current = land;
     refreshVisualsRef.current();
+    globe.customLayerData(land);
+    return () => {
+      land.forEach(country => country.dispose());
+      landRef.current = [];
+    };
   }, [polygons]);
 
   // Push pinpoint microstate/territory beacons to globe
@@ -832,7 +818,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   // Update visual styling when selection, explored set, region filter, or country map changes
   useEffect(() => {
     refreshVisualsRef.current();
-  }, [selectedCountry, previewCountry, exploredIso2s, regionFilter, countryByIso2]);
+  }, [selectedCountry, previewCountry, exploredIso2s, regionFilter, countryByIso2, reducedMotion]);
 
   useEffect(() => {
     const globe = globeRef.current;
@@ -851,8 +837,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     const globe = globeRef.current;
     if (!globe) return;
 
-    globe.pointsTransitionDuration(reducedMotion ? 0 : 160)
-      .polygonsTransitionDuration(reducedMotion ? 0 : 180);
+    globe.pointsTransitionDuration(reducedMotion ? 0 : 160);
     if (selectedCountry && !reducedMotion) {
       globe.ringsData([
         {

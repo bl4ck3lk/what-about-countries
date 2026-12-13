@@ -87,7 +87,8 @@ export function createAtlasSurface() {
           vec2 uv = vec2(atan(n.x, n.z)/6.2831853, asin(n.y)/3.14159265) + .5;
           vec2 p = uv * vec2(2.,1.);
           float hills = texture2D(grain, p * .25).r;
-          float ridges = abs(texture2D(grain, p + hills * .012).r - .5);
+          vec2 reliefUV = p + hills * .012;
+          float ridges = abs(texture2D(grain, reliefUV).r - .5);
           float grainValue = texture2D(grain, p * 8.).r - .5;
           float shade = (hills - .5) * .14 + grainValue * .14;
           vec3 color;
@@ -95,7 +96,9 @@ export function createAtlasSurface() {
             color = paper * (.54 + day * .56 + shade + ridges * .1);
             color += vec3(.04,.14,.16) * pow(max(0.,sun), 4.);
           } else {
-            float relief = shade + clamp(dFdx(ridges) + dFdy(ridges), -.2,.2) * .6;
+            // Measure the slope on the map so it doesn't flicker as screen pixels move.
+            float nearby = abs(texture2D(grain, reliefUV + vec2(.001, -.001)).r - .5);
+            float relief = shade + clamp(nearby - ridges, -.2, .2) * .6;
             color = paper * (.84 + day * .2 + relief);
             if (!highlighted) {
               color = mix(color * vec3(.32,.44,.58), color, day);
