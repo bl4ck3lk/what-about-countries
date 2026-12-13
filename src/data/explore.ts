@@ -1,4 +1,4 @@
-import { getCountryByIso2 } from './countries';
+import { ALL_COUNTRIES, getCountryByIso2 } from './countries';
 import type { CountryDossier } from '../types/country';
 
 export type FocusSection = 'story' | 'song' | 'movie' | 'phrases' | 'icebreaker' | 'fact';
@@ -7,7 +7,7 @@ function discovery(code: string, question: string, section: FocusSection = 'stor
   return { country: getCountryByIso2(code)!, question, section };
 }
 
-export const discoveries = [
+const featured = [
   discovery('MA', 'Why pour mint tea from so high above the glass?'),
   discovery('JP', 'How do you thank someone for a long day’s work?', 'icebreaker'),
   discovery('GH', 'What does a name tell you about the day someone was born?'),
@@ -15,6 +15,17 @@ export const discoveries = [
   discovery('BT', 'What happens when chillies are the main ingredient?'),
   discovery('PE', 'How many colours can a potato be?', 'fact'),
 ];
+
+export const discoveries = [
+  ...featured,
+  ...ALL_COUNTRIES
+    .filter(country => !featured.some(note => note.country === country))
+    .map(country => discovery(country.iso2, `“${country.phrases[0].native}”`, 'phrases')),
+];
+
+export function randomDiscoveryIndex() {
+  return Math.floor(Math.random() * discoveries.length);
+}
 
 function journey(title: string, section: FocusSection, codes: string, description: string) {
   return { title, section, description, stops: codes.split(' ').map(code => getCountryByIso2(code)!) };

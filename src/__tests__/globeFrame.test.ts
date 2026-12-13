@@ -30,6 +30,13 @@ describe('Country reading view', () => {
     expect(frame(1440, 900, null, null, 'half', 790, false).offset).toEqual([155, 0]);
   });
 
+  it.each([[1440, 900], [390, 844]])('keeps the current direction after dismissal at %d × %d', (width, height) => {
+    const { pov } = frame(width, height, null, null, 'half', width, false);
+    expect(pov).not.toHaveProperty('lat');
+    expect(pov).not.toHaveProperty('lng');
+    expect(pov.altitude).toBeGreaterThan(0);
+  });
+
   it('still follows the bottom sheet on a phone', () => {
     const half = frame(390, 844, monaco, null, 'half', 0, false);
     const collapsed = frame(390, 844, monaco, null, 'collapsed', 0, false);

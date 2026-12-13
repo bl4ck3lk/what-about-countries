@@ -37,14 +37,15 @@ export function frame(
   const h = Math.max(0, height - top - bottom);
   const offset: [number, number] = [(left - right) / 2, (top - bottom) / 2];
   const worldAltitude = fitAltitude(height, Math.min(w * (desktop ? 1.06 : .94), h * .96));
+  // With no open panel or postcard, change only the zoom to keep the current direction.
   const pov = selected ? {
     lat: selected.lat,
     lng: selected.lng,
     altitude: Math.min(worldAltitude, selected.zoomAltitude * Math.max(.85, height / (1.54 * Math.min(w, h || 1)))),
-  } : {
-    lat: preview ? Math.max(-80, Math.min(80, preview.lat - 5)) : DEFAULT_POV.lat,
-    lng: preview ? preview.lng - 10 : DEFAULT_POV.lng,
+  } : preview ? {
+    lat: Math.max(-80, Math.min(80, preview.lat - 5)),
+    lng: preview.lng - 10,
     altitude: worldAltitude,
-  };
+  } : { altitude: worldAltitude };
   return { offset, pov };
 }

@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { discoveries, journeys, readVisits, stampDate } from '../data/explore';
+import { describe, expect, it, vi } from 'vitest';
+import { ALL_COUNTRIES } from '../data/countries';
+import { discoveries, journeys, randomDiscoveryIndex, readVisits, stampDate } from '../data/explore';
 
 describe('Passport', () => {
   it('retains legacy visits without inventing a date', () => {
@@ -19,8 +20,17 @@ describe('Passport', () => {
 });
 
 describe('Atlas routes', () => {
+  it('can start at either end of the full atlas', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValueOnce(0).mockReturnValueOnce(0.999999);
+    try {
+      expect([randomDiscoveryIndex(), randomDiscoveryIndex()]).toEqual([0, ALL_COUNTRIES.length - 1]);
+    } finally {
+      random.mockRestore();
+    }
+  });
+
   it('resolves every discovery and journey to distinct places within its list', () => {
-    expect(discoveries).toHaveLength(6);
+    expect(discoveries).toHaveLength(ALL_COUNTRIES.length);
     expect(journeys).toHaveLength(6);
     for (const places of [discoveries.map(d => d.country), ...journeys.map(j => j.stops)]) {
       expect(places.length).toBeGreaterThan(1);

@@ -113,7 +113,7 @@ button:disabled { opacity: .42; cursor: default; }
 .postcard-art { display: block; overflow: hidden; }
 .postcard-art svg { transition: transform .6s; }
 .postcard-body:hover svg { transform: scale(1.04); }
-.postcard-copy { display: block; padding: 16px 6px 4px; }
+.postcard-copy { display: block; padding: 16px 6px 4px; overflow-wrap: anywhere; }
 .postcard-title { font: 600 31px/1.15 var(--serif); letter-spacing: -.04em; }
 .postcard-title span { font: 500 16px/1.2 var(--sans); margin-left: 6px; letter-spacing: normal; }
 .postcard-question { display: block; margin: 9px 0 18px; font: 500 17px/1.45 var(--sans); }
