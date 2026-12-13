@@ -26,13 +26,17 @@ bun run preview
 
 Serve the generated `dist/` directory at the root of a static site. The atlas needs no application server, database or API keys.
 
-## Cloudflare Workers Static Assets
+## Deployment
+
+The repository is connected to Cloudflare Pages. Each merge to `main` publishes the site at <https://what-about-countries.pages.dev>. The preview image address in `index.html` uses that address; change it there if the site moves.
+
+The commands below publish the same build by hand as Cloudflare Workers static assets.
 
 After installing dependencies, run `bun run deploy --dry-run` to test the release locally. The command checks the data, runs the tests and rebuilds `dist/`. Keep personal files outside that directory.
 
 To publish, sign in to the intended Cloudflare account with `npx wrangler@4.152.0 login` and run `bun run deploy`. Wrangler uploads only the static build and prints the public URL.
 
-For automatic builds, connect the repository to Workers Builds. Use `main` as the production branch, `bun run build:cloudflare` as the build command and `npx wrangler@4.152.0 deploy` as the deploy command. Enable preview builds for other branches and keep the default preview command. Keep Cloudflare credentials out of the repository.
+To use Workers Builds in place of Pages, connect the repository to it. Use `main` as the production branch, `bun run build:cloudflare` as the build command and `npx wrangler@4.152.0 deploy` as the deploy command. Enable preview builds for other branches and keep the default preview command. Keep Cloudflare credentials out of the repository.
 
 ## Data and privacy
 
