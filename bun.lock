@@ -5,6 +5,9 @@
     "": {
       "name": "what-about-countries",
       "dependencies": {
+        "@fontsource-variable/fraunces": "^5.3.2",
+        "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+        "flag-icons": "^7.8.0",
         "globe.gl": "^2.41.0",
         "lucide-react": "^0.511.0",
         "react": "^19.1.0",
@@ -125,6 +128,10 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.28.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
+
+    "@fontsource-variable/fraunces": ["@fontsource-variable/fraunces@5.3.2", "", {}, "sha512-OGyiJOTaae2Wf6PO26LGuXTAgZTV11gb0vqs+F6xpmk5OkUvnCArlIT//2yV78XgYGvrgDPUJzC4Gq9jdso7DQ=="],
+
+    "@fontsource-variable/plus-jakarta-sans": ["@fontsource-variable/plus-jakarta-sans@5.3.1", "", {}, "sha512-gAU0yNCltN+rvUKNdc5KkVfI8fli4yNd9LFvxQd+EQ7qArbV9CmcfrrDQMZvKYQat6XDqpQSOVZr0OKOJopqEg=="],
 
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
@@ -359,6 +366,8 @@
     "fdir": ["fdir@6.5.0", "", { "peerDependencies": { "picomatch": "^3 || ^4" }, "optionalPeers": ["picomatch"] }, "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="],
 
     "fflate": ["fflate@0.8.4", "", {}, "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ=="],
+
+    "flag-icons": ["flag-icons@7.8.0", "", {}, "sha512-L0rpufvED300v7VkecumqIHAy9/tSKOzOIkg1QLkuhx+lZ2hCvmZwxAzdPO6pug4bXpYp0Eo0sWU/ztEk/CYhw=="],
 
     "float-tooltip": ["float-tooltip@1.8.1", "", { "dependencies": { "d3-selection": "2 - 3", "dompurify": "3", "kapsule": "^1.16", "preact": "11" } }, "sha512-22kaJTMB6YVKUKzbyzTI2v23RTI3sE3bkRRidUbmQZbcotnUuWLDTOs8l6STfvjJtDkEtfRs9IMMELnfXMORsA=="],
 

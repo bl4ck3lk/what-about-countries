@@ -29,11 +29,13 @@ export interface MediaPick {
   note: string;
 }
 
-export interface CountryDossier {
+/** The short entry that the first page load needs. `scripts/build-places.mjs` writes these. */
+export interface Place {
   /** ISO 3166-1 alpha-2 code (uppercase), plus XK for Kosovo */
   iso2: string;
   name: string;
   nativeName: string;
+  /** Emoji flag. The interface draws SVG flags; see components/Flag.tsx. */
   flag: string;
   region: Region;
   subregion: string;
@@ -47,6 +49,18 @@ export interface CountryDossier {
   /** True for microstates & tiny island territories that also render a glowing pinpoint beacon */
   isMicrostate?: boolean;
   officialLanguages: string[];
+  /** Neighboring or nearby ISO2 codes for quick border-hopping */
+  neighbors?: string[];
+  /** The first phrase of the full page */
+  hello: Pick<Phrase, 'native' | 'transliteration' | 'english'>;
+  /** Other names that people search for */
+  aliases?: string[];
+  /** The region file that holds the full page */
+  file: string;
+}
+
+/** The full page of a place. It loads on demand; see `loadDossier`. */
+export interface CountryDossier extends Place {
   phrases: Phrase[];
   /** Surprising/curious fact most outsiders do not know */
   curiousFact: string;
@@ -57,8 +71,6 @@ export interface CountryDossier {
     book: MediaPick;
     song: MediaPick;
   };
-  /** Neighboring or nearby ISO2 codes for quick border-hopping */
-  neighbors?: string[];
 }
 
 export interface GlobeHandle {

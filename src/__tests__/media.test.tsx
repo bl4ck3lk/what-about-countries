@@ -1,12 +1,14 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { CulturalPicks } from '../components/CulturalPicks';
-import { getCountryByIso2 } from '../data/countries';
+import { ALL_COUNTRIES, getCountryByIso2, loadDossier, peekDossier } from '../data/countries';
 import catalog from '../data/media.json';
+
+await Promise.all(ALL_COUNTRIES.map(loadDossier));
 
 function render(code: string, kind: 'movie' | 'book' | 'song') {
   return renderToStaticMarkup(
-    <CulturalPicks country={getCountryByIso2(code)!} kind={kind} onSelect={() => {}} />
+    <CulturalPicks country={peekDossier(getCountryByIso2(code)!)!} kind={kind} onSelect={() => {}} />
   );
 }
 
@@ -37,7 +39,7 @@ describe('Cultural picks', () => {
 
   it('opens matched songs and falls back independently for each service', () => {
     const song = render('BR', 'song');
-    const { title, creator } = getCountryByIso2('BR')!.culture.song;
+    const { title, creator } = peekDossier(getCountryByIso2('BR')!)!.culture.song;
     const query = encodeURIComponent(`${title} ${creator}`);
     expect(song).toContain('https://music.apple.com/us/song/1473969682');
     expect(song).toContain('https://music.youtube.com/search?q=' + query);
@@ -47,12 +49,12 @@ describe('Cultural picks', () => {
   });
 
   it('keeps the illustrations and searches when no catalog match exists', () => {
-    const movie = render('NR', 'movie');
+    const movie = render('PW', 'movie');
     expect(movie).not.toContain('<img');
     expect(movie.match(/class="pick-cover /g)).toHaveLength(3);
-    expect(movie).toContain('https://letterboxd.com/search/Nauru%3A');
-    expect(movie).toContain('https://www.youtube.com/results?search_query=Nauru%3A');
-    expect(render('NR', 'book')).toContain('https://openlibrary.org/search?q=Paradise');
-    expect(render('NR', 'song')).toContain('https://music.apple.com/us/search?term=Nauru');
+    expect(movie).toContain('https://letterboxd.com/search/An%20Ocean%20Story');
+    expect(movie).toContain('https://www.youtube.com/results?search_query=An%20Ocean%20Story');
+    expect(render('PW', 'book')).toContain('https://openlibrary.org/search?q=Storyboards');
+    expect(render('PW', 'song')).toContain('https://music.apple.com/us/search?term=Belau');
   });
 });

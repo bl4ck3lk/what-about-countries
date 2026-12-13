@@ -1,4 +1,4 @@
-import type { CountryDossier } from '../types/country';
+import type { Place } from '../types/country';
 
 export type SheetPosition = 'collapsed' | 'half' | 'expanded';
 
@@ -13,8 +13,8 @@ function fitAltitude(height: number, diameter: number) {
 
 export function frame(
   width: number, height: number,
-  selected: CountryDossier | null,
-  preview: CountryDossier | null,
+  selected: Place | null,
+  preview: Place | null,
   sheet: SheetPosition,
   panelLeft: number, travelling: boolean
 ) {

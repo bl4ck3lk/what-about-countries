@@ -9,6 +9,7 @@ import {
   COUNTRY_BY_ISO2,
   filterCountries,
   getCountryByIso2,
+  loadDossier,
   getNearbyCountries,
   getRandomCountry,
   isTerritory,
@@ -20,17 +21,19 @@ describe('Country dataset integrity', () => {
     expect(COUNTRY_BY_ISO2.size).toBe(ALL_COUNTRIES.length);
   });
 
-  it('resolves sovereign states via getCountryByIso2 (JP, BR, MA, IS)', () => {
+  it('resolves sovereign states via getCountryByIso2 (JP, BR, MA, IS)', async () => {
     const sovereignCodes = ['JP', 'BR', 'MA', 'IS'] as const;
     for (const code of sovereignCodes) {
       const country = getCountryByIso2(code);
       expect(country, `Expected sovereign state ${code} to exist`).toBeDefined();
       expect(country!.iso2).toBe(code);
       expect(country!.sovereignty.toLowerCase()).toBe('sovereign state');
-      expect(country!.phrases.length).toBeGreaterThanOrEqual(2);
-      expect(country!.culture.movie.title.length).toBeGreaterThan(0);
-      expect(country!.culture.book.title.length).toBeGreaterThan(0);
-      expect(country!.culture.song.title.length).toBeGreaterThan(0);
+      const page = await loadDossier(country!);
+      expect(page.phrases.length).toBeGreaterThanOrEqual(2);
+      expect(page.phrases[0]).toMatchObject(country!.hello);
+      expect(page.culture.movie.title.length).toBeGreaterThan(0);
+      expect(page.culture.book.title.length).toBeGreaterThan(0);
+      expect(page.culture.song.title.length).toBeGreaterThan(0);
     }
 
     // Case-insensitive lookup and nullish safety
@@ -51,14 +54,14 @@ describe('Country dataset integrity', () => {
     }
   });
 
-  it('resolves territories via getCountryByIso2 (GL, HK, PF, GI, AQ)', () => {
+  it('resolves territories via getCountryByIso2 (GL, HK, PF, GI, AQ)', async () => {
     const territoryCodes = ['GL', 'HK', 'PF', 'GI', 'AQ'] as const;
     for (const code of territoryCodes) {
       const country = getCountryByIso2(code);
       expect(country, `Expected territory ${code} to exist`).toBeDefined();
       expect(country!.iso2).toBe(code);
       expect(isTerritory(country!)).toBe(true);
-      expect(country!.phrases.length).toBeGreaterThanOrEqual(2);
+      expect((await loadDossier(country!)).phrases.length).toBeGreaterThanOrEqual(2);
     }
   });
 });

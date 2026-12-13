@@ -1,8 +1,11 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
-import { Check, ChevronDown, ChevronUp, X } from 'lucide-react';
-import type { CountryDossier as Country } from '../types/country';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type RefObject } from 'react';
+import { Check, ChevronDown, ChevronUp, Link2, X } from 'lucide-react';
+import type { CountryDossier as Country, Place } from '../types/country';
 import type { FocusSection } from '../data/explore';
-import { getNearbyCountries } from '../data/countries';
+import { getNearbyCountries, loadDossier, peekDossier } from '../data/countries';
+import type { Almanac, Visas } from '../data/almanac';
+import { Facts, Heritage, Radio, ReadMore, RightNow } from './Almanac';
+import { Flag } from './Flag';
 import { CountryArt, countryInk } from './CountryArt';
 import { CulturalPicks, picks } from './CulturalPicks';
 import { PhraseBook } from './PhraseBook';
@@ -13,10 +16,16 @@ type Position = typeof positions[number];
 type Pick = keyof Country['culture'];
 
 interface CountryDossierProps {
-  country: Country | null;
+  country: Place | null;
   exploredIso2s: Set<string>;
   onClose: () => void;
-  onSelectCountry: (country: Country) => void;
+  onSelectCountry: (country: Place) => void;
+  /** Reference data for every place, once it has loaded */
+  almanac?: Record<string, Almanac>;
+  visas?: Visas;
+  /** The place whose passport the reader travels with */
+  passport?: Place;
+  onCompare?: (country: Place) => void;
   sheetPosition: Position;
   onSheetPositionChange: (position: Position) => void;
   focusSection?: FocusSection;
@@ -62,17 +71,46 @@ export function CountryDossier(props: CountryDossierProps) {
   );
 }
 
+// The full page of a place: undefined while it loads, null if the download failed.
+function useDossier(place: Place) {
+  const [failed, setFailed] = useState(false);
+  const [, refresh] = useState(0);
+  const full = peekDossier(place);
+  useEffect(() => {
+    if (full || failed) return;
+    let live = true;
+    loadDossier(place).then(() => { if (live) refresh(n => n + 1); }, () => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [place, full, failed]);
+  return { full: full ?? (failed ? null : undefined), retry: () => setFailed(false) };
+}
+
+function ShareLink({ country }: { country: Place }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2200);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  return <button type="button" title="Copy a link to this page" aria-label={`Copy a link to ${country.name}`}
+    onClick={() => navigator.clipboard?.writeText(location.href).then(() => setCopied(true), () => {})}>
+    {copied ? <Check /> : <Link2 />}
+    <span className="sr-only" role="status">{copied && 'Link copied'}</span>
+  </button>;
+}
+
 function CountryPage({
-  country, panel, exploredIso2s, onClose, onSelectCountry,
+  country, panel, exploredIso2s, onClose, onSelectCountry, almanac, visas, passport, onCompare,
   sheetPosition, onSheetPositionChange, focusSection,
-}: CountryDossierProps & { country: Country; panel: RefObject<HTMLElement | null> }) {
+}: CountryDossierProps & { country: Place; panel: RefObject<HTMLElement | null> }) {
   const [kind, setKind] = useState<Pick>(focusSection === 'song' ? 'song' : 'movie');
+  const { full, retry } = useDossier(country);
   const nearby = getNearbyCountries(country);
   const body = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointer: number; y: number; height: number } | null>(null);
   const position = positions.indexOf(sheetPosition);
 
-  function jump(target: 'top' | 'phrases' | 'story' | Pick) {
+  function jump(target: 'top' | 'phrases' | 'story' | 'facts' | Pick) {
     const media = target === 'movie' || target === 'song' || target === 'book';
     if (media) setKind(target);
     const section = body.current?.querySelector<HTMLElement>(`[data-section="${media ? 'picks' : target}"]`);
@@ -84,7 +122,7 @@ function CountryPage({
 
   useLayoutEffect(() => {
     jump('top');
-  }, [focusSection]);
+  }, [focusSection, !full]);
 
   function beginDrag(event: PointerEvent) {
     if (!event.isPrimary || event.button !== 0 || !panel.current || !matchMedia('(width < 760px)').matches) return;
@@ -111,15 +149,15 @@ function CountryPage({
     onSheetPositionChange(positions[Math.max(0, Math.min(2, position + Math.sign(dy) * next))]);
   }
 
-  const storiesByTopic = [
-    ['Through local eyes', country.insiderKnowledge],
-    ['Did you know?', country.curiousFact],
-  ];
+  const storiesByTopic = full ? [
+    ['Through local eyes', full.insiderKnowledge],
+    ['Did you know?', full.curiousFact],
+  ] : [];
   if (focusSection === 'fact') storiesByTopic.reverse();
 
-  const phrases = (
+  const phrases = full && (
     <section key="phrases" tabIndex={-1} data-section="phrases" aria-label="Phrasebook">
-      <PhraseBook country={country} icebreakerFirst={focusSection === 'icebreaker'} />
+      <PhraseBook country={full} icebreakerFirst={focusSection === 'icebreaker'} />
       <p className="country-languages"><strong>Official languages</strong> {country.officialLanguages.join(', ')}</p>
     </section>
   );
@@ -135,14 +173,15 @@ function CountryPage({
     </section>
   );
 
-  const media = <CulturalPicks key="picks" country={country} kind={kind} onSelect={setKind} />;
+  const media = full && <CulturalPicks key="picks" country={full} kind={kind} onSelect={setKind} />;
 
   return (
     <>
       <header className="country-bar" onPointerDown={beginDrag} onPointerMove={moveDrag}
         onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-        <span aria-hidden="true">{country.flag}</span>
+        <span aria-hidden="true"><Flag place={country} /></span>
         <strong>{country.name}</strong>
+        <ShareLink country={country} />
         <div className="sheet-controls">
           <button type="button" aria-label="Collapse country panel" disabled={position === 0}
             onClick={() => onSheetPositionChange(positions[position - 1])}><ChevronDown /></button>
@@ -152,30 +191,40 @@ function CountryPage({
         <button type="button" onClick={onClose} aria-label="Close country dossier" title="Close (Esc)"><X /></button>
       </header>
       <button type="button" className="sheet-summary" onClick={() => onSheetPositionChange('half')}>
-        <bdi>{country.phrases[0].native}</bdi>
-        <span>{country.phrases[0].transliteration}</span>
+        <bdi>{country.hello.native}</bdi>
+        <span>{country.hello.transliteration}</span>
       </button>
       <div ref={body} className="country-content">
         <section className="country-title" tabIndex={-1} data-section="top">
           <h2 dir="auto">{country.nativeName || country.name}</h2>
           <p>{country.capital} · {country.subregion}</p>
+          <RightNow place={country} almanac={almanac?.[country.iso2]} />
           <div className="country-landscape"><CountryArt country={country} /></div>
-          <nav aria-label="Jump to a country section">
+          {full && <nav aria-label="Jump to a country section">
             <button type="button" onClick={() => jump('phrases')}>Phrases</button>
             <button type="button" onClick={() => jump('story')}>Stories</button>
             {picks.map(item => (
               <button type="button" key={item.kind} onClick={() => jump(item.kind)}>{item.label}</button>
             ))}
-          </nav>
+            {almanac?.[country.iso2]?.pop && <button type="button" onClick={() => jump('facts')}>Facts</button>}
+          </nav>}
         </section>
+        {full === undefined && <p className="country-loading" role="status">Opening the page…</p>}
+        {full === null && <p className="country-loading" role="alert">This page did not load. Check your connection.
+          <button type="button" className="outline-action" onClick={retry}>Try again</button></p>}
         {focusSection === 'story' || focusSection === 'fact' ? [stories, phrases, media]
           : focusSection === 'song' || focusSection === 'movie' ? [media, phrases, stories]
           : [phrases, stories, media]}
+        {full && <Radio place={country} />}
+        {almanac && <Facts place={country} all={almanac} visas={visas} passport={passport}
+          onCompare={() => onCompare?.(country)} />}
+        <Heritage place={country} almanac={almanac?.[country.iso2]} />
+        <ReadMore almanac={almanac?.[country.iso2]} />
         <section className="country-next">
           <h3>Where next?</h3>
           {nearby.map(other => (
             <button type="button" key={other.iso2} onClick={() => onSelectCountry(other)}>
-              <span aria-hidden="true">{other.flag}</span>{other.name}
+              <Flag place={other} />{other.name}
               {exploredIso2s.has(other.iso2) && <Check aria-label="Explored" size={15} />}
             </button>
           ))}

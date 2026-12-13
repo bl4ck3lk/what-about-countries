@@ -1,5 +1,5 @@
 import { useState, type RefObject } from 'react';
-import { Compass, Grid3x3, Minus, Orbit, Plus, RotateCcw } from 'lucide-react';
+import { Compass, Grid3x3, Minus, Orbit, Plus, RotateCcw, SunMoon } from 'lucide-react';
 import type { GlobeHandle } from '../types/country';
 
 interface Props {
@@ -10,9 +10,11 @@ interface Props {
   grid: boolean;
   toggleOrbit: () => void;
   toggleGrid: () => void;
+  daylight: boolean;
+  toggleDaylight: () => void;
 }
 
-export function TelemetryBar({ globe, coordinates, reset, orbit, grid, toggleOrbit, toggleGrid }: Props) {
+export function TelemetryBar({ globe, coordinates, reset, orbit, grid, toggleOrbit, toggleGrid, daylight, toggleDaylight }: Props) {
   const [details, setDetails] = useState(false);
   return (
     <footer className="map-controls night-glass">
@@ -21,6 +23,7 @@ export function TelemetryBar({ globe, coordinates, reset, orbit, grid, toggleOrb
       <button title="Reset globe" aria-label="Reset globe" onClick={reset}><RotateCcw /></button>
       <button title="Auto-rotate" aria-label="Auto-rotate" aria-pressed={orbit} onClick={toggleOrbit}><Orbit /></button>
       <button title="Map grid" aria-label="Map grid" aria-pressed={grid} onClick={toggleGrid}><Grid3x3 /></button>
+      <button title="Day and night" aria-label="Day and night" aria-pressed={daylight} onClick={toggleDaylight}><SunMoon /></button>
       <button title="Coordinates and shortcuts" aria-label="Coordinates and shortcuts"
         aria-expanded={details} onClick={() => setDetails(!details)}><Compass /></button>
       <div className="map-info night-glass" hidden={!details}>

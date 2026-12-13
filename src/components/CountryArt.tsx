@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import type { CountryDossier } from '../types/country';
+import type { Place } from '../types/country';
 
-type Place = { country: CountryDossier };
+type Props = { country: Place };
 type Palette = [ink: string, sun: string, wash: string, sky: string];
 
 const paper = '#fff1d7';
@@ -40,11 +40,11 @@ function edition(code: string) {
   return (code.charCodeAt(0) - 65) * 26 + code.charCodeAt(1) - 65;
 }
 
-function palette({ iso2, lat }: CountryDossier): Palette {
+function palette({ iso2, lat }: Place): Palette {
   return custom[iso2] ?? palettes[(edition(iso2) + Math.floor(Math.abs(lat))) % palettes.length];
 }
 
-export function countryInk(country: CountryDossier) {
+export function countryInk(country: Place) {
   return palette(country)[0];
 }
 
@@ -56,7 +56,7 @@ const waves = 'M0 148H97M114 148H196M384 148H479M154 153H233M321 152H406M50 162H
 const sail = 'M83 143L116 57V143ZM120 143V77L149 143ZM68 147H160L147 159H82Z';
 const tower = 'M100 8L103 26H106Q111 108 141 148H122Q100 98 78 148H59Q89 108 94 26H97ZM82 107H118L100 62Z';
 
-function Landscape({ country, colors }: Place & { colors: Palette }) {
+function Landscape({ country, colors }: Props & { colors: Palette }) {
   const { iso2 } = country;
   const seed = edition(iso2);
   const [ink, sun, wash, sky] = colors;
@@ -263,7 +263,7 @@ function Landscape({ country, colors }: Place & { colors: Palette }) {
   </>;
 }
 
-export function CountryArt({ country }: Place) {
+export function CountryArt({ country }: Props) {
   const id = useId();
   const colors = palette(country);
   return <svg viewBox="0 0 480 200" width="100%" style={{ display: 'block' }} aria-hidden="true">
@@ -275,7 +275,7 @@ export function CountryArt({ country }: Place) {
   </svg>;
 }
 
-export function MediaArt({ country, kind }: Place & { kind: 'movie' | 'book' | 'song' }) {
+export function MediaArt({ country, kind }: Props & { kind: 'movie' | 'book' | 'song' }) {
   const [ink, sun, wash, sky] = palette(country);
   const angle = edition(country.iso2) % 45;
   return <svg viewBox={kind === 'song' ? '0 0 100 100' : '0 0 100 150'} width="100%" style={{display: 'block'}} aria-hidden="true">
@@ -305,7 +305,7 @@ export function MediaArt({ country, kind }: Place & { kind: 'movie' | 'book' | '
   </svg>;
 }
 
-export function StampArt({ country, date }: Place & { date?: string }) {
+export function StampArt({ country, date }: Props & { date?: string }) {
   const id = useId();
   const ink = countryInk(country);
   const seed = edition(country.iso2);
