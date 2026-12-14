@@ -24,6 +24,8 @@ bun run build
 bun run preview
 ```
 
+The `checks` workflow runs the first three commands on each pull request and on `main`.
+
 Serve the generated `dist/` directory at the root of a static site. The atlas needs no application server, database or API keys.
 
 ## Deployment
