@@ -301,67 +301,58 @@ function createGraticuleGrid(radius: number): THREE.Group {
   return group;
 }
 
-/**
- * Builds a subtle procedural deep-space starfield shell surrounding the globe.
- */
-function createStarfield(count = 1400): THREE.Points {
-  const positions = new Float32Array(count * 3);
-  const colors = new Float32Array(count * 3);
-  const color = new THREE.Color();
-
-  for (let i = 0; i < count; i++) {
-    // Uniform distribution on spherical shell between radius 480 and 920
-    const u = Math.random();
-    const v = Math.random();
-    const theta = 2 * Math.PI * u;
-    const phi = Math.acos(2 * v - 1);
-    const r = 480 + Math.random() * 440;
-
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.cos(phi);
-    positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-    // Subtle cool-white / indigo / cyan tinting
-    const tint = Math.random();
-    if (tint < 0.72) {
-      color.setHex(0xe2e8f0);
-    } else if (tint < 0.88) {
-      color.setHex(0x818cf8);
-    } else {
-      color.setHex(0x67e8f9);
-    }
-    const brightness = 0.45 + Math.random() * 0.55;
-    colors[i * 3] = color.r * brightness;
-    colors[i * 3 + 1] = color.g * brightness;
-    colors[i * 3 + 2] = color.b * brightness;
-  }
-
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-  const material = new THREE.PointsMaterial({
-    size: 1.45,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.75,
-    sizeAttenuation: true,
-    depthWrite: false,
-  });
-
-  const points = new THREE.Points(geometry, material);
-  points.name = 'orbital-starfield';
-  return points;
+/** A soft round dot, so that stars are not drawn as squares. */
+function starTexture(): THREE.Texture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 32;
+  const context = canvas.getContext('2d')!;
+  const glow = context.createRadialGradient(16, 16, 0, 16, 16, 16);
+  glow.addColorStop(0, '#fff');
+  glow.addColorStop(.3, '#fffc');
+  glow.addColorStop(1, '#fff0');
+  context.fillStyle = glow;
+  context.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(canvas);
 }
 
-/** Six stacked caps darken the night side and soften the edge into a band of twilight. */
-function createNightShade(radius: number): THREE.Group {
+/**
+ * Builds a starfield shell around the globe: many faint stars, fewer bright ones,
+ * and a denser band across the sky.
+ */
+function createStarfield(): THREE.Group {
   const group = new THREE.Group();
-  group.name = 'night-shade';
-  for (const degrees of [83, 85.8, 88.6, 91.4, 94.2, 97]) {
-    const cap = new THREE.SphereGeometry(radius, 64, 24, 0, Math.PI * 2, 0, degrees * Math.PI / 180);
-    const material = new THREE.MeshBasicMaterial({ color: 0x020a17, transparent: true, opacity: .085, depthWrite: false });
-    group.add(new THREE.Mesh(cap, material));
+  group.name = 'orbital-starfield';
+  const sprite = starTexture();
+  group.userData.sprite = sprite;
+  const color = new THREE.Color();
+  const band = new THREE.Euler(1.05, 0, .5);
+  const point = new THREE.Vector3();
+
+  // Count, size and opacity of each brightness class.
+  for (const [count, size, opacity] of [[1500, 1.5, .62], [330, 2.6, .8], [44, 4.4, .95]]) {
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const theta = 2 * Math.PI * Math.random();
+      // Four stars in ten lie near one great circle. The others cover the whole sphere.
+      const y = Math.random() < .4
+        ? (Math.random() + Math.random() + Math.random() - 1.5) * .22
+        : 2 * Math.random() - 1;
+      const flat = Math.sqrt(1 - y * y);
+      point.set(flat * Math.cos(theta), y, flat * Math.sin(theta)).applyEuler(band)
+        .multiplyScalar(480 + Math.random() * 440);
+      point.toArray(positions, i * 3);
+
+      const tint = Math.random();
+      color.setHex(tint < .7 ? 0xe2e8f0 : tint < .86 ? 0x9fc4f2 : tint < .95 ? 0x8fe3ee : 0xffe2b0);
+      color.multiplyScalar(.5 + Math.random() * .5).toArray(colors, i * 3);
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    group.add(new THREE.Points(geometry, new THREE.PointsMaterial({
+      size, opacity, map: sprite, vertexColors: true, transparent: true, sizeAttenuation: true, depthWrite: false,
+    })));
   }
   return group;
 }
@@ -430,7 +421,6 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   const globeRef = useRef<GlobeInstance | null>(null);
   const gridRef = useRef<THREE.Group | null>(null);
   const hoveredIso2Ref = useRef<string | null>(null);
-  const shadeRef = useRef<THREE.Group | null>(null);
   const ghostRef = useRef<{ group: THREE.Group; home: { lat: number; lng: number };
     at: { lat: number; lng: number }; reach: number } | null>(null);
 
@@ -764,7 +754,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
 
     // Add procedural starfield & graticule grid to Three.js scene
     const scene = globe.scene();
-    const starfield = createStarfield(1400);
+    const starfield = createStarfield();
     scene.add(starfield);
 
     const globeRadius = globe.getGlobeRadius();
@@ -773,15 +763,10 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
     gridRef.current = graticuleGrid;
     scene.add(graticuleGrid);
 
-    // The shade sits above the lifted land. Its pole points away from the sun.
-    const shade = createNightShade(globeRadius * 1.026);
-    shade.visible = showDaylight;
-    shadeRef.current = shade;
-    scene.add(shade);
-    const turnShade = () => shade.quaternion.setFromUnitVectors(
-      new THREE.Vector3(0, 1, 0), toVector(subsolarPoint(new Date())).negate());
-    turnShade();
-    const sunTimer = window.setInterval(turnShade, 60000);
+    surface.setDaylight(showDaylight);
+    const turnSun = () => surface.setSun(toVector(subsolarPoint(new Date())));
+    turnSun();
+    const sunTimer = window.setInterval(turnSun, 60000);
 
     // Throttled camera move listener
     let rafId: number | null = null;
@@ -873,9 +858,6 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
       cancelAnimationFrame(offsetFrame);
       cancelAnimationFrame(tapFrame);
       clearInterval(sunTimer);
-      scene.remove(shade);
-      disposeObject3D(shade);
-      shadeRef.current = null;
       container.removeEventListener('pointerdown', grab, true);
       container.removeEventListener('pointermove', drag, true);
       window.removeEventListener('pointerup', release, true);
@@ -886,6 +868,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
 
       scene.remove(starfield);
       disposeObject3D(starfield);
+      (starfield.userData.sprite as THREE.Texture).dispose();
 
       scene.remove(graticuleGrid);
       disposeObject3D(graticuleGrid);
@@ -938,7 +921,7 @@ export const GlobeCanvas = forwardRef<GlobeHandle, GlobeCanvasProps>(function Gl
   }, [selectedCountry, previewCountry, exploredIso2s, regionFilter, countryByIso2, reducedMotion, reach]);
 
   useEffect(() => {
-    if (shadeRef.current) shadeRef.current.visible = showDaylight;
+    surfaceRef.current?.setDaylight(showDaylight);
   }, [showDaylight]);
 
   // Markers for the open place
