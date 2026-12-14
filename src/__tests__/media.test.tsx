@@ -49,12 +49,12 @@ describe('Cultural picks', () => {
   });
 
   it('keeps the illustrations and searches when no catalog match exists', () => {
-    const movie = render('PW', 'movie');
+    const movie = render('WF', 'movie');
     expect(movie).not.toContain('<img');
     expect(movie.match(/class="pick-cover /g)).toHaveLength(3);
-    expect(movie).toContain('https://letterboxd.com/search/An%20Ocean%20Story');
-    expect(movie).toContain('https://www.youtube.com/results?search_query=An%20Ocean%20Story');
-    expect(render('PW', 'book')).toContain('https://openlibrary.org/search?q=Storyboards');
-    expect(render('PW', 'song')).toContain('https://music.apple.com/us/search?term=Belau');
+    expect(movie).toContain('https://letterboxd.com/search/Wallis%20et%20Futuna');
+    expect(movie).toContain('https://www.youtube.com/results?search_query=Wallis%20et%20Futuna');
+    expect(render('WF', 'book')).toContain('https://openlibrary.org/search?q=The%20Wallisians');
+    expect(render('WF', 'song')).toContain('https://music.apple.com/us/search?term=Soamako');
   });
 });
