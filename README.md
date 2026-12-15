@@ -48,7 +48,7 @@ To use Workers Builds in place of Pages, connect the repository to it. Use `main
 - The atlas loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. Original illustrations remain visible when artwork is missing.
 - Watch, Read and Listen open matched titles or searches on external sites. Playback depends on the service and region. When you change a pick, update or remove its catalog IDs in `src/data/media.json`.
 - Time zones, figures, holidays, World Heritage sites and visa rules are baked into the build. The site does not call those services. Visa rules change often; the panel shows the date of the data and tells readers to check official advice.
-- The map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries. The relief and lighting are illustrative. The bundled map is ready to use. Run `bun run fetch:topo` only to refresh it.
+- The map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries. The relief and the ocean depth in `public/data/relief.webp` come from the Natural Earth shaded relief and ocean bottom images, which are in the public domain. Day and night follow the real position of the sun. The city lights are illustrative. The bundled map is ready to use. Run `bun run fetch:topo` only to refresh it.
 
 ## Refresh the data
 

@@ -32,8 +32,8 @@ function cityTexture() {
   return new THREE.CanvasTexture(canvas);
 }
 
-// A shared grain texture keeps the relief attached to the map while it turns.
-// The ridges suggest an engraved atlas rather than measured elevation.
+// One light direction serves day, night and the city lights. The relief image
+// holds Natural Earth shaded relief in red and ocean depth in green.
 export function createAtlasSurface() {
   const lights = cityTexture();
   const pixels = new Uint8Array(256 * 256);
@@ -49,6 +49,22 @@ export function createAtlasSurface() {
   grain.generateMipmaps = true;
   grain.needsUpdate = true;
 
+  // Flat land and shallow sea stand in until the relief image arrives.
+  const flat = new THREE.DataTexture(new Uint8Array([128, 255, 0, 255]), 1, 1);
+  flat.needsUpdate = true;
+  // Every material holds these same objects, so one write updates the whole globe.
+  const sun = { value: new THREE.Vector3(1, 0, 0) };
+  const daylight = { value: 1 };
+  const relief: { value: THREE.Texture } = { value: flat };
+  let disposed = false;
+  new THREE.TextureLoader().load('/data/relief.webp', (texture) => {
+    if (disposed) return texture.dispose();
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.anisotropy = 4;
+    relief.value.dispose();
+    relief.value = texture;
+  }, undefined, () => console.error('[atlasSurface] Could not load /data/relief.webp'));
+
   const materials = new Map<string, THREE.ShaderMaterial>();
   function material(color: string, ocean = false) {
     const cached = materials.get(color);
@@ -58,6 +74,9 @@ export function createAtlasSurface() {
         paper: { value: new THREE.Color(color).convertLinearToSRGB() },
         grain: { value: grain },
         cities: { value: lights },
+        relief,
+        sun,
+        daylight,
         ocean: { value: ocean },
         highlighted: { value: color === '#ffb753' || color === '#6be6e4' },
       },
@@ -65,7 +84,8 @@ export function createAtlasSurface() {
         varying vec3 sphere;
         varying vec3 eye;
         void main() {
-          sphere = position;
+          // three-globe turns the ocean sphere a quarter turn, so read the direction in world space.
+          sphere = mat3(modelMatrix) * position;
           vec4 p = modelViewMatrix * vec4(position, 1.);
           eye = -p.xyz;
           gl_Position = projectionMatrix * p;
@@ -74,6 +94,9 @@ export function createAtlasSurface() {
         uniform vec3 paper;
         uniform sampler2D grain;
         uniform sampler2D cities;
+        uniform sampler2D relief;
+        uniform vec3 sun;
+        uniform float daylight;
         uniform bool ocean;
         uniform bool highlighted;
         varying vec3 sphere;
@@ -81,31 +104,45 @@ export function createAtlasSurface() {
         void main() {
           vec3 n = normalize(sphere);
           vec3 viewNormal = mat3(viewMatrix) * n;
-          float rim = 1. - clamp(dot(viewNormal, normalize(eye)), 0., 1.);
-          float sun = dot(viewNormal, normalize(vec3(-.92,.5,.32)));
-          float day = smoothstep(-.32, .67, sun);
-          vec2 uv = vec2(atan(n.x, n.z)/6.2831853, asin(n.y)/3.14159265) + .5;
-          vec2 p = uv * vec2(2.,1.);
-          float hills = texture2D(grain, p * .25).r;
-          vec2 reliefUV = p + hills * .012;
-          float ridges = abs(texture2D(grain, reliefUV).r - .5);
-          float grainValue = texture2D(grain, p * 8.).r - .5;
-          float shade = (hills - .5) * .14 + grainValue * .14;
+          vec3 toEye = normalize(eye);
+          float rim = 1. - clamp(dot(viewNormal, toEye), 0., 1.);
+          // The sun vector is in world space, so night stays over the same places as the globe turns.
+          float facing = dot(n, sun);
+          float day = mix(1., smoothstep(-.14, .24, facing), daylight);
+          float dusk = daylight * smoothstep(-.2, .04, facing) * (1. - smoothstep(.04, .36, facing));
+          // A soft light fixed to the camera gives the sphere volume on both sides.
+          float form = .9 + .14 * dot(viewNormal, normalize(vec3(-.55,.5,.67)));
+
+          float turn = atan(n.x, n.z) / 6.2831853;
+          vec2 uv = vec2(turn, asin(n.y) / 3.14159265) + .5;
+          // The longitude jumps at the date line, which draws a seam in a mipmapped image.
+          // A second copy jumps at Greenwich. Use it only where the first copy jumps:
+          // a choice that changed from pixel to pixel would draw the same seam as specks.
+          float other = atan(-n.x, -n.z) / 6.2831853 + 1.;
+          vec2 smoothUV = vec2(fwidth(uv.x) > fwidth(other) + .01 ? other : uv.x, uv.y);
+          vec3 terrain = texture2D(relief, smoothUV).rgb;
+          float grainValue = texture2D(grain, uv * vec2(16.,8.)).r - .5;
+
           vec3 color;
           if (ocean) {
-            color = paper * (.54 + day * .56 + shade + ridges * .1);
-            color += vec3(.04,.14,.16) * pow(max(0.,sun), 4.);
+            float shallow = terrain.g;
+            color = paper * (.62 + shallow * .5 + grainValue * .05);
+            color += vec3(.012,.05,.06) * smoothstep(.7, 1., shallow);
+            color = mix(color * vec3(.42,.5,.64), color, day) * form;
+            vec3 halfway = normalize(mat3(viewMatrix) * sun + toEye);
+            float shine = max(0., dot(viewNormal, halfway));
+            // The sea shines only where the sun is up.
+            color += daylight * smoothstep(0., .3, facing)
+              * (vec3(.02,.06,.07) * pow(shine, 10.) + vec3(.2,.27,.29) * pow(shine, 240.));
           } else {
-            // Measure the slope on the map so it doesn't flicker as screen pixels move.
-            float nearby = abs(texture2D(grain, reliefUV + vec2(.001, -.001)).r - .5);
-            float relief = shade + clamp(nearby - ridges, -.2, .2) * .6;
-            color = paper * (.84 + day * .2 + relief);
-            if (!highlighted) {
-              color = mix(color * vec3(.32,.44,.58), color, day);
-              color += vec3(1.,.7,.29) * texture2D(cities, uv).a * (1. - day);
-            }
+            float slope = terrain.r * 2. - 1.;
+            color = paper * (1.02 + slope * .56 + grainValue * .08);
+            float night = highlighted ? .72 : .46;
+            color = mix(color * vec3(night, night + .07, night + .2), color, day) * form;
+            if (!highlighted) color += vec3(1.,.7,.29) * texture2D(cities, smoothUV).a * (1. - day);
           }
-          color += vec3(.23,.54,.62) * pow(rim, 3.) * (.45 + day * .55);
+          color *= 1. + vec3(.1,.02,-.05) * dusk;
+          color += vec3(.23,.54,.62) * pow(rim, 3.) * (.3 + day * .7);
           gl_FragColor = vec4(color, 1.);
         }`,
     });
@@ -114,9 +151,19 @@ export function createAtlasSurface() {
   }
   return {
     material,
+    /** Points the light at the place where the sun is overhead. */
+    setSun(direction: THREE.Vector3) {
+      sun.value.copy(direction).normalize();
+    },
+    /** Without daylight the whole globe is lit evenly. */
+    setDaylight(on: boolean) {
+      daylight.value = on ? 1 : 0;
+    },
     dispose() {
+      disposed = true;
       grain.dispose();
       lights.dispose();
+      relief.value.dispose();
       materials.forEach((m) => m.dispose());
     },
   };
