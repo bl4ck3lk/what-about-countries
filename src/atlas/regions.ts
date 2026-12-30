@@ -1,4 +1,4 @@
-import type { Num, PlaceMap, RegionInfo } from './data';
+import { isGuess, isListed, type Num, type PlaceMap, type RegionInfo, type TownRow } from './data';
 
 /** Years of the income grid, in the order of `RegionInfo.income`. */
 export const INCOME_YEARS = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024];
@@ -40,8 +40,18 @@ export type EstimateKind = keyof typeof ESTIMATES;
 export function popSource(regions: RegionInfo[]): { estimate: boolean; text: string } {
   const known = regions.filter(r => r.pop !== undefined), years = known.flatMap(r => r.popYear ?? []).sort((a, b) => a - b), last = years[years.length - 1];
   if (!years.length) return { estimate: true, text: ESTIMATES.pop.short };
-  const official = `Census or official estimate, ${years[0] === last ? last : `${years[0]} to ${last}`}, from Wikidata`, missing = known.length - years.length;
+  const official = `Census or official estimate, ${years[0] === last ? last : `${years[0]} to ${last}`}, from Wikidata and Wikipedia`, missing = known.length - years.length;
   return { estimate: false, text: missing ? `${official}. For ${missing} of the ${known.length}: ${ESTIMATES.pop.short}, an estimate` : official };
+}
+
+/** Where the figures for the people of these towns come from: the UN table of cities (`listed`) or the other sources. */
+export function townSource(towns: TownRow[]): { listed: boolean; others: boolean; note: string } {
+  const known = towns.filter(t => t[3] > 0), years = known.flatMap(t => t[14] ?? []).sort((a, b) => a - b), last = years[years.length - 1];
+  return { listed: known.some(t => isListed(t) || t[15]), others: !known.length || known.some(t => !isListed(t)), note: [
+    years.length > 0 && `Census or official estimate, ${years[0] === last ? last : `${years[0]} to ${last}`}.`,
+    years.length < known.length && (years.length ? 'The source states no year for the other figures.' : known.length > 1 && 'The years differ.'),
+    known.some(isGuess) && 'Estimates come from the WorldPop grid, where the sources disagree with each other.',
+  ].filter(Boolean).join(' ') };
 }
 
 const total = (values: Num[]) => values.reduce<number>((sum, v) => sum + (v ?? 0), 0);

@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { find } from '../Search';
-import { INDICATORS, type Num, type PlaceMap, type RegionInfo, type SearchList, type Site, type WorldValues } from '../atlas/data';
+import { INDICATORS, type Num, type PlaceMap, type RegionInfo, type SearchList, type Site, type TownRow, type WorldValues } from '../atlas/data';
 import { closed, inText, large, latLng, ordinal, percent, shorten, statValue, tonnes } from '../atlas/format';
-import { INCOME_YEARS, cropShares, densityOf, nationalIncome, popSource, regionWord, relativeGrowth, relativeIncome } from '../atlas/regions';
+import { INCOME_YEARS, cropShares, densityOf, nationalIncome, popSource, regionWord, relativeGrowth, relativeIncome, townSource } from '../atlas/regions';
 import { parseRoute, regionSlug, routeHash, slug, townSlugs, type Route } from '../atlas/route';
 import { DENSITY, classOf, statClasses } from '../atlas/scales';
 import { ALL_COUNTRIES } from '../data/countries';
@@ -120,9 +120,17 @@ describe('Regions', () => {
   it('says whether the people of the regions are counted or estimated', () => {
     const [a, b] = regions, counted = { ...a, popYear: 2020 };
     expect(popSource(regions)).toEqual({ estimate: true, text: 'WorldPop, 2025' });
-    expect(popSource([counted, { ...b, popYear: 2020 }])).toEqual({ estimate: false, text: 'Census or official estimate, 2020, from Wikidata' });
-    expect(popSource([counted, { ...b, popYear: 2022 }, { ...b, pop: undefined }]).text).toBe('Census or official estimate, 2020 to 2022, from Wikidata');
-    expect(popSource([counted, b]).text).toBe('Census or official estimate, 2020, from Wikidata. For 1 of the 2: WorldPop, 2025, an estimate');
+    expect(popSource([counted, { ...b, popYear: 2020 }])).toEqual({ estimate: false, text: 'Census or official estimate, 2020, from Wikidata and Wikipedia' });
+    expect(popSource([counted, { ...b, popYear: 2022 }, { ...b, pop: undefined }]).text).toBe('Census or official estimate, 2020 to 2022, from Wikidata and Wikipedia');
+    expect(popSource([counted, b]).text).toBe('Census or official estimate, 2020, from Wikidata and Wikipedia. For 1 of the 2: WorldPop, 2025, an estimate');
+  });
+
+  it('names the source and the years of the figures for towns', () => {
+    const town = (people: number, year?: number, flags = 0): TownRow => ['A', 0, 0, people, -1, flags, null, null, null, null, null, 0, undefined, undefined, year];
+    expect(townSource([town(900, 2018, 16), town(800, 2024, 16), town(0)])).toEqual({ listed: true, others: false, note: 'Census or official estimate, 2018 to 2024.' });
+    expect(townSource([town(900, 2018, 16), town(800, 2024)])).toEqual({ listed: true, others: true, note: 'Census or official estimate, 2018 to 2024.' });
+    expect(townSource([town(900, 2020), town(800)]).note).toBe('Census or official estimate, 2020. The source states no year for the other figures.');
+    expect(townSource([town(900), town(800, undefined, 4)])).toEqual({ listed: false, others: true, note: 'The years differ. Estimates come from the WorldPop grid, where the sources disagree with each other.' });
   });
 
   it('counts people per km² of land, without the large lakes', () => {

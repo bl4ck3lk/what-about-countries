@@ -4,7 +4,7 @@ import { fixed, inText, km2, people, sentence, simple, whole } from '../atlas/fo
 import { densityOf, nationalIncome, popSource, regionWord, relativeIncome } from '../atlas/regions';
 import { regionSlug, routeHash } from '../atlas/route';
 import { usePanel } from './context';
-import { Method, Part } from './parts';
+import { Method, Part, TownSource } from './parts';
 import { Table, type Column } from './Table';
 
 export function Regions() {
@@ -62,18 +62,17 @@ function TownTable({ one }: { one: string }) {
   const rows = useMemo(() => map!.towns!.map((t, i) => ({ t, i })), [map]);
   const wanted = simple(query), shown = wanted ? rows.filter(({ t }) => simple(`${t[0]} ${t[7] ?? ''}`).includes(wanted)) : rows;
   const region = (t: TownRow) => map!.regions?.[t[4] ?? -1]?.n;
-  const guesses = rows.some(x => isGuess(x.t));
   const columns: Column<Row>[] = [
     { id: 'name', head: 'City or town', left: true, by: x => x.t[0], cell: x => <><a href={routeHash({ cc: country.iso2, subject: 'regions', city: towns[x.i] })}>{x.t[0]}</a>{(isCapital(x.t) || isSeat(x.t)) && <small>{isCapital(x.t) ? 'Capital of the country' : `Seat of ${region(x.t) ?? `a ${one}`}`}</small>}</> },
     ...(map!.regions ? [{ id: 'region', head: sentence(one), left: true, by: (x: Row) => region(x.t), cell: (x: Row) => region(x.t) ?? '' }] : []),
-    { id: 'pop', head: 'People', by: x => x.t[3] || null, cell: x => x.t[3] ? <>{people(x.t[3])}{isGuess(x.t) && <small>estimate</small>}</> : '' },
+    { id: 'pop', head: 'People', by: x => x.t[3] || null, cell: x => x.t[3] ? <>{people(x.t[3])}{isGuess(x.t) ? <small>estimate</small> : x.t[14] && <small>{x.t[14]}</small>}</> : '' },
   ];
   return (
     <Part title="Cities and towns">
       {rows.length > 15 && <label className="field">Find a city or town <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={rows[0].t[0]} /></label>}
       {shown.length ? <Table key={wanted ? 'some' : 'all'} label={`Cities and towns of ${inText(country.name)}`} rows={shown} columns={columns} id={x => x.i} start="pop" noun="places" first={20} />
         : <p role="status">No city or town here matches “{query}”. The atlas holds the {rows.length} largest and most important ones.</p>}
-      <p className="source">Source: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>, OpenStreetMap, Wikidata. The years differ.{guesses && ' Where the sources disagree with each other, the figure is an estimate from the WorldPop grid.'}</p>
+      <TownSource towns={map!.towns!} />
     </Part>
   );
 }

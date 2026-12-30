@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
-import { GOODS, INDICATORS, SOURCES, type Profile } from '../atlas/data';
+import { GOODS, INDICATORS, SOURCES, type Profile, type TownRow } from '../atlas/data';
 import { closed, sentence, shorten } from '../atlas/format';
-import { ESTIMATES, type EstimateKind } from '../atlas/regions';
+import { ESTIMATES, townSource, type EstimateKind } from '../atlas/regions';
 import { GROUP_COLOUR } from '../atlas/scales';
 
 export const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -42,6 +42,7 @@ const LINKS = {
   plants: ['Global Power Plant Database, 2021', 'https://datasets.wri.org/datasets/global-power-plant-database'],
   eia860: ['US Energy Information Administration, Form EIA-860M, October 2026', 'https://www.eia.gov/electricity/data/eia860m/'],
   geonames: ['GeoNames', 'https://www.geonames.org/'],
+  uncities: ['UN table of city populations', 'https://data.un.org/Data.aspx?d=POP&f=tableCode%3a240'],
   osm: ['OpenStreetMap', 'https://www.openstreetmap.org/copyright'],
   wikidata: ['Wikidata', 'https://www.wikidata.org/'],
   airports: ['OurAirports', 'https://ourairports.com/'],
@@ -57,6 +58,11 @@ export type SourceName = keyof typeof LINKS;
 
 export function Source({ names, children }: { names: SourceName[]; children?: ReactNode }) {
   return <p className="source">Source: {names.map((n, i) => <span key={n}>{i > 0 && '; '}<a {...external} href={LINKS[n][1]}>{LINKS[n][0]}</a></span>)}.{children && <> {children}</>}</p>;
+}
+/** The sources of the figures for the people of towns */
+export function TownSource({ towns, children }: { towns: TownRow[]; children?: ReactNode }) {
+  const { listed, others, note } = townSource(towns);
+  return <Source names={[...(listed ? ['uncities' as const] : []), ...(others ? ['geonames', 'osm', 'wikidata'] as const : [])]}>{note} {children}</Source>;
 }
 /** The sources of a list of statistics */
 export function StatSources({ ids, now }: { ids: string[]; now: Profile['now'] }) {

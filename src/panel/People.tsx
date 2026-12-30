@@ -10,7 +10,7 @@ import { similar } from './Land';
 import { usePanel } from './context';
 import { OWN, Stats } from './Stats';
 import { BoxSource, Topic } from './Texts';
-import { Choice, Facts, Part, Source, told } from './parts';
+import { Choice, Facts, Part, Source, TownSource, told } from './parts';
 
 export function People() {
   const { country, profile, map, almanac, towns } = usePanel();
@@ -39,7 +39,7 @@ export function People() {
             key: `${t[0]}${i}`, value: t[3], text: people(t[3]), note: map.regions?.[t[4] ?? -1]?.n,
             label: <a href={routeHash({ cc: country.iso2, subject: 'people', city: towns[i] })}>{t[0]}</a>,
           }))} />
-          <p className="source">Sources and years differ from town to town: GeoNames, OpenStreetMap, Wikidata. <a className="text-link" href={`#/${country.iso2}/regions`}>All cities and towns</a></p>
+          <TownSource towns={map.towns.filter(t => t[3] > 0).slice(0, 8)}><a className="text-link" href={`#/${country.iso2}/regions`}>All cities and towns</a></TownSource>
         </>}
       </Part>
       {f.ethnic && <Part title="Ethnic groups"><Groups shares={f.ethnic} /></Part>}

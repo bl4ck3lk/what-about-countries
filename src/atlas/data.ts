@@ -90,7 +90,8 @@ export interface RegionInfo {
 }
 export type TownRow = [name: string, lng: number, lat: number, pop: number, region?: number, flags?: number, elev?: Num, local?: string | null,
   what?: string | null, air?: string | null, port?: string | null, tz?: Num,
-  /** People of the whole district around a town */ wide?: Num, /** km² of the municipality that the figure for people covers */ land?: Num];
+  /** People of the whole district around a town */ wide?: Num, /** km² of the municipality that the figure for people covers */ land?: Num,
+  /** Year of the figure for people */ year?: Num, /** People of the urban area around the city */ around?: Num, aroundYear?: Num];
 export interface Site {
   n: string; at?: [number, number]; r?: number; g: [key: string, capacity?: Num, unit?: string | null, form?: string | null, shared?: Num][];
   mine: number; q?: 1 | 2; firm?: string; place?: string; src: string; staff?: number; parts?: number;
@@ -157,3 +158,7 @@ export const isCapital = (t: TownRow) => ((t[5] ?? 0) & 1) > 0;
 export const isSeat = (t: TownRow) => ((t[5] ?? 0) & 2) > 0;
 /** True when the figure for people is an estimate of the built-up area. */
 export const isGuess = (t: TownRow) => ((t[5] ?? 0) & 4) > 0;
+/** The figure for people covers the urban area with the suburbs. */
+export const isUrban = (t: TownRow) => ((t[5] ?? 0) & 8) > 0;
+/** The figure for people comes from the table of the United Nations. */
+export const isListed = (t: TownRow) => ((t[5] ?? 0) & 16) > 0;

@@ -1,4 +1,4 @@
-import { isCapital, isGuess, isSeat } from '../atlas/data';
+import { isCapital, isGuess, isListed, isSeat, isUrban } from '../atlas/data';
 import { closed, inText, km2, latLng, ordinal, people, sentence, whole } from '../atlas/format';
 import { SUBJECTS, regionSlug, routeHash } from '../atlas/route';
 import { siteOutput } from '../map/describe';
@@ -17,7 +17,7 @@ export function distance([a, b]: [number, number], [c, d]: [number, number]) {
 export function TownCard({ index }: { index: number }) {
   const { country, map, route, onShow, onLocate, view } = usePanel();
   const now = useNow(), towns = map!.towns!, t = towns[index];
-  const [name, lng, lat, pop, , , elev, local, what, air, port, tz, wide, land] = t;
+  const [name, lng, lat, pop, , , elev, local, what, air, port, tz, wide, land, year, around, aroundYear] = t;
   const region = map!.regions?.[t[4] ?? -1], zone = map!.tz?.[tz ?? 0], here: [number, number] = [lng, lat];
   const heritage = (map!.heritage ?? []).flatMap(site => site[4] === null || site[5] === null ? [] : [{ site, km: distance([site[4], site[5]], here) }]).filter(h => h.km < 15).sort((a, b) => a.km - b.km);
   const near = (map!.sites ?? []).filter(s => s.at && distance(s.at, here) < 60).map(s => ({ s, km: distance(s.at!, here) })).sort((a, b) => a.km - b.km).slice(0, 5);
@@ -30,8 +30,10 @@ export function TownCard({ index }: { index: number }) {
       <LocalName text={local} name={name} cc={country.iso2} />
       <p className="lead">{closed(what ? sentence(what) : role)}</p>
       <Facts rows={[
-        ['People', pop > 0 && <>{people(pop)} {isGuess(t) && <Estimate />}<small>{ordinal(rank)} of the {towns.length} cities and towns in this atlas</small>
+        ['People', pop > 0 && <>{people(pop)} {year ? `in ${year}` : isGuess(t) && <Estimate />}<small>{ordinal(rank)} of the {towns.length} cities and towns in this atlas</small>
           {isGuess(t) && <small>People in the dense area around the town, from the WorldPop grid of 2025. The published figures disagree with it.</small>}
+          {isUrban(t) && <small>The figure covers the urban area with its suburbs.</small>}
+          {around && <small>The urban area with its suburbs has {people(around)} people ({aroundYear}).</small>}
           {wide && <small>The whole district has {people(wide)} people.</small>}
           {land && <small>The figure covers the whole municipality of {km2(land)}, not only the built-up town.</small>}</>],
         ['Role', what ? role : undefined],
@@ -51,7 +53,7 @@ export function TownCard({ index }: { index: number }) {
             {siteOutput(s).slice(0, 3).map(text => <span key={text}>{text}</span>)}<span>{whole(km)} km away</span></div>
         </li>)}</ul>
       </Part>}
-      <Source names={['geonames', 'osm', 'wikidata', ...(air ? ['airports' as const] : [])]} />
+      <Source names={[...(isListed(t) || around ? ['uncities' as const] : []), 'geonames', 'osm', 'wikidata', ...(air ? ['airports' as const] : [])]}>{year && `People: census or official estimate of ${year}.`}</Source>
     </>
   );
 }
