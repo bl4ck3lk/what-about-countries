@@ -8,7 +8,6 @@ import json
 import re
 import zipfile
 
-import geopandas as gpd
 import numpy as np
 import pandas as pd
 
@@ -50,7 +49,7 @@ def report(title, pairs, pool=None):
 
 def main():
     s = json.loads((WORK / "stats.json").read_text())
-    units = gpd.read_parquet(WORK / "units.parquet")[["cc", "key", "name", "full", "native"]]
+    units = pd.read_parquet(WORK / "units.parquet", columns=["cc", "key", "name", "full", "native"])
     pop = lambda k: s[k]["pop"] if k in s else None
     def relative(values, people):
         """Income of each region as a share of the country's average."""

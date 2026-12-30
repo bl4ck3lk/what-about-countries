@@ -322,7 +322,7 @@ def main():
     frame = gpd.GeoDataFrame(units, crs=4326); frame["lakes"] = lakes(frame.geometry)
     nations = gpd.GeoDataFrame([{"cc": k, "km2": km2(g), "geometry": g} for k, g in sorted(countries.items()) if k in PLACES], crs=4326)
     WORK.mkdir(parents=True, exist_ok=True)
-    frame.to_parquet(WORK / "units.parquet"); nations.to_parquet(WORK / "countries.parquet")
+    frame.to_parquet(WORK / "units.parquet", row_group_size=20); nations.to_parquet(WORK / "countries.parquet", row_group_size=1)  # see common.outlines
     gpd.GeoDataFrame(disputed, crs=4326).to_parquet(WORK / "disputed.parquet")
     print(len(frame), "regions in", frame.cc.nunique(), "places;", len(nations), "outlines;", len(disputed), "disputed areas")
     print("places without an outline:", sorted(set(PLACES) - set(nations.cc)))

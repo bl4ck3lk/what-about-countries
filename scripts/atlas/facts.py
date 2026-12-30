@@ -15,7 +15,7 @@ from pyproj import Geod
 import agencies
 import wiki
 from agencies import un_place
-from common import PLACES, RAW, REPO, WORK, curly, fold
+from common import PLACES, RAW, REPO, WORK, curly, fold, outlines
 from names import CAPITALS, DIVISIONS, KIND_OF, KINDS, LOCAL_NAMES, MEMBER_NOTES, MEMBERS, OFFICIAL_NAMES
 
 # Names that English writes with "the": "History of the Netherlands".
@@ -645,13 +645,16 @@ ACROSS = {("IL", "SY"): "across the Golan Heights"}
 
 def borders():
     """{cc: {"borders": [[neighbour, km], …], "coast": km}}, measured on the outlines of the atlas."""
-    table, extra = gpd.read_parquet(WORK / "countries.parquet"), gpd.read_parquet(WORK / "disputed.parquet"); codes, shapes = list(table.cc), list(table.geometry)
-    # Areas such as the Golan Heights and Bir Tawil belong to no outline. Their edge is no coast.
-    tree = shapely.STRtree(shapes); shapes += [g for g in extra.geometry if not len(tree.query(g.representative_point(), predicate="within"))]
+    codes, extra = list(pd.read_parquet(WORK / "countries.parquet", columns=["cc"]).cc), gpd.read_parquet(WORK / "disputed.parquet").geometry.values
     starts, ends, owner = [], [], []
-    for i, shape in enumerate(shapes):
+    def take(shape, i):
         xy, ring = shapely.get_coordinates(shapely.get_parts(shapely.boundary(shape)), return_index=True); same = ring[1:] == ring[:-1]
         starts.append(xy[:-1][same]); ends.append(xy[1:][same]); owner.append(np.full(same.sum(), i))
+    spots = shapely.point_on_surface(extra); held = np.zeros(len(extra), bool)
+    for i, cc in enumerate(codes):  # one outline after the other: all of them need several GB
+        shape = outlines("countries", cc).geometry[0]; take(shape, i); held |= shapely.contains(shape, spots)
+    # Areas such as the Golan Heights and Bir Tawil belong to no outline. Their edge is no coast.
+    for i, shape in enumerate(extra[~held]): take(shape, len(codes) + i)
     a, b, own = np.concatenate(starts), np.concatenate(ends), np.concatenate(owner)
     km = Geod(ellps="WGS84").inv(a[:, 0], a[:, 1], b[:, 0], b[:, 1])[2] / 1000
     # Two neighbours share the same line, point by point. A segment that appears twice is a border, all others are coast.
@@ -661,11 +664,11 @@ def borders():
     one, two = order[twice], order[twice + 1]; free = np.ones(len(own), bool); free[one] = free[two] = False
     pairs, at = np.unique(np.minimum(own[one], own[two]) * 1000 + np.maximum(own[one], own[two]), return_inverse=True)
     shared = {(int(p) // 1000, int(p) % 1000): k for p, k in zip(pairs, np.bincount(at, km[one]))}
-    coast = np.bincount(own[free], km[free], len(shapes))
+    coast = np.bincount(own[free], km[free], len(codes) + (~held).sum())
     for x, y in ((codes.index(x), codes.index(y)) for x, y in LOOSE):
         found = []
         for i, j in ((x, y), (y, x)):
-            mine = np.flatnonzero(free & (own == i)); shapely.prepare(shapes[j]); beside = shapely.dwithin(shapely.points((a[mine] + b[mine]) / 2), shapes[j], 0.005)
+            mine = np.flatnonzero(free & (own == i)); other = outlines("countries", codes[j]).geometry[0]; shapely.prepare(other); beside = shapely.dwithin(shapely.points((a[mine] + b[mine]) / 2), other, 0.005)
             found.append(km[mine[beside]].sum()); coast[i] -= found[-1]
         shared[(x, y)] = shared.get((x, y), 0) + sum(found) / 2
     out = {cc: {"borders": [], "coast": float(coast[i]) if coast[i] > 1 else 0} for i, cc in enumerate(codes)}

@@ -9,7 +9,7 @@ import math
 import os
 import sys
 import urllib.request
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 
 import geopandas as gpd
@@ -21,7 +21,7 @@ from rasterio.features import rasterize
 from rasterio.transform import from_bounds
 from scipy import ndimage
 
-from common import OUT, PLACES, RAW, WORK, write_json
+from common import OUT, PLACES, RAW, WORK, each, write_json
 
 TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"
 R = 6378137.0
@@ -86,11 +86,12 @@ def shade(height, ground, over=None):
 @lru_cache(1)
 def climate():
     """Yearly rain and mean and warmest-month temperature on the 4 km CHELSA grid (84° N to 90° S)."""
-    tas, pr = [], []
-    for m in range(1, 13):
-        with rasterio.open(RAW / f"chelsa/tas_{m:02d}.tif") as s: tas.append(s.read(1).astype("float32") / 10)
-        with rasterio.open(RAW / f"chelsa/pr_{m:02d}.tif") as s: a = s.read(1).astype("float32"); a[a == 65535] = 0; pr.append(a)
-    return sum(pr), sum(tas) / 12, np.max(tas, axis=0)
+    rain, warmth, warmest = 0, 0, -999
+    for m in range(1, 13):  # month by month: all 24 grids together need 5 GB
+        with rasterio.open(RAW / f"chelsa/tas_{m:02d}.tif") as s: tas = s.read(1).astype("float32") / 10
+        with rasterio.open(RAW / f"chelsa/pr_{m:02d}.tif") as s: pr = s.read(1).astype("float32"); pr[pr == 65535] = 0
+        rain = rain + pr; warmth = warmth + tas; warmest = np.maximum(warmest, tas)
+    return rain, warmth / 12, warmest
 
 
 def sample(grid, lng, lat):
@@ -278,8 +279,7 @@ if __name__ == "__main__":
     index_path = WORK / "relief.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {}
     total = 0
-    with ProcessPoolExecutor(int(os.environ.get("JOBS", 4))) as pool:
-        for cc, parts, size in pool.map(place, args or sorted(PLACES)):
-            index[cc] = parts; total += size
-            print(cc, len(parts), f"{size / 1024:.0f} KB", flush=True)
+    for cc, parts, size in each(place, args or sorted(PLACES)):
+        index[cc] = parts; total += size
+        print(cc, len(parts), f"{size / 1024:.0f} KB", flush=True)
     index_path.write_text(json.dumps(index)); print(f"total {total / 1e6:.1f} MB")

@@ -243,6 +243,8 @@ ZW 8 provinces, and the cities of Harare and Bulawayo
 
 # These regions have the ISO code of a larger unit, so their address uses the name.
 BY_NAME = {"BE", "MW", "RS"}
+# km² of regions whose outline runs around the lagoons, from Wikidata. The lagoon of Kiritimati alone has 160 km².
+AREAS = {"KI-G": 279, "KI-L": 510, "KI-P": 28}
 
 # What the regions of a place are called, where the source says only "region" or something that does not fit.
 KINDS = dict(item.split("=") for item in (

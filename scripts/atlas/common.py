@@ -25,6 +25,24 @@ SEA_INSIDE = {
 }
 
 
+def outlines(name, cc):
+    """The rows of one place from "units" (its regions) or "countries". The files hold a few rows in each part, so a step can go through
+    all places with the memory for one. All outlines together need several GB."""
+    import geopandas as gpd
+    return gpd.read_parquet(WORK / f"{name}.parquet", filters=[("cc", "==", cc)]).reset_index(drop=True)
+
+
+def each(work, items):
+    """Does the work for one item after the other. JOBS=3 starts three processes. Each one can need 2 GB, so the default is one."""
+    jobs = int(os.environ.get("JOBS", 1))
+    if jobs == 1:
+        yield from map(work, items)
+        return
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(jobs) as pool:
+        yield from pool.map(work, items)
+
+
 def iso3():
     """ISO 3166 two-letter code -> three-letter code, from GeoNames (Kosovo has the World Bank code XKX)."""
     rows = [r.split("\t") for r in (RAW / "geonames/countryInfo.txt").read_text().splitlines() if r and not r.startswith("#")]

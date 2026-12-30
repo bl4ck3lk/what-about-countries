@@ -19,7 +19,7 @@ import shapely
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from common import PLACES, RAW, WORK, fold
+from common import PLACES, RAW, WORK, fold, outlines
 from links import REGION, TOWN, about_this_town, description, distance, like, local_name, own_names, town_name
 from names import TITLES
 from wiki import by_geonames, entities, ids_of, intros, positions, sizes, tidy
@@ -35,7 +35,7 @@ CITY_REGIONS = {"CN-SH", "MX-CMX", "JP-13", "TR-34", "BR-DF", "AO-LUA"}  # regio
 # "Kalikot District" is a district, "Ol Kalau South Settlement" a farming scheme. The other records have no proper name, or repeat a town: "CPF",
 # "gorod Solnetchnogorsk".
 NOT_TOWNS_HERE = {1808747, 2264428, 3472898, 3526683, 2618741, 11610338, 12217890, 11776813, 11125823, 11125824, 12809070, 13631665, 8256270, 1283268, 11829943,
-                  2422488}  # Camayenne, a quarter of Conakry with the people of the whole city
+                  2422488, 1931681, 4903976}  # Camayenne, a quarter of Conakry with the people of the whole city; the old city of Victoria in Hong Kong; a part of Peoria
 PART_OF_TOWN = re.compile(r"^(?:(?:an?|the|former|administrative|urban|city|central|inner|outer|residential|large|affluent|special|municipal|suburban|metropolitan|historic|historical|northern|southern|eastern|western|southside|northside|cadastral) )*(?:borough|district|neighbou?rhood|quarter|suburb|ward|subdistrict|arrondissement|sector|area|section|locality|boroughs?)s?\b(?!.*\bcapital\b).*\b(?:of|in|within)\b", re.I)
 QUARTER = re.compile(r"\b(?:borough|neighbou?rhood|quarter|ward|section|arrondissement)s?\b", re.I)
 KM = 111.195
@@ -88,7 +88,7 @@ def towns():
     return g[(~g.fcode.isin(NOT_TOWNS) | g.gid.isin(CITIES_HERE)) & g.cc.isin(PLACES)].reset_index(drop=True)
 
 
-def link(g, flat, units):
+def link(g, flat):
     """Links each town to its Wikidata entry, and moves towns that GeoNames puts in a wrong place.
 
     The candidates come from GeoNames (links to Wikidata and to Wikipedia), from the GeoNames numbers in Wikidata
@@ -104,7 +104,7 @@ def link(g, flat, units):
         if qid:
             linked.setdefault(qid, []).append((lng, lat))
     wiki = {k: urllib.parse.unquote(t).replace("_", " ").split("#")[0] for k, t in json.loads((WORK / "gn_enwiki.json").read_text()).items()}
-    numbers = by_geonames(g.gid[flat]); zones = {cc: part for cc, part in units.groupby("cc")}
+    numbers = by_geonames(g.gid[flat])
     moved, dropped, close, options = [], [], {}, {}
 
     def choose(some):
@@ -132,8 +132,8 @@ def link(g, flat, units):
             if best[2]:
                 moved.append((int(row["pop"]), f"{row.cc} {row['name']} {distance(here, best[2]):.0f} km"))
                 g.loc[i, ["lng", "lat"]] = best[2]; g.at[i, "dem"] = np.nan
-                if row.cc in zones:
-                    g.at[i, "region"] = zones[row.cc].key.values[int(np.argmin(shapely.distance(zones[row.cc].geometry.values, shapely.Point(*best[2]))))]
+                if len(zone := outlines("units", row.cc)):
+                    g.at[i, "region"] = zone.key[int(np.argmin(shapely.distance(zone.geometry.values, shapely.Point(*best[2]))))]
         for i in none:
             if options[i]:
                 dropped.append((int(g["pop"][i]), f"{g.cc[i]} {g.name[i]}: " + " / ".join(f"{facts[q][0]}, {facts[q][1]}" for q in options[i])))
@@ -184,18 +184,22 @@ def articles_of(g, some, facts, region_name):
 
 def built_up(places):
     """People in the dense area around each town: connected cells of the WorldPop 2025 grid with 1,500 people per km² or more."""
-    with rasterio.open(RAW / "worldpop/pop2025.tif") as src:
-        grid = src.read(1)
-    grid = np.where(grid > 0, grid, 0).astype("float32"); high, wide = grid.shape; km = KM / 120
-    out = []
-    for lng, lat, people in places:
-        reach = max(12, 3 * math.sqrt(people / 3000 / math.pi)); k = max(math.cos(math.radians(lat)), 0.05)
-        dy = int(reach / km) + 1; dx = int(dy / k) + 1; row, col = int((84 - lat) * 120), int((lng + 180) * 120); top = max(0, row - dy)
-        block = grid[top : min(high, row + dy + 1)][:, np.arange(col - dx, col + dx + 1) % wide]
-        marks, n = ndimage.label(block >= 1500 * km * km * k, structure=np.ones((3, 3)))
-        y, x = np.nonzero(marks); near = np.hypot((y + top - row) * km, (x - dx) * km * k) < 9
-        sums = ndimage.sum(block, marks, np.arange(1, n + 1)) if n else []
-        out.append(max((float(sums[i - 1]) for i in np.unique(marks[y[near], x[near]])), default=0.0))
+    out, km = [0.0] * len(places), KM / 120
+    # Only the cells around each town: the whole grid needs several GB. The file is read in blocks, so neighbours follow each other.
+    with rasterio.Env(GDAL_CACHEMAX=512), rasterio.open(RAW / "worldpop/pop2025.tif") as src:
+        high, wide = src.shape
+        for at in sorted(range(len(places)), key=lambda i: (places[i][1] // 4, places[i][0])):
+            lng, lat, people = places[at]
+            reach = max(12, 3 * math.sqrt(people / 3000 / math.pi)); k = max(math.cos(math.radians(lat)), 0.05)
+            dy = int(reach / km) + 1; dx = int(dy / k) + 1; row, col = int((84 - lat) * 120), int((lng + 180) * 120); top, end = max(0, row - dy), min(high, row + dy + 1)
+            if top >= end: continue  # south of the grid
+            west, east = col - dx, col + dx + 1  # a window across the 180° line has two parts
+            sides = [(west + wide, wide)] * (west < 0) + [(max(west, 0), min(east, wide))] + [(0, east - wide)] * (east > wide)
+            block = np.concatenate([src.read(1, window=((top, end), side)) for side in sides], axis=1); block = np.where(block > 0, block, 0)
+            marks, n = ndimage.label(block >= 1500 * km * km * k, structure=np.ones((3, 3)))
+            y, x = np.nonzero(marks); near = np.hypot((y + top - row) * km, (x - dx) * km * k) < 9
+            sums = ndimage.sum(block, marks, np.arange(1, n + 1)) if n else []
+            out[at] = max((float(sums[i - 1]) for i in np.unique(marks[y[near], x[near]])), default=0.0)
     return out
 
 
@@ -330,16 +334,16 @@ def seats(units):
 
 
 def main():
-    units = gpd.read_parquet(WORK / "units.parquet")
-    g = towns()
-    points = gpd.GeoDataFrame(g[["gid"]], geometry=shapely.points(g.lng, g.lat), crs=4326)
-    hit = gpd.sjoin(points, units[["key", "cc", "geometry"]], predicate="within")
-    hit = hit[~hit.index.duplicated()]
-    g["region"] = hit.key.reindex(g.index)
+    units = pd.read_parquet(WORK / "units.parquet", columns=["cc", "key", "id", "name", "km2"])  # without the outlines, which are large
+    g = towns(); region = np.full(len(g), None, dtype=object); points = shapely.STRtree(shapely.points(g.lng, g.lat))
+    for cc in units.cc.unique():
+        zone = outlines("units", cc)
+        for k, i in zip(*points.query(zone.geometry.values, predicate="contains")):
+            if region[i] is None: region[i] = zone.key[k]
+    g["region"] = region
     # A town on a quay or an island that the outline misses belongs to the nearest region of its own country.
     for cc, part in g[g.region.isna()].groupby("cc"):
-        zone = units[units.cc == cc]
-        if len(zone):
+        if len(zone := outlines("units", cc)):
             tree = shapely.STRtree(zone.geometry.values)
             idx, dist = tree.query_nearest(shapely.points(part.lng, part.lat), return_distance=True, all_matches=False)
             ok = dist < 0.3
@@ -382,7 +386,7 @@ def main():
         pick = list(dict.fromkeys(must + local + list(order.index[:room])))
         chosen[cc] = pick[: room + len(must)] if len(pick) > room * 2 else pick
     flat = [i for v in chosen.values() for i in v]
-    close = link(g, flat, units); g["qid"] = g.gid.map(LINKS_HERE).fillna(g.qid); tree = cKDTree(xyz(g.lng, g.lat))
+    close = link(g, flat); g["qid"] = g.gid.map(LINKS_HERE).fillna(g.qid); tree = cKDTree(xyz(g.lng, g.lat))
     osm, local_names = osm_towns()
     is_town = lambda i: any(distance((g.lng[i], g.lat[i]), at) < 8 for at in osm.get((g.cc[i], fold(g.name[i])), []))
     gone = correct_populations(g, flat, tree, seat_of, is_town)
@@ -405,7 +409,11 @@ def main():
                   and distance(here, (g.lng[j], g.lat[j])) < radius(g["pop"][j])]
         what = facts[g.qid[i]][1] or "" if linked else ""
         return bool(cities) and (not linked or any(re.match(rf"{re.escape(g.name[j])} \d", g.name[i]) for j in cities) or g.region[i] in CITY_REGIONS and not re.search(r"\b(?:city|town|village) (?:in|near)\b", what))
-    lost = {i for i in flat if i not in quarters and (inside(i) or g.gid[i] in NOT_TOWNS_HERE)}
+    def merged(i):
+        """True for a town of Japan that became a part of the city beside it."""
+        what = facts[g.qid[i]][1] or "" if isinstance(g.qid[i], str) else ""
+        return what.startswith("dissolved municipality") and any(j != i and g.cc[j] == g.cc[i] and g.fcode[j].startswith("PPLA") and g["pop"][j] > g["pop"][i] for j in tree.query_ball_point(xyz([g.lng[i]], [g.lat[i]])[0], 8))
+    lost = {i for i in flat if i not in quarters and (inside(i) or merged(i) or g.gid[i] in NOT_TOWNS_HERE)}
     quarters |= lost
     print("left out as parts of larger towns:", len(quarters), "of them without a description:", len(lost), [f"{g.cc[i]} {g.name[i]} ({g.fcode[i]})" for i in sorted(quarters, key=lambda i: -g["pop"][i])[:90]], flush=True)
 

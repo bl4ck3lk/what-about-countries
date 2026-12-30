@@ -5,10 +5,9 @@ Sources: Overture Maps divisions; Natural Earth rivers, lakes, physical names.
 """
 import json
 import math
-import os
+import re
 import subprocess
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 
 import duckdb
@@ -16,10 +15,11 @@ import geopandas as gpd
 import numpy as np
 import rasterio
 import shapely
+from rapidfuzz import fuzz
 from rasterio.windows import from_bounds
 from shapely.strtree import STRtree
 
-from common import OUT, PLACES, RAW, WORK, write_json
+from common import OUT, PLACES, RAW, WORK, curly, each, fold, outlines, write_json
 from units import ashore, polygons
 
 R = 6371.0088
@@ -279,23 +279,51 @@ def coast(topo, wins):
     return out
 
 
+WATER = re.compile(r"\b(?:Lakes?|Reservoir|Bay|Sea|Loch|Lough|Lagoon|Sound|Channel)\b", re.I)
+LAKES = {
+    "Bodensee": "Lake Constance", "Inarijrvi": "Lake Inari", "Eğirdir": "Lake Eğirdir", "Beyşehir": "Lake Beyşehir", "Lake Cheshi": "Lake Mweru Wantipa", "Nam Co": "Namtso",
+    "Lago Buenos Aires": "Lake General Carrera / Buenos Aires", "Lago San Martín": "Lake O’Higgins / San Martín", "Laguna Chil": "Laguna de Chila", "Lake Disappointment": "Kumpupintil Lake",
+    "Grand Lake": "Grand Lake", "Laguna de Bay": "Laguna de Bay", "Lago La Plata": "Lake La Plata", "Banggong Co": "Pangong Tso", "Gyaring Co": "Gyaring Co", "Po Hu": "Po Lake", "Biwa Ko": "Lake Biwa",
+    "Lac Seul": "Lac Seul", "Lac Saint-Jean": "Lac Saint-Jean", "Professor Doctor Ingenieur W. J. Van Blommestein Meer": "Brokopondo Reservoir", "Bhumphol K. K. Nam": "Bhumibol Reservoir",
+    "Obanbori Qayroqum": "Kayrakkum Reservoir", "Toktogul Suu Saktagychy": "Toktogul Reservoir", "Tengiz Köli": "Lake Tengiz", "Kauno marios": "Kaunas Reservoir", "Jezioro Dąbie": "Lake Dąbie",
+    "Lokan Tekojarvi": "Lokka Reservoir", "Schweriner See": "Lake Schwerin", "Etang Saumâtre": "Étang Saumâtre", "Kenohan Jempang": "Lake Jempang", "Embalse de Entrepeas": "Entrepeñas Reservoir",
+    "Represa Furnas": "Furnas Reservoir", "Presa Nezahualcyotl": "Nezahualcóyotl Reservoir",
+}
+LOCAL = re.compile(r"^(?:Lago|Lac(?! (?:l[ae]|d\w+|Île))|Ozero|Danau|Laguna|Lagoa|Buhayrat)\b(?: (?:di|de|do|d'))? ?| (?:Hu|Co|Nuur|Yumco|Ringeo|Kli|Köli|Ko‘l|Ozero)$")
+DAMMED = re.compile(r"^(?:Presa|Represa|Embalse|Réservoir)\b(?: (?:de|do|da|del))? ?| Shuiku$")
+
+
+def lake_name(name, english):
+    """The usual English name of a lake. Natural Earth has it in two halves: "Great Bear Lake" and "Great Bear", "Lago di Garda" and "Garda", but also "Lake Victoria" and "Nyanza"."""
+    name, english = (re.sub(r" Dam$", " Reservoir", " ".join(v.split())) if isinstance(v, str) else "" for v in (name, english))
+    if name in LAKES or not name: return LAKES.get(name, english)
+    if "/" in english: english = ""
+    if WATER.search(english): return english
+    if kind := WATER.search(name):
+        core = (name[: kind.start()] + name[kind.end() :]).strip()
+        newer = english and english not in name and core in name and fuzz.ratio(fold(core), fold(LOCAL.sub("", english))) >= 60  # "Lake Taupō", "Kyiv Reservoir"
+        return name.replace(core, LOCAL.sub("", english)) if newer else name
+    for words, form in ((DAMMED, "{} Reservoir"), (LOCAL, "Lake {}")):
+        if words.search(name) and not name.startswith(("Laguna ", "Lagoa ")): return form.format(words.sub("", english or name))
+    return english if name.startswith(("Laguna ", "Lagoa ")) and english.startswith(("Laguna ", "Lagoa ")) else name
+
+
 @lru_cache(1)
 def world():
-    """Shapes that every worker needs. Each worker loads them once."""
-    units = gpd.read_parquet(WORK / "units.parquet")
+    """The shapes that every place needs."""
     nations = gpd.read_parquet(WORK / "countries.parquet").set_index("cc").geometry
     disputed = [((r["name"], r.note), r.geometry) for _, r in gpd.read_parquet(WORK / "disputed.parquet").iterrows()]
     rivers = gpd.read_file(RAW / "ne/ne_10m_rivers_lake_centerlines.geojson")
     label = lambda r: next((v for v in (r.name_en, r["name"]) if isinstance(v, str)), "")
     rivers = [((label(r), int(r.scalerank)), r.geometry, int(r.scalerank)) for _, r in rivers.iterrows() if r.geometry is not None]
     lakes = gpd.read_file(RAW / "ne/ne_10m_lakes.geojson")
-    lakes = [((label(r), int(r.scalerank)), shapely.make_valid(r.geometry), int(r.scalerank)) for _, r in lakes.iterrows()]
-    return units, nations, disputed, rivers, lakes
+    lakes = [((curly(lake_name(r["name"], r.name_en)), int(r.scalerank)), shapely.make_valid(r.geometry), int(r.scalerank)) for _, r in lakes.iterrows()]
+    return nations, disputed, rivers, lakes
 
 
 def build(cc):
-    table, nations, disputed, rivers, lakes = world()
-    units = list(enumerate(table[table.cc == cc].geometry))
+    nations, disputed, rivers, lakes = world()
+    units = list(enumerate(outlines("units", cc).geometry))
     me = nations[cc]
     neighbours = [(k, g) for k, g in nations.items() if k != cc]
     one_side.cc = cc
@@ -417,9 +445,8 @@ def attempt(cc):
 if __name__ == "__main__":
     only = sys.argv[1:] or sorted(PLACES)
     failed = []
-    with ProcessPoolExecutor(int(os.environ.get("JOBS", 6))) as pool:
-        for cc, note in pool.map(attempt, only):
-            print(cc, note, flush=True)
-            if note.startswith("FAIL"):
-                failed.append(cc)
+    for cc, note in each(attempt, only):
+        print(cc, note, flush=True)
+        if note.startswith("FAIL"):
+            failed.append(cc)
     sys.exit(f"failed: {failed}" if failed else 0)

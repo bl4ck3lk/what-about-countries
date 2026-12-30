@@ -14,6 +14,8 @@ bun scripts/validate-data.ts      # checks the result
 
 Downloads and intermediate files stay in `.atlas-cache/`, which Git ignores. A file that is there is not downloaded again. Delete it to get a newer one. The addresses of the sources and their editions are in `fetch.py`.
 
+**Memory.** All outlines together, or a world grid, need several GB. So each step is one process and reads one place, or one part of a grid, at a time (`outlines()` and `each()` in `common.py`). On macOS, `build.sh` ends a step that needs more than 8 GB; `ATLAS_MEMORY` changes the limit. Measure a new step on one place first, for example `python scripts/atlas/places.py SB`: the Solomon Islands have one of the most detailed coasts.
+
 Look at the output of `cities`, `power` and `places` after a rebuild. They print what they corrected and what they left out.
 
 ## Files in `public/data/atlas/`
@@ -75,7 +77,7 @@ Regions in 95 places have an official population instead, from a census or a sta
 `cities.py` starts from GeoNames and checks it against Wikidata, OpenStreetMap and the population grid.
 
 - **People.** Some GeoNames figures cover a whole district, or belong to a neighbouring town. The script keeps a figure that a second source supports. Otherwise it takes the figure of the other source, or the people in the dense area around the town. That last figure is an estimate and is marked as one.
-- **Links.** A Wikidata entry counts only when its position, country and name fit the town.
+- **Links.** A Wikidata entry counts only when its position, country and name fit the town. An entry about the past, such as Tarraco beside Tarragona, loses against the one for the town of today (`PAST` in `links.py`).
 - **Names.** A town has the name that its article in the English Wikipedia uses, otherwise the English label in Wikidata, otherwise the name in GeoNames. `links.py` lists the exceptions. Names from another script are written in plain letters, and the local name stands beside them.
 - **Texts.** A town has the introduction of its article in the English Wikipedia. Some Wikidata entries stand for the settlement only, and the article belongs to the municipality. Then `articles_of()` looks for the article with the name of the town and checks the entry of that article too.
 - **Districts.** A place inside a larger city is left out when no source calls it a town. Hong Kong, Singapore and Macau keep their districts.
@@ -93,6 +95,8 @@ Some regions of the source overlap, include sea or leave land out. `units.py` co
 - It cuts the regions to the land. For the places in `FINE_COAST` and the regions in `SEA_INSIDE` (`common.py`), which are small or have a coarse outline, it uses the detailed coast of OpenStreetMap. On the maps of the places in `FINE_COAST` that are at most 90 km wide, the neighbours get the detailed coast too.
 - `settle()` gives each piece of land to one region. `JOIN`, `REST` and `GAPS` name the land that the source files under no region or under a wrong one.
 - The British bases in Cyprus, the UN buffer zone and similar strips belong to no region. The map shows them hatched, with a note.
+
+Natural Earth gives the names of lakes in halves, such as "Great Bear" and "Nyanza". `lake_name()` in `geometry.py` makes "Great Bear Lake" and "Lake Victoria" of them, and `LAKES` holds the exceptions.
 
 ## Sources and licences
 

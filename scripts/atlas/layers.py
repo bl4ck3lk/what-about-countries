@@ -1,9 +1,7 @@
 """Step 9. Map layers of each place: population density, temperature and rainfall images, farmland dots, transport and physical names."""
 import json
 import math
-import os
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 
 import geopandas as gpd
@@ -16,7 +14,7 @@ from rasterio.features import rasterize
 from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject
 
-from common import OUT, PLACES, RAW, WORK, write_json
+from common import OUT, PLACES, RAW, WORK, each, write_json
 from goods import CROPS
 from relief import climate, sample, shapes_of
 
@@ -163,7 +161,6 @@ def one(cc):
 
 if __name__ == "__main__":
     total = 0
-    with ProcessPoolExecutor(int(os.environ.get("JOBS", 4))) as pool:
-        for cc, size in pool.map(one, sys.argv[1:] or sorted(PLACES)):
-            total += size; print(cc, f"{size / 1024:.0f} KB", flush=True)
+    for cc, size in each(one, sys.argv[1:] or sorted(PLACES)):
+        total += size; print(cc, f"{size / 1024:.0f} KB", flush=True)
     print(f"total {total / 1e6:.1f} MB")

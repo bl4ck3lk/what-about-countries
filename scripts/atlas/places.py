@@ -5,8 +5,8 @@ import io
 import json
 import math
 import re
+import sys
 import zipfile
-from concurrent.futures import ProcessPoolExecutor
 from types import SimpleNamespace
 
 import geopandas as gpd
@@ -14,12 +14,12 @@ import numpy as np
 import pandas as pd
 import shapely
 
-from common import OUT, PLACES, RAW, REPO, WORK, calm, curly, fold, slug, write_json
+from common import OUT, PLACES, RAW, REPO, WORK, calm, curly, fold, outlines, slug, write_json
 from goods import CROPS
 from heritage import heritage
 from links import distance
 from minerals import GOODS, GROUPS, good_of
-from names import BY_NAME, KIND_OF, KINDS, NOTES, RENAME, STATUS
+from names import AREAS, BY_NAME, KIND_OF, KINDS, NOTES, RENAME, STATUS
 
 KM = 111.195
 
@@ -229,15 +229,12 @@ def main_view(geo):
     return [round(float(v), 3) for v in (b[keep, 0].min(), b[keep, 1].min(), b[keep, 2].max(), b[keep, 3].max())]
 
 
-D = None  # the tables that every place needs; each worker process reads them once
+D = None  # the small tables that every place needs. The outlines are large, so place() reads them for one place at a time.
 
 
 def load():
     global D
     D = SimpleNamespace()
-    D.units = {cc: part.reset_index(drop=True) for cc, part in gpd.read_parquet(WORK / "units.parquet").groupby("cc")}
-    D.none = next(iter(D.units.values())).iloc[:0]
-    D.lands = gpd.read_parquet(WORK / "countries.parquet").set_index("cc").geometry
     for name in ("stats", "people", "towns", "sites", "power", "relief"):
         setattr(D, name, json.loads((WORK / f"{name}.json").read_text()))
     D.peaks, D.heritage, D.claims = peak_table(), heritage(), claim_rows()
@@ -255,6 +252,8 @@ def load():
     D.airports = air.assign(rank=air.type.map({"large_airport": 1, "medium_airport": 2, "small_airport": 3}))
     D.ports = gpd.read_file(RAW / "ne/ne_10m_ports.geojson")
     D.port_tree = shapely.STRtree(D.ports.geometry.values)
+    label = gpd.read_file(RAW / "ne/ne_10m_admin_0_countries.geojson", ignore_geometry=True).drop_duplicates("ISO_A2_EH").set_index("ISO_A2_EH")
+    D.label = {cc: (float(x), float(y)) for cc, x, y in zip(label.index, label.LABEL_X, label.LABEL_Y)}
 
 
 def claim_rows():
@@ -280,7 +279,7 @@ def airport_rows(cc, towns):
 def port_rows(land, towns):
     """Name, position, rank. Natural Earth writes "Belem"; the town of that name nearby has the right spelling. It lists some ports twice."""
     rows, out = [], []
-    for i in D.port_tree.query(shapely.buffer(land, 0.15), predicate="intersects"):
+    for i in D.port_tree.query(land, predicate="dwithin", distance=0.15):
         name, at = D.ports["name"][i], D.ports.geometry[i]
         near = [t["name"] for t in towns if fold(t["name"]) == fold(name) and distance((t["lng"], t["lat"]), (at.x, at.y)) < 40]
         rows.append([near[0] if near else name, round(at.x, 3), round(at.y, 3), int(D.ports.scalerank[i])])
@@ -292,7 +291,8 @@ def port_rows(land, towns):
 
 def place(cc):
     """Write the files of one place. Returns what the world view and the search list need."""
-    part = D.units.get(cc, D.none)
+    part, land = outlines("units", cc), outlines("countries", cc).geometry[0]; shapely.prepare(land)
+    part["km2"] = part.key.map(AREAS).fillna(part.km2)
     index = {k: i for i, k in enumerate(part.key)}
     rows = D.towns["towns"].get(cc, [])
     seat = {k: i for i, t in enumerate(rows) for k in t["seat"]}
@@ -301,8 +301,7 @@ def place(cc):
     for s in mine: by_key.setdefault(s.get("key"), []).append(s)
     mix = D.power.get(cc, {}).get("mix", {})
     regions = [region_record(u, D.stats[u.key], D.people.get(u.key), D.towns["regions"].get(u.key, {}), mix.get(u.key), by_key.get(u.key, []), seat.get(u.key), extra.get(u.key)) for u in part.itertuples()]
-    land = D.lands[cc]; area = float(part.km2.sum()) if len(part) else float(land.area * KM**2 * math.cos(math.radians(land.centroid.y)))
-    shapely.prepare(land)
+    area = float(part.km2.sum()) if len(part) else float(land.area * KM**2 * math.cos(math.radians(land.centroid.y)))
     listed = D.heritage.get(cc, [])
     tz = list(dict.fromkeys(t["tz"] for t in rows))
     record = {
@@ -314,7 +313,7 @@ def place(cc):
         # UNESCO number, name, year, 0 cultural 1 natural 2 mixed, lng, lat, region, 1 in danger, parts of the site in this place
         "heritage": [trimmed([h["id"], h["name"], h["year"], h["kind"], *([round(v, 4) for v in h["at"]] if h["at"] else (None, None)), index.get(h["region"], -1), 1 if h["danger"] else None, h["parts"] if h["parts"] > 1 else None]) for h in listed],
         "airports": airport_rows(cc, rows), "ports": port_rows(land, rows),
-        "peaks": mountains(cc, land, area, D.peaks, D.atlas.iloc[D.atlas_tree.query(land.buffer(0.03), predicate="intersects")]) if cc != "AQ" else [],
+        "peaks": mountains(cc, land, area, D.peaks, D.atlas.iloc[D.atlas_tree.query(land, predicate="dwithin", distance=0.03)]) if cc != "AQ" else [],
         "nature": physical(cc, land, area, D.shapes, D.shape_tree), "relief": [{"f": r["f"].split("/")[-1], "box": r["box"]} for r in D.relief.get(cc, [])],
     }
     write_json(OUT / f"places/{cc}.json", curly({k: v for k, v in record.items() if v not in (None, [], {})}))
@@ -323,8 +322,11 @@ def place(cc):
     text = {k: v for k, v in text.items() if v}
     if text: write_json(OUT / f"text/{cc}.json", text)
     geo = json.loads((OUT / f"geo/{cc}.json").read_text())
+    at = D.label.get(cc)  # where Natural Earth puts the name of the country
+    if not at or shapely.distance(land, shapely.Point(at)) >= 2:
+        p = max(shapely.get_parts(land), key=lambda g: g.area).representative_point(); at = p.x, p.y
     return SimpleNamespace(
-        cc=cc, world={"view": geo["bbox"] if cc == "AQ" else main_view(geo), "km2": rounded(area, 0 if area >= 10 else 2)},
+        cc=cc, world={"view": geo["bbox"] if cc == "AQ" else main_view(geo), "km2": rounded(area, 0 if area >= 10 else 2), "label": [round(at[0], 2), round(at[1], 2)]},
         regions=[[cc, i, r["n"], *([r["native"]] if r.get("native") else [])] for i, r in enumerate(regions)],
         towns=[trimmed([cc, i, t["name"], t["pop"], t["local"]]) for i, t in enumerate(rows) if t["pop"] >= 25000 or t["capital"] or t["seat"]],
         line=f"{cc} {len(regions)} regions {len(rows)} towns {len(mine)} sites {len(listed)} heritage {len(record['peaks'])} peaks {len(record['nature'])} names")
@@ -332,21 +334,17 @@ def place(cc):
 
 def main():
     load()
+    if sys.argv[1:]:  # only the files of these places
+        for cc in sys.argv[1:]: print(place(cc).line, flush=True)
+        return
     world, search = {}, {"regions": [], "towns": []}
-    with ProcessPoolExecutor(5, initializer=load) as pool:
-        for p in pool.map(place, sorted(PLACES)):
-            world[p.cc] = p.world; search["regions"] += p.regions; search["towns"] += p.towns; print(p.line, flush=True)
-    lands, towns = D.lands, D.towns
+    for p in map(place, sorted(PLACES)):  # one after the other: the outlines of a place can need 1 GB
+        world[p.cc] = p.world; search["regions"] += p.regions; search["towns"] += p.towns; print(p.line, flush=True)
+    towns = D.towns
     search["towns"].sort(key=lambda t: -(t[3] if len(t) > 3 else 0))
     write_json(OUT / "search.json", curly(search))
 
     # Country labels, capitals and large towns for the view of the whole world, and names of seas.
-    n = gpd.read_file(RAW / "ne/ne_10m_admin_0_countries.geojson").drop_duplicates("ISO_A2_EH").set_index("ISO_A2_EH")
-    for cc, w in world.items():
-        if cc in n.index and shapely.distance(lands[cc], shapely.Point(n.LABEL_X[cc], n.LABEL_Y[cc])) < 2:
-            w["label"] = [round(float(n.LABEL_X[cc]), 2), round(float(n.LABEL_Y[cc]), 2)]
-        else:
-            p = max(shapely.get_parts(lands[cc]), key=lambda g: g.area).representative_point(); w["label"] = [round(p.x, 2), round(p.y, 2)]
     large = sorted(((cc, t) for cc, rows in towns["towns"].items() for t in rows if t["capital"] or t["pop"] >= 900000), key=lambda x: -x[1]["pop"])
     sea = gpd.read_file(RAW / "ne/ne_10m_geography_marine_polys.geojson")
     water = []

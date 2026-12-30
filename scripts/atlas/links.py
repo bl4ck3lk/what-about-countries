@@ -17,6 +17,8 @@ OTHER = re.compile(r"\b(?:metro|railway|subway) station\b|\belectoral\b|\bbridge
 TOWN = re.compile(r"\b(?:cit(?:y|ies)|towns?|villages?|municipalit(?:y|ies)|municipal|communes?|comune|capital|seat|settlements?|port|resort|suburb|exurb|(?<!autonomous )communit(?:y|ies)|townships?|hamlet|metropolis|place|locality|location|agrotown|kibbutz|moshav|barangay|borough|headquarters|conurbation|aul|corregimiento|parish)\b", re.I)
 SMALL_AREA = re.compile(r"\b(?:district|county|sub-prefectures?|unit|upazila|thana|sum|banner|area|council|quarter|mahalle|wards?|islands?|atoll|oasis|gmina|division|subdivision|dzongkhag|tehsil|neighbou?rhood|barrio|zone|arrondissement)\b", re.I)
 LARGE_AREA = re.compile(r"\b(?:province|governorate|regency|oblast|prefecture|comarca|canton|state|region|metropolitan area|territory|department)\b", re.I)
+# Tarraco is an entry of its own beside Tarragona, and Katsuta one beside the city that it became a part of.
+PAST = re.compile(r"^(?:former|dissolved|abolished|ancient|archaeological|historical? (?:city|town|site))\b|\bon the site of\b|\bancient (?:Greek|Roman|city|town)\b", re.I)
 GENERIC = re.compile(r"^(?:human settlement|settlement|place|populated place|location|locality|inhabited place|municipal unit|zona urbana)\b(?: (?:in|of|on|at)\b.*)?$", re.I)
 AREA_WORDS = r"municipality|municipio|district|county|commune|governorate|province|prefecture|region|région|parish|parroquia|gmina|tehsil|cercle|township|subdistrict|atoll|oasis|autonomous|arrondissement|barrio-pueblo|metropolitan area|metropolitan|city cent(?:re|er)|mukim|regency|constituency|island council|administrative post|upazila|thana|department|territory|diocese|banner|zona urbana"
 AREA_NAME = re.compile(rf"\b(?:{AREA_WORDS}|town of|city of)\b", re.I)
@@ -112,7 +114,7 @@ def about_this_town(row, fact, at, codes, here):
         return None
     if what and not town and not SMALL_AREA.search(what) and not (exact(label, names) and (far or 0) < 10 and not LARGE_AREA.search(what) and re.search(r"[A-ZÀ-Þ]", what)):
         return None
-    return 2 * exact(label, names) + 2 * (town and not GENERIC.match(what)) + bool(title) - (AREA_NAME.search(label) is not None) - (far or 0) / 25
+    return 2 * exact(label, names) + 2 * (town and not GENERIC.match(what)) + bool(title) - (AREA_NAME.search(label) is not None) - 2.5 * (PAST.search(what) is not None) - (far or 0) / 25
 
 
 # Belarusian names without an English form are in the national Latin alphabet: "Čarnaŭčycy" -> "Charnawchytsy".
@@ -216,8 +218,8 @@ def description(what, cc, kind=TOWN):
     text = re.sub(r"^(?:is )?(?:an?|the) ", "", neat(what), flags=re.I).rstrip(".")
     if not text or not kind.search(text) or GENERIC.match(text) or PAGE.search(text) or len(text) > 170 or names_another_country(text, cc):
         return None
-    if kind is TOWN and (text.startswith("in ") or not re.search(r"[a-z]", text)):
-        return None
+    if kind is TOWN and (text.startswith("in ") or not re.search(r"[a-z]", text) or re.match(r"(?:former|dissolved|abolished)\b(?! capital of)", text, re.I)):
+        return None  # "former provincial city of Vietnam" is still a city
     return text
 
 
