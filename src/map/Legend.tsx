@@ -9,11 +9,11 @@ function Mark({ item }: { item: LegendItem }) {
   return <i className={`mark ${item.shape ?? 'square'}`} style={mark(item.colour)} />;
 }
 
-export function Legend({ legend, pick, onPick }: { legend: LegendData; pick?: string; onPick: (pick?: string) => void }) {
+export function Legend({ legend, pick, onPick, right }: { legend: LegendData; pick?: string; onPick: (pick?: string) => void; right?: boolean }) {
   // On a phone the open key would hide most of the map.
   const [open, setOpen] = useState(() => matchMedia('(width >= 900px)').matches);
   return (
-    <details className="legend" open={open} onToggle={e => setOpen(e.currentTarget.open)}>
+    <details className={`legend ${right ? 'at-right' : ''}`} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary><strong>{legend.title}</strong>{legend.estimate && <em className="estimate">estimate</em>}<ChevronDown aria-hidden="true" />{legend.unit && <span>{legend.unit}</span>}</summary>
       {legend.ticks ? <ol className="ramp">
         {legend.items.map((item, i) => <li key={item.label} style={mark(item.colour)} title={item.label}>

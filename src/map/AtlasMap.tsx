@@ -94,7 +94,7 @@ export function AtlasMap(props: Props) {
         <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => map?.zoom(-1)}><Minus /></button>
         <button type="button" aria-label={`Show all of ${name}`} title={`Show all of ${name}`} onClick={() => map?.reset()}><LocateFixed /></button>
       </div>
-      {view.legend && <Legend legend={view.legend} pick={pick} onPick={onPick} />}
+      {view.legend && <Legend legend={view.legend} pick={pick} onPick={onPick} right={map?.keyOnRight(open)} />}
       {hover && !card && <div className={`map-hover ${right ? 'to-left' : ''}`} style={{ left: hover.x, top: hover.y }}>
         <strong>{hover.text.title}</strong>{hover.text.lines.map(line => <span key={line}>{line}</span>)}
       </div>}

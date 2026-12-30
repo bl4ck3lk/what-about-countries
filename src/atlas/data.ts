@@ -118,8 +118,8 @@ export interface Texts { regions?: Record<string, [title: string, text: string]>
 export interface Farmland { step: number; west: number; north: number; crops: string[]; rows: number[][] }
 export type Transport = Partial<Record<'rail' | 'road', number[][]>>;
 export interface WorldLabels {
-  /** `view`: the box that the map shows when the place opens. Longitudes can lie beyond ±180. */
-  places: Record<string, { view: Box; km2: number; label: [number, number] }>;
+  /** `view`: the box that the map shows when the place opens. Longitudes can lie beyond ±180. `right`: the map key hides less land on the right. */
+  places: Record<string, { view: Box; km2: number; label: [number, number]; right?: 1 }>;
   towns: [string, number, number, number, string, number][];
   water: [string, number, number, number, number, number][];
 }

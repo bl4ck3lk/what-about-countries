@@ -72,6 +72,7 @@ button:disabled { cursor: default; }
 .map .maplibregl-ctrl-scale { margin: 0; background: none; border: 0 solid var(--soft); border-bottom-width: 1.5px; color: var(--ink); font: 500 11px/1.3 var(--sans); text-align: center; padding: 0 4px 1px; }
 
 .legend { position: absolute; left: 14px; bottom: 34px; width: min(318px, calc(100% - 28px)); max-height: calc(100% - 110px); overflow: auto; background: var(--paper); border-radius: 5px; box-shadow: var(--shadow); padding: 10px 14px 11px; font-size: 12.5px; line-height: 1.4; }
+.legend.at-right { left: auto; right: 14px; }
 .legend summary { list-style: none; position: relative; padding-right: 24px; }
 .legend summary svg { position: absolute; right: 0; top: 1px; width: 17px; height: 17px; color: var(--soft); transition: rotate .16s; }
 .legend[open] summary svg { rotate: 180deg; }
@@ -146,6 +147,7 @@ button:disabled { cursor: default; }
   .subjects nav { padding-left: 10px; }
   .map { height: 47svh; min-height: 300px; }
   .panel { border-left: 0; border-top: 1px solid var(--line); overflow: visible; padding: 20px 16px 56px; }
+  .legend.at-right { left: 14px; right: auto; }
   .legend { bottom: 54px; width: auto; max-width: calc(100% - 28px); max-height: calc(100% - 116px); padding: 7px 11px 8px; }
   .map .maplibregl-ctrl-bottom-left { bottom: 19px; }
   .map-card { inset: auto 10px 10px !important; width: auto; max-height: calc(100% - 20px); overflow: auto; }

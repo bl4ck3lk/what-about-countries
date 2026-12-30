@@ -409,11 +409,17 @@ export class AtlasMap {
 
   /** The zoom that shows a box. The engine cuts its answer at the current limit, so the limit goes up for the question. */
   private fitZoom(box: Box) {
+    if (aroundPole(box)) return this.poleZoom();
     const limit = this.map.getMaxZoom();
     this.map.setMaxZoom(15);
     const zoom = this.map.cameraForBounds(bounds(box), { padding: this.padding() })?.zoom ?? 3;
     this.map.setMaxZoom(limit);
     return zoom;
+  }
+  /** The zoom that shows Antarctica. A box of degrees around the pole says nothing about its size. */
+  private poleZoom() {
+    const { clientWidth: w, clientHeight: h } = this.map.getContainer();
+    return Math.log2(EQUATOR * Math.cos(POLE[1] * Math.PI / 180) * Math.min(w, h) * 0.9 / (512 * ANTARCTICA));
   }
   private padding() {
     const { clientWidth: w, clientHeight: h } = this.map.getContainer();
@@ -447,10 +453,12 @@ export class AtlasMap {
     return Math.max(0.4, Math.log2(Math.min(w, h) * 0.86 * Math.PI / 512));
   }
   private fit(box: Box, quick: boolean, maxZoom: number, extra = 0) {
+    if (aroundPole(box)) { this.map.flyTo({ center: POLE, zoom: this.poleZoom() + extra / 2, duration: quick ? 0 : 1300, essential: false }); return; }
     const camera = this.map.cameraForBounds(bounds(box), { padding: this.padding(), maxZoom });
     if (!camera?.center) return;
     this.map.flyTo({ center: camera.center, zoom: Math.max(1.2, (camera.zoom ?? 3) + extra), duration: quick ? 0 : 1300, essential: false });
   }
+  keyOnRight(cc?: string) { return Boolean(cc && this.world.places[cc]?.right); }
   zoom(step: number) { this.map.easeTo({ zoom: this.map.getZoom() + step, duration: 250 }); }
   private mark?: Marker;
   /** Goes to a point that the reader chose in a list and puts a ring around it. */
@@ -469,6 +477,9 @@ export class AtlasMap {
   reset() { this.lastFit = ' '; if (this.scene) this.camera(this.scene); }
 }
 
+/** The view of Antarctica: a point beside the pole, with 0° at the top as on most maps. Lengths in km. */
+const POLE: [number, number] = [0, -84], EQUATOR = 40075, ANTARCTICA = 5900;
+const aroundPole = ([w, , e, n]: Box) => e - w >= 360 && n < -50;
 const bounds = ([w, s, e, n]: Box): LngLatBoundsLike => [[w, Math.max(s, -84)], [e, Math.min(n, 84)]];
 
 /**
