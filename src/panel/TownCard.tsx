@@ -36,7 +36,7 @@ export function TownCard({ index }: { index: number }) {
           {around && <small>The urban area with its suburbs has {people(around)} people ({aroundYear}).</small>}
           {wide && <small>The whole district has {people(wide)} people.</small>}
           {land && <small>The figure covers the whole municipality of {km2(land)}, not only the built-up town.</small>}</>],
-        ['Role', what ? role : undefined],
+        ['Role', what && (isCapital(t) || (isSeat(t) && region)) ? role : undefined],
         ['Region', region && <a href={routeHash({ cc: country.iso2, subject: route.subject, region: regionSlug(region.k) })}>{region.n}</a>],
         ['Height', elev !== null && elev !== undefined && `${whole(elev)} m above sea level`],
         ['Local time', zone && clock(zone, now)],

@@ -28,5 +28,5 @@ export function LocalTime() {
   if (!tz || /uninhabited|no permanent/i.test(country.capital ?? '')) return null;
   const holiday = nextHoliday(holidays?.[country.iso2], localDate(tz, now));
   const day = holiday && new Date(holiday.date).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long' });
-  return <p className="soft">{closed(`${clock(tz, now)} in ${townOfTime(country.capital, tz)}`)}{holiday && ` ${holiday.today ? 'Public holiday today' : `Next public holiday: ${day}`}, ${holiday.name}.`}</p>;
+  return <p className="soft">{closed(`${clock(tz, now)} in ${townOfTime(country.capital, tz)}`)}{holiday && ` ${holiday.today ? 'Public holiday today' : `Next public holiday: ${day}`}, ${holiday.name.replaceAll("'", '’')}.`}</p>;
 }

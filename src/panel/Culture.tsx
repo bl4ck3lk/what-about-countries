@@ -56,7 +56,7 @@ function Holidays() {
   if (!next.length) return null;
   return (
     <Part title="Next public holidays">
-      <dl className="facts dates">{next.map(([date, name]) => <div key={date}><dt>{new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</dt><dd>{name}</dd></div>)}</dl>
+      <dl className="facts dates">{next.map(([date, name]) => <div key={date}><dt>{new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</dt><dd>{name.replaceAll("'", '’')}</dd></div>)}</dl>
       <p className="source">Source: <a {...external} href="https://date.nager.at/">Nager.Date</a>, holidays of the whole country. Regions can have more.</p>
     </Part>
   );
