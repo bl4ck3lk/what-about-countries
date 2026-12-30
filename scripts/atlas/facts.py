@@ -585,7 +585,7 @@ ANNOUNCES = re.compile(r"\b(?:as follows|are|is|was|were|includes?|including|sta
 # Last entries of lists, and an old quotation that needs an explanation
 ENTRIES = ("A contraction of uğuz", "In addition to smaller productions", "Lying on Cape Breton")
 # Introductions that are tables of figures or half in Spanish
-NO_TEXT = {("BI", "farming"), ("MS", "transport"), ("SV", "languages")}
+NO_TEXT = {("AS", "demographics"), ("BG", "demographics"), ("BI", "farming"), ("DK", "culture"), ("EG", "energy"), ("IN", "religion"), ("IQ", "demographics"), ("MS", "transport"), ("NP", "religion"), ("SV", "languages")}
 
 
 def paragraphs(text):
@@ -602,7 +602,11 @@ def paragraphs(text):
     return out
 
 
-def prose(text, limit):
+# The first paragraph falls away here, and the next one is a good start. Elsewhere it is often old or a table.
+LATER = {("AT", "politics"), ("LU", "energy"), ("NL", "energy")}
+
+
+def prose(text, limit, later=False):
     """The beginning of a text in its paragraphs, up to the end of a sentence."""
     out = []
     for paragraph in paragraphs(text):
@@ -611,6 +615,7 @@ def prose(text, limit):
             continue
         got = wiki.tidy(paragraph, left)
         if got.endswith("…") and out: break  # half a sentence after whole ones
+        if not got and later: continue
         if got: out.append(got)
         if len(got) < 0.75 * len(paragraph.strip()): break  # the paragraph was cut
     return "\n".join(out)
@@ -625,7 +630,7 @@ def texts():
         for key, limit in LIMITS.items():
             if key not in raw or (cc, key) in NO_TEXT or key != "name" and raw[key][0] in used:
                 continue
-            used.add(raw[key][0]); text = prose(raw[key][1], limit)
+            used.add(raw[key][0]); text = prose(raw[key][1], limit, (cc, key) in LATER)
             if len(text) >= 60: out[cc][key] = [raw[key][0], text]
     return out
 

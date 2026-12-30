@@ -32,6 +32,13 @@ def outlines(name, cc):
     return gpd.read_parquet(WORK / f"{name}.parquet", filters=[("cc", "==", cc)]).reset_index(drop=True)
 
 
+def database():
+    """A DuckDB connection that writes to disk above 3 GB. On its own it takes up to 80% of the memory of the computer."""
+    import duckdb
+    con = duckdb.connect(); con.execute(f"SET memory_limit='3GB'; SET temp_directory='{WORK / 'duckdb'}'")
+    return con
+
+
 def each(work, items):
     """Does the work for one item after the other. JOBS=3 starts three processes. Each one can need 2 GB, so the default is one."""
     jobs = int(os.environ.get("JOBS", 1))

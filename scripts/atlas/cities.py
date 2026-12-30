@@ -10,7 +10,6 @@ import re
 import urllib.parse
 import zipfile
 
-import duckdb
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -19,7 +18,7 @@ import shapely
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
-from common import PLACES, RAW, WORK, fold, outlines
+from common import PLACES, RAW, WORK, database, fold, outlines
 from links import REGION, TOWN, about_this_town, description, distance, like, local_name, own_names, town_name
 from names import TITLES
 from wiki import by_geonames, entities, ids_of, intros, positions, sizes, tidy
@@ -61,7 +60,7 @@ def part_of_town(name, what, cc, code, larger, is_town):
 
 def osm_towns():
     """Places that OpenStreetMap calls a city or a town, by country and name, and the local name for each Wikidata entry."""
-    rows = duckdb.connect().execute(f"SELECT country, name, name_en, class, wikidata, population, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet')").fetchall()
+    rows = database().execute(f"SELECT country, name, name_en, class, wikidata, population, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet')").fetchall()
     places, local = {}, {}
     for cc, name, english, kind, qid, people, lng, lat in rows:
         # China, Japan and Turkey give the same rank to the districts of their cities.
@@ -96,7 +95,7 @@ def link(g, flat):
     A town moves only when OpenStreetMap and Wikidata agree on another place and OpenStreetMap has no town
     of that name where GeoNames puts it. Returns all candidates that are near, for the check for quarters.
     """
-    rows = duckdb.connect().execute(f"SELECT country, name, name_en, wikidata, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet')").fetchall()
+    rows = database().execute(f"SELECT country, name, name_en, wikidata, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet')").fetchall()
     book, linked = {}, {}
     for cc, name, name_en, qid, lng, lat in rows:
         for n in {fold(name or ""), fold(name_en or "")} - {""}:
@@ -241,7 +240,7 @@ def correct_populations(g, flat, tree, seat_of, is_town):
     for same in book.values():
         twins += [(i, j) for n, i in enumerate(same) for j in same[:n] if distance((g.lng[i], g.lat[i]), (g.lng[j], g.lat[j])) < 60 or fold(g.name[i]) == fold(g.name[j])]
     known = sizes([g.qid[i] for i in high + low + [i for pair in twins for i in pair] if isinstance(g.qid[i], str)])
-    rows = duckdb.connect().execute(f"SELECT country, name, name_en, wikidata, population, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet') WHERE population > 0").fetchall()
+    rows = database().execute(f"SELECT country, name, name_en, wikidata, population, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet') WHERE population > 0").fetchall()
     osm, by_qid = cKDTree(xyz([r[5] for r in rows], [r[6] for r in rows])), {}
     for r in rows:
         if r[3]: by_qid[r[3]] = max(r[4], by_qid.get(r[3], 0))
@@ -319,7 +318,7 @@ def correct_populations(g, flat, tree, seat_of, is_town):
 
 def seats(units):
     """The seat of each region, from Overture, then from GeoNames codes."""
-    con = duckdb.connect(); O = RAW / "overture"
+    con = database(); O = RAW / "overture"
     local = con.execute(f"SELECT id, name, name_en, country cc, wikidata qid, population pop, lng, lat FROM read_parquet('{O}/division_locality.parquet')").df().set_index("id")
     rows = con.execute(f"SELECT id, wikidata, capital_division_ids caps, population pop, local_type FROM read_parquet('{O}/division_admin.parquet')").fetchall()
     rows += con.execute(f"SELECT id, wikidata, capital_division_ids, population, NULL FROM read_parquet('{O}/division_county.parquet')").fetchall()

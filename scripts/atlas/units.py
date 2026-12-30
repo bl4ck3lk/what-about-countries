@@ -6,14 +6,13 @@ import math
 import re
 from collections import Counter
 
-import duckdb
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 import shapely
 from pyproj import Geod
 
-from common import PLACES, RAW, SEA_INSIDE, WORK, fold, slug
+from common import PLACES, RAW, SEA_INSIDE, WORK, database, fold, slug
 
 GEOD = Geod(ellps="WGS84")
 
@@ -202,7 +201,7 @@ def read(con, name):
 
 
 def main():
-    con = duckdb.connect()
+    con = database()
     con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy=true;")
     area = read(con, "area_admin")
     county = read(con, "area_county")

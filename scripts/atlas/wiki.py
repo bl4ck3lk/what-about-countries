@@ -251,11 +251,14 @@ ABBREVIATION = re.compile(r"(?:\b(?:St|Mt|Ste|Dr|Mr|Mrs|No|Nr|Jr|Sr|vs|ca?|appro
 
 # Who is mayor or governor now goes out of date, and anybody can write a wrong name there.
 OFFICE = r"(?:(?:deputy|vice|lord|chief|city|town|district|state|county|provincial|municipal|local government) )*(?:mayor|governor|w[aā]li|prefect|chair(?:man|person|woman)|commissioner|administrator|councill?or|president|member of parliament)\b(?!['’]s)"
-CLAUSE = re.compile(rf", (?:and )?(?:its|the) (?i:{OFFICE}) (?:is|being) [^\W\d_a-z].*$|, and [^\W\d_a-z][\w.’'-]+(?: [^\W\d_a-z][\w.’'-]+)+ (?:is|has been) the (?:current )?(?i:{OFFICE}).*$")
+LEADER = r"(?:President|Prime Minister|Chancellor|Premier|King|Queen|Emir|Sultan|Emperor|Crown Prince)"
+PERSON = rf"(?:{LEADER} )?[A-Z][\w’'-]+(?: (?:[A-Z][\w’'-]*|bin|al))*"
+CLAUSE = re.compile(rf", currently {PERSON}(?: since \d{{4}})?(?:, who [^.]*(?=\.$)|,|(?=\.$))|, {LEADER} {PERSON}(?=\.$)| and led by {LEADER} {PERSON}(?=\.$)|, (?:and )?(?:its|the) (?i:{OFFICE}) (?:is|being) [^\W\d_a-z].*$|, and [^\W\d_a-z][\w.’'-]+(?: [^\W\d_a-z][\w.’'-]+)+ (?:is|has been) the (?:current )?(?i:{OFFICE}).*$")
 HOLDER = re.compile(
     rf"\b(?:[Cc]urrent|[Pp]resent|[Ii]ncumbent|[Ll]ast) (?i:{OFFICE})|(?:^|\b(?:[Tt]he|[Ii]ts|[Ii]t's) |['’]s )(?i:{OFFICE})[^.]{{0,90}}? (?:is|was|has been) (?!(?:The|A|An)\b)[^\W\d_a-z]"
     rf"|^[^\W\d_a-z][\w.’'-]+(?: [\w.’'-]+){{1,6}} (?:is|was|serves as|has been) (?:the |its |a )?(?:[\w-]+['’]s )?(?i:{OFFICE})(?! of (?:the )?[A-Z]\w+ (?:from|until|between))"
-    rf"|\belected (?:as )?(?:the )?(?i:{OFFICE})|\b(?:led|headed|governed|run) by (?:its |the )?(?:[Mm]ayor|[Gg]overnor) [A-Z]|\bmayoralty\b|https?://")
+    rf"|\belected (?:as )?(?:the )?(?i:{OFFICE})|\b(?:led|headed|governed|run) by (?:its |the )?(?:[Mm]ayor|[Gg]overnor) [A-Z]|\bmayoralty\b|https?://"
+    rf"|\b(?:is|are|monarchy|republic) (?:led|headed|governed|ruled|run) by (?:its |the )?(?:current )?{LEADER} [A-Z]|\b[Hh]ead of (?:the )?(?:government|state) since \d{{4}} is\b|^{LEADER} [A-Z]\w+(?: [A-Z]\w*)* is the head of state")
 
 
 # The atlas takes nothing from the World Factbook of the CIA, also not through a sentence in Wikipedia that quotes it or a site that repeats it.
@@ -263,10 +266,14 @@ FACTBOOK = re.compile(r"World Factbook|World Population Review|Index ?Mundi|Worl
 
 
 # Sentences that only say what the article is about.
-EMPTY = re.compile(r"\b[Tt]his (?:article|page|list|section)\b|^All figures are from\b|^(?:The )?[Dd]emographic(?:s| features| statistics)\b.* includes? .*\b(?:population density|other aspects)\b|^\w+(?: use)? in [^.]* describes\b")
+EMPTY = re.compile(r"\b[Tt]his (?:article|page|list|section)\b|^All figures are from\b|^(?:The )?[Dd]emographic(?:s| features| statistics)\b.* includes? .*\b(?:population density|other aspects)\b|^\w+(?: use)? in [^.]* describes\b"
+                   r"|^(?:The )?demographics of [^.]* is about the demographic features\b|^This is a list\b|\bis the main article of\b|^(?:The demographic s|S)tatistics are from\b"
+                   r"|\brefers to (?:the various forms of|the transportation networks|all agricultural)\b|\breflects energy policy and\b")
 
 # Sentences that contradict the country box, the constitution or the same article, or that point to a list that is not shown.
-WRONG = {"The two official languages are English and French.", "Each of the above periods is marked by a dramatic change from the preceding time period, providing a way to define the history."}
+WRONG = {"The two official languages are English and French.",
+         "Legislative power is vested in the National Diet, which consists of the House of Representatives and the Senate.",
+         "The House of Representatives has eighteen standing committees ranging in size from 20 to 50 members and the Senate has sixteen ranging from 10 to 45 members.", "Each of the above periods is marked by a dramatic change from the preceding time period, providing a way to define the history."}
 
 
 def tidy(text, limit=430):
@@ -289,8 +296,8 @@ def tidy(text, limit=430):
         if cut != sentence.strip() and not re.match(r"(?:As|In|Since)\b", cut):
             sentence = f" {cut.rstrip('. ')}."
         # A sentence that points back to one that was left out goes with it.
-        left = bool(FACTBOOK.search(sentence) or HOLDER.search(sentence.strip()) and "seat of" not in sentence or left and re.match(r"(?:This|These|Both|He|She|They|His|Her|Previous)\b", sentence.strip()))
-        if left or EMPTY.search(sentence.strip()) or sentence.strip() in WRONG:
+        left = bool(FACTBOOK.search(sentence) or EMPTY.search(sentence.strip()) or HOLDER.search(sentence.strip()) and "seat of" not in sentence or left and re.match(r"(?:This|These|Both|He|She|They|His|Her|Previous)\b", sentence.strip()))
+        if left or sentence.strip() in WRONG:
             continue
         if out and len(out) + len(sentence) > limit:
             break

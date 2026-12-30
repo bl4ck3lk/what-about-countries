@@ -67,12 +67,17 @@ def ramp(stops, value):
     return np.stack([np.interp(value, keys, rgb[:, i]) for i in range(3)], -1).astype("float32")
 
 
-def shade(height, ground, over=None):
+def steepness(height, ground, over=None):
+    """The slope that only a few per cent of the picture exceed."""
+    dy, dx = np.gradient(height); slope = np.hypot(dx / ground, dy / ground)
+    return float(np.percentile(slope[over], 92)) if over is not None and over.any() else float(np.percentile(slope, 97))
+
+
+def shade(height, ground, steep):
     """Light from the north-west with softer light from two sides. 0 is dark, 1 is lit, about 0.72 is flat."""
     dy, dx = np.gradient(height)
     dx, dy = dx / ground, dy / ground
     # Flat countries need more vertical exaggeration than the Alps to show any shape.
-    steep = float(np.percentile(np.hypot(dx, dy)[over], 92)) if over is not None and over.any() else float(np.percentile(np.hypot(dx, dy), 97))
     exaggerate = float(np.clip(0.52 / max(steep, 1e-4), 0.7, 14))
     dx, dy = dx * exaggerate, dy * exaggerate
     slope = np.arctan(np.hypot(dx, dy)); aspect = np.arctan2(dy, -dx)
@@ -221,7 +226,7 @@ def place(cc):
         mask = cover(inside, z, px0, py0, w, h, 3)
         if (nw, nh) != (w, h):
             ice, mask = (np.asarray(Image.fromarray(v).resize((nw, nh), Image.Resampling.BOX)) for v in (ice, mask))
-        rgb = lit(land_colour(height, lng, lat, ice), shade(ndimage.gaussian_filter(height, 0.6), ground, mask > 0.5))
+        smooth = ndimage.gaussian_filter(height, 0.6); rgb = lit(land_colour(height, lng, lat, ice), shade(smooth, ground, steepness(smooth, ground, mask > 0.5)))
         # Outside the country keep one flat colour, so that the hidden part costs no bytes. A rim stays, or the edge would glow.
         mean = rgb[mask > 0.5].mean(axis=0) if (mask > 0.5).any() else np.array([220, 220, 205])
         near = ndimage.binary_dilation(mask > 0.004, iterations=10)
@@ -236,18 +241,25 @@ def place(cc):
 def world():
     # Light and blur need the ground beyond 180 degrees too, or the two edges of the map would not match.
     side = 16; round_ = lambda a: np.pad(a, ((0, 0), (side, side)), mode="wrap"); inner = lambda a: a[:, side:-side]
-    height = mosaic(5, 0, 0, 32, 32)
-    lng, lat, ground = grid_of(5, 0, 0, 8192, 8192)
+    height, size = mosaic(5, 0, 0, 32, 32), 8192
+    smooth = lambda a, sigma: ndimage.gaussian_filter(round_(a), sigma)
+    ground = grid_of(5, 0, 0, size, size)[2]
+    steep = steepness(smooth(height, 0.7), round_(ground)); steep_sea = steepness(smooth(np.minimum(height, 0), 2.2), round_(ground)); del ground
     land = gpd.read_file(RAW / "ne/ne_50m_admin_0_countries.geojson").geometry
     lakes = gpd.read_file(RAW / "ne/ne_50m_lakes.geojson").geometry
-    ice = cover(list(gpd.read_file(RAW / "ne/ne_10m_glaciated_areas.geojson").geometry) + [shapely.box(-180, -86, 180, -79)], 5, 0, 0, 8192, 8192, 1)
-    mask, water = cover(list(land), 5, 0, 0, 8192, 8192, 2), cover(list(lakes), 5, 0, 0, 8192, 8192, 2)[..., None]
-    colour = lit(land_colour(height, lng, lat, ice), inner(shade(ndimage.gaussian_filter(round_(height), 0.7), round_(ground))), 0.95)
-    colour = colour * (1 - water) + np.array(LAKE, "float32") * water
-    colour = np.where(mask[..., None] > 0.004, colour, np.array([222, 222, 205], "float32"))
-    # The sea has no coastline: the map draws a sharp one on top. Depth fades to the shallowest tint under land.
-    deep = round_(np.minimum(height, 0))
-    sea = lit(ramp(SEA, inner(ndimage.gaussian_filter(deep, 1.6))), inner(shade(ndimage.gaussian_filter(deep, 2.2), round_(ground))), 0.32)
+    ice = cover(list(gpd.read_file(RAW / "ne/ne_10m_glaciated_areas.geojson").geometry) + [shapely.box(-180, -86, 180, -79)], 5, 0, 0, size, size, 1)
+    mask, water = cover(list(land), 5, 0, 0, size, size, 2), cover(list(lakes), 5, 0, 0, size, size, 2)[..., None]
+    colour, sea = np.empty((size, size, 3), "float32"), np.empty((size, size, 3), "float32")
+    for y in range(0, size, 1024):  # in bands: the whole world at once needs more than 10 GB. The filters reach less than 16 pixels.
+        a, b = max(0, y - 16), min(size, y + 1040); cut = np.s_[y - a : y - a + 1024]
+        lng, lat, ground = grid_of(5, 0, a, size, b - a); high, wet = height[a:b], water[a:b]
+        tint = lit(land_colour(high, lng, lat, ice[a:b]), inner(shade(smooth(high, 0.7), round_(ground), steep)), 0.95)
+        tint = tint * (1 - wet) + np.array(LAKE, "float32") * wet
+        colour[y : y + 1024] = np.where(mask[a:b, :, None] > 0.004, tint, np.array([222, 222, 205], "float32"))[cut]
+        # The sea has no coastline: the map draws a sharp one on top. Depth fades to the shallowest tint under land.
+        deep = np.minimum(high, 0)
+        sea[y : y + 1024] = lit(ramp(SEA, inner(smooth(deep, 1.6))), inner(shade(smooth(deep, 2.2), round_(ground), steep_sea)), 0.32)[cut]
+    lat = grid_of(5, 0, 0, 1, size)[1]
     # Web maps end at 85 degrees, and a globe stretches the last row of pixels to the pole. One flat colour there avoids a star of streaks.
     mask[lat[:, 0] < -84.9] = 1  # the tip of the Ross Sea
     for name, rows, last in (("land", lat[:, 0] < -82, lat[:, 0] < -84.5), ("sea", lat[:, 0] > 82, lat[:, 0] > 84.5)):

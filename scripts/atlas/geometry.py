@@ -10,7 +10,6 @@ import subprocess
 import sys
 from functools import lru_cache
 
-import duckdb
 import geopandas as gpd
 import numpy as np
 import rasterio
@@ -19,7 +18,7 @@ from rapidfuzz import fuzz
 from rasterio.windows import from_bounds
 from shapely.strtree import STRtree
 
-from common import OUT, PLACES, RAW, WORK, curly, each, fold, outlines, write_json
+from common import OUT, PLACES, RAW, WORK, curly, database, each, fold, outlines, write_json
 from units import ashore, polygons
 
 R = 6371.0088
@@ -189,7 +188,7 @@ class Encoder:
 
 @lru_cache(1)
 def disputed_lines():
-    con = duckdb.connect(); con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy=true;")
+    con = database(); con.execute("INSTALL spatial; LOAD spatial; SET geometry_always_xy=true;")
     rows = con.execute(f"SELECT ST_AsWKB(geometry) FROM read_parquet('{RAW}/overture/boundary_admin.parquet') WHERE is_disputed").fetchall()
     lines = [shapely.simplify(g, 0.0005) for g in shapely.from_wkb([bytes(r[0]) for r in rows])]
     # Overture has no line for these: the Line of Control and the Crimean isthmus.

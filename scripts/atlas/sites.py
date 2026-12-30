@@ -11,7 +11,6 @@ import re
 import warnings
 import zipfile
 
-import duckdb
 import geopandas as gpd
 import numpy as np
 import pandas as pd
@@ -19,7 +18,7 @@ import pyogrio
 import shapely
 from rapidfuzz import fuzz
 
-from common import PLACES, RAW, WORK, fold, iso3
+from common import PLACES, RAW, WORK, database, fold, iso3
 from minerals import GOODS, USGS, good_of
 
 warnings.filterwarnings("ignore")
@@ -183,7 +182,7 @@ def gazetteer(wanted):
     for cc, name in wanted:
         need.setdefault(cc, set()).add(name)
     found = {}
-    con = duckdb.connect()
+    con = database()
     for cc, names in need.items():
         rows = con.execute(f"SELECT name, ascii, alt, lat, lng, fclass, fcode, pop FROM read_parquet('{WORK}/gazetteer.parquet') WHERE cc = ?", [cc]).fetchall()
         for name, ascii_name, alt, lat, lng, fclass, fcode, pop in rows:

@@ -14,7 +14,7 @@ bun scripts/validate-data.ts      # checks the result
 
 Downloads and intermediate files stay in `.atlas-cache/`, which Git ignores. A file that is there is not downloaded again. Delete it to get a newer one. The addresses of the sources and their editions are in `fetch.py`.
 
-**Memory.** All outlines together, or a world grid, need several GB. So each step is one process and reads one place, or one part of a grid, at a time (`outlines()` and `each()` in `common.py`). On macOS, `build.sh` ends a step that needs more than 8 GB; `ATLAS_MEMORY` changes the limit. Measure a new step on one place first, for example `python scripts/atlas/places.py SB`: the Solomon Islands have one of the most detailed coasts.
+**Memory.** All outlines together, or a world grid, need several GB. So each step is one process and reads one place, or one part of a grid, at a time (`outlines()` and `each()` in `common.py`). The largest needs are 6 GB for `grids` and for the world picture in `relief`, 4 GB for `units` and 1 to 3 GB for the others. On macOS, `build.sh` ends a step that needs more than 8 GB; `ATLAS_MEMORY` changes the limit. Measure a new step on one place first, for example `python scripts/atlas/places.py SB`: the Solomon Islands have one of the most detailed coasts.
 
 Look at the output of `cities`, `power` and `places` after a rebuild. They print what they corrected and what they left out.
 

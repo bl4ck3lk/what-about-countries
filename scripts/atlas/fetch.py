@@ -18,7 +18,7 @@ import numpy as np
 import census
 import facts
 import wiki
-from common import FINE_COAST, OVERTURE, RAW, SEA_INSIDE, WORK
+from common import FINE_COAST, OVERTURE, RAW, SEA_INSIDE, WORK, database
 from indicators import FALLBACK, T
 
 AGENT = "atlas-data-fetch/1.0"
@@ -161,7 +161,6 @@ def world_bank(code):
 
 def overture():
     """Current regions, borders and towns. ODbL 1.0 (OpenStreetMap) and CC BY 4.0."""
-    import duckdb
     base = f"s3://overturemaps-us-west-2/release/{OVERTURE}/theme=divisions"
     names = "names.\"primary\" AS name, names.common['en'] AS name_en"
     boxes = {"BE": (2, 49, 7, 52), "GB": (-9, 49.5, 2.5, 61.5), "RS": (18, 41.5, 23.5, 46.5), "MW": (32, -18, 36.5, -9)}
@@ -179,7 +178,7 @@ def overture():
     missing = {n: q for n, q in tables.items() if not (RAW / f"overture/{n}.parquet").exists()}
     if not missing:
         return
-    con = duckdb.connect()
+    con = database()
     con.execute("INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2'; SET http_retries=6; SET preserve_insertion_order=false; SET geometry_always_xy=true;")
     (RAW / "overture").mkdir(parents=True, exist_ok=True)
     for name, query in missing.items():
@@ -190,11 +189,10 @@ def overture():
 
 def coastline():
     """Detailed land shapes for the places in FINE_COAST and the regions in SEA_INSIDE. ODbL 1.0 (OpenStreetMap)."""
-    import duckdb
     import geopandas as gpd
     import shapely
     folder = RAW / "overture/coast"; folder.mkdir(parents=True, exist_ok=True)
-    con = duckdb.connect(); con.execute("INSTALL httpfs; INSTALL spatial; LOAD spatial; SET geometry_always_xy=true;")
+    con = database(); con.execute("INSTALL httpfs; INSTALL spatial; LOAD spatial; SET geometry_always_xy=true;")
     jobs = {}
     for cc, subtype, name, shape in con.execute(f"SELECT country, subtype, coalesce(name_en, name), ST_AsWKB(geometry) FROM read_parquet('{RAW}/overture/area_admin.parquet')").fetchall():
         cc = {"XE": "BQ", "XS": "BQ", "XJ": "SJ"}.get(cc, cc)
@@ -205,7 +203,7 @@ def coastline():
 
     def ask(job):
         cc, boxes = job
-        con = duckdb.connect()
+        con = database()
         con.execute("LOAD httpfs; LOAD spatial; SET s3_region='us-west-2'; SET http_retries=6; SET enable_http_metadata_cache=true; SET geometry_always_xy=true;")
         base, found = f"s3://overturemaps-us-west-2/release/{OVERTURE}/theme=base/type=land/*", {}
         for x0, y0, x1, y1 in boxes:
@@ -264,14 +262,13 @@ def links():
 
 def gazetteer():
     """Towns, districts, mines and oil fields of the full GeoNames file, as one compact table."""
-    import duckdb
     path = WORK / "gazetteer.parquet"
     if path.exists():
         return
     text = WORK / "allCountries.txt"
     with zipfile.ZipFile(RAW / "geonames/allCountries.zip") as pack:
         pack.extract("allCountries.txt", WORK)
-    duckdb.connect().execute(f"""COPY (SELECT column01 AS name, column02 AS ascii, column03 AS alt, column04::DOUBLE AS lat, column05::DOUBLE AS lng, column06 AS fclass, column07 AS fcode, column08 AS cc, TRY_CAST(column14 AS BIGINT) AS pop
+    database().execute(f"""COPY (SELECT column01 AS name, column02 AS ascii, column03 AS alt, column04::DOUBLE AS lat, column05::DOUBLE AS lng, column06 AS fclass, column07 AS fcode, column08 AS cc, TRY_CAST(column14 AS BIGINT) AS pop
         FROM read_csv('{text}', delim='\t', header=false, quote='', escape='', all_varchar=true, max_line_size=4000000, null_padding=true)
         WHERE column06 IN ('P', 'A') OR column07 LIKE 'MN%' OR column07 LIKE 'MFG%' OR column07 IN ('OILF', 'GASF', 'COLF', 'OILR')) TO '{path}' (FORMAT parquet, COMPRESSION zstd)""")
     text.unlink()

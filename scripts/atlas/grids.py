@@ -12,10 +12,11 @@ import netCDF4
 import numpy as np
 import pandas as pd
 import rasterio
+import shapely
 from rasterio.features import rasterize
 from scipy import sparse
 
-from common import RAW, WORK
+from common import RAW, WORK, outlines
 
 H, W, STEP = 21600, 43200, 1 / 120
 DISPUTED = 32000
@@ -26,29 +27,39 @@ NOT_CROPS = {"alfalfa", "beetfor", "cabbagefor", "carrotfor", "clover", "fornes"
 
 
 def places_table():
-    """All regions, and the places that have none: key, country, land area, shape."""
-    units = gpd.read_parquet(WORK / "units.parquet"); units["land"] = units.km2 - units.lakes
-    nations = gpd.read_parquet(WORK / "countries.parquet")
+    """All regions, and the places that have none: key, country, land area, latitude. The outlines stay in their file; shapes_of() reads them."""
+    units = pd.read_parquet(WORK / "units.parquet", columns=["key", "cc", "km2", "lakes"]); units["land"] = units.km2 - units.lakes
+    nations = pd.read_parquet(WORK / "countries.parquet", columns=["cc", "km2"])
     lone = nations[~nations.cc.isin(units.cc)]
-    return pd.concat([t[["key", "cc", "land", "geometry"]] for t in (units, lone.assign(key=lone.cc, land=lone.km2))], ignore_index=True)
+    table = pd.concat([t[["key", "cc", "land"]] for t in (units, lone.assign(key=lone.cc, land=lone.km2))], ignore_index=True)
+    table["lat"] = [shapely.point_on_surface(g).y for cc in table.cc.unique() for _, g in shapes_of(table, cc)]
+    return table
+
+
+def shapes_of(table, cc):
+    """The number and the outline of each region of a place."""
+    rows = table.index[table.cc == cc]
+    return list(zip(rows, outlines("countries" if table.key[rows[0]] == cc else "units", cc).geometry))
 
 
 def too_small(table):
     """Where a region is smaller than the cells of a grid, the figure would be that of its neighbours: one flag per region for each grid."""
-    cell = (6371.0088 * np.radians(1 / 60)) ** 2 * np.cos(np.radians(table.geometry.representative_point().y))  # one square minute in km2
+    cell = (6371.0088 * np.radians(1 / 60)) ** 2 * np.cos(np.radians(table.lat))  # one square minute in km2
     return {"people": table.land < 4, "income": table.land < 25 * cell, "herds": table.land < 25 * cell, "crops": table.land < 9 * cell}
 
 
-def label_grid(shapes):
+def label_grid(table):
     path = WORK / "labels.npy"
     if path.exists() and path.stat().st_mtime > (WORK / "units.parquet").stat().st_mtime:
         return np.load(path, mmap_mode="r")
     disputed = gpd.read_parquet(WORK / "disputed.parquet").geometry
     transform = rasterio.transform.from_origin(-180, 90, STEP, STEP)
-    grid = rasterize([(g, DISPUTED) for g in disputed] + [(g, i + 1) for i, g in enumerate(shapes)], out_shape=(H, W), transform=transform, fill=0, dtype="int16")
+    grid = rasterize([(g, DISPUTED) for g in disputed], out_shape=(H, W), transform=transform, fill=0, dtype="int16")
+    for cc in table.cc.unique():  # place by place: all outlines at once need more than 8 GB here
+        rasterize([(g, i + 1) for i, g in shapes_of(table, cc)], out=grid, transform=transform)
     # Tiny places can miss every cell centre. Give them each cell they touch, if it is free.
-    present = np.bincount(grid.ravel().astype(np.int64), minlength=DISPUTED + 1)
-    for i, g in enumerate(shapes):
+    present = sum(np.bincount(grid[r : r + 1200].ravel(), minlength=DISPUTED + 1) for r in range(0, H, 1200))
+    for i, g in (row for cc in table.cc[present[1 : len(table) + 1] < 12].unique() for row in shapes_of(table, cc)):
         if present[i + 1] < 12:
             x0, y0, x1, y1 = g.bounds
             r0, r1, c0, c1 = int((90 - y1) / STEP) - 1, int((90 - y0) / STEP) + 2, int((x0 + 180) / STEP) - 1, int((x1 + 180) / STEP) + 2
@@ -94,9 +105,9 @@ def shares(labels, n, rows, cols, factor):
 
 def main():
     table = places_table()
-    keys, shapes, small = list(table.key), list(table.geometry), too_small(table)
+    keys, small = list(table.key), too_small(table)
     n = len(keys)
-    labels = label_grid(shapes)
+    labels = label_grid(table)
     print("labels ready:", len(np.unique(labels[::7, ::7])), "of", n, "seen in a sample", flush=True)
 
     # Population, and GDP per person weighted by where people live.

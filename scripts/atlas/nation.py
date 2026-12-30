@@ -6,13 +6,12 @@ import re
 import time
 import zipfile
 
-import duckdb
 import numpy as np
 import pandas as pd
 
 import agencies
 import facts
-from common import OUT, PLACES, RAW, REPO, WORK, curly, fold, iso3, write_json
+from common import OUT, PLACES, RAW, REPO, WORK, curly, database, fold, iso3, write_json
 from goods import ANIMAL, FARM, HERDS, HS4
 from indicators import FALLBACK, SOURCES, T
 
@@ -388,12 +387,12 @@ def trade():
     z = zipfile.ZipFile(RAW / "baci/baci22.zip"); path = WORK / "baci24.parquet"
     if not path.exists():
         name = next(n for n in z.namelist() if "Y2024" in n); z.extract(name, WORK)
-        duckdb.connect().execute(f"COPY (SELECT i AS seller, j AS buyer, lpad(k::VARCHAR, 6, '0') AS hs6, v AS value FROM read_csv('{WORK / name}', header=true, types={{'k': 'VARCHAR', 'q': 'VARCHAR'}})) TO '{path}' (FORMAT parquet, COMPRESSION zstd)")
+        database().execute(f"COPY (SELECT i AS seller, j AS buyer, lpad(k::VARCHAR, 6, '0') AS hs6, v AS value FROM read_csv('{WORK / name}', header=true, types={{'k': 'VARCHAR', 'q': 'VARCHAR'}})) TO '{path}' (FORMAT parquet, COMPRESSION zstd)")
         (WORK / name).unlink()
     codes = pd.read_csv(io.BytesIO(z.read(next(n for n in z.namelist() if "country_codes" in n))), keep_default_na=False)
     cc = {r.country_code: "TW" if r.country_iso3 == "S19" else r.country_iso2 for r in codes.itertuples()}
     sector = {c: i for i, (_, chapters) in enumerate(SECTORS) for c in chapters}
-    con = duckdb.connect(); out = {p: {} for p in PLACES}
+    con = database(); out = {p: {} for p in PLACES}
     for side, me, partner in (("exports", "seller", "buyer"), ("imports", "buyer", "seller")):
         goods = con.execute(f"SELECT {me} AS me, left(hs6, 4) AS h, sum(value) AS v FROM '{path}' GROUP BY ALL").df()
         friends = con.execute(f"SELECT {me} AS me, {partner} AS other, sum(value) AS v FROM '{path}' GROUP BY ALL").df()
