@@ -41,7 +41,8 @@ export const compact = (v: number) => minus(formatter({ notation: 'compact', max
 export function statValue(id: string, v: number, unit: 'full' | 'short' | 'none' = 'full') {
   const t: Indicator = INDICATORS[id];
   const digits = Math.abs(v) < 1 && t.dec === 1 && v !== 0 ? 2 : t.dec;
-  const number = t.style === 'c' ? large(v, unit === 'short') : fixed(v, digits);
+  const all = t.suf.trim().startsWith('%') && v === 100; // all of them: "100%", not "100.0%"
+  const number = t.style === 'c' ? large(v, unit === 'short') : fixed(v, all ? 0 : digits);
   const money = t.pre ? (number.startsWith('−') ? `−${t.pre}${number.slice(1)}` : t.pre + number) : number;
   if (unit === 'none') return money;
   const suffix = t.suf.trim();

@@ -66,6 +66,7 @@ describe('Numbers', () => {
     expect([large(213421037), large(999960), large(1234), large(0.05)]).toEqual(['213 million', '1 million', '1,230', '0.05']);
     expect(statValue('gdp', 2.17e12)).toBe('$2.17 trillion');
     expect(statValue('growth', -3.27)).toBe('−3.3% a year');
+    expect([statValue('internet', 100, 'short'), statValue('internet', 95.94, 'short')]).toEqual(['100%', '95.9%']);
     expect([1, 2, 3, 4, 11, 12, 13, 21, 112].map(ordinal)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '112th']);
     expect([percent(0.05), percent(4.26), percent(45.4)]).toEqual(['0.05%', '4.3%', '45%']);
     expect([tonnes(428e6), tonnes(82), tonnes(1500, 'diamond')]).toEqual(['428 million t', '82 t', '1,500 carats']);
