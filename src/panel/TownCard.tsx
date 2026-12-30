@@ -53,7 +53,7 @@ export function TownCard({ index }: { index: number }) {
             {siteOutput(s).slice(0, 3).map(text => <span key={text}>{text}</span>)}<span>{whole(km)} km away</span></div>
         </li>)}</ul>
       </Part>}
-      <Source names={[...(isListed(t) || around ? ['uncities' as const] : []), 'geonames', 'osm', 'wikidata', ...(air ? ['airports' as const] : [])]}>{year && `People: census or official estimate of ${year}.`}</Source>
+      <Source names={[...(isListed(t) || around ? ['uncities' as const] : []), 'geonames', 'osm', 'wikidata', ...(year && !isListed(t) ? ['wikipedia' as const] : []), ...(air ? ['airports' as const] : [])]}>{year && `People: census or official estimate of ${year}.`}</Source>
     </>
   );
 }

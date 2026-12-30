@@ -45,6 +45,7 @@ const LINKS = {
   uncities: ['UN table of city populations', 'https://data.un.org/Data.aspx?d=POP&f=tableCode%3a240'],
   osm: ['OpenStreetMap', 'https://www.openstreetmap.org/copyright'],
   wikidata: ['Wikidata', 'https://www.wikidata.org/'],
+  wikipedia: ['Wikipedia', 'https://en.wikipedia.org/'],
   airports: ['OurAirports', 'https://ourairports.com/'],
   earth: ['Natural Earth', 'https://www.naturalearthdata.com/'],
   unesco: ['UNESCO World Heritage List', 'https://whc.unesco.org/en/list/'],
@@ -62,7 +63,7 @@ export function Source({ names, children }: { names: SourceName[]; children?: Re
 /** The sources of the figures for the people of towns */
 export function TownSource({ towns, children }: { towns: TownRow[]; children?: ReactNode }) {
   const { listed, others, note } = townSource(towns);
-  return <Source names={[...(listed ? ['uncities' as const] : []), ...(others ? ['geonames', 'osm', 'wikidata'] as const : [])]}>{note} {children}</Source>;
+  return <Source names={[...(listed ? ['uncities' as const] : []), ...(others ? ['geonames', 'osm', 'wikidata', 'wikipedia'] as const : [])]}>{note} {children}</Source>;
 }
 /** The sources of a list of statistics */
 export function StatSources({ ids, now }: { ids: string[]; now: Profile['now'] }) {

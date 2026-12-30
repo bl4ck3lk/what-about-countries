@@ -10,7 +10,7 @@ export const INCOME_YEARS = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024];
 export const ESTIMATES = {
   pop: {
     short: 'WorldPop, 2025',
-    note: 'Estimate for 2025, added up from the WorldPop population grid. We compared 173 regions in Brazil, the United States and the European Union with official figures: half of the estimates are within 2%, and nine in ten within 9%.',
+    note: 'Estimate for 2025, added up from the WorldPop population grid. We compared 173 regions in Brazil, the United States and the European Union with official figures: half of the estimates are within 2%, and nine in ten within 9%. In regions under 30 km² an estimate can be wrong by a factor of two.',
     link: 'https://hub.worldpop.org/',
   },
   income: {
