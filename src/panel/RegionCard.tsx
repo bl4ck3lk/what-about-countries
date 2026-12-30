@@ -16,7 +16,7 @@ import { PlantSources } from './Energy';
 import { heads } from './Farming';
 import { Heritage } from './Heritage';
 import { OWN } from './Stats';
-import { Back, Estimate, Facts, GoodMark, LocalName, Method, Part, Source, TownSource, external, useMore } from './parts';
+import { Back, Estimate, Facts, GoodMark, LocalName, Method, Part, Source, TownSource, useMore } from './parts';
 
 /** Place of a value among all regions of the country, the largest first */
 const place = (values: (number | null | undefined)[], own: number) => 1 + values.filter(v => v !== null && v !== undefined && v > own).length;
@@ -49,7 +49,7 @@ export function RegionCard({ index }: { index: number }) {
         ['Area', <>{km2(r.km2)}<small>{ordinal(place(all.map(x => x.km2), r.km2))} of {all.length}{r.lakes && `, with ${km2(r.lakes)} of lakes`}</small></>],
         ['Seat', seat && <a href={routeHash({ cc: country.iso2, subject: route.subject, city: towns[r.seat!] })}>{seat[0]}</a>],
       ]} />
-      {r.popYear && <p className="source">People: census or official estimate, from <a {...external} href="https://www.wikidata.org/">Wikidata</a> and Wikipedia.</p>}
+      {r.popYear && <p className="source">People: census or official estimate, from {map!.popFrom}.</p>}
       <Texts kind="regions" index={index} />
       {parts.map(p => p[1])}
       <Method kinds={[...(r.pop === undefined || r.popYear ? [] : ['pop' as const]), ...(r.income ? ['income' as const] : []), ...(r.crops?.length ? ['crops' as const] : []), ...(r.herds ? ['herds' as const] : [])]} />

@@ -118,11 +118,11 @@ describe('Regions', () => {
   });
 
   it('says whether the people of the regions are counted or estimated', () => {
-    const [a, b] = regions, counted = { ...a, popYear: 2020 };
-    expect(popSource(regions)).toEqual({ estimate: true, text: 'WorldPop, 2025' });
-    expect(popSource([counted, { ...b, popYear: 2020 }])).toEqual({ estimate: false, text: 'Census or official estimate, 2020, from Wikidata and Wikipedia' });
-    expect(popSource([counted, { ...b, popYear: 2022 }, { ...b, pop: undefined }]).text).toBe('Census or official estimate, 2020 to 2022, from Wikidata and Wikipedia');
-    expect(popSource([counted, b]).text).toBe('Census or official estimate, 2020, from Wikidata and Wikipedia. For 1 of the 2: WorldPop, 2025, an estimate');
+    const [a, b] = regions, counted = { ...a, popYear: 2020 }, popFrom = 'Wikidata';
+    expect(popSource({ regions })).toEqual({ estimate: true, text: 'WorldPop, 2025' });
+    expect(popSource({ regions: [counted, { ...b, popYear: 2020 }], popFrom })).toEqual({ estimate: false, text: 'Census or official estimate, 2020, from Wikidata' });
+    expect(popSource({ regions: [counted, { ...b, popYear: 2022 }, { ...b, pop: undefined }], popFrom: 'the statistics office' }).text).toBe('Census or official estimate, 2020 to 2022, from the statistics office');
+    expect(popSource({ regions: [counted, b], popFrom }).text).toBe('Census or official estimate, 2020, from Wikidata. For 1 of the 2: WorldPop, 2025, an estimate');
   });
 
   it('names the source and the years of the figures for towns', () => {

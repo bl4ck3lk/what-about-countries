@@ -28,7 +28,7 @@ function RegionTable({ one, many }: { one: string; many: string }) {
     return map!.regions!.map((r, i) => ({ r, i, income: relativeIncome(r, average), density: densityOf(r) }));
   }, [map]);
   type Row = { r: RegionInfo; i: number; income: number | null; density: number | null };
-  const counted = rows.filter(x => x.r.pop !== undefined).length, incomes = rows.some(x => x.income !== null), source = popSource(map!.regions!);
+  const counted = rows.filter(x => x.r.pop !== undefined).length, incomes = rows.some(x => x.income !== null), source = popSource(map!);
   // One year for the whole table stands below it. Different years stand beside their figures.
   const years = new Set(rows.flatMap(x => x.r.pop === undefined ? [] : [x.r.popYear])), origin = (r: RegionInfo) => years.size > 1 && <small>{r.popYear ?? 'estimate'}</small>;
   const columns: Column<Row>[] = [

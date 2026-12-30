@@ -100,7 +100,7 @@ export interface Site {
 export type HeritageRow = [id: number, name: string, year: number, kind: 0 | 1 | 2, lng: Num, lat: Num, region: number, danger?: Num, parts?: Num];
 export type PlantRow = [name: string, fuel: string, megawatts: number, lng: number, lat: number, region: number];
 export interface PlaceMap {
-  regions?: RegionInfo[]; towns?: TownRow[]; tz?: string[]; sites?: Site[]; power?: PlantRow[]; heritage?: HeritageRow[];
+  regions?: RegionInfo[]; /** Source of the official figures for people in `regions` */ popFrom?: string; towns?: TownRow[]; tz?: string[]; sites?: Site[]; power?: PlantRow[]; heritage?: HeritageRow[];
   /** Capacity of the listed power stations in % of the national capacity, by kind */ cover?: Record<string, number>;
   airports?: [name: string, code: string, lng: number, lat: number, size: number, city?: string][]; ports?: [string, number, number, number][];
   peaks?: [string, number, number, number][]; nature?: [string, string, number, number, number, number][];

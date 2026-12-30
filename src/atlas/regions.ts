@@ -10,7 +10,7 @@ export const INCOME_YEARS = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024];
 export const ESTIMATES = {
   pop: {
     short: 'WorldPop, 2025',
-    note: 'Estimate for 2025, added up from the WorldPop population grid. We compared 173 regions in Brazil, the United States and the European Union with official figures: half of the estimates are within 2%, and nine in ten within 9%. In regions under 30 km² an estimate can be wrong by a factor of two.',
+    note: 'Estimate for 2025, added up from the WorldPop population grid. Compared with the official figures of 2,600 regions in 155 places, half of the estimates are within 2%, and nine in ten within 13%. Small regions are the weakest: under 30 km², one in ten is off by more than a third.',
     link: 'https://hub.worldpop.org/',
   },
   income: {
@@ -36,11 +36,11 @@ export const ESTIMATES = {
 } as const;
 export type EstimateKind = keyof typeof ESTIMATES;
 
-/** Where the figures for the people of the regions come from: the statistics office of the country, the world grid, or both. */
-export function popSource(regions: RegionInfo[]): { estimate: boolean; text: string } {
+/** Where the figures for the people of the regions come from: a census or an official estimate, the world grid, or both. */
+export function popSource({ regions = [], popFrom }: Pick<PlaceMap, 'regions' | 'popFrom'>): { estimate: boolean; text: string } {
   const known = regions.filter(r => r.pop !== undefined), years = known.flatMap(r => r.popYear ?? []).sort((a, b) => a - b), last = years[years.length - 1];
   if (!years.length) return { estimate: true, text: ESTIMATES.pop.short };
-  const official = `Census or official estimate, ${years[0] === last ? last : `${years[0]} to ${last}`}, from Wikidata and Wikipedia`, missing = known.length - years.length;
+  const official = `Census or official estimate, ${years[0] === last ? last : `${years[0]} to ${last}`}, from ${popFrom}`, missing = known.length - years.length;
   return { estimate: false, text: missing ? `${official}. For ${missing} of the ${known.length}: ${ESTIMATES.pop.short}, an estimate` : official };
 }
 

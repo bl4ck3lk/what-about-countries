@@ -98,7 +98,7 @@ export function viewsFor({ cc, subject, map, crops, stat, world, visas, pick }: 
       ];
     }
     case 'people': {
-      const legend = { unit: 'people per km²', ...ramp(DENSITY) }, density = regions.map(densityOf), counted = popSource(regions);
+      const legend = { unit: 'people per km²', ...ramp(DENSITY) }, density = regions.map(densityOf), counted = popSource(map ?? {});
       return [
         { id: 'density', name: 'Where people live', paint: { kind: 'density' }, legend: { ...legend, title: 'Population density', estimate: true, note: `Blank: nobody. ${ESTIMATES.pop.short}.` } },
         ...(known(density).length > 1 ? [shaded('regions', 'By region', density, DENSITY, { ...legend, title: 'Population density by region', estimate: counted.estimate, note: `${counted.text}.` },
