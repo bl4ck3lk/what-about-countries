@@ -6,8 +6,6 @@ export type Region =
   | 'Oceania'
   | 'Antarctica';
 
-export type RegionFilter = Region | 'All' | 'Territories';
-
 export type PhraseType = 'greeting' | 'funny' | 'icebreaker';
 
 export interface Phrase {
@@ -29,7 +27,7 @@ export interface MediaPick {
   note: string;
 }
 
-/** The short entry that the first page load needs. `scripts/build-places.mjs` writes these. */
+/** The short entry that every page needs. `scripts/build-places.mjs` writes these. */
 export interface Place {
   /** ISO 3166-1 alpha-2 code (uppercase), plus XK for Kosovo */
   iso2: string;
@@ -44,19 +42,11 @@ export interface Place {
   sovereignty: string;
   lat: number;
   lng: number;
-  /** Camera altitude when flying to this country (0.45 for microstates, 1.0-1.9 for larger) */
-  zoomAltitude: number;
-  /** True for microstates & tiny island territories that also render a glowing pinpoint beacon */
-  isMicrostate?: boolean;
   officialLanguages: string[];
-  /** Neighboring or nearby ISO2 codes for quick border-hopping */
+  /** Codes of neighbouring or nearby places */
   neighbors?: string[];
-  /** The first phrase of the full page */
-  hello: Pick<Phrase, 'native' | 'transliteration' | 'english'>;
   /** Other names that people search for */
   aliases?: string[];
-  /** True when the bundled map has no shape for this place, so the globe shows a dot */
-  noOutline?: boolean;
   /** The region file that holds the full page */
   file: string;
 }
@@ -73,11 +63,4 @@ export interface CountryDossier extends Place {
     book: MediaPick;
     song: MediaPick;
   };
-}
-
-export interface GlobeHandle {
-  flyTo: (lat: number, lng: number, altitude?: number) => void;
-  zoomIn: () => void;
-  zoomOut: () => void;
-  resetView: () => void;
 }

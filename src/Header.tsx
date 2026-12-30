@@ -1,0 +1,35 @@
+import { useEffect, useRef } from 'react';
+import { SUBJECTS, routeHash, type Route } from './atlas/route';
+import { Flag } from './components/Flag';
+import type { Place } from './types/country';
+import { Search } from './Search';
+
+export function Header({ route }: { route: Route }) {
+  return (
+    <header className="head">
+      <a className="logo" href="#/">What About Countries</a>
+      <Search route={route} />
+      <nav aria-label="Site">
+        <a href="#/world/gdppc" aria-current={!route.cc && !!route.stat ? 'page' : undefined}>Compare countries</a>
+        <a href="#/about" aria-current={route.about ? 'page' : undefined}>About the data</a>
+      </nav>
+    </header>
+  );
+}
+
+/** The subjects of the open country. Each one changes the map and the figures together. */
+export function SubjectBar({ country, route }: { country: Place; route: Route }) {
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const own = bar.current?.querySelector<HTMLElement>('[aria-current]');
+    if (own && bar.current) bar.current.scrollTo({ left: own.offsetLeft - bar.current.offsetLeft - (bar.current.clientWidth - own.clientWidth) / 2, behavior: 'smooth' });
+  }, [route.subject]);
+  return (
+    <div className="subjects">
+      <a className="subjects-place" href={`#/${country.iso2}`}><Flag place={country} />{country.name}</a>
+      <nav ref={bar} aria-label={`Subjects for ${country.name}`}>
+        {SUBJECTS.map(s => <a key={s.id} href={routeHash({ cc: country.iso2, subject: s.id })} aria-current={s.id === route.subject ? 'page' : undefined}>{s.name}</a>)}
+      </nav>
+    </div>
+  );
+}

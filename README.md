@@ -1,8 +1,19 @@
 # What About Countries?
 
-Explore 250 countries and territories on a 3D globe. Learn a greeting, read a local story, or find a film, book or song. Six guided journeys connect places through music, food, language and cinema, and nine more follow a shared language.
+A world atlas in the browser. It covers 250 countries and territories, with the source and the year of each figure.
 
-Each place also shows the local time, the next public holiday, key figures, World Heritage sites and live radio. The globe shades the night side of the Earth. A daily challenge asks which place a greeting comes from. You can lay the outline of one country over another to compare sizes, and colour the globe by where your passport goes without a visa. Each place has its own link, such as `/#/JP`.
+Select a country to see its regions and cities on the map and its figures beside it. Ten subjects change both at once: overview, land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. For example, “Farming” shows what each region grows, and “Mining and energy” shows mines, wells and power stations. Each region and each city has a page of its own. “Compare countries” colours the world by any of 120 statistics, for any year on record.
+
+Each page has its own link:
+
+| Link | Page |
+| --- | --- |
+| `#/BR` | Brazil |
+| `#/BR/farming` | farming in Brazil |
+| `#/BR/farming/region/PA` | the state of Pará, on the farming map |
+| `#/BR/city/recife` | the city of Recife |
+| `#/world/gdppc` | GDP per person in all countries |
+| `#/about` | sources, licences and methods |
 
 ## Run locally
 
@@ -13,7 +24,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open the local address printed by Vite in a WebGL 2 browser. Drag the globe to rotate it, select a place, or press `/` to search. Search also knows common other names, such as USA and Holland. Press `R` for a surprise and `Esc` to close the panel.
+Open the local address printed by Vite in a browser with WebGL 2. Drag the globe, select a country, then a region or a city. Press `/` to search for a country, region, city or statistic; other names such as Holland and München work too. Press `Esc` to go up one level. Without WebGL 2 the map is missing, and all figures and tables still work.
 
 ## Checks and production build
 
@@ -42,13 +53,14 @@ To use Workers Builds in place of Pages, connect the repository to it. Use `main
 
 ## Data and privacy
 
-- Your stamps, your daily challenge streak, the passport you chose for the visa map and your last used music service stay in the browser's local storage. Clearing site data removes them all.
+- The passport that you choose for the visa map stays in the browser's local storage. Clearing site data removes it.
 - The site serves its own fonts and flags. Optional pronunciation uses the browser's speech service. Some voices may use a network service. The phonetic guide remains available without audio.
 - Local radio contacts the [Radio Browser](https://www.radio-browser.info/) directory only after you select Find stations. A station receives a request from your browser when you play it.
-- The atlas loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. Original illustrations remain visible when artwork is missing.
-- Watch, Read and Listen open matched titles or searches on external sites. Playback depends on the service and region. When you change a pick, update or remove its catalog IDs in `src/data/media.json`.
-- Time zones, figures, holidays, World Heritage sites and visa rules are baked into the build. The site does not call those services. Visa rules change often; the panel shows the date of the data and tells readers to check official advice.
-- The map uses [Natural Earth](https://www.naturalearthdata.com/) boundaries. The relief and the ocean depth in `public/data/relief.webp` come from the Natural Earth shaded relief and ocean bottom images, which are in the public domain. Day and night follow the real position of the sun. The city lights are illustrative. The bundled map is ready to use. Run `bun run fetch:topo` only to refresh it.
+- The page “Culture” loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. A symbol stands in when a picture is missing.
+- Links to films, books and songs open matched titles or searches on external sites. Playback depends on the service and region. When you change a pick, update or remove its catalog IDs in `src/data/media.json`.
+- Time zones, figures, holidays, texts and visa rules are baked into the build. The site does not call those services. Visa rules change often; the panel shows the date of the data and tells readers to check official advice.
+- The site serves all map data itself. The map contacts no other service, so no other service learns which country a reader opens.
+- The world view uses [Natural Earth](https://www.naturalearthdata.com/) boundaries. Run `bun run fetch:topo` only to refresh them.
 
 ## Refresh the data
 

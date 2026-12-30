@@ -1,23 +1,15 @@
+import type { Place } from '../types/country';
+
 /** Reference data that `scripts/fetch-almanac.mjs` bakes into JSON. Each file loads on demand. */
 export interface Almanac {
   /** IANA time zone of the capital */
   tz?: string;
   pop?: number;
-  /** Year of the population figure */
-  year?: number;
   /** Surface area in km² */
   area?: number;
-  /** Life expectancy at birth, in years */
-  life?: number;
-  /** Share of people who use the internet, in percent */
-  online?: number;
-  /** Share of people who live in towns and cities, in percent */
-  urban?: number;
   /** English Wikipedia and Wikivoyage article titles */
   wiki?: string;
   voyage?: string;
-  /** World Heritage sites: UNESCO id, name, latitude, longitude */
-  sites?: [number, string, number, number][];
 }
 export type Holidays = Record<string, Record<string, string>>;
 export interface Visas {
@@ -43,6 +35,15 @@ export function codes(run = '') {
   return new Set(run.match(/../g) ?? []);
 }
 
+/** The visa rule for a passport and a destination, or nothing when the data set has no rule. */
+export function visaRule(visas: Visas | undefined, passport: Place | undefined, place: Place) {
+  const rules = passport && visas?.passports[passport.iso2];
+  if (!rules || !visas.passports[place.iso2] || passport === place) return;
+  return codes(rules[0]).has(place.iso2) ? 'no visa is needed'
+    : codes(rules[1]).has(place.iso2) ? 'a visa on arrival or an online visa is available'
+    : 'a visa is needed before travel';
+}
+
 /** The calendar date in a time zone, as YYYY-MM-DD. */
 export function localDate(tz: string, now: Date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
@@ -52,8 +53,4 @@ export function localDate(tz: string, now: Date) {
 export function nextHoliday(days: Record<string, string> | undefined, today: string) {
   const date = Object.keys(days ?? {}).sort().find(day => day >= today);
   return date ? { date, name: days![date], today: date === today } : undefined;
-}
-
-export function compact(value: number) {
-  return new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 }).format(value);
 }
