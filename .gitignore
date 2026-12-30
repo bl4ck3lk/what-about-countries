@@ -17,3 +17,5 @@ dist/
 .playwright-mcp/
 IDEA.md
 .worktrees/
+.atlas-cache/
+__pycache__/

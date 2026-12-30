@@ -1,0 +1,470 @@
+"""Step 4. Towns: which ones to show, what each one is, and a short text for towns and regions.
+
+Sources: GeoNames, Overture Maps (seats of government), Wikidata, Wikipedia (CC BY-SA 4.0),
+OurAirports, Natural Earth ports.
+"""
+import io
+import json
+import math
+import re
+import urllib.parse
+import zipfile
+
+import duckdb
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+import rasterio
+import shapely
+from scipy import ndimage
+from scipy.spatial import cKDTree
+
+from common import PLACES, RAW, WORK, fold
+from links import REGION, TOWN, about_this_town, description, distance, like, local_name, own_names, town_name
+from names import TITLES
+from wiki import by_geonames, entities, ids_of, intros, positions, sizes, tidy
+
+COLS = "gid name ascii alt lat lng fclass fcode cc cc2 a1 a2 a3 a4 pop elev dem tz mod".split()
+# Sections of towns, ruined, historical and abandoned places are not towns.
+NOT_TOWNS = {"PPLX", "PPLH", "PPLQ", "PPLW", "PPLCH", "STLMT", "PPLR"}
+JERUSALEM = 281184  # the seat of government of Israel; GeoNames does not call it a capital
+CITY_STATES = {"SG", "HK", "MO"}  # the districts of these are the only places that they have
+CITY_REGIONS = {"CN-SH", "MX-CMX", "JP-13", "TR-34", "BR-DF", "AO-LUA"}  # regions that are one city, or nearly
+# Hecun in Hebei carries the people of Jiangshan in Zhejiang, Porto de Mós in the Algarve those of the one in Leiria, Água Rasa in Minas Gerais
+# those of a district of São Paulo; Iztapalapa is a borough of Mexico City, Klinteby Frihed a hamlet, "Eglise Catholique, Centrale GIKO" a church.
+# "Kalikot District" is a district, "Ol Kalau South Settlement" a farming scheme. The other records have no proper name, or repeat a town: "CPF",
+# "gorod Solnetchnogorsk".
+NOT_TOWNS_HERE = {1808747, 2264428, 3472898, 3526683, 2618741, 11610338, 12217890, 11776813, 11125823, 11125824, 12809070, 13631665, 8256270, 1283268, 11829943,
+                  2422488}  # Camayenne, a quarter of Conakry with the people of the whole city
+PART_OF_TOWN = re.compile(r"^(?:(?:an?|the|former|administrative|urban|city|central|inner|outer|residential|large|affluent|special|municipal|suburban|metropolitan|historic|historical|northern|southern|eastern|western|southside|northside|cadastral) )*(?:borough|district|neighbou?rhood|quarter|suburb|ward|subdistrict|arrondissement|sector|area|section|locality|boroughs?)s?\b(?!.*\bcapital\b).*\b(?:of|in|within)\b", re.I)
+QUARTER = re.compile(r"\b(?:borough|neighbou?rhood|quarter|ward|section|arrondissement)s?\b", re.I)
+KM = 111.195
+
+
+def radius(people):
+    """Kilometres that a large city of that many people reaches from its centre, at 6,000 people per km²."""
+    return math.sqrt(people / 18850)
+
+
+def part_of_town(name, what, cc, code, larger, is_town):
+    """True for a quarter of one of the larger towns nearby. `larger`: their names, each with its distance in radii of that town.
+
+    A "neighbourhood of X" is always a part of X. A "district" or "suburb" of X is often a town of its own, and X is often
+    the province around both. It counts as a part only near the area that X covers, or inside it when OpenStreetMap has a
+    town of this name (`is_town`). In El Salvador and Paraguay a district is what other countries call a municipality."""
+    if not what or code == "PPLA" or cc in ("PY", "SV") or not PART_OF_TOWN.search(what) or re.search(r"\band (?:town|city)\b|\bcapital\b|^suburb(?:an)? city\b", what):
+        return False
+    head, *rest = re.split(r"\b(?:of|in|within)\b", what, maxsplit=1); around = f" {fold(rest[0])} "
+    reach = 1 if is_town else 3 if QUARTER.search(head) or cc in ("AU", "NZ", "ZA") and "suburb" in head else 1.5
+    return f" {fold(name)} " not in around and any(d < reach and f" {n} " in around for n, d in larger)
+
+
+def osm_towns():
+    """Places that OpenStreetMap calls a city or a town, by country and name, and the local name for each Wikidata entry."""
+    rows = duckdb.connect().execute(f"SELECT country, name, name_en, class, wikidata, population, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet')").fetchall()
+    places, local = {}, {}
+    for cc, name, english, kind, qid, people, lng, lat in rows:
+        # China, Japan and Turkey give the same rank to the districts of their cities.
+        if kind in ("city", "town") and cc not in ("CN", "JP", "TR"):
+            for n in {fold(name or ""), fold(english or "")} - {""}:
+                places.setdefault((cc, n), []).append((lng, lat))
+        if qid and name and (people or 0) >= local.get(qid, (0, ""))[0]:
+            local[qid] = (people or 0, name)
+    return places, {q: name for q, (_, name) in local.items()}
+
+
+def xyz(lng, lat):
+    a, b = np.radians(np.asarray(lng, float)), np.radians(np.asarray(lat, float))
+    return np.column_stack([np.cos(b) * np.cos(a), np.cos(b) * np.sin(a), np.sin(b)]) * 6371.0
+
+
+def towns():
+    raw = zipfile.ZipFile(RAW / "geonames/cities500.zip").read("cities500.txt")
+    g = pd.read_csv(io.BytesIO(raw), sep="\t", names=COLS, quoting=3, keep_default_na=False, dtype={"a1": str, "a2": str})
+    links = json.loads((WORK / "gn_wikidata.json").read_text())
+    g["qid"] = g.gid.astype(str).map(links)
+    g["pop"] = g["pop"].astype("int64"); g["dem"] = pd.to_numeric(g.dem, errors="coerce")
+    g.loc[g.gid.isin(CITIES_HERE), "pop"] = g.gid.map(CITIES_HERE)
+    return g[(~g.fcode.isin(NOT_TOWNS) | g.gid.isin(CITIES_HERE)) & g.cc.isin(PLACES)].reset_index(drop=True)
+
+
+def link(g, flat, units):
+    """Links each town to its Wikidata entry, and moves towns that GeoNames puts in a wrong place.
+
+    The candidates come from GeoNames (links to Wikidata and to Wikipedia), from the GeoNames numbers in Wikidata
+    and from Overture towns of the same name nearby. The entry that fits best wins; none is better than a wrong one.
+    A town moves only when OpenStreetMap and Wikidata agree on another place and OpenStreetMap has no town
+    of that name where GeoNames puts it. Returns all candidates that are near, for the check for quarters.
+    """
+    rows = duckdb.connect().execute(f"SELECT country, name, name_en, wikidata, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet')").fetchall()
+    book, linked = {}, {}
+    for cc, name, name_en, qid, lng, lat in rows:
+        for n in {fold(name or ""), fold(name_en or "")} - {""}:
+            book.setdefault((cc, n), []).append((lng, lat, qid))
+        if qid:
+            linked.setdefault(qid, []).append((lng, lat))
+    wiki = {k: urllib.parse.unquote(t).replace("_", " ").split("#")[0] for k, t in json.loads((WORK / "gn_enwiki.json").read_text()).items()}
+    numbers = by_geonames(g.gid[flat]); zones = {cc: part for cc, part in units.groupby("cc")}
+    moved, dropped, close, options = [], [], {}, {}
+
+    def choose(some):
+        """Takes the entry that fits best for each of these towns. Returns the towns that have none yet."""
+        every = [q for i in some for q in options[i]]; facts, where, none = entities(every), positions(every), []
+        for i in some:
+            row, best = g.loc[i], (0, None, None); here, names = (row.lng, row.lat), own_names(row)
+            for q in options[i]:
+                fact, (at, codes), move = facts[q], where[q], None
+                if any(distance(p, here) < 10 for p in linked.get(q, [])):
+                    at = here  # OpenStreetMap links the town at this place to the same entry
+                elif at and distance(at, here) > 10 and like(fact[0] or "", names):
+                    same = [p[:2] for n in names | {fold(fact[0])} for p in book.get((row.cc, n), [])]
+                    spot = min(same, key=lambda p: distance(p, at), default=None)
+                    if spot and distance(spot, at) < 6 and min(distance(p, here) for p in same) > 6:
+                        move = at = spot
+                fit = about_this_town(row, fact, at, codes, move or here)
+                if fit is not None and fit > best[0]:
+                    best = (fit, q, move)
+                if at and distance(at, here) < 15:
+                    close.setdefault(i, []).append(q)
+            g.at[i, "qid"] = best[1]
+            if not best[1]:
+                none.append(i)
+            if best[2]:
+                moved.append((int(row["pop"]), f"{row.cc} {row['name']} {distance(here, best[2]):.0f} km"))
+                g.loc[i, ["lng", "lat"]] = best[2]; g.at[i, "dem"] = np.nan
+                if row.cc in zones:
+                    g.at[i, "region"] = zones[row.cc].key.values[int(np.argmin(shapely.distance(zones[row.cc].geometry.values, shapely.Point(*best[2]))))]
+        for i in none:
+            if options[i]:
+                dropped.append((int(g["pop"][i]), f"{g.cc[i]} {g.name[i]}: " + " / ".join(f"{facts[q][0]}, {facts[q][1]}" for q in options[i])))
+        return none
+
+    for i in flat:
+        r = g.loc[i]; here = (r.lng, r.lat)
+        near = sorted((distance(p, here), p[2]) for n in own_names(r) for p in book.get((r.cc, n), []) if p[2] and abs(p[1] - r.lat) < 0.15)
+        options[i] = list(dict.fromkeys(q for q in (r.qid, *numbers.get(str(r.gid), []), *(q for d, q in near if d < 13)) if isinstance(q, str)))
+    none = [i for i in choose(flat) if str(g.gid[i]) in wiki]
+    pages = ids_of([wiki[str(g.gid[i])] for i in none])
+    for i in none:
+        options[i] = [q for q in [pages.get(wiki[str(g.gid[i])])] if q and q not in options[i]]
+    choose(none)
+    for title, found in (("moved", moved), ("no link fits", dropped)):
+        print(title, len(found), "|", "; ".join(t for _, t in sorted(found, reverse=True)[:90]), flush=True)
+    return close
+
+
+# Words in the title of an article that is about the area around a town.
+AREA_TITLE = re.compile(r"\b(?:municipality|district|township|village|county|tehsil|upazila|subdistrict|barrio-pueblo|commune)\b", re.I)
+
+
+def articles_of(g, some, facts, region_name):
+    """The English Wikipedia article of each town, {row: title}, and what the entry of an article found by name says about it, {row: text}.
+
+    It is the article of the Wikidata entry. Some of these entries stand for the settlement and have no article, because it belongs
+    to the entry of the municipality. For these towns, for towns without an entry and for articles about the area around a town,
+    the article with the name of the town counts when its own Wikidata entry fits the town."""
+    page = {i: facts[g.qid[i]][2] for i in some if isinstance(g.qid[i], str) and facts[g.qid[i]][2]}
+    poor = [i for i in some if i not in page or AREA_TITLE.search(page[i]) and not AREA_TITLE.search(g.name[i])]
+    names = {i: town_name(g.loc[i], *((facts[g.qid[i]][0], facts[g.qid[i]][2]) if isinstance(g.qid[i], str) else (None, None))) for i in poor}
+    asked = {i: [f"{n}, {region_name.get(g.region[i], '')}", f"{n}, {PLACES[g.cc[i]]['name']}", n] for i, n in names.items()}
+    ids = ids_of([t for v in asked.values() for t in v]); found = {i: list(dict.fromkeys(q for t in v if (q := ids.get(t)))) for i, v in asked.items()}
+    every = [q for v in found.values() for q in v]; entity, where, better = entities(every), positions(every), []; about = {}
+    for i in poor:
+        row = g.loc[i]; fits = []
+        for q in found[i]:
+            fact, (at, codes) = entity[q], where[q]
+            fit = about_this_town(row, fact, at, codes, (row.lng, row.lat)) if fact[2] and at else None
+            if fit is not None and (i not in page or TOWN.search(fact[1] or "") and not AREA_TITLE.search(fact[2])): fits.append((fit, q))
+        if fits:
+            _, about[i], title = entity[max(fits)[1]]
+            better.append((int(row["pop"]), f"{row.cc} {names[i]}: {page.get(i)} -> {title}")); page[i] = title
+    print("article found by the name of the town", len(better), "|", "; ".join(t for _, t in sorted(better, reverse=True)[:150]), flush=True)
+    return page, about
+
+
+def built_up(places):
+    """People in the dense area around each town: connected cells of the WorldPop 2025 grid with 1,500 people per km² or more."""
+    with rasterio.open(RAW / "worldpop/pop2025.tif") as src:
+        grid = src.read(1)
+    grid = np.where(grid > 0, grid, 0).astype("float32"); high, wide = grid.shape; km = KM / 120
+    out = []
+    for lng, lat, people in places:
+        reach = max(12, 3 * math.sqrt(people / 3000 / math.pi)); k = max(math.cos(math.radians(lat)), 0.05)
+        dy = int(reach / km) + 1; dx = int(dy / k) + 1; row, col = int((84 - lat) * 120), int((lng + 180) * 120); top = max(0, row - dy)
+        block = grid[top : min(high, row + dy + 1)][:, np.arange(col - dx, col + dx + 1) % wide]
+        marks, n = ndimage.label(block >= 1500 * km * km * k, structure=np.ones((3, 3)))
+        y, x = np.nonzero(marks); near = np.hypot((y + top - row) * km, (x - dx) * km * k) < 9
+        sums = ndimage.sum(block, marks, np.arange(1, n + 1)) if n else []
+        out.append(max((float(sums[i - 1]) for i in np.unique(marks[y[near], x[near]])), default=0.0))
+    return out
+
+
+# Cities that GeoNames files as a section of their larger neighbour, with their people from OpenStreetMap.
+CITIES_HERE = {
+    6619347: 1120547, 8504423: 902086, 11837657: 496676, 1277082: 248466, 1085510: 206365,  # Navi Mumbai, Subang Jaya, Ichikawa, Baranagar, Epworth
+    1732745: 203420, 288789: 130000, 1277557: 89450, 4671524: 88174, 3670475: 82375,  # Skudai, Barka, Ballarpur, Atascocita, Sabaneta
+}
+LINKS_HERE = {1276014: "Q1006343"}  # Mira-Bhayandar, whose people GeoNames gives to its part Bhayandar
+# Countries where GeoNames often gives a small town the people of the district around it.
+DISTRICTS = set("BD CN IN KH KP KR LA MM MY PH PK TH VN".split())
+# Countries where a "city" is also the name of a whole prefecture or province.
+CITIES = set("CN KH LA MM MN VN".split())
+# New towns that the population grid does not show yet.
+NEW_TOWNS = {"6th of October City", "Nusantara", "Timika"}
+
+
+def correct_populations(g, flat, tree, seat_of, is_town):
+    """GeoNames sometimes gives a town the people of the whole district around it, or an old or wrong figure.
+
+    The population grid shows which figures are suspicious: far more, or far fewer, people than live in the
+    dense area around the town. OpenStreetMap and Wikidata then decide. The grid gives the figure itself
+    (an estimate) only when both are silent or also mean the district, because it misses thinly built towns.
+    Cities in the United States, Canada, Australia and New Zealand spread thinly inside their legal limits
+    and keep their census figure.
+
+    Sets `guess` (the figure is an estimate), `wide` (people in the whole district) and `land` (km² of the
+    municipality that a kept figure covers). Returns the entries that stand where no town is.
+    """
+    g["wide"] = 0; g["guess"] = False; g["land"] = 0
+    check = [i for i in flat if g.cc[i] not in ("US", "CA", "AU", "NZ")]
+    dense = dict(zip(check, built_up([(g.lng[i], g.lat[i], max(g["pop"][i], 1000)) for i in check])))
+    high = [i for i in check if g["pop"][i] >= 20000 and g["pop"][i] > 2.5 * dense[i]]
+    low = [i for i in check if dense[i] >= 100000 and g["pop"][i] < 0.25 * dense[i] and g.fcode[i] in ("PPLC", "PPLA", "PPLA2")
+           and not any(j != i and g.cc[j] == g.cc[i] and g["pop"][j] >= g["pop"][i] for j in tree.query_ball_point(xyz([g.lng[i]], [g.lat[i]])[0], 25))]
+    twins, book = [], {}  # GeoNames has some figures twice: for neighbours, for one town under two names, or for one town at two places
+    for i in flat:
+        if g["pop"][i] >= 5000 and g["pop"][i] % 100: book.setdefault((g.cc[i], g["pop"][i]), []).append(i)
+    for same in book.values():
+        twins += [(i, j) for n, i in enumerate(same) for j in same[:n] if distance((g.lng[i], g.lat[i]), (g.lng[j], g.lat[j])) < 60 or fold(g.name[i]) == fold(g.name[j])]
+    known = sizes([g.qid[i] for i in high + low + [i for pair in twins for i in pair] if isinstance(g.qid[i], str)])
+    rows = duckdb.connect().execute(f"SELECT country, name, name_en, wikidata, population, lng, lat FROM read_parquet('{RAW}/overture/division_locality.parquet') WHERE population > 0").fetchall()
+    osm, by_qid = cKDTree(xyz([r[5] for r in rows], [r[6] for r in rows])), {}
+    for r in rows:
+        if r[3]: by_qid[r[3]] = max(r[4], by_qid.get(r[3], 0))
+    def figures(i):
+        """People and km² in Wikidata, people in OpenStreetMap."""
+        people, area = known.get(g.qid[i], [None, None]) if isinstance(g.qid[i], str) else (None, None)
+        other = by_qid.get(g.qid[i]) if isinstance(g.qid[i], str) else None
+        if not other:
+            same = [rows[k][4] for k in osm.query_ball_point(xyz([g.lng[i]], [g.lat[i]])[0], 12) if rows[k][0] == g.cc[i] and fold(g.name[i]) in (fold(rows[k][1] or ""), fold(rows[k][2] or ""))]
+            other = max(same, default=None)
+        return people, area, other
+    def credible(people, near):
+        """The grid counts large towns well, so a figure five times as high is not the town either."""
+        return people >= max(1000, 0.25 * near) and (near < 20000 or people < 5 * near)
+    count, shown, gone = {}, [], set()
+    def change(i, new, why, guess=False, wide=0):
+        count[why] = count.get(why, 0) + 1; shown.append((max(new, int(g["pop"][i])), f"{g.cc[i]} {g.name[i]} {int(g['pop'][i]):,} -> {int(new):,} ({why})"))
+        g.at[i, "pop"] = int(float(f"{new:.2g}")) if guess else int(new); g.at[i, "guess"] = guess; g.at[i, "wide"] = int(wide)
+    for pair in twins:
+        rank = lambda i: (i in seat_of or g.fcode[i] == "PPLC", is_town(i), isinstance(g.qid[i], str), g.fcode[i].startswith("PPLA"), -len(g.name[i]))
+        first, second = sorted(pair, key=rank, reverse=True); stated = int(g["pop"][first])
+        if g["pop"][second] != stated or gone & {first, second}:
+            continue  # settled with an earlier neighbour
+        own = {i: min(found, key=lambda x: abs(math.log(x / stated))) for i in (first, second) for people, _, other in [figures(i)] if (found := [x for x in (people, other) if x])}
+        one = distance((g.lng[first], g.lat[first]), (g.lng[second], g.lat[second])) < 4 and not is_town(second)
+        # The figure belongs to the town whose own sources come closest to it.
+        owner = min(own, key=lambda i: abs(math.log(own[i] / stated))) if own and not one else first
+        copy = second if owner == first else first
+        if owner in own and not 0.6 < own[owner] / stated < 1.67:
+            change(owner, own[owner], "figure of a neighbour, other source")
+        if copy not in seat_of and (one or copy not in own and not isinstance(g.qid[copy], str)):
+            gone.add(copy); shown.append((stated, f"{g.cc[copy]} {g.name[copy]} {stated:,} (the figure of {g.name[owner]})")); count["figure of a neighbour, left out"] = count.get("figure of a neighbour, left out", 0) + 1
+        elif copy in own:
+            if own[copy] != stated: change(copy, own[copy], "figure of a neighbour, other source")
+        else:
+            change(copy, min(dense.get(copy, stated), stated), "figure of a neighbour, estimate", True)
+    changed = {i for pair in twins for i in pair}
+    for i in high:
+        if i in changed: continue
+        people, area, other = figures(i); stated, near, cc = int(g["pop"][i]), dense[i], g.cc[i]
+        found = [x for x in (people, other) if x]; gap = lambda x: abs(math.log(x / max(near, 1000)))
+        if cc in CITIES and area and area > 1000 and stated / area < 900 and stated >= 300000 and near >= 50000:
+            town = [x for x in found if x < 0.6 * stated and 0.4 * near < x < 3 * near]
+            change(i, min(town, key=gap) if town else near, "whole district", not town, stated)
+        elif any(x >= 0.6 * stated for x in found):
+            count["kept"] = count.get("kept", 0) + 1
+            if people and 0.6 < people / stated < 1.67 and area and area > 150 and stated / area < 900:
+                g.at[i, "land"] = round(area)
+        elif [x for x in found if credible(x, near)]:
+            change(i, min((x for x in found if credible(x, near)), key=gap), "other source")
+        elif not found and near < 2000 and stated >= 100000 and g.fcode[i] == "PPL" and g.name[i] not in NEW_TOWNS:
+            gone.add(i); shown.append((stated, f"{cc} {g.name[i]} {stated:,} (no town at this place)"))
+        elif near >= 1000 and stated > 5 * near and (stated >= 150000 or (cc in DISTRICTS and stated >= 30000) or (stated >= 100000 and stated > 25 * near)):
+            change(i, near, "estimate", True, stated if cc in DISTRICTS else 0)
+        else:
+            count["kept"] = count.get("kept", 0) + 1
+    for i in low:
+        if i in changed: continue
+        people, _, other = figures(i); stated, near = int(g["pop"][i]), dense[i]
+        found = [x for x in (people, other) if x]
+        if any(x < 1.67 * stated for x in found):
+            continue  # the figure of the town itself, inside a larger conurbation
+        if g.cc[i] == "CN":  # both sources give the whole prefecture
+            if found and stated < 0.15 * near and near < 1.5e6:
+                change(i, near, "too low, estimate", True)
+            continue
+        town = [x for x in found if x < 1.6 * near]
+        if town:
+            change(i, min(town, key=lambda x: abs(math.log(x / near))), "too low, other source")
+        elif found and stated < 0.1 * near:
+            change(i, near, "too low, estimate", True)
+    print("populations far from the dense area:", len(high), len(low), count, "| left out", len(gone), "|", "; ".join(t for _, t in sorted(shown, reverse=True)[:60]), flush=True)
+    return gone
+
+
+def seats(units):
+    """The seat of each region, from Overture, then from GeoNames codes."""
+    con = duckdb.connect(); O = RAW / "overture"
+    local = con.execute(f"SELECT id, name, name_en, country cc, wikidata qid, population pop, lng, lat FROM read_parquet('{O}/division_locality.parquet')").df().set_index("id")
+    rows = con.execute(f"SELECT id, wikidata, capital_division_ids caps, population pop, local_type FROM read_parquet('{O}/division_admin.parquet')").fetchall()
+    rows += con.execute(f"SELECT id, wikidata, capital_division_ids, population, NULL FROM read_parquet('{O}/division_county.parquet')").fetchall()
+    info = {r[0]: r[1:] for r in rows}
+    out, own = [], ids_of([t for t in TITLES.values() if t])
+    for u in units.itertuples():
+        qid, caps, pop, kind = info.get(u.id, (None, None, None, None))
+        cap = next((local.loc[c] for c in (caps or []) if c in local.index), None)
+        kind = (kind or {}).get("en") if isinstance(kind, dict) else None
+        out.append({"key": u.key, "qid": None if TITLES.get(u.key, "") is None else own.get(TITLES.get(u.key)) or qid, "kind": kind, "cap": None if cap is None else {k: None if isinstance(v, float) and math.isnan(v) or v is pd.NA else v for k, v in cap.to_dict().items()}})
+    return out
+
+
+def main():
+    units = gpd.read_parquet(WORK / "units.parquet")
+    g = towns()
+    points = gpd.GeoDataFrame(g[["gid"]], geometry=shapely.points(g.lng, g.lat), crs=4326)
+    hit = gpd.sjoin(points, units[["key", "cc", "geometry"]], predicate="within")
+    hit = hit[~hit.index.duplicated()]
+    g["region"] = hit.key.reindex(g.index)
+    # A town on a quay or an island that the outline misses belongs to the nearest region of its own country.
+    for cc, part in g[g.region.isna()].groupby("cc"):
+        zone = units[units.cc == cc]
+        if len(zone):
+            tree = shapely.STRtree(zone.geometry.values)
+            idx, dist = tree.query_nearest(shapely.points(part.lng, part.lat), return_distance=True, all_matches=False)
+            ok = dist < 0.3
+            g.loc[part.index[idx[0][ok]], "region"] = zone.key.values[idx[1][ok]]
+    # Drop towns that GeoNames files under another country than the outline does (disputed areas keep their own rule).
+    own = g.region.isna() | (g.region.map(units.set_index("key").cc) == g.cc)
+    print("towns", len(g), "outside every region", int(g.region.isna().sum()), "filed under another country", int((~own).sum()), flush=True)
+    g = g[own].reset_index(drop=True)
+
+    regions = seats(units)
+    by_qid = {(r.cc, r.qid): i for i, r in enumerate(g.itertuples()) if isinstance(r.qid, str)}
+    tree = cKDTree(xyz(g.lng, g.lat))
+    seat_of, extra = {}, []
+    for r in regions:
+        cap, cc = r["cap"], r["key"][:2]
+        if not cap:
+            continue
+        i = by_qid.get((units.set_index("key").cc[r["key"]], cap["qid"]))
+        if i is None:
+            near = [j for j in tree.query_ball_point(xyz([cap["lng"]], [cap["lat"]])[0], 12) if fold(g.name[j]) in (fold(cap["name"] or ""), fold(cap["name_en"] or "x")) or fold(cap["name_en"] or cap["name"] or "x") in fold(g.alt[j]).split(" , ")]
+            near = near or [j for j in tree.query_ball_point(xyz([cap["lng"]], [cap["lat"]])[0], 4) if g.fcode[j] in ("PPLA", "PPLC", "PPLA2")]
+            i = max(near, key=lambda j: g["pop"][j]) if near else None
+        if i is not None:
+            seat_of.setdefault(int(i), []).append(r["key"]); r["seat"] = int(i)
+    lone = [r for r in regions if "seat" not in r]
+    for r in lone:  # GeoNames marks first-level seats as PPLA; take the largest one inside the region
+        inside = g[(g.region == r["key"]) & g.fcode.isin(["PPLA", "PPLC"])]
+        if len(inside):
+            i = int(inside["pop"].idxmax()); seat_of.setdefault(i, []).append(r["key"]); r["seat"] = i
+    print("regions with a seat", sum("seat" in r for r in regions), "of", len(regions), flush=True)
+
+    area = units.groupby("cc").km2.sum().to_dict()
+    chosen = {}
+    for cc, part in g.groupby("cc"):
+        room = int(min(750, 90 + 0.22 * math.sqrt(area.get(cc, 100))))
+        order = part.sort_values("pop", ascending=False)
+        must = [i for i in part.index if i in seat_of or part.fcode[i] == "PPLC"]
+        # Then fill region by region as well as by size, so that thinly settled regions are not blank.
+        local = [i for _, sub in order.groupby("region") for i in sub.index[: max(3, min(12, 400 // max(1, part.region.nunique())))]]
+        pick = list(dict.fromkeys(must + local + list(order.index[:room])))
+        chosen[cc] = pick[: room + len(must)] if len(pick) > room * 2 else pick
+    flat = [i for v in chosen.values() for i in v]
+    close = link(g, flat, units); g["qid"] = g.gid.map(LINKS_HERE).fillna(g.qid); tree = cKDTree(xyz(g.lng, g.lat))
+    osm, local_names = osm_towns()
+    is_town = lambda i: any(distance((g.lng[i], g.lat[i]), at) < 8 for at in osm.get((g.cc[i], fold(g.name[i])), []))
+    gone = correct_populations(g, flat, tree, seat_of, is_town)
+    chosen = {cc: [i for i in pick if i not in gone] for cc, pick in chosen.items()}; flat = [i for v in chosen.values() for i in v]
+    print("chosen", len(flat), "towns; with a Wikidata id", int(g.qid[flat].notna().sum()), flush=True)
+
+    facts = entities([q for q in g.qid[flat] if isinstance(q, str)] + [r["qid"] for r in regions if r["qid"]])
+    def larger(i):
+        here = (g.lng[i], g.lat[i])
+        return [(n, distance(here, (g.lng[j], g.lat[j])) / radius(g["pop"][j])) for j in tree.query_ball_point(xyz([here[0]], [here[1]])[0], 45) if g.cc[j] == g.cc[i] and g["pop"][j] > 1.5 * g["pop"][i] for n in own_names(g.loc[j]) if len(n) > 2]
+    entity = entities([q for v in close.values() for q in v])
+    quarters = {i for i in flat if i not in seat_of and g.fcode[i] != "PPLC" and (names := larger(i)) and any(part_of_town(g.name[i], entity[q][1], g.cc[i], g.fcode[i], names, is_town(i)) for q in {*close.get(i, []), g.qid[i]} if isinstance(q, str))}
+    shown = set(flat)
+    def inside(i):
+        """True for a place inside a much larger city that no source describes as a town."""
+        if i in seat_of or g.fcode[i] == "PPLC" or g.cc[i] in CITY_STATES:
+            return False
+        here, linked = (g.lng[i], g.lat[i]), isinstance(g.qid[i], str)
+        cities = [j for j in tree.query_ball_point(xyz([here[0]], [here[1]])[0], 45) if j in shown and g.cc[j] == g.cc[i] and g["pop"][j] >= 100000 and g["pop"][j] > 3 * g["pop"][i]
+                  and distance(here, (g.lng[j], g.lat[j])) < radius(g["pop"][j])]
+        what = facts[g.qid[i]][1] or "" if linked else ""
+        return bool(cities) and (not linked or any(re.match(rf"{re.escape(g.name[j])} \d", g.name[i]) for j in cities) or g.region[i] in CITY_REGIONS and not re.search(r"\b(?:city|town|village) (?:in|near)\b", what))
+    lost = {i for i in flat if i not in quarters and (inside(i) or g.gid[i] in NOT_TOWNS_HERE)}
+    quarters |= lost
+    print("left out as parts of larger towns:", len(quarters), "of them without a description:", len(lost), [f"{g.cc[i]} {g.name[i]} ({g.fcode[i]})" for i in sorted(quarters, key=lambda i: -g["pop"][i])[:90]], flush=True)
+
+    titles, about = articles_of(g, [i for i in flat if i not in quarters], facts, units.set_index("key").name.to_dict())
+    # A large town that has no article and that OpenStreetMap does not know either is an error in GeoNames, mostly a quarter with the people of its city.
+    unknown = [i for i in flat if i not in quarters and i not in titles and g["pop"][i] >= 100000 and i not in seat_of and g.fcode[i] != "PPLC" and not is_town(i)]
+    print("large, but unknown to the other sources:", len(unknown), [f"{g.cc[i]} {g.name[i]} {g['pop'][i]:.0f}" for i in sorted(unknown, key=lambda i: -g["pop"][i])], flush=True)
+    quarters |= set(unknown)
+    region_title = {r["key"]: facts.get(r["qid"], [None] * 3)[2] for r in regions if r["qid"]}
+    text = intros(list(titles.values()) + [t for t in region_title.values() if t])
+    # Without a description, the first sentence of the article can still say that a place is a district of a larger town.
+    for i, title in titles.items():
+        first = re.search(r"\b(?:is|was) ([^.]{0,160})", tidy(text.get(title, "")))
+        what = facts[g.qid[i]][1] if isinstance(g.qid[i], str) else about.get(i)
+        if first and i not in seat_of and g.cc[i] not in CITY_STATES and not description(what, g.cc[i]) and part_of_town(g.name[i], first[1], g.cc[i], g.fcode[i], larger(i), is_town(i)):
+            quarters.add(i); print("a part of a larger town by its article:", g.cc[i], g.name[i], "|", first[1][:90], flush=True)
+
+    airports = pd.read_csv(RAW / "ourairports/airports.csv", keep_default_na=False)
+    big = airports[(airports.type == "large_airport") & (airports.iata_code != "")].reset_index(drop=True)
+    ports = gpd.read_file(RAW / "ne/ne_10m_ports.geojson")
+    near = {
+        "air": (cKDTree(xyz(big.longitude_deg, big.latitude_deg)), 45, [f"{n} ({c})" for n, c in zip(big.name, big.iata_code)]),
+        "port": (cKDTree(xyz(ports.geometry.x, ports.geometry.y)), 14, list(ports["name"])),
+    }
+    result = {}
+    for cc, pick in chosen.items():
+        ranked = sorted((i for i in pick if i not in quarters), key=lambda i: -g["pop"][i])
+        rows, texts, taken = [], {}, []
+        for i in ranked:
+            r = g.loc[i]
+            fact = facts.get(r.qid, [None] * 3) if isinstance(r.qid, str) else [None] * 3
+            name = town_name(r, fact[0], titles.get(i))
+            # Two records of one town (town and commune) are often a few kilometres apart with the same name.
+            if any(fold(n) == fold(name) and abs(a - r.lat) < 0.12 and abs(b - r.lng) < 0.15 for n, a, b in taken) and i not in seat_of:
+                continue
+            taken.append((name, r.lat, r.lng))
+            here = xyz([r.lng], [r.lat])[0]
+            around = {}
+            for key, (spots, reach, labels) in near.items():
+                d, j = spots.query(here)
+                if d <= reach and (key != "air" or r["pop"] >= 50000 or i in seat_of) and (key != "port" or r["pop"] >= 3000):
+                    around[key] = labels[j]
+            rows.append({"name": name, "local": local_name(local_names.get(r.qid), name, cc) or (r["name"] if fold(r["name"]) != fold(name) else None), "lng": round(r.lng, 4), "lat": round(r.lat, 4), "pop": int(r["pop"]), "guess": bool(r.guess), "wide": int(r.wide), "land": int(r.land), "region": None if pd.isna(r.region) else r.region,
+                         "capital": bool(r.fcode == "PPLC" or r.gid == JERUSALEM), "seat": seat_of.get(i, []), "elev": None if pd.isna(r.dem) or r.dem < -500 else int(r.dem), "tz": r.tz, "qid": r.qid if isinstance(r.qid, str) else None, "what": description(fact[1] or about.get(i), cc), **around})
+            if i in titles:
+                body = tidy(text.get(titles[i], ""))
+                if len(body) > 40:
+                    rows[-1]["text"], rows[-1]["wiki"] = body, titles[i]
+        result[cc] = rows
+    cc_of = units.set_index("key").cc
+    out = {"towns": result, "regions": {r["key"]: {"qid": r["qid"], "kind": r["kind"], "seat": None, "what": description(facts.get(r["qid"], [None] * 3)[1], cc_of[r["key"]], REGION) if r["qid"] else None, "label": facts.get(r["qid"], [None])[0] if r["qid"] else None,
+           "wiki": region_title.get(r["key"]), "text": tidy(text.get(region_title.get(r["key"]) or "", ""))} for r in regions}}
+    for cc, rows in result.items():
+        for t in rows:
+            for key in t["seat"]:
+                out["regions"][key]["seat"] = t["name"]
+    (WORK / "towns.json").write_text(json.dumps(out, ensure_ascii=False))
+    print("written", sum(map(len, result.values())), "towns,", sum("text" in t for v in result.values() for t in v), "with text;", sum(bool(r["text"]) for r in out["regions"].values()), "regions with text")
+
+
+if __name__ == "__main__":
+    main()
