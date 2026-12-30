@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FORECAST_AFTER, type Shares as ShareList } from '../atlas/data';
-import { closed, large, ordinal, people, percent, sentence, statValue, whole } from '../atlas/format';
+import { closed, inText, large, ordinal, people, percent, sentence, statValue, whole } from '../atlas/format';
 import { routeHash } from '../atlas/route';
 import { Bars, Shares } from '../charts/Bars';
 import { Figure } from '../charts/Figure';
@@ -21,10 +21,10 @@ export function People() {
   return (
     <>
       <h1>People</h1>
-      <p className="lead">{[now && `${statValue('pop', now[0])} people in ${now[1]}${now[2] ? `, the ${now[2] === 1 ? '' : `${ordinal(now[2])} `}largest population of ${now[3]}` : ''}.`, twin && `About as many as ${twin.name}.`, later && `The United Nations expects ${large(later)} in 2100.`].filter(Boolean).join(' ')}</p>
+      <p className="lead">{[now && `${statValue('pop', now[0])} people in ${now[1]}${now[2] ? `, the ${now[2] === 1 ? '' : `${ordinal(now[2])} `}largest population of ${now[3]}` : ''}.`, twin && `About as many as ${inText(twin.name)}.`, later && `The United Nations expects ${large(later)} in 2100.`].filter(Boolean).join(' ')}</p>
       {p && <>
         <Figure title="Population" unit="1950 to 2100, dashed: UN projection" table={() => lineTable(lines, large)}>
-          <LineChart lines={lines} text={large} axis={v => large(v, true)} forecastAfter={FORECAST_AFTER} fromZero label={`Population of ${country.name} from 1950 to 2100`} />
+          <LineChart lines={lines} text={large} axis={v => large(v, true)} forecastAfter={FORECAST_AFTER} fromZero label={`Population of ${inText(country.name)} from 1950 to 2100`} />
         </Figure>
         <Ages pyramid={p.pyramid} />
         <Source names={['un']} />

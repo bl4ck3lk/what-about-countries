@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PlaceMap, Profile, WorldValues } from '../atlas/data';
+import { inText, sentence } from '../atlas/format';
 import type { Route, Subject } from '../atlas/route';
 import type { Loaded } from '../atlas/useFile';
 import type { Almanac } from '../data/almanac';
@@ -66,7 +67,7 @@ function Page({ route, country, map, region, town }: { route: Route; country: Pl
     if (!map.value) return <Waiting name={country.name} />;
     if (region !== undefined) return <RegionCard key={region} index={region} />;
     if (town !== undefined) return <TownCard key={town} index={town} />;
-    return <><h1>Not found</h1><p className="lead">{country.name} has no {route.region ? 'region' : 'city or town'} with the address “{route.region ?? route.city}”.</p><p><a className="text-link" href={`#/${country.iso2}/regions`}>All regions and cities of {country.name}</a></p></>;
+    return <><h1>Not found</h1><p className="lead">{sentence(inText(country.name))} has no {route.region ? 'region' : 'city or town'} with the address “{route.region ?? route.city}”.</p><p><a className="text-link" href={`#/${country.iso2}/regions`}>All regions and cities of {inText(country.name)}</a></p></>;
   }
   const Subject = PAGES[route.subject];
   return (
@@ -74,7 +75,7 @@ function Page({ route, country, map, region, town }: { route: Route; country: Pl
       <Subject key={country.iso2 + route.subject} />
       {/* Shown by the style sheet when the page above has no content. */}
       {FIGURES.includes(route.subject) && <p className="nothing">The sources of this atlas give no figures on this subject here.</p>}
-      {map.failed && route.subject !== 'finance' && <p role="alert" className="note">The regions, cities and sites of {country.name} did not load. <button type="button" className="quiet" onClick={map.retry}>Try again</button></p>}
+      {map.failed && route.subject !== 'finance' && <p role="alert" className="note">The regions, cities and sites of {inText(country.name)} did not load. <button type="button" className="quiet" onClick={map.retry}>Try again</button></p>}
     </>
   );
 }

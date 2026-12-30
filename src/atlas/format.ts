@@ -80,6 +80,10 @@ export function latLng(lat: number, lng: number) {
   return `${fixed(Math.abs(lat), 1)}° ${lat >= 0 ? 'N' : 'S'}, ${fixed(Math.abs(east), 1)}° ${east >= 0 ? 'E' : 'W'}`;
 }
 
+const WITH_THE = /^(?:The Gambia|Bahamas|Comoros|Maldives|Philippines|(?:Caribbean )?Netherlands|Isle of Man|United .+|(?:Democratic )?Republic of the Congo|.+ (?:Republic|Territory|Territories|Islands))$/;
+/** The name of a place inside a sentence: "Italy", but "the Netherlands" and "the Cook Islands". */
+export const inText = (name: string) => WITH_THE.test(name) && !name.includes('&') ? `the ${name.replace(/^The /, '')}` : name;
+
 /** First letter in upper case */
 export const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 /** With a full stop at the end, unless the text has one ("Washington, D.C.") */

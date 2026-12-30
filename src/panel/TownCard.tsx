@@ -1,5 +1,5 @@
 import { isCapital, isGuess, isSeat } from '../atlas/data';
-import { closed, km2, latLng, ordinal, people, sentence, whole } from '../atlas/format';
+import { closed, inText, km2, latLng, ordinal, people, sentence, whole } from '../atlas/format';
 import { SUBJECTS, regionSlug, routeHash } from '../atlas/route';
 import { siteOutput } from '../map/describe';
 import { Texts } from './Texts';
@@ -22,7 +22,7 @@ export function TownCard({ index }: { index: number }) {
   const heritage = (map!.heritage ?? []).flatMap(site => site[4] === null || site[5] === null ? [] : [{ site, km: distance([site[4], site[5]], here) }]).filter(h => h.km < 15).sort((a, b) => a.km - b.km);
   const near = (map!.sites ?? []).filter(s => s.at && distance(s.at, here) < 60).map(s => ({ s, km: distance(s.at!, here) })).sort((a, b) => a.km - b.km).slice(0, 5);
   const rank = pop ? 1 + towns.filter(x => x[3] > pop).length : 0, topic = SUBJECTS.find(s => s.id === route.subject)!;
-  const role = isCapital(t) ? `Capital of ${country.name}` : isSeat(t) && region ? `Seat of ${region.n}` : region ? `Town in ${region.n}` : `Town in ${country.name}`;
+  const role = isCapital(t) ? `Capital of ${inText(country.name)}` : isSeat(t) && region ? `Seat of ${region.n}` : `${pop >= 1e5 ? 'City' : 'Town'} in ${region ? region.n : inText(country.name)}`;
   return (
     <>
       <Back href={routeHash({ cc: country.iso2, subject: route.subject })}>{country.name}{route.subject !== 'overview' && `: ${topic.name}`}</Back>

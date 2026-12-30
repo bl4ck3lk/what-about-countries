@@ -1,5 +1,5 @@
 import { FORECAST_AFTER, GOODS, GOOD_GROUPS, INDICATORS, SOURCES, type GoodGroup, type Num, type PlaceMap, type WorldValues } from '../atlas/data';
-import { compact, fixed, fullDate, large, statUnit, statValue, whole } from '../atlas/format';
+import { compact, fixed, fullDate, inText, large, statUnit, statValue, whole } from '../atlas/format';
 import { ESTIMATES, croplandShare, densityOf, latestIncome, livestockUnits, nationalIncome, popSource, relativeGrowth, relativeIncome } from '../atlas/regions';
 import { DENSITY, FUELS, GROUP_COLOUR, GROWTH, HERITAGE, OTHER_CROP, RAIN, RAMPS, RELATIVE, WARMTH, colourOf, cropColours, quantileClasses, statClasses, type Classes } from '../atlas/scales';
 import type { Subject } from '../atlas/route';
@@ -79,7 +79,7 @@ function passportView(cc: string, visas: Visas): View {
   const colours = new Map(Object.keys(visas.passports).filter(to => to !== cc).map(to => [to, rules[free.has(to) ? 0 : online.has(to) ? 1 : 2][1]]));
   return {
     id: 'passport', name: 'Visas', paint: { kind: 'countries', colours },
-    legend: { title: `Travel with a passport of ${COUNTRY_BY_ISO2.get(cc)!.name}`, items: rules.map(([label, colour]) => ({ label, colour })), note: `Grey: no data. Passport Index, ${fullDate(visas.fetched)}.` },
+    legend: { title: `Travel with a passport of ${inText(COUNTRY_BY_ISO2.get(cc)!.name)}`, items: rules.map(([label, colour]) => ({ label, colour })), note: `Grey: no data. Passport Index, ${fullDate(visas.fetched)}.` },
     country: to => rules.find(r => r[1] === colours.get(to))?.[0] ?? 'No data',
   };
 }

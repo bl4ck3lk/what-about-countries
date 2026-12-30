@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { isCapital, isGuess, isSeat, type RegionInfo, type TownRow } from '../atlas/data';
-import { fixed, km2, people, sentence, simple, whole } from '../atlas/format';
+import { fixed, inText, km2, people, sentence, simple, whole } from '../atlas/format';
 import { densityOf, nationalIncome, popSource, regionWord, relativeIncome } from '../atlas/regions';
 import { regionSlug, routeHash } from '../atlas/route';
 import { usePanel } from './context';
@@ -14,7 +14,7 @@ export function Regions() {
   return (
     <>
       <h1>Regions and cities</h1>
-      <p className="lead">{official ? `Official division: ${official}.` : count > 1 ? `The map shows ${count} ${many}.` : `${country.name} is not divided into regions.`}</p>
+      <p className="lead">{official ? `Official division: ${official}.` : count > 1 ? `The map shows ${count} ${many}.` : `${sentence(inText(country.name))} is not divided into regions.`}</p>
       {count > 1 && <RegionTable one={one} many={many} />}
       {towns > 0 && <TownTable one={one} />}
     </>
@@ -45,7 +45,7 @@ function RegionTable({ one, many }: { one: string; many: string }) {
   ];
   return (
     <Part title={sentence(many)} estimate={counted > 0 && source.estimate}>
-      <Table label={`${sentence(many)} of ${country.name}`} rows={rows} columns={columns} id={x => x.i} start={counted ? 'pop' : 'area'} noun={many} first={15} onPoint={x => onOutline(x?.i)} />
+      <Table label={`${sentence(many)} of ${inText(country.name)}`} rows={rows} columns={columns} id={x => x.i} start={counted ? 'pop' : 'area'} noun={many} first={15} onPoint={x => onOutline(x?.i)} />
       {counted > 0 && !source.estimate && <p className="source">People: {source.text}.</p>}
       <Method kinds={[...(counted > 0 && source.estimate ? ['pop' as const] : []), ...(incomes ? ['income' as const] : [])]}>
         {source.estimate && counted > 0 ? incomes ? 'People, density and income are estimates.' : 'People and density are estimates.' : 'Income is an estimate.'}
@@ -71,7 +71,7 @@ function TownTable({ one }: { one: string }) {
   return (
     <Part title="Cities and towns">
       {rows.length > 15 && <label className="field">Find a city or town <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={rows[0].t[0]} /></label>}
-      {shown.length ? <Table key={wanted ? 'some' : 'all'} label={`Cities and towns of ${country.name}`} rows={shown} columns={columns} id={x => x.i} start="pop" noun="places" first={20} />
+      {shown.length ? <Table key={wanted ? 'some' : 'all'} label={`Cities and towns of ${inText(country.name)}`} rows={shown} columns={columns} id={x => x.i} start="pop" noun="places" first={20} />
         : <p role="status">No city or town here matches “{query}”. The atlas holds the {rows.length} largest and most important ones.</p>}
       <p className="source">Source: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>, OpenStreetMap, Wikidata. The years differ.{guesses && ' Where the sources disagree with each other, the figure is an estimate from the WorldPop grid.'}</p>
     </Part>

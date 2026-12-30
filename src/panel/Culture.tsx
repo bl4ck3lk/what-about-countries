@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fullDate } from '../atlas/format';
+import { fullDate, inText } from '../atlas/format';
 import { CulturalPicks } from '../components/CulturalPicks';
 import { PhraseBook } from '../components/PhraseBook';
 import { Radio } from '../components/Radio';
@@ -81,8 +81,8 @@ function Visiting() {
           {ALL_COUNTRIES.filter(c => visas.passports[c.iso2]).map(c => <option key={c.iso2} value={c.iso2}>{c.name}</option>)}
         </select>
       </label>
-      {rule && <p>With a passport of {own!.name}, {rule} for {country.name}.</p>}
-      <p>A passport of {country.name} opens {free} places without a visa and {online} more with a visa on arrival or online.</p>
+      {rule && <p>With a passport of {inText(own!.name)}, {rule} for {inText(country.name)}.</p>}
+      <p>A passport of {inText(country.name)} opens {free} places without a visa and {online} more with a visa on arrival or online.</p>
       <p className="source">Source: Passport Index, {fullDate(visas.fetched)}. Check official advice before you travel. Your choice stays in this browser.</p>
     </Part>
   );

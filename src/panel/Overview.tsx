@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { REGIMES, goodName, isCapital, type CountryFacts } from '../atlas/data';
-import { closed, ordinal, percent, sentence, whole } from '../atlas/format';
+import { closed, inText, ordinal, percent, sentence, whole } from '../atlas/format';
 import { routeHash } from '../atlas/route';
 import { Bars } from '../charts/Bars';
 import { Flag, flagUrl } from '../components/Flag';
@@ -25,7 +25,7 @@ export function Overview() {
   return (
     <>
       <header className="place-head">
-        <img src={flagUrl(country.iso2)} alt={`Flag of ${country.name}`} />
+        <img src={flagUrl(country.iso2)} alt={`Flag of ${inText(country.name)}`} />
         <div>
           <h1>{country.name}</h1>
           {f.official && f.official !== country.name && <p>{f.official}</p>}

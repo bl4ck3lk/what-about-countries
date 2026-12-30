@@ -68,6 +68,8 @@ const label = (extra: Record<string, unknown> = {}) => ({ 'text-font': SANS, 'te
 const halo = (colour: string, width = 1.3, back = 'rgba(255,255,255,.86)') => ({ 'text-color': colour, 'text-halo-color': back, 'text-halo-width': width, 'text-halo-blur': 0.4 });
 const byZoom = (...stops: number[]): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], ...stops] as unknown as ExpressionSpecification;
 
+const PEAK = { layout: { ...label({ 'icon-image': 'peak', 'text-field': ['get', 't'], 'text-size': 10.5, 'text-anchor': 'top', 'text-offset': [0, 0.55], 'text-optional': true, 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#5b3f28') };
+
 /** Layers of the whole-world view, then layers of one place. The order is the drawing order. */
 function layers(): LayerSpecification[] {
   return [
@@ -113,7 +115,7 @@ function layers(): LayerSpecification[] {
     { id: 'p-nature', type: 'symbol', source: 'nature', layout: { ...label({ 'text-field': ['get', 'n'], 'text-font': ITALIC, 'text-size': byZoom(3, 11.5, 8, 15), 'text-letter-spacing': 0.12, 'text-max-width': 9, 'text-rotate': ['get', 'a'], 'text-rotation-alignment': 'map', 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#6b4a2f', 1, 'rgba(255,255,255,.7)') },
     { id: 'p-rivers-names', type: 'symbol', source: 'rivers', minzoom: 4.2, filter: ['!=', ['get', 'n'], ''], layout: { ...label({ 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-field': ['get', 'n'], 'text-font': ITALIC, 'text-size': 11.5, 'text-letter-spacing': 0.05, 'text-offset': [0, -0.65] }) }, paint: halo('#35708f', 1, 'rgba(255,255,255,.7)') },
     { id: 'p-lakes-names', type: 'symbol', source: 'lakes', minzoom: 4.4, filter: ['!=', ['get', 'n'], ''], layout: { ...label({ 'text-field': ['get', 'n'], 'text-font': ITALIC, 'text-size': 11.5 }) }, paint: halo('#35708f', 1, 'rgba(255,255,255,.7)') },
-    { id: 'p-peaks', type: 'symbol', source: 'peaks', layout: { ...label({ 'icon-image': 'peak', 'text-field': ['get', 't'], 'text-size': 10.5, 'text-anchor': 'top', 'text-offset': [0, 0.55], 'text-optional': true, 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#5b3f28') },
+    { id: 'p-peaks', type: 'symbol', source: 'peaks', filter: ['>', ['get', 'i'], 0], ...PEAK },
     { id: 'p-heritage', type: 'symbol', source: 'heritage', layout: { visibility: 'none', ...label({ 'icon-image': ['get', 'icon'], 'icon-allow-overlap': true, 'text-field': ['get', 'n'], 'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-optional': true, 'text-max-width': 11 }) }, paint: halo('#5c3d00') },
     { id: 'p-ports', type: 'symbol', source: 'ports', layout: { visibility: 'none', ...label({ 'icon-image': 'anchor', 'text-field': ['get', 'n'], 'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-optional': true, 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#0b545b') },
     { id: 'p-airports-more', type: 'symbol', source: 'airports', filter: ['!', ['get', 'main']], layout: { visibility: 'none', ...label({ 'icon-image': 'plane', 'icon-size': ['match', ['get', 'size'], 1, 0.9, 2, 0.8, 0.66], 'text-field': ['get', 't'], 'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-optional': true, 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#1f466b') },
@@ -122,6 +124,8 @@ function layers(): LayerSpecification[] {
     { id: 'p-towns-more', type: 'symbol', source: 'towns', filter: ['!', ['get', 'main']], layout: { ...label({ 'icon-image': ['get', 'icon'], 'icon-allow-overlap': false, 'icon-padding': 1, 'text-field': ['get', 'n'], 'text-font': ['case', ['<=', ['get', 's'], 3], ['literal', BOLD], ['literal', SANS]], 'text-size': ['interpolate', ['linear'], ['zoom'], 2, ['get', 'z1'], 8, ['get', 'z2']], 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.62, 'text-justify': 'auto', 'text-padding': 2, 'symbol-sort-key': ['get', 's'] }) }, paint: halo(COLOURS.ink, 1.5) },
     { id: 'p-region-names', type: 'symbol', source: 'names', layout: { ...label({ 'text-field': ['get', 'n'], 'text-font': BOLD, 'text-size': byZoom(3, 11, 6, 14, 9, 17), 'text-letter-spacing': 0.06, 'text-max-width': 7, 'text-padding': 4, 'symbol-sort-key': ['-', ['get', 'room']], 'text-variable-anchor': ['center', 'top', 'bottom'], 'text-radial-offset': 0.9 }) }, paint: halo('#6b5a72', 1.4, 'rgba(255,255,255,.78)') },
     { id: 'p-towns', type: 'symbol', source: 'towns', filter: ['get', 'main'], layout: { ...label({ 'icon-image': ['get', 'icon'], 'icon-allow-overlap': false, 'icon-padding': 1, 'text-field': ['get', 'n'], 'text-font': ['case', ['<=', ['get', 's'], 3], ['literal', BOLD], ['literal', SANS]], 'text-size': ['interpolate', ['linear'], ['zoom'], 2, ['get', 'z1'], 8, ['get', 'z2']], 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.62, 'text-justify': 'auto', 'text-padding': 2, 'symbol-sort-key': ['get', 's'] }) }, paint: halo(COLOURS.ink, 1.5) },
+    // The highest point of the country gets its place before towns and regions.
+    { id: 'p-summit', type: 'symbol', source: 'peaks', filter: ['==', ['get', 'i'], 0], ...PEAK, layout: { ...PEAK.layout, 'text-font': BOLD, 'text-size': 11 } },
     // The largest airports stand on their towns, so they come before the towns; the names of the towns then move aside.
     { id: 'p-airports', type: 'symbol', source: 'airports', filter: ['get', 'main'], layout: { visibility: 'none', ...label({ 'icon-image': 'plane', 'icon-allow-overlap': true, 'text-field': ['get', 't'], 'text-size': 11, 'text-anchor': 'top', 'text-offset': [0, 0.9], 'text-optional': true, 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#1f466b') },
     { id: 'w-towns', type: 'symbol', source: 'world-towns', minzoom: 3.4, layout: { ...label({ 'icon-image': ['case', ['==', ['get', 'c'], 1], 'capital', 'town'], 'icon-size': 0.85, 'text-field': ['get', 'n'], 'text-size': byZoom(3, 10.5, 6, 13), 'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.62, 'symbol-sort-key': ['get', 's'] }) }, paint: halo('#33404c', 1.2) },
@@ -208,9 +212,9 @@ export class AtlasMap {
       const { x, y } = e.point;
       return this.map.queryRenderedFeatures(reach ? [[x - reach, y - reach], [x + reach, y + reach]] : e.point, { layers })[0];
     };
-    const mark = ask(['p-sites', 'p-plants', 'p-airports', 'p-airports-more', 'p-ports', 'p-heritage', 'p-site-dots', 'p-peaks', 'p-chosen-town', 'p-towns', 'p-towns-more'], 3);
+    const mark = ask(['p-sites', 'p-plants', 'p-airports', 'p-airports-more', 'p-ports', 'p-heritage', 'p-site-dots', 'p-summit', 'p-peaks', 'p-chosen-town', 'p-towns', 'p-towns-more'], 3);
     if (mark) {
-      const kind = ({ 'p-sites': 'site', 'p-site-dots': 'site', 'p-plants': 'plant', 'p-airports': 'airport', 'p-airports-more': 'airport', 'p-ports': 'port', 'p-heritage': 'heritage', 'p-peaks': 'peak', 'p-chosen-town': 'town', 'p-towns': 'town', 'p-towns-more': 'town' } as const)[mark.layer.id as 'p-sites'];
+      const kind = ({ 'p-sites': 'site', 'p-site-dots': 'site', 'p-plants': 'plant', 'p-airports': 'airport', 'p-airports-more': 'airport', 'p-ports': 'port', 'p-heritage': 'heritage', 'p-peaks': 'peak', 'p-summit': 'peak', 'p-chosen-town': 'town', 'p-towns': 'town', 'p-towns-more': 'town' } as const)[mark.layer.id as 'p-sites'];
       return { kind, index: mark.properties.i as number } as Hit;
     }
     const claim = ask(['p-disputed']);
@@ -348,7 +352,7 @@ export class AtlasMap {
     map.setPaintProperty('p-region-lines', 'line-color', regions ? '#ffffff' : ['rain', 'warmth'].includes(paint.kind) ? 'rgba(255,255,255,.75)' : '#46525d');
 
     const marks: Partial<Record<Paint['kind'], string[]>> = {
-      relief: ['p-nature', 'p-peaks', 'p-rivers-names', 'p-lakes-names'], transport: ['p-road', 'p-rail', 'p-ties', 'p-airports', 'p-airports-more', 'p-ports'], heritage: ['p-heritage'],
+      relief: ['p-nature', 'p-peaks', 'p-summit', 'p-rivers-names', 'p-lakes-names'], transport: ['p-road', 'p-rail', 'p-ties', 'p-airports', 'p-airports-more', 'p-ports'], heritage: ['p-heritage'],
       sites: ['p-site-dots', 'p-sites'], plants: ['p-plants'], crops: ['p-farm'], political: ['p-rivers-names', 'p-lakes-names'], regions: [], density: [], rain: ['p-nature'], warmth: ['p-nature'],
     };
     const on = new Set(near ? marks[paint.kind] : []);

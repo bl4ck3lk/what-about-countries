@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SUBJECTS, routeHash, type Route } from './atlas/route';
+import { inText } from './atlas/format';
 import { Flag } from './components/Flag';
 import type { Place } from './types/country';
 import { Search } from './Search';
@@ -26,8 +27,8 @@ export function SubjectBar({ country, route }: { country: Place; route: Route })
   }, [route.subject]);
   return (
     <div className="subjects">
-      <a className="subjects-place" href={`#/${country.iso2}`}><Flag place={country} />{country.name}</a>
-      <nav ref={bar} aria-label={`Subjects for ${country.name}`}>
+      <a className="subjects-place" href={`#/${country.iso2}`}><Flag place={country} /><b>{country.name}</b></a>
+      <nav ref={bar} aria-label={`Subjects for ${inText(country.name)}`}>
         {SUBJECTS.map(s => <a key={s.id} href={routeHash({ cc: country.iso2, subject: s.id })} aria-current={s.id === route.subject ? 'page' : undefined}>{s.name}</a>)}
       </nav>
     </div>

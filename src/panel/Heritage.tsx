@@ -1,5 +1,5 @@
 import { loadTexts, type HeritageRow } from '../atlas/data';
-import { whole } from '../atlas/format';
+import { inText, whole } from '../atlas/format';
 import { HERITAGE } from '../atlas/scales';
 import { useFile } from '../atlas/useFile';
 import { heritageKind } from '../map/describe';
@@ -21,7 +21,7 @@ export function Heritage({ sites, title = 'World Heritage', first = 5, regions }
           <h3>{lng !== null && lat !== null
             ? <button type="button" className="link" onClick={() => { if (route.subject === 'culture' && view !== 'heritage') onShow('heritage'); onLocate([lng, lat], name); }}>{name}</button>
             : name}</h3>
-          <p className="soft"><i style={{ background: HERITAGE[kind][1] }} />{[heritageKind(site), km !== undefined ? `${whole(km)} km away` : '', regions ? map?.regions?.[region]?.n : '', parts ? `${parts} parts in ${country.name}` : ''].filter(Boolean).join(', ')}</p>
+          <p className="soft"><i style={{ background: HERITAGE[kind][1] }} />{[heritageKind(site), km !== undefined ? `${whole(km)} km away` : '', regions ? map?.regions?.[region]?.n : '', parts ? `${parts} parts in ${inText(country.name)}` : ''].filter(Boolean).join(', ')}</p>
           <Prose text={text} limit={260} />
         </li>;
       })}</ul>

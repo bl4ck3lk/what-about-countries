@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { goodName, GOODS, GOOD_GROUPS, type GoodGroup, type Profile, type Site } from '../atlas/data';
-import { fixed, large, ordinal, percent, significant, tonnes, whole } from '../atlas/format';
+import { fixed, inText, large, ordinal, percent, significant, tonnes, whole } from '../atlas/format';
 import { regionWord } from '../atlas/regions';
 import { regionSlug, routeHash } from '../atlas/route';
 import { FUELS, fuelColour } from '../atlas/scales';
@@ -29,7 +29,7 @@ export function Energy() {
       ].filter(Boolean).join(' ')}</p>
       <Topic id="mining" />
       {minerals.length > 0 && <Part title="Minerals and metals">
-        <Table label={`Minerals of ${country.name}`} rows={minerals} columns={MINERAL_COLUMNS} id={m => m[0] + m[2]} start="share" noun="minerals" first={12} />
+        <Table label={`Minerals of ${inText(country.name)}`} rows={minerals} columns={MINERAL_COLUMNS} id={m => m[0] + m[2]} start="share" noun="minerals" first={12} />
         <Source names={['usgs']}>Output in 2024.</Source>
       </Part>}
       <Fuels />
@@ -127,7 +127,7 @@ function Sites({ sites }: { sites: Site[] }) {
           })}
         </select>
       </label>
-      <Table key={chosen} label={`Mines, wells and works of ${country.name}`} rows={rows} columns={columns} id={s => sites.indexOf(s)} start="" noun="sites" />
+      <Table key={chosen} label={`Mines, wells and works of ${inText(country.name)}`} rows={rows} columns={columns} id={s => sites.indexOf(s)} start="" noun="sites" />
       <p className="source">Largest first. Source: USGS Minerals Yearbook 2024 and older USGS maps, Wikidata, Jasansky et al. Each site on the map names its own source.</p>
     </Part>
   );
@@ -149,7 +149,7 @@ function Electricity() {
   return (
     <Part title="Electricity">
       <Topic id="energy" />
-      {layers.length > 0 && <Figure title="Electricity by source" unit="billion kWh a year" table={() => stackTable(mix!.from, layers, text)}><Stack from={mix!.from} layers={layers} text={text} label={`Electricity of ${country.name} by source`} /></Figure>}
+      {layers.length > 0 && <Figure title="Electricity by source" unit="billion kWh a year" table={() => stackTable(mix!.from, layers, text)}><Stack from={mix!.from} layers={layers} text={text} label={`Electricity of ${inText(country.name)} by source`} /></Figure>}
       {layers.length > 0 && <Source names={['owid']} />}
       {plants.length > 0 && <>
         <h3>Largest power stations</h3>

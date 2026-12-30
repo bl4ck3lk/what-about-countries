@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { loadFarmland, loadGeo, loadPlace, loadProfile, loadWorldValues, INDICATORS } from './atlas/data';
+import { inText } from './atlas/format';
 import { SUBJECTS, go, regionSlug, townSlugs, useRoute, type Subject } from './atlas/route';
 import { useFile } from './atlas/useFile';
 import { useLoaded } from './components/useLoaded';
@@ -63,7 +64,7 @@ export default function App() {
     return () => document.removeEventListener('keydown', press);
   }, [route, cc, subject]);
 
-  const name = country?.name ?? 'the world';
+  const name = country ? inText(country.name) : 'the world';
   useEffect(() => {
     const part = region !== undefined ? map.value?.regions?.[region].n : town !== undefined ? map.value?.towns?.[town][0] : undefined;
     const topic = SUBJECTS.find(s => s.id === subject)!.name;

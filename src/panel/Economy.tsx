@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { TRADE_SECTORS } from '../atlas/data';
-import { large, ordinal, percent, statValue, whole } from '../atlas/format';
+import { inText, large, ordinal, percent, sentence, statValue, whole } from '../atlas/format';
 import { latestIncome, nationalIncome, regionWord, relativeIncome } from '../atlas/regions';
 import { regionSlug, routeHash } from '../atlas/route';
 import { Bars, Segments, type Part as Slice } from '../charts/Bars';
@@ -79,7 +79,7 @@ function Trade() {
   return (
     <Part title="Trade in goods">
       {trade.exports && trade.imports && <Choice label="Direction of trade" value={side} onChange={setSide} options={[['exports', 'Exports'], ['imports', 'Imports']] as const} />}
-      <p className="lead">{country.name} {selling ? 'sold' : 'bought'} goods for {money(flow.total)} in 2024.</p>
+      <p className="lead">{sentence(inText(country.name))} {selling ? 'sold' : 'bought'} goods for {money(flow.total)} in 2024.</p>
       <Figure title={selling ? 'What it sells' : 'What it buys'} unit={`% of all ${selling ? 'exports' : 'imports'}`}><Bars bars={sectors} /></Figure>
       <Figure title="Main products" unit="value in 2024, share of the total" table={() => ({ head: ['Product', 'Value', '% of the total', '% of world trade'], rows: flow.goods.map(([n, v, s, w]) => [n, money(v), percent(s), percent(w)]) })}>
         <Bars bars={goods.shown.map(([name, value, share, world]) => ({ key: name, label: name, value, text: percent(share), note: `${money(value)}${world >= 1 ? `, ${percent(world)} of world trade` : ''}` }))} />{goods.button}

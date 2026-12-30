@@ -1,6 +1,6 @@
 import { ChevronDown, X } from 'lucide-react';
 import { FORECAST_AFTER, INDICATORS, SOURCES, type Series } from '../atlas/data';
-import { isForecast, ordinal, statUnit, statValue } from '../atlas/format';
+import { inText, isForecast, ordinal, statUnit, statValue } from '../atlas/format';
 import { SERIES } from '../atlas/scales';
 import { Figure } from '../charts/Figure';
 import { LineChart, Spark, lineTable, type Line } from '../charts/LineChart';
@@ -59,7 +59,7 @@ function Detail({ id }: { id: string }) {
   return (
     <div className="stat-detail">
       {years > 1
-        ? <Figure title={t.label} unit={statUnit(id)} table={() => lineTable(lines, text)}><LineChart lines={lines} text={text} forecastAfter={FORECAST_AFTER} label={`${t.label} of ${country.name} by year`} /></Figure>
+        ? <Figure title={t.label} unit={statUnit(id)} table={() => lineTable(lines, text)}><LineChart lines={lines} text={text} forecastAfter={FORECAST_AFTER} label={`${t.label} of ${inText(country.name)} by year`} /></Figure>
         : <p className="soft">The source gives one figure only.</p>}
       {years > 1 && options.length > 0 && <div className="compare">
         {others.map(cc => <button type="button" key={cc} onClick={() => onCompare(compare.filter(c => c !== cc))}>{name(cc)}<X aria-label="Remove" /></button>)}

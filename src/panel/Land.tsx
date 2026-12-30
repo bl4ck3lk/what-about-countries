@@ -1,4 +1,4 @@
-import { fixed, km2, ordinal, statValue, whole } from '../atlas/format';
+import { fixed, inText, km2, ordinal, statValue, whole } from '../atlas/format';
 import { Bars } from '../charts/Bars';
 import { Climate, climateTable } from '../charts/Climate';
 import { Figure } from '../charts/Figure';
@@ -32,7 +32,7 @@ export function Land() {
   return (
     <>
       <h1>Land and climate</h1>
-      <p className="lead">{[area && `${statValue('area', area[0])}${area[2] ? `, the ${area[2] === 1 ? '' : `${ordinal(area[2])} `}largest of ${area[3]} countries and territories` : ''}.`, twin && `About the size of ${twin.name}.`].filter(Boolean).join(' ')}</p>
+      <p className="lead">{[area && `${statValue('area', area[0])}${area[2] ? `, the ${area[2] === 1 ? '' : `${ordinal(area[2])} `}largest of ${area[3]} countries and territories` : ''}.`, twin && `About the size of ${inText(twin.name)}.`].filter(Boolean).join(' ')}</p>
       <Topic id="geography" />
       <Facts rows={[
         ['Highest point', top && <><button type="button" className="link" onClick={() => onLocate([lng!, lat!], top)}>{top}</button>, {modelled ? 'about ' : ''}{whole(height!)} m</>],
@@ -49,7 +49,7 @@ export function Land() {
       {(climate || profile.texts?.climate) && <Part title="Climate">
         <Topic id="climate" limit={360} />
         {climate && <>
-          <Figure title="An average year" unit="average of the whole territory" table={() => climateTable(climate)}><Climate data={climate} name={country.name} /></Figure>
+          <Figure title="An average year" unit="average of the whole territory" table={() => climateTable(climate)}><Climate data={climate} name={inText(country.name)} /></Figure>
           <Source names={[climate.src === 'chelsa' ? 'chelsa' : 'cckp']} />
         </>}
       </Part>}

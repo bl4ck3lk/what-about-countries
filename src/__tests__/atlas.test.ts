@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { find } from '../Search';
 import { INDICATORS, type Num, type PlaceMap, type RegionInfo, type SearchList, type Site, type WorldValues } from '../atlas/data';
-import { closed, large, latLng, ordinal, percent, shorten, statValue, tonnes } from '../atlas/format';
+import { closed, inText, large, latLng, ordinal, percent, shorten, statValue, tonnes } from '../atlas/format';
 import { INCOME_YEARS, cropShares, densityOf, nationalIncome, popSource, regionWord, relativeGrowth, relativeIncome } from '../atlas/regions';
 import { parseRoute, regionSlug, routeHash, slug, townSlugs, type Route } from '../atlas/route';
 import { DENSITY, classOf, statClasses } from '../atlas/scales';
@@ -46,6 +46,12 @@ describe('Addresses', () => {
 });
 
 describe('Texts', () => {
+  it('writes "the" before the names that need it inside a sentence', () => {
+    const names = ALL_COUNTRIES.map(c => inText(c.name)).filter(n => n.startsWith('the '));
+    expect(names).toEqual(expect.arrayContaining(['the Netherlands', 'the Gambia', 'the United States', 'the Dominican Republic', 'the Isle of Man', 'the Cook Islands']));
+    for (const name of ['Italy', 'Sudan', 'Ukraine', 'Lebanon', 'Vatican City', 'South Georgia & South Sandwich Islands']) expect(inText(name)).toBe(name);
+  });
+
   it('shortens a text at the end of a sentence', () => {
     const text = 'One sentence here. Another sentence follows it. A third one closes the text.';
     expect(shorten(text, 400)).toBe(text);

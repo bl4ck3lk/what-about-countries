@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { isCapital, type RegionInfo, type Series, type Site } from '../atlas/data';
-import { closed, fixed, hectares, km2, large, ordinal, people, percent, sentence, whole } from '../atlas/format';
+import { closed, fixed, hectares, inText, km2, large, ordinal, people, percent, sentence, whole } from '../atlas/format';
 import { INCOME_YEARS, croplandShare, densityOf, latestIncome, nationalIncome, regionWord, relativeIncome } from '../atlas/regions';
 import { SUBJECTS, routeHash, type Subject } from '../atlas/route';
 import { fuelColour } from '../atlas/scales';
@@ -41,7 +41,7 @@ export function RegionCard({ index }: { index: number }) {
       <Back href={routeHash({ cc: country.iso2, subject: route.subject })}>{country.name}{route.subject !== 'overview' && `: ${topic.name}`}</Back>
       <h1>{r.n}</h1>
       <LocalName text={r.native} name={r.n} cc={country.iso2} />
-      <p className="lead">{closed(sentence(r.what ?? `${r.kind ?? one} of ${country.name}`))}</p>
+      <p className="lead">{closed(sentence(r.what ?? `${r.kind ?? one} of ${inText(country.name)}`))}</p>
       {r.note && <p className="note">{r.note}</p>}
       <Facts rows={[
         ['People', r.pop !== undefined && <>{people(r.pop)} {r.popYear ? `in ${r.popYear}` : <Estimate />}<small>{ordinal(place(all.map(x => x.pop), r.pop))} of {all.filter(x => x.pop !== undefined).length}</small></>],
