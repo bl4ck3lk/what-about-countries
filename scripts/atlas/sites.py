@@ -292,33 +292,83 @@ def place_yearbook(ground, sites, known):
     print("no region", sum(1 for s in sites if not s["key"] and ground.of_country.get(s["cc"])))
 
 
+# Fields that Wikidata, Wikipedia or the USGS show at a wrong place, such as the centre of a city or of a basin. These positions come from
+# another of the lists, GeoNames (Pazanan, Rhourde Nouss), Wikipedia in Russian (Uzen) and Global Energy Monitor (Hassi Berkine).
+FIELD_AT = {
+    ("EG", "Belayim oil field"): (33.17, 28.59), ("LY", "Sarir field"): (22.5, 27.65), ("IE", "Kinsale Head gas field"): (-8.0, 51.37), ("IR", "Azadegan oil field"): (47.96, 31.26),
+    ("IR", "Pazanan gas field"): (50.02, 30.56), ("DZ", "Rhourde Nouss gas field"): (6.71, 29.73), ("DZ", "Hassi Messaoud oil field"): (6.07, 31.7), ("DZ", "Ourhoud Oil Field"): (8.1, 30.66),
+    ("DZ", "Hassi Berkine oilfield"): (8.03, 30.8), ("KZ", "Uzen oil field"): (52.78, 43.44), ("KZ", "Qarajanbas oil field"): (51.43, 45.12),
+}
+# These follow descriptions such as "150 km south of Hainan". The app says that the point is not exact.
+FIELD_NEAR = {
+    ("AZ", "Bahar oilfield"): (50.2, 40.1), ("IQ", "Buzurgan"): (47.4, 32.1), ("ID", "Nilam gas field"): (117.4, -0.5), ("ID", "East Sepinggan PSC"): (117.6, -1.6),
+    ("TH", "Sinphuhorm (Block E5, EU-1)"): (102.7, 17.0), ("TH", "Nasanun (L53/48)"): (100.0, 14.0), ("TN", "Douleb/Semmama field"): (8.75, 35.3), ("IR", "Nar Gasfield"): (52.1, 27.9),
+} | {("CN", name): at for name, at in {
+    "Sulige gas field": (108.5, 38.5), "Sulige South Project": (108.8, 38.3), "Changbei Block": (109.5, 38.4), "Kela-2": (82.4, 42.1), "Tuha": (90.2, 42.9), "Plant in Hami": (94.9, 43.7),
+    "Chuandongbei Project": (107.9, 31.4), "Chuanzhong Project": (105.6, 30.5), "Jinqiu": (104.8, 29.8), "Qinnan": (112.3, 35.7), "Liaohe": (122.0, 41.1), "Hainan-Yuedong Block": (121.6, 40.6),
+    "Jinzhou 31-1": (120.9, 40.0), "Qinhuangdao 22-3": (119.3, 39.2), "Qinhuangdao 33-1S": (119.4, 39.0), "Dongfang 13-2": (107.5, 19.0), "Lingshui 17-2": (110.2, 17.4),
+    "Liuhua 29-2": (115.8, 20.2), "Wenchang 9-3": (112.0, 19.6), "Wushi oil field": (109.6, 20.5), "Oil fields at Liaohe": (122.1, 41.2),
+}.items()}
+# Wrong places, and second records of a field under another spelling
+FIELD_WRONG = {("CN", "Bashituo"), ("CN", "Daliya"), ("CN", "Oil fields at Nanhai"), ("CN", "Wushi 17-2"), ("CN", "Liuhua 29-1"), ("MY", "Offshore fields at Sabah"), ("VN", "Lan-Tay/Lan-Do Gas field (Offshore)"),
+               ("VN", "Bunga Kekwa Oil field (Offshore)"), ("TH", "Phuhorm (Block E5, EU-1)"), ("ID", "Jatibarang and Bunyu Oilfields"), ("KZ", "Mangghh"), ("KZ", "Mangghhyshlaq Peninsula"),
+               ("BD", "Bakhrabadabad Gas Field"), ("BD", "Fields at Moulovibazar"), ("IR", "The Rag-e-Safid Oilfield"), ("NZ", "Maui Field (Block 173E39/26)"), ("SA", "Al Barrī"), ("AE", "Az Zukum field"), ("AE", "Fatḩ field"), ("AE", "Umm ash Sha'if"),
+               ("VE", "Boscan Field in Zulia State"), ("PG", "Gobe Main oil field"), ("PG", "Kutubu oil field"), ("PK", "Sui Oilield"), ("TN", "Cherqui field"),
+               ("DZ", "Hassi R'Mel gasfield and other numerous gasfields")}
+# Basins, formations, plants, companies and monuments that Wikidata calls oil fields
+NO_FIELD = re.compile(r"^(?!Elk Basin|Urucu|Vaca Muerta)(?!.*\bfield$).*\b(?:basin|formation|province|refinery|company|berhad|menara|crater|oil base|upgrader)\b|^First (?:oil well|commercial)", re.I)
+IN_ENGLISH = [(r"(?:Campo Petrolero|Neftepromysly|Erdölfeld|(?:Medan|Kawasan) Galian Minyak|Miniera petrolifera di) (.+)|(.+) (?:Campo Petrolero|Oliefelt)", "oil field"),
+              (r"(?:Gisement de gaz naturel de|Ḩaql Ghāz) (.+)", "gas field"), (r"(?:Campo (?:de )?|Champ de |Champ d['’]|Ḩaql )(.+)", "field")]
+
+
+def english(name):
+    """Wikidata has some names only in the language of the country: "Campo Petrolero Luna" is the Luna oil field."""
+    name = re.sub(r" \([^)]*\)$| - .*$", "", name)
+    for pattern, word in IN_ENGLISH:
+        if m := re.fullmatch(pattern, name):
+            return f"{m[m.lastindex]} {word}"
+    return name
+
+
 def fuels(ground, known, output):
     """Coal, oil and gas sites, only where the country still produces that fuel."""
-    out, seen = [], {}
-    fuel_core = lambda name: " ".join(w for w in core(name).split() if w not in ("oil", "gas", "condensate", "natural", "offshore", "onshore"))
+    out, seen, named, whole = [], {}, {}, {}
+    fuel_core = lambda name: " ".join(w for w in core(name).split() if w not in ("oil", "gas", "condensate", "natural", "offshore", "onshore", "al", "el", "as", "ash", "ad", "an", "ar", "at", "az"))
+    blank = lambda: {"cap": None, "unit": None, "form": "", "shared": None}
 
     def add(cc, name, good, lat, lng, src, plant=False, firm=None, note=0):
-        name = re.sub(r"\s+", " ", str(name)).strip(" -,")
-        if len(name) < 3 or re.fullmatch(r"(?:na|various|not specified|q\d+)", name, re.I) or not (plant or output.get((cc, good))):
+        name = re.sub(r"\s+", " ", str(name)).strip(" -,"); name = name[:1].upper() + name[1:]
+        if len(name) < 3 or re.fullmatch(r"(?:na|various|not specified|q\d+)", name, re.I) or (cc, name) in FIELD_WRONG or not (plant or output.get((cc, good))):
             return
-        mine = fuel_core(name)
-        # The 2007 maps misplace some fields. When Wikidata has a field of that name, its position counts.
-        if src == "u07" and len(mine) > 4 and any(fuzz.ratio(mine, n) >= 88 for g in ("oil", "gas") for _, _, n in seen.get((cc, g, plant), [])):
-            return
+        mine = fuel_core(name); near = FIELD_NEAR.get((cc, name))
+        if near or (cc, name) in FIELD_AT:
+            lng, lat = near or FIELD_AT[cc, name]
+        elif src != "wd" and good != "coal" and not plant and len(mine) > 3:
+            # The maps of the USGS misplace some fields. When Wikidata has a field of that name, its position counts.
+            same = next((s for n, s in named.get(cc, {}).items() if mine == n or len(mine) > 7 and fuzz.ratio(mine, n) >= 88), None)
+            if same:
+                same["goods"].setdefault(good, blank()); return
+        twin = whole.get((cc, fold(name), plant))
+        if twin and abs(twin["lat"] - lat) < 0.2 and abs(twin["lng"] - lng) < 0.2:  # one field with oil and gas
+            twin["goods"].setdefault(good, blank()); seen.setdefault((cc, good, plant), []).append((lat, lng, mine)); return
         if any((abs(a - lat) < 0.05 and abs(b - lng) < 0.05) or (mine and mine == n and abs(a - lat) < 1.5 and abs(b - lng) < 1.5) for a, b, n in seen.get((cc, good, plant), [])):
             return
         spot = ground.locate(cc, lng, lat)
         if not spot:
             return
         seen.setdefault((cc, good, plant), []).append((lat, lng, mine))
-        out.append({"cc": cc, "name": name[:1].upper() + name[1:], "goods": {good: {"cap": None, "unit": None, "form": "", "shared": None}}, "mine": not plant, "firm": firm, "key": None if spot == "sea" else spot, "q": 0, "lat": lat, "lng": lng, "src": src, "note": note})
+        s = {"cc": cc, "name": name, "goods": {good: blank()}, "mine": not plant, "firm": firm, "key": None if spot == "sea" else spot, "q": 1 if near else 0, "lat": lat, "lng": lng, "src": src, "note": note}
+        whole[cc, fold(name), plant] = s; out.append(s)
+        if src == "wd":
+            named.setdefault(cc, {}).setdefault(mine, s)
 
     fields = json.loads((RAW / "wiki/fields.json").read_text())
     for f in fields:
-        if f["cc"] in PLACES and f["name"] and (f["cc"] != "US" or f["title"]):
-            lng, lat = map(float, f["at"][6:-1].split())
+        if f["cc"] in PLACES and f["name"] and (f["cc"] != "US" or f["title"]) and not NO_FIELD.search(f["name"]):
+            guess = f["spot"] and all(float(v).is_integer() for v in f["spot"])  # whole degrees
+            lng, lat = f["spot"] if f["spot"] and not guess else map(float, f["at"][6:-1].split())
             for good in f["goods"]:
-                add(f["cc"], f["name"], good, lat, lng, "wd", note=2 if f["title"] else 1)
+                add(f["cc"], english(f["name"]), good, lat, lng, "wd", note=2 if f["title"] else 1)
     k = known[known.good.isin(["coal", "oil", "gas"]) & ~known.closed & known.cc.ne("US")]
     for r in k.sort_values("year", ascending=False).itertuples():
         if r.plant and r.good == "coal":
@@ -387,6 +437,9 @@ def main():
     sites = yearbook(); place_yearbook(ground, sites, known)
     sites += fuels(ground, known, energy_output()) + united_states(ground)
     sites = merge(sites)
+    for s in sites:
+        s["name"] = re.sub(r"\s+", " ", s["name"]).strip().replace("Mangghystau", "Mangystau")
+        s["place"] = s["place"].replace("Mangghystau", "Mangystau") if s.get("place") else None
     typical = {}
     for s in sites:
         for g, c in s["goods"].items():

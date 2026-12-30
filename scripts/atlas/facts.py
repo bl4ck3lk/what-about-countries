@@ -369,7 +369,7 @@ def wikidata():
     """What Wikidata (CC0) says about every country: currency, official languages, calling code, side of the road, lowest point, rivers and lakes."""
     path = RAW / "wiki/countries.json"; have = json.loads(path.read_text()) if path.exists() else {}
     label = 'rdfs:label ?l FILTER(LANG(?l) = "en")'
-    now = lambda code, value: f"?p p:{code} ?s . ?s a wikibase:BestRank ; ps:{code} {value} . FILTER NOT EXISTS {{ ?s pq:P582 ?e }}"
+    now = lambda code, value: f"?p p:{code} ?s . ?s a wikibase:BestRank ; ps:{code} {value} . FILTER NOT EXISTS {{ ?s pq:P582 ?e }} {wiki.NO_FACTBOOK}"
     # Rivers and lakes of the Netherlands and Denmark are filed under the country without its other parts.
     home = '{ ?r wdt:P17/wdt:P297 ?cc } UNION { ?r wdt:P17 wd:Q55 BIND("NL" AS ?cc) } UNION { ?r wdt:P17 wd:Q35 BIND("DK" AS ?cc) }'
     size = lambda kind, code, least: f"SELECT ?cc ?r ?l ?m ?n WHERE {{ ?r wdt:P31/wdt:P279* wd:{kind} ; wikibase:sitelinks ?n . FILTER(?n >= 12) ?r p:{code} ?s . ?s a wikibase:BestRank ; psn:{code}/wikibase:quantityAmount ?m . FILTER(?m >= {least}) {home} ?r {label} }}"
@@ -378,8 +378,8 @@ def wikidata():
         "official": f"SELECT ?cc ?l WHERE {{ ?p wdt:P297 ?cc . {now('P37', '?c')} ?c {label} }}",
         "calling": f"SELECT ?cc ?v WHERE {{ ?p wdt:P297 ?cc . {now('P474', '?v')} }}",
         "drives": f"SELECT ?cc ?l WHERE {{ ?p wdt:P297 ?cc . {now('P1622', '?c')} ?c {label} }}",
-        "people": "SELECT ?cc ?n ?t WHERE { VALUES ?cc { 'AX' 'CC' 'CX' 'NF' 'PN' 'SJ' } ?p wdt:P297 ?cc ; p:P1082 ?s . ?s ps:P1082 ?n ; pq:P585 ?t }",
-        "lowest": f"SELECT ?cc ?l ?h WHERE {{ ?p wdt:P297 ?cc ; wdt:P1589 ?c . ?c {label} OPTIONAL {{ ?c wdt:P2044 ?h }} }}",
+        "people": "SELECT ?cc ?n ?t WHERE { VALUES ?cc { 'AX' 'CC' 'CX' 'NF' 'PN' 'SJ' } ?p wdt:P297 ?cc ; p:P1082 ?s . ?s ps:P1082 ?n ; pq:P585 ?t . " + wiki.NO_FACTBOOK + " }",
+        "lowest": f"SELECT ?cc ?l ?h WHERE {{ ?p wdt:P297 ?cc . {now('P1589', '?c')} ?c {label} OPTIONAL {{ ?c wdt:P2044 ?h }} }}",
         "rivers": size("Q4022", "P2043", 50_000), "lakes": size("Q23397", "P2046", 5_000_000),
     }
     if set(queries) - set(have):
@@ -392,7 +392,8 @@ def wikidata():
 SEA = re.compile(r"\b(?:Ocean|Sea|Gulf|Bay|Bight|Strait|Channel)\b")
 # Points that Wikidata gives with a mistake, or that lie in a territory with a page of its own.
 LOWEST = {"AF": ["Amu Darya", None], "CV": ["Atlantic Ocean", 0], "DE": ["Neuendorf-Sachsenbande", None], "ES": ["Atlantic Ocean", 0], "GB": ["The Fens", None], "GR": ["Mediterranean Sea", 0], "IL": ["Dead Sea", None], "JO": ["Dead Sea", None],
-          "JP": ["Hachirōgata", None], "UZ": ["Sarygamysh Lake", None], "KH": ["Gulf of Thailand", 0], "OM": ["Arabian Sea", 0], "PS": ["Dead Sea", None], "EH": None, "SY": ["Shore of the Sea of Galilee", None], "TM": None, "UM": ["Pacific Ocean", 0]}
+          "JP": ["Hachirōgata", None], "UZ": ["Sarygamysh Lake", None], "KH": ["Gulf of Thailand", 0], "OM": ["Arabian Sea", 0], "PS": ["Dead Sea", None], "EH": None, "SY": ["Shore of the Sea of Galilee", None], "TM": None, "UM": ["Pacific Ocean", 0],
+          "FJ": ["Pacific Ocean", 0], "MP": ["Pacific Ocean", 0], "MN": ["Khökh Nuur", 560], "MX": ["Laguna Salada", -10], "TN": ["Shatt al Gharsah", -17]}  # the last three from their articles in the English Wikipedia
 # Rivers and lakes with a wrong size in Wikidata, sections of a longer river, estuaries, salt flats, and lakes that have been drained or lost.
 NOT_LISTED = set("""Cidacos|Odiel|Leza River|Alter Rhein|Upper Rhine|High Rhine|Solimões|Yarlung Tsangpo River|Nu River|Wadi Rum|Lake Agassiz|Lake Bonneville|Lake Missoula|Lake Michigan–Huron|Lop Nur|Obersee|Untersee|Gelmersee|Alpsee|
 Salar de Uyuni|Makgadikgadi Pans|Etosha Pan|Novigrad Sea|Fucine Lake|Lake Texcocan|Lake Pátzcuaro|Aveiro Lagoon|Kakhovka Reservoir|Dnieper-Bug Estuary|Aral Sea|Lake Amatitlán|Bakhtegan Lake|Lake Nakuru|Lake Magadi|Mar Menor""".replace("\n", "").split("|"))
@@ -494,10 +495,10 @@ JUDGED = re.compile(r" under an? (?:[\w-]+ )*(?:dictatorship|authoritarian gover
 OWNERS = {".ax": "AX", ".bq": "BQ", ".hk": "HK", ".香港": "HK", ".mo": "MO", ".澳门": "MO", ".澳門": "MO"}
 # Where the box also lists the money of the overseas parts, or nothing that fits on one line.
 CURRENCY = {"FR": "Euro (€, EUR)", "MW": "Malawian kwacha (K, MWK)", "MO": "Macanese pataca (MOP); the Hong Kong dollar (HKD) is also accepted", "NL": "Euro (€, EUR)", "ZW": "Zimbabwe Gold (ZWG); foreign money is also legal, above all the United States dollar (USD)"}
-CALLING = {"AX": ["+358 18"], "CC": ["+61"], "CW": ["+599 9"], "CX": ["+61"], "NF": ["+672 3"], "SH": ["+290", "+247 on Ascension"], "SJ": ["+47"], "VA": ["+39 06 698"]}
+CALLING = {"AX": ["+358 18"], "CC": ["+61"], "CW": ["+599 9"], "CX": ["+61"], "FJ": ["+679"], "IM": ["+44"], "MN": ["+976"], "NF": ["+672 3"], "SH": ["+290", "+247 on Ascension"], "SJ": ["+47"], "VA": ["+39 06 698"]}
 # Also the names in Wikidata where the box of Wikipedia takes them from the World Factbook.
 DEMONYM = {"AE": "Emirati", "BW": "Motswana, plural Batswana", "CG": "Congolese", "GW": "Bissau-Guinean", "JE": "Jerseyman, Jerseywoman", "MO": "Macau people", "NF": "Norfolk Islander", "SO": "Somali", "ST": "São Toméan", "TJ": "Tajikistani", "TW": "Taiwanese", "VA": None}
-OFFICIAL = {"GF": "French", "GP": "French", "YT": "French"}  # Wikidata also lists the regional languages
+OFFICIAL = {"GF": "French", "GP": "French", "YT": "French", "TH": "Thai"}  # Wikidata also lists the regional languages, or quotes only the World Factbook (Thailand)
 NO_ROADS = {"AQ", "BV", "GS", "HM", "TF", "UM"}
 
 
@@ -699,6 +700,8 @@ HIGHEST = {
     "GY": ["Mount Roraima", 2772, -60.7383, 5.2], "IL": ["Mount Meron", 1208, 35.4122, 32.9975], "JE": ["Les Platons", 143, -2.1055, 49.2479], "KY": ["The Bluff", 43, -79.7429, 19.7425], "MK": ["Mount Korab", 2764, 20.5467, 41.7903], "MS": ["Soufrière Hills", 1050, -62.1833, 16.7167], "MV": ["Mount Villingili, Addu Atoll", 5, 73.1936, -0.6786],
     "NC": ["Mont Panié", 1629, 164.7706, -20.5883], "NF": ["Mount Bates", 319, 167.94, -29.0112], "NL": ["Vaalserberg", 322, 6.0208, 50.7547], "PN": ["Pawala Valley Ridge", 347, -130.1133, -25.0683],
     "RS": ["Midžor", 2169, 22.6819, 43.3939], "SX": ["Mount Flagstaff", 383, -63.0528, 18.0644], "TW": ["Yushan", 3952, 120.9573, 23.47], "TZ": ["Kilimanjaro", 5895, 37.359, -3.0651], "VG": ["Mount Sage", 523, -64.65, 18.4],
+    # In Wikidata only with the World Factbook as the source; these are from the Wikipedia articles of the mountains.
+    "AF": ["Noshaq", 7492, 71.8283, 36.4317], "FJ": ["Mount Tomanivi", 1324, 178.0167, -17.6331], "MN": ["Khüiten Peak", 4356, 87.8189, 49.1458], "MX": ["Pico de Orizaba", 5636, -97.27, 19.03], "TN": ["Jebel ech Chambi", 1544, 8.6831, 35.2067], "VA": ["Vatican Hill", 75, 12.4503, 41.9036],
     "EH": ["Rise in the east, near Mauritania", 610, -10.817, 26.236, 1], "GM": ["Rise in the Upper River Region", 60, -13.9, 13.363, 1], "KW": ["Rise near the Al-Salmi border post", 290, 46.64, 29.1, 1],
     "SN": ["Hill near Népen Diakha", 600, -11.991, 12.405, 1], "NU": ["Rise near Mutalau", 68, -169.8278, -18.9686],
 }

@@ -19,8 +19,9 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from common import PLACES, RAW, WORK, database, fold, outlines
-from links import REGION, TOWN, about_this_town, description, distance, like, local_name, own_names, town_name
+from links import REGION, TOWN, about_this_town, description, distance, exact, like, local_name, own_names, town_name
 from names import TITLES
+from town_people import settle
 from wiki import by_geonames, entities, ids_of, intros, positions, sizes, tidy
 
 COLS = "gid name ascii alt lat lng fclass fcode cc cc2 a1 a2 a3 a4 pop elev dem tz mod".split()
@@ -34,7 +35,22 @@ CITY_REGIONS = {"CN-SH", "MX-CMX", "JP-13", "TR-34", "BR-DF", "AO-LUA"}  # regio
 # "Kalikot District" is a district, "Ol Kalau South Settlement" a farming scheme. The other records have no proper name, or repeat a town: "CPF",
 # "gorod Solnetchnogorsk".
 NOT_TOWNS_HERE = {1808747, 2264428, 3472898, 3526683, 2618741, 11610338, 12217890, 11776813, 11125823, 11125824, 12809070, 13631665, 8256270, 1283268, 11829943,
-                  2422488, 1931681, 4903976}  # Camayenne, a quarter of Conakry with the people of the whole city; the old city of Victoria in Hong Kong; a part of Peoria
+                  2422488, 1931681, 4903976,  # Camayenne, a quarter of Conakry with the people of the whole city; the old city of Victoria in Hong Kong; a part of Peoria
+                  445694, 1650234, 13631407,  # second records of Akre, Banjar and Abu Al-Khaseeb; see PEOPLE_HERE
+                  1259652, 1277539, 7302833, 10261509, 12501153, 1256409, 1265767, 7302856, 1258470,  # quarters in India: Pimpri, Bally, Gajuwaka, Burari, Kanayannur, Shyamnagar, Kukatpally, Serilingampally, Raniganj
+                  12750654, 1732747, 1762110, 1732750, 12750652, 1733331, 13118225, 12514556, 13118362, 1735162, 7473418, 13100478, 12535033, 12648574,  # subdistricts and quarters of Johor Bahru, Kuala Lumpur, Ipoh and George Town
+                  13060482, 7090987, 3125239, 2266940, 2266629, 2265432, 6930162, 11886964, 2271547, 2270148,  # quarters of Manila, Madrid and Lisbon
+                  2634341, 2635608, 2638703, 8299617, 5405288, 4833505, 2219960, 13132452, 798210,  # Westminster, Tottenham, St Peter's, High Peak, Valencia in Santa Clarita, East Norwalk, Jadid, Ardamata, Haukilahti
+                  4562832, 11189130, 1795196, 13527044, 8347657,  # second records of Bayamón, Kihihi, Tongchuan, Jomala and Majuro
+                  630705, 3041732,  # Ytterby and Tjudö, villages of Åland with the people of a municipality
+                  7302628, 101760, 1268295, 1262111,  # the Adelaide Hills; quarters of Medina, Kalyan-Dombivli and Delhi with too many people
+                  5917781, 6138525, 6074123, 6053462, 5911715, 324859,  # quarters of Montreal, Saint John, Moncton and Halifax; the village of Akçapınar with the people of a town
+                  # Second records of Namyang, Mocímboa da Praia, Gimja Bet Maryam, Khombole, Démette, Keur Babakar Toumbou, Thulamahashe, Rygge, Samoljica, Santa Maria and
+                  # Picos in Cape Verde, Muhorro, Rissani, Al Arad, Saykyn, Hiran, Himi, Saint Catherine, Khairkot, Shoubak, Bir Moghrein and Daoura
+                  2042503, 1037370, 12640455, 2250668, 2252564, 7118123, 949026, 3336590, 7577033, 13645896, 13398653, 228894, 12718664, 12470177, 608414, 7097617, 1862612, 12536488, 1437517, 13353995, 11748651, 2462955,
+                  # A railway station in Abkhazia, and villages and farms with the people of a town in Paraguay, France, Spain, Portugal, Brazil, Russia and Mexico
+                  615912, 3439032, 2978771, 2520425, 2521486, 2267131, 2266249, 2740174, 3924877, 7496732, 6853140, 3985129,
+                  191797, 1359673, 1177064, 7566098, 13100439, 1512506}  # the same in Kenya, Pakistan and Malaysia; three places near Honolulu in one record; Uchquduq, 130 km from its place
 PART_OF_TOWN = re.compile(r"^(?:(?:an?|the|former|administrative|urban|city|central|inner|outer|residential|large|affluent|special|municipal|suburban|metropolitan|historic|historical|northern|southern|eastern|western|southside|northside|cadastral) )*(?:borough|district|neighbou?rhood|quarter|suburb|ward|subdistrict|arrondissement|sector|area|section|locality|boroughs?)s?\b(?!.*\bcapital\b).*\b(?:of|in|within)\b", re.I)
 QUARTER = re.compile(r"\b(?:borough|neighbou?rhood|quarter|ward|section|arrondissement)s?\b", re.I)
 KM = 111.195
@@ -83,8 +99,12 @@ def towns():
     links = json.loads((WORK / "gn_wikidata.json").read_text())
     g["qid"] = g.gid.astype(str).map(links)
     g["pop"] = g["pop"].astype("int64"); g["dem"] = pd.to_numeric(g.dem, errors="coerce")
-    g.loc[g.gid.isin(CITIES_HERE), "pop"] = g.gid.map(CITIES_HERE)
-    return g[(~g.fcode.isin(NOT_TOWNS) | g.gid.isin(CITIES_HERE)) & g.cc.isin(PLACES)].reset_index(drop=True)
+    people = CITIES_HERE | PEOPLE_HERE; g.loc[g.gid.isin(people), "pop"] = g.gid.map(people)
+    # In the Cayman Islands the villages have the people of the area around them, four times the people of the country together. Only the district towns keep a figure.
+    g.loc[(g.cc == "KY") & ~g.fcode.isin(["PPLC", "PPLA"]), "pop"] = 0
+    g.loc[g.gid == 1859675, ["lng", "lat"]] = (135.411, 34.832)  # Kawanishi, whose mark in GeoNames lies across the border in Osaka
+    g = g[~g["name"].str.endswith(" Parish")]  # GeoNames lists the parishes of Antigua, Bermuda and Guernsey as towns
+    return g[(~g.fcode.isin(NOT_TOWNS) | g.gid.isin(people)) & g.cc.isin(PLACES) & ~g.gid.isin(NOT_TOWNS_HERE)].reset_index(drop=True)
 
 
 def link(g, flat):
@@ -104,7 +124,7 @@ def link(g, flat):
             linked.setdefault(qid, []).append((lng, lat))
     wiki = {k: urllib.parse.unquote(t).replace("_", " ").split("#")[0] for k, t in json.loads((WORK / "gn_enwiki.json").read_text()).items()}
     numbers = by_geonames(g.gid[flat])
-    moved, dropped, close, options = [], [], {}, {}
+    moved, dropped, close, options = [], [], {}, {}; g["moved"] = False
 
     def choose(some):
         """Takes the entry that fits best for each of these towns. Returns the towns that have none yet."""
@@ -130,7 +150,7 @@ def link(g, flat):
                 none.append(i)
             if best[2]:
                 moved.append((int(row["pop"]), f"{row.cc} {row['name']} {distance(here, best[2]):.0f} km"))
-                g.loc[i, ["lng", "lat"]] = best[2]; g.at[i, "dem"] = np.nan
+                g.loc[i, ["lng", "lat"]] = best[2]; g.at[i, "dem"] = np.nan; g.at[i, "moved"] = True
                 if len(zone := outlines("units", row.cc)):
                     g.at[i, "region"] = zone.key[int(np.argmin(shapely.distance(zone.geometry.values, shapely.Point(*best[2]))))]
         for i in none:
@@ -153,16 +173,21 @@ def link(g, flat):
 
 
 # Words in the title of an article that is about the area around a town.
-AREA_TITLE = re.compile(r"\b(?:municipality|district|township|village|county|tehsil|upazila|subdistrict|barrio-pueblo|commune)\b", re.I)
+AREA_TITLE = re.compile(r"\b(?:municipality|district|township|village|county|tehsil|taluka?|upazila|subdistrict|barrio-pueblo|commune|parish|freguesia|suburb)\b", re.I)
 
 
-def articles_of(g, some, facts, region_name):
+def articles_of(g, some, facts, region_name, seats):
     """The English Wikipedia article of each town, {row: title}, and what the entry of an article found by name says about it, {row: text}.
 
     It is the article of the Wikidata entry. Some of these entries stand for the settlement and have no article, because it belongs
     to the entry of the municipality. For these towns, for towns without an entry and for articles about the area around a town,
     the article with the name of the town counts when its own Wikidata entry fits the town."""
     page = {i: facts[g.qid[i]][2] for i in some if isinstance(g.qid[i], str) and facts[g.qid[i]][2]}
+    # "Gorakhpur, Haryana" is not the article of the city of Gorakhpur in Uttar Pradesh.
+    plain_name = lambda key: fold(re.sub(r"^City of |\(.*?\)| (?:County|District|Province|State|Region)$", "", region_name.get(key) or "")); regions = {(key[:2], plain_name(key)) for key in region_name}
+    far = [i for i, title in page.items() if ", " in title and i not in seats and (g.cc[i], end := fold(title.rsplit(", ", 1)[1])) in regions and end not in (plain_name(g.region[i]), fold(PLACES[g.cc[i]]["name"]), fold(g.name[i]))]
+    print("article of a town in another region:", [f"{g.cc[i]} {page.pop(i)}: {region_name.get(g.region[i])}" for i in far], flush=True)
+    for i in far: g.at[i, "qid"] = None
     poor = [i for i in some if i not in page or AREA_TITLE.search(page[i]) and not AREA_TITLE.search(g.name[i])]
     names = {i: town_name(g.loc[i], *((facts[g.qid[i]][0], facts[g.qid[i]][2]) if isinstance(g.qid[i], str) else (None, None))) for i in poor}
     asked = {i: [f"{n}, {region_name.get(g.region[i], '')}", f"{n}, {PLACES[g.cc[i]]['name']}", n] for i, n in names.items()}
@@ -207,11 +232,31 @@ CITIES_HERE = {
     6619347: 1120547, 8504423: 902086, 11837657: 496676, 1277082: 248466, 1085510: 206365,  # Navi Mumbai, Subang Jaya, Ichikawa, Baranagar, Epworth
     1732745: 203420, 288789: 130000, 1277557: 89450, 4671524: 88174, 3670475: 82375,  # Skudai, Barka, Ballarpur, Atascocita, Sabaneta
 }
-LINKS_HERE = {1276014: "Q1006343"}  # Mira-Bhayandar, whose people GeoNames gives to its part Bhayandar
+# Towns whose people GeoNames gives to a second record beside them, or in a wrong place
+REGION_HERE = {367644: "SD-SI"}  # Sennar lies at the border of its state
+PEOPLE_HERE = {98822: 105370, 1650233: 209791, 100050: 357771, 2162644: 232930, 2411397: 479, 3370726: 246, 3041760: 5789, 660567: 0, 250290: 4275, 346201: 0, 1737247: 0, 2166143: 37331, 1538231: 26800}  # Akre, Banjar in West Java, Abu Al-Khaseeb; Ipswich in Queensland, where GeoNames counts the central suburb only; Georgetown on Ascension; Edinburgh of the Seven Seas; Jomala; Bomarsund, which has the people of its municipality; Shoubak; Zaafarana and Niah, with the people of a large area; Frankston; Uchquduq
+# The Wikidata entry of these towns. Their entries have a wrong description, label or position, stand for the area around the town, or lose against a neighbour.
+LINKS_HERE = {
+    2881085: "Q4048", 1513092: "Q1027623", 2166143: "Q1136771", 2184155: "Q733057",  # Langenfeld in the Rhineland, To‘rtko‘l, Frankston, Pukekohe
+    281109: "Q2918829", 281161: "Q2928440", 284890: "Q775087", 295174: "Q2655682", 295341: "Q612599", 3590389: "Q1113394", 13513215: "Q4429986", 3577150: "Q14217403", 3124955: "Q1228466", 3127451: "Q732730",  # Nuseirat, Bureij, Al-Ram, Reineh, Deir al-Asad, San Benito, Sofiivska Borshchahivka, Paradera, Zizur Mayor, Burlada
+    601339: "Q1400173", 829960: "Q1073108", 1346489: "Q798021", 1346492: "Q4536706", 1346493: "Q798259", 1538223: "Q2455238", 1538231: "Q6364", 1538232: "Q9017250",  # Xoʻjayli, Chimboy, Qamashi, Yakkabogʻ, Yangi Nishon, Boʻston, Uchquduq, Karmana
+    3871336: "Q2887", 13118085: "Q7436035", 7304467: "Q486670", 3041798: "Q51914",  # Santiago, not the commune in its centre; Sibu Jaya, Ebeye, Finström
+    1276014: "Q1006343", 1273294: "Q1353", 752850: "Q175323", 314903: "Q1921294", 81584: "Q3646460", 2734074: "Q1003140",  # Mira-Bhayandar, Delhi, Adapazarı, Foça, Susa in Libya, Sernancelhe
+    1819400: "Q2074929", 1819283: "Q2914815", 109353: "Q2162128", 288764: "Q2892151", 98822: "Q421302", 1650233: "Q10391", 100050: "Q2618523",  # Ma On Shan, Tung Chung, Al-Kharj, Bawshar, Akre, Banjar, Abu Al-Khaseeb
+    2319133: "Q574593", 2323675: "Q3495356", 2349019: "Q4812785", 2334674: "Q6380928", 2323411: "Q2276423", 2322794: "Q3505231", 2344082: "Q1658159", 2325457: "Q3320817",  # Warri, Sapele, Atani, Kazaure, Sagamu, Suleja, Ikorodu, Ota
+    367644: "Q611867", 1279228: "Q223517", 90532: "Q1724848", 128321: "Q721060", 2249222: "Q280243", 3631412: "Q1972757", 1646494: "Q401434", 8594709: "Q2460295",  # Sennar, Ahilyanagar, Simele, Kazerun, Louga, Ocumare del Tuy, Cileungsi, Bà Rịa
+    1639850: "Q7449126", 91057: "Q4523051", 1176241: "Q3243452", 12451089: "Q4120190", 99100: "Q2618734", 2315419: "Q3140976", 1213500: "Q5989",  # Semarapura, Al-Shirqat, Jampur, Obour, Mahmoudiyah, Kisantu, Tebing Tinggi
+    2036595: "Q11075879", 8310663: "Q2944411", 1580400: "Q10772154", 13608002: "Q662694", 10303650: "Q1724848",  # Jalainur, Central Coast, Hồng Ngự, Fengxian, Simele
+    2063523: "Q3183", 2067119: "Q595542", 2176187: "Q497793", 2172710: "Q536567", 1270927: "Q5584396", 2521978: "Q11959", 2800866: "Q240", 1580240: "Q36399",  # Perth, Mandurah, Bendigo, Caloundra, Gorakhpur, Alicante, Brussels, Huế
+    2270503: "Q135212649", 325579: "Q2570767", 1179331: "Q3321376", 1180983: "Q4518335", 3437918: "Q1093634", 2367164: "Q970904", 359304: "Q2510445", 92430: "Q2995584",  # Cacém, Batu, Fateh Jang, Farooqabad, Itauguá, Dapaong, Baltim, Qaraqosh
+    163808: "Q938457", 2266977: "Q917535", 2265467: "Q850837", 2269282: "Q1067624", 1812101: "Q372414", 2162644: "Q1009253",  # Palmyra, Loures, Odivelas, Charneca de Caparica, Dongying, Ipswich
+}
 # Countries where GeoNames often gives a small town the people of the district around it.
 DISTRICTS = set("BD CN IN KH KP KR LA MM MY PH PK TH VN".split())
 # Countries where a "city" is also the name of a whole prefecture or province.
 CITIES = set("CN KH LA MM MN VN".split())
+# Countries where OpenStreetMap or the English Wikipedia has nearly every town.
+WELL_COVERED = set("AR AT AU BE BG BR BY CA CH CL CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT JP KR LT LU LV MT MX NL NO NZ PL PT RO RU SE SI SK UA US UY".split())
 # New towns that the population grid does not show yet.
 NEW_TOWNS = {"6th of October City", "Nusantara", "Timika"}
 
@@ -230,7 +275,7 @@ def correct_populations(g, flat, tree, seat_of, is_town):
     """
     g["wide"] = 0; g["guess"] = False; g["land"] = 0
     check = [i for i in flat if g.cc[i] not in ("US", "CA", "AU", "NZ")]
-    dense = dict(zip(check, built_up([(g.lng[i], g.lat[i], max(g["pop"][i], 1000)) for i in check])))
+    dense = dict(zip(flat, built_up([(g.lng[i], g.lat[i], max(g["pop"][i], 1000)) for i in flat]))); g["dense"] = pd.Series(dense).reindex(g.index).fillna(0)
     high = [i for i in check if g["pop"][i] >= 20000 and g["pop"][i] > 2.5 * dense[i]]
     low = [i for i in check if dense[i] >= 100000 and g["pop"][i] < 0.25 * dense[i] and g.fcode[i] in ("PPLC", "PPLA", "PPLA2")
            and not any(j != i and g.cc[j] == g.cc[i] and g["pop"][j] >= g["pop"][i] for j in tree.query_ball_point(xyz([g.lng[i]], [g.lat[i]])[0], 25))]
@@ -339,6 +384,10 @@ def main():
         zone = outlines("units", cc)
         for k, i in zip(*points.query(zone.geometry.values, predicate="contains")):
             if region[i] is None: region[i] = zone.key[k]
+        # The position of a town can lie a little outside the small region that carries its name, such as a council of Malta.
+        for k, i in zip(*points.query(zone.geometry.values, predicate="dwithin", distance=0.005)):
+            if region[i] != zone.key[k] and g.cc[i] == cc and fold(g.name[i]) == fold(zone.name[k]): region[i] = zone.key[k]
+        for i in g.index[g.gid.isin([n for n, key in REGION_HERE.items() if key[:2] == cc])]: region[i] = REGION_HERE[g.gid[i]]
     g["region"] = region
     # A town on a quay or an island that the outline misses belongs to the nearest region of its own country.
     for cc, part in g[g.region.isna()].groupby("cc"):
@@ -380,10 +429,10 @@ def main():
         room = int(min(750, 90 + 0.22 * math.sqrt(area.get(cc, 100))))
         order = part.sort_values("pop", ascending=False)
         must = [i for i in part.index if i in seat_of or part.fcode[i] == "PPLC"]
-        # Then fill region by region as well as by size, so that thinly settled regions are not blank.
-        local = [i for _, sub in order.groupby("region") for i in sub.index[: max(3, min(12, 400 // max(1, part.region.nunique())))]]
-        pick = list(dict.fromkeys(must + local + list(order.index[:room])))
-        chosen[cc] = pick[: room + len(must)] if len(pick) > room * 2 else pick
+        large = [i for n, i in enumerate(order.index) if n < room or part["pop"][i] >= 100000]
+        # Then the largest of each region, so that thinly settled regions are not blank: first one town for every region, then the second ones.
+        local = [i for _, i in sorted((n, i) for _, sub in order.groupby("region") for n, i in enumerate(sub.index[: max(3, min(12, 400 // max(1, part.region.nunique())))]))]
+        first = dict.fromkeys(must + large); chosen[cc] = list(first | dict.fromkeys(local))[: len(first) + room]
     flat = [i for v in chosen.values() for i in v]
     close = link(g, flat); g["qid"] = g.gid.map(LINKS_HERE).fillna(g.qid); tree = cKDTree(xyz(g.lng, g.lat))
     osm, local_names = osm_towns()
@@ -412,15 +461,54 @@ def main():
         """True for a town of Japan that became a part of the city beside it."""
         what = facts[g.qid[i]][1] or "" if isinstance(g.qid[i], str) else ""
         return what.startswith("dissolved municipality") and any(j != i and g.cc[j] == g.cc[i] and g.fcode[j].startswith("PPLA") and g["pop"][j] > g["pop"][i] for j in tree.query_ball_point(xyz([g.lng[i]], [g.lat[i]])[0], 8))
-    lost = {i for i in flat if i not in quarters and (inside(i) or merged(i) or g.gid[i] in NOT_TOWNS_HERE)}
+    lost = {i for i in flat if i not in quarters and (inside(i) or merged(i))}
     quarters |= lost
     print("left out as parts of larger towns:", len(quarters), "of them without a description:", len(lost), [f"{g.cc[i]} {g.name[i]} ({g.fcode[i]})" for i in sorted(quarters, key=lambda i: -g["pop"][i])[:90]], flush=True)
 
-    titles, about = articles_of(g, [i for i in flat if i not in quarters], facts, units.set_index("key").name.to_dict())
-    # A large town that has no article and that OpenStreetMap does not know either is an error in GeoNames, mostly a quarter with the people of its city.
-    unknown = [i for i in flat if i not in quarters and i not in titles and g["pop"][i] >= 100000 and i not in seat_of and g.fcode[i] != "PPLC" and not is_town(i)]
-    print("large, but unknown to the other sources:", len(unknown), [f"{g.cc[i]} {g.name[i]} {g['pop'][i]:.0f}" for i in sorted(unknown, key=lambda i: -g["pop"][i])], flush=True)
-    quarters |= set(unknown)
+    titles, about = articles_of(g, [i for i in flat if i not in quarters], facts, units.set_index("key").name.to_dict(), seat_of)
+    # Records without an article need a second look: GeoNames has quarters and second records that carry the people of a whole town.
+    spots = {i: xyz([g.lng[i]], [g.lat[i]])[0] for i in flat if i not in quarters}
+    mapped = lambda i, near=8: any(distance(at, (g.lng[i], g.lat[i])) < near for n in own_names(g.loc[i]) for at in osm.get((g.cc[i], n), []))
+    plain = [i for i in spots if i not in titles and i not in seat_of and g.fcode[i] != "PPLC" and g.cc[i] not in CITY_STATES]
+    neighbours = lambda i, km, share: [j for j in tree.query_ball_point(spots[i], km) if j in spots and j != i and g.cc[j] == g.cc[i] and g["pop"][j] >= share * g["pop"][i]]
+    # One that stands beside a town with an article is a part of that town, or the same town again: a large one, or a seat without people. A town of its own has a
+    # description in Wikidata, or an entry that somebody wrote. Most entries from Q20,000,000 on are copies of GeoNames and only say "human settlement in Japan".
+    own_entry = lambda i: isinstance(g.qid[i], str) and bool(int(g.qid[i][1:]) < 20_000_000 or description(facts[g.qid[i]][1], g.cc[i]))
+    again = {i for i in plain if (g["pop"][i] >= 10000 or not g["pop"][i]) and not own_entry(i) and any(j in titles and not mapped(i, distance((g.lng[i], g.lat[i]), (g.lng[j], g.lat[j])) / 2) for j in neighbours(i, 2.5, 0.4))}
+    print("beside a town with an article:", len(again), [f"{g.cc[i]} {g.name[i]} {g['pop'][i]:.0f}" for i in sorted(again, key=lambda i: -g["pop"][i])], flush=True)
+    quarters |= again
+    # One that has many people, and that OpenStreetMap does not know either, goes when a large town is near. Alone, it stays with the people that the grid finds there.
+    unknown = [i for i in plain if i not in again and g["pop"][i] >= (15000 if g.cc[i] in WELL_COVERED else 100000) and not mapped(i)]
+    beside = {i for i in unknown if any(j not in quarters and j not in unknown for j in neighbours(i, 10, 0.5))}
+    alone = [i for i in unknown if i not in beside]; there = built_up([(g.lng[i], g.lat[i], g["pop"][i]) for i in alone]); fewer = []
+    for i, people in zip(alone, there):
+        if g.cc[i] in ("US", "CA", "AU", "NZ") or g["pop"][i] <= 2.5 * people: continue
+        if people < (20000 if g["pop"][i] >= 100000 else 1000): beside.add(i); continue
+        if g["pop"][i] < 100000 and people < 0.2 * g["pop"][i]: continue  # its position is not exact
+        fewer.append(f"{g.cc[i]} {g.name[i]} {g['pop'][i]:.0f} -> {people:.0f}"); g.at[i, "wide"] = int(g["pop"][i]); g.at[i, "pop"] = int(float(f"{people:.2g}")); g.at[i, "guess"] = True
+    print("large, but unknown to the other sources:", len(unknown), "| left out", len(beside), [f"{g.cc[i]} {g.name[i]} {g['pop'][i]:.0f}" for i in sorted(beside, key=lambda i: -g["pop"][i])], "| fewer people", fewer, flush=True)
+    quarters |= beside
+    # An article or an entry stands for one town. Two records side by side are one town: the capital, the seat, the one that link() did not move, or the larger one stays.
+    # Two records far apart are two towns, and the article belongs to the one with its name that lies nearer.
+    order = sorted((i for i in flat if i not in quarters), key=lambda i: (g.fcode[i] != "PPLC", i not in seat_of, g.moved[i], -g["pop"][i])); holders, twice = {}, []
+    for i in order:
+        for mark in dict.fromkeys(m for m in (titles.get(i), g.qid[i]) if isinstance(m, str)): holders.setdefault((g.cc[i], mark), []).append(i)
+    shared = {k: v for k, v in holders.items() if len(v) > 1}; ids = ids_of([m for _, m in shared if not re.fullmatch(r"Q\d+", m)]); entry = {m: ids.get(m) or m for _, m in shared}
+    spot, fact_of = positions(list(entry.values())), entities(list(entry.values()))
+    for (cc, mark), rows in shared.items():
+        rows = [i for i in rows if i not in quarters]; at = spot[entry[mark]][0]; label = fact_of[entry[mark]][0] or ""
+        for i in rows[1:]:
+            j = rows[0]; here = lambda k: (g.lng[k], g.lat[k])
+            if distance(here(i), here(j)) < 15:
+                if not g["pop"][j]: g.at[j, "pop"] = g["pop"][i]
+                if i not in seat_of: quarters.add(i); twice.append(f"{cc} {mark}: {g.name[j]} {g['pop'][j]:.0f}, without {g.name[i]} {g['pop'][i]:.0f}")
+                continue
+            fit = lambda k: (g.gid[k] not in LINKS_HERE, not (exact(label, own_names(g.loc[k])) or exact(mark, own_names(g.loc[k]))), distance(at, here(k)) if at else 0)
+            loser = max((i, j), key=fit); rows[0] = j if loser == i else i
+            if titles.get(loser) == mark or titles.get(loser) and g.qid[loser] == mark: titles.pop(loser)
+            if g.qid[loser] == mark: g.at[loser, "qid"] = None
+            twice.append(f"{cc} {mark}: belongs to {g.name[rows[0]]} {g['pop'][rows[0]]:.0f}, not to {g.name[loser]} {g['pop'][loser]:.0f}, {distance(here(i), here(j)):.0f} km away")
+    print("one article for two records:", len(twice), "|", "; ".join(twice), flush=True)
     region_title = {r["key"]: facts.get(r["qid"], [None] * 3)[2] for r in regions if r["qid"]}
     text = intros(list(titles.values()) + [t for t in region_title.values() if t])
     # Without a description, the first sentence of the article can still say that a place is a district of a larger town.
@@ -446,9 +534,10 @@ def main():
             fact = facts.get(r.qid, [None] * 3) if isinstance(r.qid, str) else [None] * 3
             name = town_name(r, fact[0], titles.get(i))
             # Two records of one town (town and commune) are often a few kilometres apart with the same name.
-            if any(fold(n) == fold(name) and abs(a - r.lat) < 0.12 and abs(b - r.lng) < 0.15 for n, a, b in taken) and i not in seat_of:
+            # In the United States they can also be two towns that face each other across a state border, such as Kansas City.
+            if any(fold(n) == fold(name) and abs(a - r.lat) < 0.12 and abs(b - r.lng) < 0.15 and (cc != "US" or region == r.region) for n, a, b, region in taken) and i not in seat_of:
                 continue
-            taken.append((name, r.lat, r.lng))
+            taken.append((name, r.lat, r.lng, r.region))
             here = xyz([r.lng], [r.lat])[0]
             around = {}
             for key, (spots, reach, labels) in near.items():
@@ -456,12 +545,16 @@ def main():
                 if d <= reach and (key != "air" or r["pop"] >= 50000 or i in seat_of) and (key != "port" or r["pop"] >= 3000):
                     around[key] = labels[j]
             rows.append({"name": name, "local": local_name(local_names.get(r.qid), name, cc) or (r["name"] if fold(r["name"]) != fold(name) else None), "lng": round(r.lng, 4), "lat": round(r.lat, 4), "pop": int(r["pop"]), "guess": bool(r.guess), "wide": int(r.wide), "land": int(r.land), "region": None if pd.isna(r.region) else r.region,
-                         "capital": bool(r.fcode == "PPLC" or r.gid == JERUSALEM), "seat": seat_of.get(i, []), "elev": None if pd.isna(r.dem) or r.dem < -500 else int(r.dem), "tz": r.tz, "qid": r.qid if isinstance(r.qid, str) else None, "what": description(fact[1] or about.get(i), cc), **around})
+                         "capital": bool(r.fcode == "PPLC" or r.gid == JERUSALEM), "seat": seat_of.get(i, []), "elev": None if pd.isna(r.dem) or r.dem < -500 else int(r.dem), "tz": r.tz, "names": sorted(own_names(r)), "dense": int(r.dense), "qid": r.qid if isinstance(r.qid, str) else None, "what": description(fact[1] or about.get(i), cc), **around})
             if i in titles:
                 body = tidy(text.get(titles[i], ""))
                 if len(body) > 40:
                     rows[-1]["text"], rows[-1]["wiki"] = body, titles[i]
         result[cc] = rows
+    (WORK / "towns_before.json").write_text(json.dumps(result, ensure_ascii=False))
+    settle(result, units.set_index("key").name.to_dict(), {r["key"]: r["qid"] for r in regions if r["qid"]}, units.set_index("key").km2.to_dict())
+    for rows in result.values():
+        for t in rows: del t["names"], t["dense"]
     cc_of = units.set_index("key").cc
     out = {"towns": result, "regions": {r["key"]: {"qid": r["qid"], "kind": r["kind"], "seat": None, "what": description(facts.get(r["qid"], [None] * 3)[1], cc_of[r["key"]], REGION) if r["qid"] else None, "label": facts.get(r["qid"], [None])[0] if r["qid"] else None,
            "wiki": region_title.get(r["key"]), "text": tidy(text.get(region_title.get(r["key"]) or "", ""))} for r in regions}}

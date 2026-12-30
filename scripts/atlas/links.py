@@ -20,7 +20,7 @@ LARGE_AREA = re.compile(r"\b(?:province|governorate|regency|oblast|prefecture|co
 # Tarraco is an entry of its own beside Tarragona, and Katsuta one beside the city that it became a part of.
 PAST = re.compile(r"^(?:former|dissolved|abolished|ancient|archaeological|historical? (?:city|town|site))\b|\bon the site of\b|\bancient (?:Greek|Roman|city|town)\b", re.I)
 GENERIC = re.compile(r"^(?:human settlement|settlement|place|populated place|location|locality|inhabited place|municipal unit|zona urbana)\b(?: (?:in|of|on|at)\b.*)?$", re.I)
-AREA_WORDS = r"municipality|municipio|district|county|commune|governorate|province|prefecture|region|région|parish|parroquia|gmina|tehsil|cercle|township|subdistrict|atoll|oasis|autonomous|arrondissement|barrio-pueblo|metropolitan area|metropolitan|city cent(?:re|er)|mukim|regency|constituency|island council|administrative post|upazila|thana|department|territory|diocese|banner|zona urbana"
+AREA_WORDS = r"municipality|municipio|taluka|district|county|commune|governorate|province|prefecture|region|région|parish|parroquia|gmina|tehsil|cercle|township|subdistrict|atoll|oasis|autonomous|arrondissement|barrio-pueblo|metropolitan area|metropolitan|city cent(?:re|er)|mukim|regency|constituency|island council|administrative post|upazila|thana|department|territory|diocese|banner|zona urbana"
 AREA_NAME = re.compile(rf"\b(?:{AREA_WORDS}|town of|city of)\b", re.I)
 AROUND = re.compile(rf"\s*\(.*?\)|,.*$|\.$|\b(?:{AREA_WORDS})(?: (?:of|de|du|d'))?\b|\b(?:town|city) of\b|(?<=\w) (?:city|town)$|(?<=\w)-shi$", re.I)
 # Words that names of towns write in lower case ("Rio de Janeiro", "Stratford-upon-Avon").
@@ -43,6 +43,11 @@ KEEP_NAME = set((
     "KP:Sŏnbong|KZ:Zhalagash|KZ:Zhanatas|KZ:Zharkent|KZ:Zhitikara|KZ:Zhosaly|MG:Tôlanaro|MN:Urt|MT:Ħamrun|MX:Ciudad Benito Juárez|MX:Hidalgo del Parral|NG:Ile Ife|PA:Bocas del Toro|RS:Vranje|SV:Ciudad Delgado|"
     "TN:Sahline|TR:Şanlıurfa|UA:Dovzhansk|UA:Sokolohirsk|UA:Sorokyne|UA:Yany Kapu|UY:25 de Agosto|VE:San Juan de Colón|VN:Đà Lạt|ZA:Mahikeng|ZA:Tongaat|ZA:eSikhaleni|ZW:Binga|ZW:Gokwe"
 ).split("|"))
+# Towns that GeoNames lists under an old name or in another spelling, which the title of their article does not match.
+NEW_NAME = {"AF:Ḩukūmatī Dahanah-ye Ghōrī": "Dahaneh-ye Ghowri", "CD:Inkisi": "Kisantu", "ET:Ziway": "Batu", "ID:Klungkung": "Semarapura", "MH:Ebaye": "Ebeye", "PK:Chuhar Kana": "Farooqabad", "JP:Niitsu-honchō": "Niitsu", "KP:Namyang-nodongjagu": "Namyang", "IL:Ar Rayna": "Reineh", "UZ:Novyy Turtkul’": "Toʻrtkoʻl", "ES:Zizur Mayor": "Zizur Mayor",
+            "KR:Yangp'yŏng": "Yangpyeong", "KR:Naesŏ": "Naeseo", "KR:Chinch'ŏn": "Jincheon", "KR:Eisen": "Yeongcheon", "KR:Kurye": "Gurye", "KR:Changsu": "Jangsu", "KR:Neietsu": "Yeongwol", "KR:Kinzan": "Geumsan",
+            "KR:Gaigeturi": "Aewol", "KR:Taesal-li": "Daesan", "KR:Jenzan": "Seonsan", "KR:Sintansin": "Sintanjin", "KR:Koch'ang": "Gochang", "KR:Koesan": "Goesan", "KR:Ponggae-dong": "Bonggae-dong",
+            "KR:Kosong": "Goseong", "KR:Kunwi": "Gunwi", "KR:Cheongsong gun": "Cheongsong"}
 SAME_LETTERS = {"EC", "KZ", "MX", "NE"}  # here the other name has the better spelling when only accents differ
 # Names from another script are written in plain letters: "Al Hawamidiyah", not "Al Ḩawāmidīyah".
 OTHER_SCRIPT = set("AE AF AM BG BH CN CY EG ER ET GE GR IL IQ IR JO KH KP KR KW KZ LA LY MM MN OM PS QA RU SA SD SY TH TJ UA YE".split())
@@ -160,8 +165,10 @@ def town_name(row, label, title=None):
     cc, own, names = row["cc"], re.sub(r"\s*\[.*?\]|,.*$", "", row["name"]).strip(), own_names(row)
     if title == "Washington, D.C.":
         return title
-    if cc == "JP":
-        own = re.sub(r"-(?:shi|machi|chō|cho)$", "", own)
+    if f"{cc}:{own}" in NEW_NAME:
+        return NEW_NAME[f"{cc}:{own}"]
+    if cc in ("JP", "UZ"):
+        own = re.sub(r"-(?:shi|machi|chō|cho)$| Shahri$", "", own)
     if not re.search(r"[A-Za-zÀ-ɏ]", own):
         own = row["ascii"] or own
 
@@ -176,6 +183,8 @@ def town_name(row, label, title=None):
             return None
         return text if like(text, names) else None
 
+    if cc == "CN":  # "Huanren Manchu Autonomous County", "Longling County"
+        own, label, title = (re.sub(r" (?:[A-Z][\w’' ]*?(?:, [A-Z]\w+)*(?: and [A-Z]\w+)? Autonomous |)(?:County|District)$", "", n) if n else n for n in (own, label, title))
     label, title = usable(label), usable(title)
     name = label or own
     if title and f"{cc}:{name}" not in KEEP_NAME and bare(title) != bare(name) and not (cc in SAME_LETTERS and fold(title) == fold(name) or cc == "AZ" and not title.isascii()):
@@ -213,12 +222,19 @@ def local_name(text, name, cc):
     return text if text and same(text) != same(name) and len(text) <= 60 else None
 
 
+# A number of people without a source, which can contradict the figure beside it; postal codes; "(1949-)".
+CLAIM = re.compile(r",? with (?:[a-z]+ )*[\d.,]+ (?:million |thousand )?(?:inhabitants|residents|people)\b| \([^()]*\d (?:million )?(?:inhabitants|residents|people)\b[^()]*\)|,? postal code:? \d+| \(\d{4}\s*[-–]\s*\)")
+# "Moba is a town located in …", "formerly known as Fort Victoria until 1982, is a city in …"
+SUBJECT = re.compile(r"^(?:formerly known as [^,]*,|[A-Za-z’' -]{2,30}) is (?:an?|the) (?=(?:city|town|village|capital)\b)", re.I)
+
+
 def description(what, cc, kind=TOWN):
     """A short description without its mistakes, or nothing when it says nothing."""
-    text = re.sub(r"^(?:is )?(?:an?|the) ", "", neat(what), flags=re.I).rstrip(".")
+    text = re.sub(r",(?=[^\W\d])", ", ", SUBJECT.sub("", CLAIM.sub("", neat(what))))  # "Hebei,China"
+    text = re.sub(r"^(?:is )?(?:an?|the) |^human settlement, ", "", re.sub(r"\b(?:the )?People[’']s Republic of China\b", "China", text), flags=re.I).rstrip(".")
     if not text or not kind.search(text) or GENERIC.match(text) or PAGE.search(text) or len(text) > 170 or names_another_country(text, cc):
         return None
-    if kind is TOWN and (text.startswith("in ") or not re.search(r"[a-z]", text) or re.match(r"(?:former|dissolved|abolished)\b(?! capital of)", text, re.I)):
+    if kind is TOWN and (text.startswith(("in ", "located ")) or not re.search(r"[a-z]", text) or re.match(r"(?:former|dissolved|abolished)\b(?! capital of)", text, re.I)):
         return None  # "former provincial city of Vietnam" is still a city
     return text
 

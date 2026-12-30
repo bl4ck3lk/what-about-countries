@@ -41,7 +41,7 @@ SA-02=Mecca|SC-13=Grand'Anse Mahé|SA-11=Al Bahah|SA-14=Asir|SA-06=Ha'il
 SD-GZ=Gezira|SD-KH=Khartoum|SD-GD=Gedaref|SD-KN=North Kordofan|SD-KS=South Kordofan|SD-GK=West Kordofan
 SM-07=San Marino (city)|SY-HA=Al-Hasakah|SY-QU=Quneitra|SY-RA=Raqqa|SY-SU=Suwayda|SY-DR=Daraa|SY-ID=Idlib
 TD-EE=Ennedi-Est|TH-31=Buriram|TH-16=Lopburi|TH-20=Chonburi|TH-25=Prachinburi|TH-33=Sisaket|TH-39=Nong Bua Lamphu|TR-17=Çanakkale|TR-35=İzmir|TW-TAO=Taoyuan|TN-33=Kef|TZ-15=Zanzibar Urban-West|TZ-11=Zanzibar South and Central
-UA-23=Zaporizhzhia|UM-76=Navassa Island|US-DC=District of Columbia|UZ-SA=Samarkand|VE-A=Capital District (Caracas)|VE-X=La Guaira|XK-prishtina=Pristina
+TC-east-caicos=South Caicos and East Caicos|UA-23=Zaporizhzhia|UM-76=Navassa Island|US-DC=District of Columbia|UZ-SA=Samarkand|VE-A=Capital District (Caracas)|VE-X=La Guaira|XK-prishtina=Pristina
 VE-B=Anzoátegui|VE-F=Bolívar|VE-I=Falcón|VE-J=Guárico|VE-L=Mérida|VE-S=Táchira
 VN-HN=Hanoi|VN-HP=Haiphong|VN-DN=Da Nang|VN-56=Bắc Ninh|VN-13=Quảng Ninh|VN-SG=Ho Chi Minh City
 YE-SA=Sanaa (city)|YE-SN=Sanaa|YE-SD=Saada|YE-TA=Taiz|YE-AM=Amran
@@ -254,7 +254,7 @@ KINDS = dict(item.split("=") for item in (
 ).split("|"))
 KIND_OF = dict(item.split("=") for item in (
     "BE-BRU=region|ES-CE=autonomous city|ES-ML=autonomous city|ES-plazas-de-soberania=islands and rocks|ET-AA=chartered city|ET-DD=chartered city|GL-northeast-greenland-national-park=national park|MU-AG=dependency|MU-CC=dependency|"
-    "MU-RO=autonomous island|NZ-outlying-islands=islands|PT-20=autonomous region|PT-30=autonomous region|SC-outer-islands=islands|TW-CYI=city|TW-HSZ=city|TW-KEE=city|TW-KHH=special municipality|"
+    "MU-RO=autonomous island|NZ-outlying-islands=islands|PT-20=autonomous region|PT-30=autonomous region|SC-outer-islands=islands|TC-east-caicos=islands|TW-CYI=city|TW-HSZ=city|TW-KEE=city|TW-KHH=special municipality|"
     "TW-NWT=special municipality|TW-TAO=special municipality|TW-TNN=special municipality|TW-TPE=special municipality|TW-TXG=special municipality"
 ).split("|"))
 # The Wikipedia article of regions whose source record has no Wikidata id, or a wrong one. None: no article exists.
@@ -262,7 +262,7 @@ TITLES = {
     "AZ-baku": "Baku", "BW-JW": "Jwaneng", "GB-scotland": "Scotland", "GB-wales": "Wales", "GB-northern-ireland": "Northern Ireland", "GB-north-east": "North East England",
     "GB-north-west": "North West England", "GB-yorkshire-and-the-humber": "Yorkshire and the Humber", "GB-east-midlands": "East Midlands", "GB-west-midlands": "West Midlands (region)",
     "GB-east-of-england": "East of England", "GB-london": "London", "GB-south-east": "South East England", "GB-south-west": "South West England", "ID-SU": "North Sumatra", "KG-GO": "Osh",
-    "PS-west-bank": "West Bank", "ST-S": "São Tomé Island", "TC-grand-turk": "Grand Turk Island", "TC-providenciales": "Providenciales",
+    "PS-west-bank": "West Bank", "ST-S": "São Tomé Island", "TC-east-caicos": "South Caicos", "TC-grand-turk": "Grand Turk Island", "TC-providenciales": "Providenciales",
     "TC-salt-cay": "Salt Cay, Turks Islands", "UM-71": "Midway Atoll",
     "KY-bodden-town": "Bodden Town (district)", "KY-george-town": "George Town, Cayman Islands", "KY-north-side": "North Side, Cayman Islands", "KY-west-bay": "West Bay, Cayman Islands",
     "KY-sister-islands": None, "GL-northeast-greenland-national-park": "Northeast Greenland National Park", "SC-outer-islands": "Outer Islands (Seychelles)", "NZ-outlying-islands": "New Zealand outlying islands",

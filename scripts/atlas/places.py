@@ -61,7 +61,7 @@ def peak_name(r):
 
 
 # Points of Natural Earth that are no mountain or carry a wrong height
-NO_PEAK = {"Lenin Peak", "Mont Agel"}
+NO_PEAK = {"Lenin Peak", "Mont Agel", "Four hundred and forty"}
 # Peaks of a neighbour that stand close to the border, but not on it
 BEYOND = {"AT": {"Grauspitz"}, "BA": {"Dinara"}, "CN": {"Coloane Alto"}, "ES": {"Coma Pedrosa", "Rock of Gibraltar"}, "FR": {"Coma Pedrosa"}, "HR": {"Troglav"}, "IT": {"Monte Titano"}, "ML": {"Mount Tenakourou"}, "OM": {"Jabal Yibir"}, "SD": {"Jabal Arkanu"}, "SX": {"Pic Paradis"}}
 
@@ -229,13 +229,32 @@ def main_view(geo):
     return [round(float(v), 3) for v in (b[keep, 0].min(), b[keep, 1].min(), b[keep, 2].max(), b[keep, 3].max())]
 
 
+def room_for_label(view, rows):
+    """The label of a capital stands to the right of it. At the eastern edge the view gets wider, so that the whole name is on the map."""
+    capital = next((t for t in rows if t["capital"]), None); wide = view[2] - view[0]
+    if not capital or wide > 90: return view
+    end = capital["lng"] + wide * (0.014 * len(capital["name"]) - 0.06)  # a letter takes 1.4% of the width of the map, whose margin is about 8%
+    return [*view[:2], round(max(view[2], end), 3), view[3]]
+
+
+def key_on_right(view, land):
+    """Whether the key of the map covers less land in the lower right corner than in the lower left one, on a map of 780 by 710 pixels."""
+    w, s, e, n = view; shrink = math.cos(math.radians((s + n) / 2)); k = min(668 / max((e - w) * shrink, 1e-6), 579 / max(n - s, 1e-6))  # pixels per degree
+    x, y = (w + e) / 2, (s + n) / 2; low, high = y - (676 - 360) / k, y - (486 - 360) / k
+    def covered(left):
+        a, b = (x + (px - 390) / (k * shrink) for px in (left, left + 310)); box = shapely.box(a, low, b, high)
+        return shapely.area(shapely.intersection(land, box)) / box.area
+    left, right = covered(14), covered(456)
+    return left > 0.08 and right < left * 0.6
+
+
 D = None  # the small tables that every place needs. The outlines are large, so place() reads them for one place at a time.
 
 
 def load():
     global D
     D = SimpleNamespace()
-    for name in ("stats", "people", "towns", "sites", "power", "relief"):
+    for name in ("stats", "people", "people_from", "towns", "sites", "power", "relief"):
         setattr(D, name, json.loads((WORK / f"{name}.json").read_text()))
     D.peaks, D.heritage, D.claims = peak_table(), heritage(), claim_rows()
     D.atlas = gpd.read_file(RAW / "ne/ne_10m_geography_regions_elevation_points.geojson")
@@ -289,12 +308,21 @@ def port_rows(land, towns):
     return out
 
 
+def too_many(rows):
+    """Towns with many more people than their whole region: the figure is old, or belongs to another place. A capital or a large city can reach beyond a small region."""
+    for t in rows:
+        if not t["region"] or t["capital"] or t["pop"] >= 200000: continue
+        official = D.people.get(t["region"]); people = official[0] if official else D.stats[t["region"]]["pop"]
+        if people and t["pop"] > 1.3 * people and (official or not t["year"]): yield t
+
+
 def place(cc):
     """Write the files of one place. Returns what the world view and the search list need."""
     part, land = outlines("units", cc), outlines("countries", cc).geometry[0]; shapely.prepare(land)
     part["km2"] = part.key.map(AREAS).fillna(part.km2)
     index = {k: i for i, k in enumerate(part.key)}
-    rows = D.towns["towns"].get(cc, [])
+    rows = D.towns["towns"].get(cc, []); wrong = list(too_many(rows)); out = [f"{t['name']} {t['pop']:,}" for t in wrong]
+    for t in wrong: t.update(pop=0, guess=False, urban=False, un=False, year=None, around=None, wide=None, land=None)
     seat = {k: i for i, t in enumerate(rows) for k in t["seat"]}
     extra = united_states(part) if cc == "US" else canada(part) if cc == "CA" else {}
     mine = D.sites.get(cc, []); by_key = {}
@@ -305,9 +333,10 @@ def place(cc):
     listed = D.heritage.get(cc, [])
     tz = list(dict.fromkeys(t["tz"] for t in rows))
     record = {
-        "regions": regions, "status": STATUS.get(cc), "claims": D.claims.get(cc),
-        # name, lng, lat, people, region, 1 capital + 2 seat of a region + 4 people is an estimate, height, local name, description, airport, port, time zone, people in the whole district that an estimate replaces, km² of the municipality that the figure covers
-        "towns": [trimmed([t["name"], t["lng"], t["lat"], t["pop"], index.get(t["region"], -1), (1 if t["capital"] else 0) + (2 if t["seat"] else 0) + (4 if t.get("guess") else 0), t["elev"], t["local"], t["what"], t.get("air"), t.get("port"), tz.index(t["tz"]) or None, t.get("wide") or None, t.get("land") or None]) for t in rows], "tz": tz,
+        "regions": regions, "popFrom": D.people_from.get(cc), "status": STATUS.get(cc), "claims": D.claims.get(cc),
+        # name, lng, lat, people, region, 1 capital + 2 seat of a region + 4 people is an estimate + 8 people of the whole urban area + 16 figure from the table of the United Nations, height, local name, description, airport, port, time zone,
+        # people in the whole district that an estimate replaces, km² of the municipality that the figure covers, year of the figure, people of the urban area around the town, year of that figure
+        "towns": [trimmed([t["name"], t["lng"], t["lat"], t["pop"], index.get(t["region"], -1), (1 if t["capital"] else 0) + (2 if t["seat"] else 0) + (4 if t.get("guess") else 0) + (8 if t["urban"] else 0) + (16 if t["un"] else 0), t["elev"], t["local"], t["what"], t.get("air"), t.get("port"), tz.index(t["tz"]) or None, t.get("wide") or None, t.get("land") or None, t["year"], *(t["around"] or [])]) for t in rows], "tz": tz,
         "sites": [site_record(s, index) for s in mine], "power": [[*p[:5], index.get(p[5], -1)] for p in D.power.get(cc, {}).get("plants", [])],
         "cover": D.power.get(cc, {}).get("cover"),  # capacity of the listed stations in % of the national capacity, by kind
         # UNESCO number, name, year, 0 cultural 1 natural 2 mixed, lng, lat, region, 1 in danger, parts of the site in this place
@@ -325,11 +354,12 @@ def place(cc):
     at = D.label.get(cc)  # where Natural Earth puts the name of the country
     if not at or shapely.distance(land, shapely.Point(at)) >= 2:
         p = max(shapely.get_parts(land), key=lambda g: g.area).representative_point(); at = p.x, p.y
+    view = geo["bbox"] if cc == "AQ" else room_for_label(main_view(geo), rows)
     return SimpleNamespace(
-        cc=cc, world={"view": geo["bbox"] if cc == "AQ" else main_view(geo), "km2": rounded(area, 0 if area >= 10 else 2), "label": [round(at[0], 2), round(at[1], 2)]},
+        cc=cc, world={"view": view, "km2": rounded(area, 0 if area >= 10 else 2), "label": [round(at[0], 2), round(at[1], 2)], **({"right": 1} if cc != "AQ" and key_on_right(view, land) else {})},
         regions=[[cc, i, r["n"], *([r["native"]] if r.get("native") else [])] for i, r in enumerate(regions)],
         towns=[trimmed([cc, i, t["name"], t["pop"], t["local"]]) for i, t in enumerate(rows) if t["pop"] >= 25000 or t["capital"] or t["seat"]],
-        line=f"{cc} {len(regions)} regions {len(rows)} towns {len(mine)} sites {len(listed)} heritage {len(record['peaks'])} peaks {len(record['nature'])} names")
+        line=f"{cc} {len(regions)} regions {len(rows)} towns {len(mine)} sites {len(listed)} heritage {len(record['peaks'])} peaks {len(record['nature'])} names" + (f"; more people than their region: {', '.join(out)}" if out else ""))
 
 
 def main():

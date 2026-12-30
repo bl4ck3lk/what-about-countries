@@ -74,6 +74,11 @@ def entities(ids):
     return store.data
 
 
+# Leaves out the statements ?s that quote the CIA World Factbook (Q11191) or a site that repeats it.
+NO_FACTBOOK = """FILTER NOT EXISTS { ?s prov:wasDerivedFrom ?f . ?f pr:P248 wd:Q11191 }
+    FILTER NOT EXISTS { ?s prov:wasDerivedFrom ?g . ?g pr:P854 ?u . FILTER(REGEX(STR(?u), "cia[.]gov|worldpopulationreview|indexmundi|worldatlas", "i")) }"""
+
+
 def sizes(ids):
     """The population and the area in km² that Wikidata gives for each entry (None when it gives none): the preferred or the newest figure."""
     store = Store("sizes")
@@ -83,7 +88,7 @@ def sizes(ids):
         part = todo[k : k + 300]; best = {}
         for prop, form, unit in asked:
             for r in sparql(f"""SELECT ?i ?v ?r ?t WHERE {{ VALUES ?i {{ {" ".join("wd:" + i for i in part)} }}
-                ?i p:{prop} ?s . ?s {form}:{prop} ?n ; wikibase:rank ?r . ?n wikibase:quantityAmount ?v . OPTIONAL {{ ?s pq:P585 ?t }} }}"""):
+                ?i p:{prop} ?s . ?s {form}:{prop} ?n ; wikibase:rank ?r . ?n wikibase:quantityAmount ?v . OPTIONAL {{ ?s pq:P585 ?t }} {NO_FACTBOOK} }}"""):
                 key, order = (r["i"].rsplit("/", 1)[1], prop), (r["r"].endswith("PreferredRank"), r.get("t", ""))
                 if float(r["v"]) > 0 and not r["r"].endswith("DeprecatedRank") and (key not in best or order > best[key][0]):
                     best[key] = (order, float(r["v"]) * unit)
@@ -101,13 +106,13 @@ def people(ids):
     for k in range(0, len(todo), 200):
         part = todo[k : k + 200]; found = {}
         for r in sparql(f"""SELECT ?i ?v ?t ?r WHERE {{ VALUES ?i {{ {" ".join("wd:" + i for i in part)} }}
-            ?i p:P1082 ?s . ?s ps:P1082 ?v ; pq:P585 ?t ; wikibase:rank ?r }}"""):
+            ?i p:P1082 ?s . ?s ps:P1082 ?v ; pq:P585 ?t ; wikibase:rank ?r . {NO_FACTBOOK} }}"""):
             if float(r["v"]) > 0 and not r["r"].endswith("DeprecatedRank"):
                 found.setdefault(r["i"].rsplit("/", 1)[1], []).append([int(float(r["v"])), r["t"][:10], r["r"].endswith("PreferredRank")])
         for i in part:
             store.data[i] = sorted(found.get(i, []), key=lambda x: (x[1], x[2]))
         store.save(); time.sleep(1)
-    return store.data
+    return {i: [f for f in rows if f[1][:1].isdigit()] for i, rows in store.data.items()}  # an unknown date is a web address, a year before our era starts with a minus
 
 
 def positions(ids):
@@ -246,6 +251,28 @@ def boxes(titles):
     return store.data
 
 
+CITY_FIELD = re.compile(r"\|\s*(population_total|population_as_of|population_est|pop_est_as_of|population_urban|population_metro|population_footnotes)\s*=(.*?)(?=\n\s*\||\n\s*\}\}|\Z)", re.S)
+
+
+def city_boxes(titles):
+    """The people in the info box of each article about a city or a region, as written there and with the references: {title: {"population_total": "1,234,567<ref>…</ref>", …}}."""
+    store = Store("cityboxes")
+    todo = [t for t in dict.fromkeys(titles) if t and t not in store.data]
+    for k in range(0, len(todo), 15):
+        part = todo[k : k + 15]; answer = ask("en.wikipedia.org", action="query", prop="revisions", rvprop="content", rvslots="main", redirects=1, titles="|".join(part))["query"]
+        moved = {m["from"]: m["to"] for m in answer.get("normalized", []) + answer.get("redirects", [])}; found = {}
+        for page in answer.get("pages", []):
+            text = page["revisions"][0]["slots"]["main"]["content"] if page.get("revisions") else ""
+            notes = {name.strip(): body for name, body in re.findall(r"<ref[^>/]*?name\s*=\s*[\"']?([^\"'/>]+)[\"']?[^>/]*>(.*?)</ref>", text, flags=re.S)}; fields = {}
+            for field, value in CITY_FIELD.findall(text[:60000]):  # "<ref name=x/>" stands for the note with that name
+                fields.setdefault(field, re.sub(r"\s+", " ", re.sub(r"<ref[^>]*?name\s*=\s*[\"']?([^\"'/>]+?)[\"']?\s*/>", lambda m: f"<ref>{notes.get(m[1].strip(), '')}</ref>", value)).strip()[:1500])
+            found[page["title"]] = {f: v for f, v in fields.items() if v}
+        for t in part: store.data[t] = found.get(moved.get(moved.get(t, t), moved.get(t, t)), {})
+        store.save(); time.sleep(3)
+        if k % 300 == 285: print("city boxes", k + 15, "/", len(todo), flush=True)
+    return store.data
+
+
 ABBREVIATION = re.compile(r"(?:\b(?:St|Mt|Ste|Dr|Mr|Mrs|No|Nr|Jr|Sr|vs|ca?|approx|est|lit|Gen|Col|Lt|Capt|Pres|Prof|Fr|Bros|Co|Inc|Ltd|Hon|Rev|Sen|Rep|al|e\.g|i\.e|U\.S|U\.K|sq|pop)|(?<!°)\b[A-Z])\.$")
 
 
@@ -266,7 +293,7 @@ FACTBOOK = re.compile(r"World Factbook|World Population Review|Index ?Mundi|Worl
 
 
 # Sentences that only say what the article is about.
-EMPTY = re.compile(r"\b[Tt]his (?:article|page|list|section)\b|^All figures are from\b|^(?:The )?[Dd]emographic(?:s| features| statistics)\b.* includes? .*\b(?:population density|other aspects)\b|^\w+(?: use)? in [^.]* describes\b"
+EMPTY = re.compile(r"\bmay (?:also )?refer to\b|\b[Tt]his (?:article|page|list|section)\b|^All figures are from\b|^(?:The )?[Dd]emographic(?:s| features| statistics)\b.* includes? .*\b(?:population density|other aspects)\b|^\w+(?: use)? in [^.]* describes\b"
                    r"|^(?:The )?demographics of [^.]* is about the demographic features\b|^This is a list\b|\bis the main article of\b|^(?:The demographic s|S)tatistics are from\b"
                    r"|\brefers to (?:the various forms of|the transportation networks|all agricultural)\b|\breflects energy policy and\b")
 
@@ -279,6 +306,7 @@ WRONG = {"The two official languages are English and French.",
 def tidy(text, limit=430):
     """First sentences of an introduction, without pronunciations and other names in brackets."""
     text = re.sub(r"\b(k?m|mi)([23])\b", lambda m: m[1] + "²³"[int(m[2]) - 2], re.sub(r"\s+", " ", text or "").strip())
+    text = re.sub(r"\(\s*;\s*", "(", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text))  # "Semey (; Kazakh: …", "[[Middle Mortlock Islands]]"
     head, tail = text[:700], text[700:]
     for _ in range(4):
         head = re.sub(r"\s*\((?:[^()])*\)", lambda m: m.group(0) if re.fullmatch(r"\s*\((?:[\d,.]+ (?:sq )?(?:mi|ft|km²?|m|miles|feet)|\d[\d,.\s–-]*)\)", m.group(0)) else "", head)
@@ -309,8 +337,20 @@ def tidy(text, limit=430):
     return (out[: stops[-1]] if stops and stops[-1] > limit / 2 else out[:limit].rsplit(" ", 1)[0]) + "…"
 
 
+def spots(titles):
+    """The position [lng, lat] in the English Wikipedia, for each article that gives one."""
+    out, titles = {}, list(dict.fromkeys(t for t in titles if t))
+    for k in range(0, len(titles), 50):
+        query = ask("en.wikipedia.org", action="query", prop="coordinates", colimit=500, redirects=1, titles="|".join(titles[k : k + 50])).get("query", {})
+        moved = {m["from"]: m["to"] for step in ("normalized", "redirects") for m in query.get(step, [])}
+        at = {p["title"]: [p["coordinates"][0]["lon"], p["coordinates"][0]["lat"]] for p in query.get("pages", []) if p.get("coordinates")}
+        out |= {t: at[end] for t in titles[k : k + 50] if (end := moved.get(moved.get(t, t), moved.get(t, t))) in at}
+        time.sleep(1)
+    return out
+
+
 def fields():
-    """Oil and gas fields with a position, from Wikidata (CC0)."""
+    """Oil and gas fields with a position, from Wikidata (CC0). `spot` is the position in the article, which is right more often."""
     path = CACHE / "raw/wiki/fields.json"
     if path.exists():
         return
@@ -322,8 +362,8 @@ def fields():
                 f["goods"] = sorted({*f["goods"], good})
     for r in sparql("SELECT ?p ?c WHERE { ?p wdt:P297 ?c }"):
         country[r["p"].rsplit("/", 1)[1]] = r["c"]
-    facts = entities(found)
-    rows = [{"cc": country.get(f["p"]), "goods": f["goods"], "at": f["at"], "name": facts[q][0], "title": facts[q][2]} for q, f in found.items() if f["at"].startswith("Point(")]
+    facts = entities(found); spot = spots([facts[q][2] for q in found])
+    rows = [{"cc": country.get(f["p"]), "goods": f["goods"], "at": f["at"], "spot": spot.get(facts[q][2]), "name": facts[q][0], "title": facts[q][2]} for q, f in found.items() if f["at"].startswith("Point(")]
     path.write_text(json.dumps(rows, ensure_ascii=False))
 
 
@@ -368,8 +408,8 @@ def summits():
     """The highest point of each country, from Wikidata (CC0): name, position, metres."""
     path = CACHE / "raw/wiki/summits.json"
     if not path.exists():
-        rows = sparql("""SELECT ?cc ?l ?m ?c ?h WHERE { ?p wdt:P297 ?cc ; wdt:P610 ?i . ?i wdt:P625 ?c .
-            OPTIONAL { ?i rdfs:label ?l FILTER(LANG(?l) = "en") } OPTIONAL { ?i rdfs:label ?m FILTER(LANG(?m) = "mul") } OPTIONAL { ?i wdt:P2044 ?h } }""")
+        rows = sparql(f"""SELECT ?cc ?l ?m ?c ?h WHERE {{ ?p wdt:P297 ?cc ; p:P610 ?s . ?s a wikibase:BestRank ; ps:P610 ?i . ?i wdt:P625 ?c . {NO_FACTBOOK}
+            OPTIONAL {{ ?i rdfs:label ?l FILTER(LANG(?l) = "en") }} OPTIONAL {{ ?i rdfs:label ?m FILTER(LANG(?m) = "mul") }} OPTIONAL {{ ?i wdt:P2044 ?h }} }}""")
         path.write_text(json.dumps([[r["cc"], r.get("l") or r.get("m"), *map(float, r["c"][6:-1].split()), float(r["h"]) if "h" in r else None] for r in rows if r["c"].startswith("Point(")], ensure_ascii=False))
     out = {}
     for cc, name, lng, lat, metres in json.loads(path.read_text()):

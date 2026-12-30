@@ -24,6 +24,7 @@ interface ProfileFile {
 }
 interface PlaceFile {
   regions?: Array<{ k: string; n: string; km2: number; lakes?: number; pop?: number; popYear?: number; seat?: number; goods?: Row[] }>;
+  popFrom?: string;
   towns?: Row[];
   tz?: string[];
   sites?: Array<{ n: string; at?: [number, number]; r?: number; g: Row[] }>;
@@ -126,10 +127,11 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     const onEarth = (lng: unknown, lat: unknown) => typeof lng === 'number' && typeof lat === 'number' && Math.abs(lng) <= 360 && Math.abs(lat) <= 90;
     for (const r of place.regions ?? []) {
       if (!r.n || !(r.km2 > 0) || !(r.km2 > (r.lakes ?? 0))) fail(cc, `region ${r.k} has no name or no land`);
-      if (r.popYear !== undefined && (r.pop === undefined || r.popYear < 2016 || r.popYear > 2026)) fail(cc, `region ${r.k} has the population ${r.pop} of ${r.popYear}`);
+      if (r.popYear !== undefined && (r.pop === undefined || r.popYear < 2015 || r.popYear > 2026)) fail(cc, `region ${r.k} has the population ${r.pop} of ${r.popYear}`);
       if (r.seat !== undefined && !place.towns?.[r.seat]) fail(cc, `region ${r.k} has an unknown seat`);
       for (const [key] of r.goods ?? []) if (!(String(key) in goods)) fail(cc, `region ${r.k} names the unknown product ${key}`);
     }
+    if (Boolean(place.popFrom) !== (place.regions ?? []).some((r) => r.popYear)) fail(cc, `official figures for its regions from ${place.popFrom}`);
     // A lost region shows here. The official area can hold lakes, tidal flats or lagoons that no region has, and on small islands these weigh more.
     const profile = await json<ProfileFile>(path.join(dir, `profile/${cc}.json`));
     for (const what of checkFacts(profile, places)) fail(cc, what);
@@ -138,7 +140,12 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     const official = profile.now.area?.[0];
     const share = (place.regions ?? []).reduce((sum, r) => sum + r.km2, 0) / (official ?? 1);
     if (count && official && (share < (official > 5000 ? 0.8 : 0.55) || share > (official > 5000 ? 1.1 : 1.4))) fail(cc, `the regions cover ${share.toFixed(2)} of the official area`);
-    for (const t of place.towns ?? []) if (!t[0] || !onEarth(t[1], t[2]) || !inRange(t[4])) fail(cc, `town ${JSON.stringify(t.slice(0, 5))}`);
+    const dated = (people: unknown, year: unknown) => year === undefined || year === null || (Number(people) > 0 && Number(year) >= 2000 && Number(year) <= 2026);
+    for (const t of place.towns ?? []) {
+      if (!t[0] || !onEarth(t[1], t[2]) || !inRange(t[4])) fail(cc, `town ${JSON.stringify(t.slice(0, 5))}`);
+      // Flag 4 marks an estimate and flag 8 a figure for the whole urban area. An estimate has no year, and the urban area holds more people than the city.
+      if (!dated(t[3], t[14]) || !dated(t[15], t[16]) || (Number(t[5]) & 4 && t[14]) || (Number(t[5]) & 8 && !t[14]) || (t[15] && Number(t[15]) <= Number(t[3]))) fail(cc, `the population of ${t[0]}: ${JSON.stringify([t[3], t[5], ...t.slice(14)])}`);
+    }
     for (const s of place.sites ?? []) {
       if (!s.n || (s.at && !onEarth(...s.at)) || !inRange(s.r) || s.g.some(([key]) => !(String(key) in goods))) fail(cc, `site ${s.n}`);
     }

@@ -1,7 +1,7 @@
 """Compare the modelled region figures with official ones where an open official table exists.
 
 Brazil: IBGE. United States: Census Bureau and Bureau of Economic Analysis. European Union: Eurostat.
-Run it after grids.py. It prints the errors; README.md and the app quote them.
+Population everywhere: the official figures that people.py found. Run it after people.py. It prints the errors; README.md and the app quote them.
 """
 import io
 import json
@@ -47,9 +47,21 @@ def report(title, pairs, pool=None):
           + ", ".join(f"{r.key} {r.gap:+.0f}%" for r in worst.itertuples()))
 
 
+def everywhere(stats, units):
+    """The population grid against each official figure of a region, by size of the region. The figures have different years, so the sums of each place are made equal."""
+    people = json.loads((WORK / "people.json").read_text()); rows = []
+    for _, part in units.groupby("cc"):
+        known = [(k, area, stats[k]["pop"], people[k][0]) for k, area in zip(part.key, part.km2) if (people.get(k) or [None])[0] and stats[k]["pop"]]
+        if len(known) < 2: continue
+        scale = sum(r[2] for r in known) / sum(r[3] for r in known); rows += [(k, area, grid, count * scale) for k, area, grid, count in known]
+    report(f"Regions of {len({r[0][:2] for r in rows})} places, population", [(k, a, b) for k, _, a, b in rows])
+    for least, most in ((0, 30), (30, 100), (100, 300), (300, 1000), (1000, 1e9)):
+        report(f"  from {least} km²" + (f" to {most} km²" if most < 1e9 else ""), [(k, a, b) for k, area, a, b in rows if least <= area < most])
+
+
 def main():
     s = json.loads((WORK / "stats.json").read_text())
-    units = pd.read_parquet(WORK / "units.parquet", columns=["cc", "key", "name", "full", "native"])
+    units = pd.read_parquet(WORK / "units.parquet", columns=["cc", "key", "name", "full", "native", "km2"])
     pop = lambda k: s[k]["pop"] if k in s else None
     def relative(values, people):
         """Income of each region as a share of the country's average."""
@@ -101,8 +113,9 @@ def main():
             a, b = relative(inc, ppl), relative({k: s[k]["gdp"][-1] for k in inc}, {k: pop(k) for k in inc})
             report(f"{cc} income relative to the average", [(k, b[k], a[k]) for k in a]); alli += [(k, b[k], a[k]) for k in a]
     report("EU regions together, population", allp, "population"); report("EU regions together, relative income", alli, "income relative to the average")
-    print("\nAll countries together")
+    print("\nBrazil, the United States and the European Union together")
     for name, pairs in POOL.items(): report(name, pairs)
+    print("\nAll official figures"); everywhere(s, units)
 
 
 if __name__ == "__main__":

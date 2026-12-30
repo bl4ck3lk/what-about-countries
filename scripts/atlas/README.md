@@ -14,7 +14,7 @@ bun scripts/validate-data.ts      # checks the result
 
 Downloads and intermediate files stay in `.atlas-cache/`, which Git ignores. A file that is there is not downloaded again. Delete it to get a newer one. The addresses of the sources and their editions are in `fetch.py`.
 
-**Memory.** All outlines together, or a world grid, need several GB. So each step is one process and reads one place, or one part of a grid, at a time (`outlines()` and `each()` in `common.py`). The largest needs are 6 GB for `grids` and for the world picture in `relief`, 4 GB for `units` and 1 to 3 GB for the others. On macOS, `build.sh` ends a step that needs more than 8 GB; `ATLAS_MEMORY` changes the limit. Measure a new step on one place first, for example `python scripts/atlas/places.py SB`: the Solomon Islands have one of the most detailed coasts.
+**Memory.** All outlines together, or a world grid, need several GB. So each step is one process and reads one place, or one part of a grid, at a time (`outlines()` and `each()` in `common.py`). The largest needs are 6 GB for `grids` and for the world picture in `relief`, 4 GB for `units`, `power` and `sites` and at most 3 GB for the others. On macOS, `build.sh` ends a step that needs more than 8 GB; `ATLAS_MEMORY` changes the limit. Measure a new step on one place first, for example `python scripts/atlas/places.py SB`: the Solomon Islands have one of the most detailed coasts.
 
 Look at the output of `cities`, `power` and `places` after a rebuild. They print what they corrected and what they left out.
 
@@ -29,7 +29,7 @@ Look at the output of `cities`, `power` and `places` after a rebuild. They print
 | `world/ID.json` | One statistic for all countries and years |
 | `farm/CC.json`, `transport/CC.json` | Crops by map square, railways and main roads |
 | `relief/`, `density/`, `rain/`, `warmth/`, `tiles/` | Map images |
-| `world.json`, `search.json` | Position and size of each country, and the names for the search |
+| `world.json`, `search.json` | Position and size of each country, the free corner for the map key, and the names for the search |
 
 `CC` is the two-letter ISO code of a place. `src/atlas/data.ts` describes the fields.
 
@@ -41,16 +41,19 @@ Figures for a whole country come from governments and international organisation
 
 | Figure | Compared with | Half of the regions within | Nine in ten within |
 | --- | --- | --- | --- |
+| People | 2,598 regions with an official figure, in 155 places | 1.8% | 12.8% |
 | People | 173 regions in Brazil, the United States and the EU | 1.6% | 8.4% |
-| Income, as a share of the national average | the same regions | 2.4% | 10.5% |
+| Income, as a share of the national average | the same 173 regions | 2.4% | 10.5% |
 | Harvested area of six crops | states of Brazil | 20% | 95% |
 | Cattle | states of Brazil | 26% | 38% |
 
-Population and income by region are close to official figures. Crops and livestock by region are rough and can be wrong by a factor of two. Show all four as estimates.
+Population and income by region are mostly close to official figures. Crops and livestock by region are rough and can be wrong by a factor of two. Show all four as estimates.
+
+The population grid is weak in small regions. Nine in ten regions are within 10% from 1,000 km² on, but only within 36% under 30 km². It is also far off in single large regions, such as Sirdaryo in Uzbekistan and New Valley in Egypt. `check_estimates.py` prints the worst ones.
 
 The cells of the grids are 1 to 10 km wide, so a very small region gets no figure: no population under 4 km² of land, no crops under about 30 km², no income and no livestock under about 85 km². A place also gets no income by region when the source has one value for all of it. `km2` is the whole area of a region and `lakes` the part of it that large lakes cover; the app divides by the land that is left.
 
-Regions in 95 places have an official population instead, from a census or a statistics office. `people.py` takes it from Wikidata, but only when one year between 2016 and today covers at least 85% of the people and the sum fits the national figure. `popYear` in `places/CC.json` holds the year. A region without `popYear` has an estimate. The provinces of Thailand keep the estimate (`REGISTERED`), because their official figures count registrations and miss many people in and around Bangkok.
+Regions in 160 places have an official population instead, from a census or a statistics office. `people.py` takes it from Wikidata. Where Wikidata has too few figures, or most are older than 2021, those in the info boxes of the regions' articles in the English Wikipedia join them. A place gets official figures only when one year between 2016 and today covers at least 85% of the people, the sum fits the national figure, and the country has changed by less than 10% since then. Where this fails, `counted.py` holds one complete table for the place, entered by hand after a check of its sum: a census, the figures of a statistics office or, for India and Nigeria, a projection of the government. `popYear` in `places/CC.json` holds the year and `popFrom` the source, as the app shows it. A region without `popYear` has an estimate. The provinces of Thailand keep the estimate (`REGISTERED`), because their official figures count registrations and miss many people in and around Bangkok. Macau, Monaco and Svalbard have no figures by region, because the grid is wrong there.
 
 ## Figures for whole countries
 
@@ -61,7 +64,7 @@ Regions in 95 places have an official population instead, from a census or a sta
 
 ## Facts and texts about countries
 
-`facts.py` collects them. The atlas takes nothing from the CIA World Factbook, which closed in February 2026.
+`facts.py` collects them. The atlas takes nothing from the CIA World Factbook, which closed in February 2026. Statements in Wikidata that quote it, or a site that repeats it, are left out too (`NO_FACTBOOK` in `wiki.py`).
 
 - **Country boxes.** Government, parliament, key dates, currency, languages, religions and ethnic groups come from the box of the country's article in the English Wikipedia. A row whose sources name or link only the CIA is left out. Sites that repeat the Factbook (IndexMundi, World Population Review, WorldAtlas) count as the CIA. Shares of religions and ethnic groups are left out as soon as the CIA is one of the sources, and also when they have no year or Wikipedia marks them as doubtful. Rows that name people in office are never read. `GOVERNMENT` holds the form of government of places where the box gives none or an unclear one. `DEMONYM` holds names of peoples from Wikidata.
 - **Kind of rule.** Wikipedia also calls some governments dictatorships or authoritarian. `JUDGED` cuts these words. The atlas shows the classification of the V-Dem Institute instead (`agencies.regimes()`).
@@ -74,17 +77,21 @@ Regions in 95 places have an official population instead, from a census or a sta
 
 ## Towns
 
-`cities.py` starts from GeoNames and checks it against Wikidata, OpenStreetMap and the population grid.
+`cities.py` starts from GeoNames and checks it against Wikidata, OpenStreetMap and the population grid. The atlas shows the capitals, the seats of the regions, every town from 100,000 people, and the largest of the other towns of each country and of each region.
 
-- **People.** Some GeoNames figures cover a whole district, or belong to a neighbouring town. The script keeps a figure that a second source supports. Otherwise it takes the figure of the other source, or the people in the dense area around the town. That last figure is an estimate and is marked as one.
-- **Links.** A Wikidata entry counts only when its position, country and name fit the town. An entry about the past, such as Tarraco beside Tarragona, loses against the one for the town of today (`PAST` in `links.py`).
+- **People.** GeoNames has a figure for most towns, but no year. Some of its figures are old, cover a whole district, or belong to a neighbouring town. `town_people.py` replaces them with a dated figure from the city table of the United Nations, from Wikidata or, for capitals and cities from 300,000 people, from the info box of the article in the English Wikipedia. The figure must fit the population grid, or two sources must agree. The figure is that of the city itself, and a second one gives the people of the urban area. Some cities, such as Harbin or Brasília, include a wide area with villages. `municipality()` finds the large ones, and `places/CC.json` gives the area that the figure covers. Each country fills in the UN table in its own way: `PROVINCES`, `COUNCILS`, `SAME`, `CAPITAL_ONLY` and `WRONG` say how. `HERE` holds figures that were read by hand. Where no source fits, the town gets the people in the dense area around it. That figure is an estimate and is marked as one. A town that would have many more people than its whole region gets no figure (`too_many()` in `places.py`).
+- **Links.** A Wikidata entry counts only when its position, country and name fit the town. An entry about the past, such as Tarraco beside Tarragona, loses against the one for the town of today (`PAST` in `links.py`). An entry and an article stand for one town only. `LINKS_HERE` in `cities.py` names the entry of towns where these rules choose a wrong one or none.
 - **Names.** A town has the name that its article in the English Wikipedia uses, otherwise the English label in Wikidata, otherwise the name in GeoNames. `links.py` lists the exceptions. Names from another script are written in plain letters, and the local name stands beside them.
 - **Texts.** A town has the introduction of its article in the English Wikipedia. Some Wikidata entries stand for the settlement only, and the article belongs to the municipality. Then `articles_of()` looks for the article with the name of the town and checks the entry of that article too.
-- **Districts.** A place inside a larger city is left out when no source calls it a town. Hong Kong, Singapore and Macau keep their districts.
+- **Districts and second records.** A place inside a larger city is left out when no source calls it a town. Hong Kong, Singapore and Macau keep their districts. A record with 10,000 people or more, or a seat without people, that neither Wikipedia nor Wikidata describes is left out within 2.5 km of a town with an article, because it is mostly a part of that town or the same town again. A large place that neither Wikipedia nor OpenStreetMap knows is left out beside another large town. Alone, it stays with the people that the grid finds there. "Large" means 100,000 people, or 15,000 in the countries of `WELL_COVERED`. `NOT_TOWNS_HERE` lists the wrong records that these rules do not find.
 
 ## Power stations
 
 OpenStreetMap is the main source. `stations.py` holds the corrections made by hand: closed, planned and double entries, and wrong capacities. The United States come from the official list of the EIA. Wikidata and the Global Power Plant Database fill gaps, but only up to the capacity that the EIA reports for the country. `cover` in `places/CC.json` gives the capacity of the listed stations in percent of the national one. It is low for wind and solar in many countries. It is above 100 where stations are newer than the statistics, idle, damaged or closed.
+
+## Mines, oil and gas fields
+
+Mines and works come from the USGS and from the database of Jasansky et al. Oil and gas fields come from Wikidata and the USGS. A field stands at the position in its Wikipedia article, if it has one. The sources put some fields at the centre of a city or of a basin: `sites.py` holds about 40 corrected positions (`FIELD_AT`, `FIELD_NEAR`) and the records that are left out (`FIELD_WRONG`, `NO_FIELD`). A site with `q` stands near the named place, not at the exact position, and the app says so.
 
 ## Borders
 
@@ -109,14 +116,15 @@ The files `geo/`, `places/`, `world.json` and `search.json` contain OpenStreetMa
 | [Natural Earth](https://www.naturalearthdata.com/) | rivers, lakes, railways, roads, ports, physical names | public domain |
 | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) by Mapzen | relief | [several sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), attribution |
 | [GeoNames](https://www.geonames.org/) | towns, peaks | CC BY 4.0 |
-| [Wikidata](https://www.wikidata.org/) | names, descriptions, mines, power stations, highest points, rivers, lakes, people by region | CC0 |
-| [Wikipedia](https://en.wikipedia.org/) | texts about countries, regions and towns; country boxes | CC BY-SA 4.0 |
+| [Wikidata](https://www.wikidata.org/) | names, descriptions, mines, power stations, highest points, rivers, lakes, people by region and in towns | CC0 |
+| [Wikipedia](https://en.wikipedia.org/) | texts about countries, regions and towns; country boxes; people in large cities and in some regions; positions of oil and gas fields | CC BY-SA 4.0 |
 | [UNESCO World Heritage List](https://data.unesco.org/explore/dataset/whc001/) | World Heritage sites and texts | CC BY-SA 4.0 |
 | [World Bank](https://data.worldbank.org/) | most statistics; climate of countries | CC BY 4.0 |
 | [IMF World Economic Outlook](https://www.imf.org/external/datamapper/), October 2026 | national accounts, public finance | [IMF terms](https://www.imf.org/external/terms.htm): attribution; ask the IMF before commercial use |
 | [UN World Population Prospects 2024](https://population.un.org/wpp/) | population by age, forecasts | CC BY 3.0 IGO |
 | [UNDP Human Development Report](https://hdr.undp.org/data-center) | Human Development Index | CC BY 3.0 IGO |
 | [UN Demographic Yearbook 2025](https://unstats.un.org/unsd/demographic-social/products/dyb/) and [census tables](https://data.un.org/) | area, religions, ethnic groups, languages | free reuse with attribution |
+| [UN city populations](https://data.un.org/Data.aspx?d=POP&f=tableCode%3a240) | people in cities of 100,000 or more and in capitals | free reuse with attribution |
 | [UN National Accounts](https://unstats.un.org/unsd/snaama/) | output of places that the World Bank and the IMF leave out | free reuse with attribution |
 | [UN World Urbanization Prospects 2025](https://population.un.org/wup/) | people in cities, towns and rural areas | CC BY 3.0 IGO |
 | [UNHCR](https://www.unhcr.org/refugee-statistics/) | refugees and displaced people | CC BY 4.0 |
@@ -124,7 +132,8 @@ The files `geo/`, `places/`, `world.json` and `search.json` contain OpenStreetMa
 | [US Census Bureau](https://www.census.gov/programs-surveys/acs) | languages in the United States | public domain |
 | [FAOSTAT](https://www.fao.org/faostat/) and [Gridded Livestock of the World](https://www.fao.org/livestock-systems/global-distributions/en/) | farming, livestock | CC BY 4.0 |
 | [CROPGRIDS](https://doi.org/10.6084/m9.figshare.22491997) | crops by region | CC BY 4.0 |
-| [WorldPop](https://hub.worldpop.org/) | people by region | CC BY 4.0 |
+| Statistics offices and governments of India, Iran, the Isle of Man, Jordan, Nigeria, Oman, French Polynesia, Qatar, Seychelles and Turkey, named in `counted.py` | people by region | published figures, with attribution |
+| [WorldPop](https://hub.worldpop.org/) | people by region where no recent official figure exists | CC BY 4.0 |
 | [Kummu et al.](https://doi.org/10.5281/zenodo.18429133) | income by region | CC BY 4.0 |
 | [CHELSA](https://chelsa-climate.org/) | climate by region | CC0 |
 | [US Geological Survey](https://www.usgs.gov/centers/national-minerals-information-center) | minerals, mines, works | public domain |
