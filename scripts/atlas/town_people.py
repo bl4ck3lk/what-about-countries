@@ -61,6 +61,7 @@ HERE = {
     "Q39178": (37074, 2011, 0, False), "Q3726": (31301, 2013, 0, False), "Q41474": (12909, 2012, 0, False), "Q36281": (14725, 2011, 0, False), "Q30958": (1894, 2017, 0, False), "Q170482": (5120, 2021, 0, False),  # Port of Spain, Banjul, Kingstown, Roseau, Philipsburg, Avarua
     "Q3838": (14565700, 2020, 0, False), "Q204381": (941456, 2016, 0, False), "Q243293": (245382, 2021, 0, False), "Q157523": (47994, 2025, 0, False), "Q192176": (83200, 2018, 0, False), "Q1636296": (65714, 2022, 0, False), "Q384": (526502, 2021, 0, False), "Q33523182": (16012, 2017, 0, False),  # Kinshasa, Goma, Sekondi-Takoradi, Lesnoy, Bender, Hulhumalé, Skopje, Ya'bad
     "Q35178": (2989000, 2018, 0, True), "Q1963": (5345000, 2018, 0, True), "Q3561": (2712944, 2008, 0, False), "Q34261": (987310, 2015, 0, False), "Q3766": (1754000, 2011, 0, False),  # Kuwait City, Khartoum, Algiers, Port-au-Prince, Damascus
+    "Q576368": (153, 2004, 0, False),  # Quneitra, destroyed in 1974
     "Q131233": (63439, 2020, 0, False), "Q38834": (23221, 2016, 0, False), "Q12919": (23156, 2021, 0, False), "Q31026": (803, 2021, 0, False), "Q25923": (2417, 2020, 0, False),  # South Tarawa, Nukuʻalofa, Majuro, Yaren, Longyearbyen
 }
 # Cities that the table lists in two halves

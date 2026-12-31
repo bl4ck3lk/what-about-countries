@@ -299,6 +299,7 @@ EMPTY = re.compile(r"\bmay (?:also )?refer to\b|\b[Tt]his (?:article|page|list|s
 
 # Sentences that contradict the country box, the constitution or the same article, or that point to a list that is not shown.
 WRONG = {"The two official languages are English and French.",
+         "Bébédjia was a town in Logone Oriental Prefecture in Chad which was hit by a tornado on May 9, 2007, killing 14 people and injuring over 100.",
          "Legislative power is vested in the National Diet, which consists of the House of Representatives and the Senate.",
          "The House of Representatives has eighteen standing committees ranging in size from 20 to 50 members and the Senate has sixteen ranging from 10 to 45 members.", "Each of the above periods is marked by a dramatic change from the preceding time period, providing a way to define the history."}
 

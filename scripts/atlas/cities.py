@@ -52,6 +52,8 @@ NOT_TOWNS_HERE = {2241954, 3351198, 2314935, 2962580,  # villages with the peopl
                   2042503, 1037370, 12640455, 2250668, 2252564, 7118123, 949026, 3336590, 7577033, 13645896, 13398653, 228894, 12718664, 12470177, 608414, 7097617, 1862612, 12536488, 1437517, 13353995, 11748651, 2462955,
                   # A railway station in Abkhazia, and villages and farms with the people of a town in Paraguay, France, Spain, Portugal, Brazil, Russia and Mexico
                   615912, 3439032, 2978771, 2520425, 2521486, 2267131, 2266249, 2740174, 3924877, 7496732, 6853140, 3985129,
+                  4839745, 5280822, 5950268, 13546322, 13546320, 6104319, 6128682, 2187404, 1855410,  # parts of Stamford, Weirton, Toronto, Montreal (four), Auckland and Niigata
+                  1683013, 1855891, 401202, 2653558,  # a quarter of Navotas with the people of Tanza in Cavite, a second record of Shimanto, the ruins of Pasargadae, the suburbs of Belfast in Castlereagh
                   191797, 1359673, 1177064, 7566098, 13100439, 1512506}  # the same in Kenya, Pakistan and Malaysia; three places near Honolulu in one record; Uchquduq, 130 km from its place
 PART_OF_TOWN = re.compile(r"^(?:(?:an?|the|former|administrative|urban|city|central|inner|outer|residential|large|affluent|special|municipal|suburban|metropolitan|historic|historical|northern|southern|eastern|western|southside|northside|cadastral) )*(?:borough|district|neighbou?rhood|quarter|suburb|ward|subdistrict|arrondissement|sector|area|section|locality|boroughs?)s?\b(?!.*\bcapital\b).*\b(?:of|in|within)\b", re.I)
 QUARTER = re.compile(r"\b(?:borough|neighbou?rhood|quarter|ward|section|arrondissement)s?\b", re.I)
@@ -238,7 +240,7 @@ CITIES_HERE = {
 }
 # Towns whose people GeoNames gives to a second record beside them, or in a wrong place
 REGION_HERE = {367644: "SD-SI"}  # Sennar lies at the border of its state
-PEOPLE_HERE = {98822: 105370, 1650233: 209791, 100050: 357771, 2162644: 232930, 2411397: 479, 3370726: 246, 3041760: 5789, 660567: 0, 250290: 4275, 346201: 0, 1737247: 0, 2166143: 37331, 1538231: 26800}  # Akre, Banjar in West Java, Abu Al-Khaseeb; Ipswich in Queensland, where GeoNames counts the central suburb only; Georgetown on Ascension; Edinburgh of the Seven Seas; Jomala; Bomarsund, which has the people of its municipality; Shoubak; Zaafarana and Niah, with the people of a large area; Frankston; Uchquduq
+PEOPLE_HERE = {98822: 105370, 1650233: 209791, 100050: 357771, 2162644: 232930, 2411397: 479, 3370726: 246, 3041760: 5789, 660567: 0, 250290: 4275, 346201: 0, 1737247: 0, 2166143: 37331, 1538231: 26800, 1683014: 312116, 173334: 153, 146767: 0}  # Akre, Banjar in West Java, Abu Al-Khaseeb; Ipswich in Queensland, where GeoNames counts the central suburb only; Georgetown on Ascension; Edinburgh of the Seven Seas; Jomala; Bomarsund, which has the people of its municipality; Shoubak; Zaafarana and Niah, with the people of a large area; Frankston; Uchquduq; Tanza in Cavite; Quneitra and Achna, destroyed or abandoned since 1974
 # The seats of regions for which Overture and GeoNames have none, an old one, or the largest town instead: from the Wikipedia articles of the regions.
 # None stands where the sources contradict each other or the region has no seat.
 SEATS_HERE = {
@@ -269,6 +271,7 @@ LINKS_HERE = {
     2036595: "Q11075879", 8310663: "Q2944411", 1580400: "Q10772154", 13608002: "Q662694", 10303650: "Q1724848",  # Jalainur, Central Coast, Hồng Ngự, Fengxian, Simele
     2063523: "Q3183", 2067119: "Q595542", 2176187: "Q497793", 2172710: "Q536567", 1270927: "Q5584396", 2521978: "Q11959", 2800866: "Q240", 1580240: "Q36399",  # Perth, Mandurah, Bendigo, Caloundra, Gorakhpur, Alicante, Brussels, Huế
     2270503: "Q135212649", 325579: "Q2570767", 1179331: "Q3321376", 1180983: "Q4518335", 3437918: "Q1093634", 2367164: "Q970904", 359304: "Q2510445", 92430: "Q2995584",  # Cacém, Batu, Fateh Jang, Farooqabad, Itauguá, Dapaong, Baltim, Qaraqosh
+    3592237: "Q537812", 1150533: "Q986737", 1683014: "Q63115",  # the towns of Nebaj and Sukhothai, not the ruins; Tanza in Cavite
     163808: "Q938457", 2266977: "Q917535", 2265467: "Q850837", 2269282: "Q1067624", 1812101: "Q372414", 2162644: "Q1009253",  # Palmyra, Loures, Odivelas, Charneca de Caparica, Dongying, Ipswich
 }
 # Countries where GeoNames often gives a small town the people of the district around it.
