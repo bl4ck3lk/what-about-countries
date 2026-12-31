@@ -3,7 +3,7 @@ import { ChevronLeft } from 'lucide-react';
 import { GOODS, INDICATORS, SOURCES, type Profile, type TownRow } from '../atlas/data';
 import { closed, sentence, shorten } from '../atlas/format';
 import { ESTIMATES, townSource, type EstimateKind } from '../atlas/regions';
-import { GROUP_COLOUR } from '../atlas/scales';
+import { goodColour } from '../atlas/scales';
 
 export const external = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -112,7 +112,7 @@ export function useMore<T>(rows: T[], first: number, noun: string) {
 /** The symbol that marks a product on the map */
 export function GoodMark({ good }: { good: string }) {
   const known = GOODS[good];
-  return known ? <i className="good" style={{ background: GROUP_COLOUR[known[2]] }} aria-hidden="true">{known[0]}</i> : null;
+  return known ? <i className="good" style={{ background: goodColour(known[2]) }} aria-hidden="true">{known[0]}</i> : null;
 }
 
 export function Back({ href, children }: { href: string; children: ReactNode }) {

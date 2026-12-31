@@ -1,6 +1,6 @@
 import { isCapital, isGuess, isListed, isSeat, isUrban } from '../atlas/data';
 import { closed, inText, km2, latLng, ordinal, people, sentence, whole } from '../atlas/format';
-import { SUBJECTS, regionSlug, routeHash } from '../atlas/route';
+import { SUBJECTS, regionSlug, routePath } from '../atlas/route';
 import { siteOutput } from '../map/describe';
 import { Texts } from './Texts';
 import { clock, useNow } from './LocalTime';
@@ -25,7 +25,7 @@ export function TownCard({ index }: { index: number }) {
   const role = isCapital(t) ? `Capital of ${inText(country.name)}` : isSeat(t) && region ? `Seat of ${region.n}` : `${pop >= 1e5 ? 'City' : 'Town'} in ${region ? region.n : inText(country.name)}`;
   return (
     <>
-      <Back href={routeHash({ cc: country.iso2, subject: route.subject })}>{country.name}{route.subject !== 'overview' && `: ${topic.name}`}</Back>
+      <Back href={routePath({ cc: country.iso2, subject: route.subject })}>{country.name}{route.subject !== 'overview' && `: ${topic.name}`}</Back>
       <h1>{name}</h1>
       <LocalName text={local} name={name} cc={country.iso2} />
       <p className="lead">{closed(what ? sentence(what) : role)}</p>
@@ -37,7 +37,7 @@ export function TownCard({ index }: { index: number }) {
           {wide && <small>The whole administrative area has {people(wide)} people.</small>}
           {land && <small>The figure covers the whole municipality of {km2(land)}, not only the built-up town.</small>}</>],
         ['Role', what && (isCapital(t) || (isSeat(t) && region)) ? role : undefined],
-        ['Region', region && <a href={routeHash({ cc: country.iso2, subject: route.subject, region: regionSlug(region.k) })}>{region.n}</a>],
+        ['Region', region && <a href={routePath({ cc: country.iso2, subject: route.subject, region: regionSlug(region) })}>{region.n}</a>],
         ['Height', elev !== null && elev !== undefined && `${whole(elev)} m above sea level`],
         ['Local time', zone && clock(zone, now)],
         ['Airport', air],

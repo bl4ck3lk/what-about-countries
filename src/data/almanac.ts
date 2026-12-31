@@ -18,12 +18,14 @@ export interface Visas {
   passports: Record<string, [string, string]>;
 }
 
-function once<T>(load: () => Promise<{ default: unknown }>) {
-  let pending: Promise<T> | undefined;
-  return () => pending ??= load().then(module => module.default as T).catch(error => {
+/** Reads one file once. `peek` returns it if it has arrived before. */
+export type Once<T> = (() => Promise<T>) & { peek: () => T | undefined };
+function once<T>(load: () => Promise<{ default: unknown }>): Once<T> {
+  let pending: Promise<T> | undefined, value: T | undefined;
+  return Object.assign(() => pending ??= load().then(module => value = module.default as T).catch(error => {
     pending = undefined; // Allow a later attempt.
     throw error;
-  });
+  }), { peek: () => value });
 }
 
 export const loadAlmanac = once<Record<string, Almanac>>(() => import('./almanac.json'));
@@ -44,8 +46,8 @@ export function visaRule(visas: Visas | undefined, passport: Place | undefined, 
     : 'a visa is needed before travel';
 }
 
-/** The calendar date in a time zone, as YYYY-MM-DD. */
-export function localDate(tz: string, now: Date) {
+/** The calendar date in a time zone, or in the reader's own one, as YYYY-MM-DD. */
+export function localDate(tz: string | undefined, now: Date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 

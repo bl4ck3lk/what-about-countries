@@ -29,6 +29,8 @@ export interface PanelState {
   onOutline: (region?: number) => void;
   /** Moves the map to a point and marks it */
   onLocate: (at: [lng: number, lat: number], name: string) => void;
+  /** The page is written once, when the site is built. It leaves out what depends on the current time. */
+  still?: boolean;
 }
 export const PanelContext = createContext<PanelState | null>(null);
 export function usePanel() {

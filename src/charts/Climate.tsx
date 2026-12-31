@@ -5,7 +5,7 @@ import { linear, ticks, useWidth } from './scale';
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export interface ClimateData { tas: number[]; pr: number[]; tasmin?: number[]; tasmax?: number[] }
 
-const HEAT = '#c2512f', RAIN = '#257de0';
+const HEAT = 'var(--heat)', RAIN = 'var(--series-1)';
 
 /** Temperature above, rain below, on the same months. */
 export function Climate({ data, name }: { data: ClimateData; name: string }) {
@@ -31,15 +31,15 @@ export function Climate({ data, name }: { data: ClimateData; name: string }) {
   return (
     <div ref={box} className="chart">
       <div className="chart-box">
-        <svg width={width} height={high + rain} role="img" tabIndex={0} aria-label={`Climate of ${name} by month. Use the left and right arrow keys to read each month.`}
+        <svg width={width} height={high + rain} viewBox={`0 0 ${width} ${high + rain}`} role="img" tabIndex={0} aria-label={`Climate of ${name} by month. Use the left and right arrow keys to read each month.`}
           onPointerMove={follow} onPointerDown={follow} onPointerLeave={() => setMonth(null)} onKeyDown={step} onBlur={() => setMonth(null)}>
           {heat.map(m => <g key={m}><line x1={left} x2={width - right} y1={y(m)} y2={y(m)} className="grid" /><text x={left - 8} y={y(m) + 4} textAnchor="end">{fixed(m, 0)}°</text></g>)}
           {month !== null && <rect x={spot - slot / 2} y={4} width={slot} height={high + rain - 24} className="month" />}
-          {tasmin && tasmax && <path d={`${line(tasmax)}${tasmin.map((_, k) => { const i = 11 - k; return `L${x(i).toFixed(1)} ${y(tasmin[i]).toFixed(1)}`; }).join('')}Z`} fill={HEAT} opacity={0.14} />}
+          {tasmin && tasmax && <path d={`${line(tasmax)}${tasmin.map((_, k) => { const i = 11 - k; return `L${x(i).toFixed(1)} ${y(tasmin[i]).toFixed(1)}`; }).join('')}Z`} style={{ fill: HEAT }} opacity={0.14} />}
           <g style={{ color: HEAT }}><path d={line(tas)} className="line" /></g>
           <g transform={`translate(0 ${high})`}>
             {wet.map(m => <g key={m}><line x1={left} x2={width - right} y1={r(m)} y2={r(m)} className={m ? 'grid' : 'axis'} /><text x={left - 8} y={r(m) + 4} textAnchor="end">{whole(m)}</text></g>)}
-            {pr.map((v, i) => { const t = r(v), h = r(0) - t, k = Math.min(4, h); return h > 0.5 && <path key={i} fill={RAIN} d={`M${x(i) - bar / 2} ${r(0)}V${t + k}q0 ${-k} ${k} ${-k}h${bar - 2 * k}q${k} 0 ${k} ${k}V${r(0)}Z`} />; })}
+            {pr.map((v, i) => { const t = r(v), h = r(0) - t, k = Math.min(4, h); return h > 0.5 && <path key={i} style={{ fill: RAIN }} d={`M${x(i) - bar / 2} ${r(0)}V${t + k}q0 ${-k} ${k} ${-k}h${bar - 2 * k}q${k} 0 ${k} ${k}V${r(0)}Z`} />; })}
             {MONTHS.map((m, i) => <text key={m} x={x(i)} y={rain - 5} textAnchor="middle">{slot > 32 ? m.slice(0, 3) : m[0]}</text>)}
           </g>
         </svg>

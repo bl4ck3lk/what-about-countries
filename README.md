@@ -2,18 +2,21 @@
 
 A world atlas in the browser. It covers 250 countries and territories, with the source and the year of each figure.
 
-Select a country to see its regions and cities on the map and its figures beside it. Ten subjects change both at once: overview, land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. For example, “Farming” shows what each region grows, and “Mining and energy” shows mines, wells and power stations. Each region and each city has a page of its own. “Compare countries” colours the world by any of 120 statistics, for any year on record.
+Select a country to see its regions and cities on the map and its figures beside it. Ten subjects change both at once: overview, land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. For example, “Farming” shows what each region grows, and “Mining and energy” shows mines, wells and power stations. Each region and each city has a page of its own. “Compare countries” colours the world by any of 120 statistics, for any year on record. “My passport” keeps a dated stamp of each country that you open, and marks these countries on the map. The site is light or dark like your system, and a button in the header changes it.
 
 Each page has its own link:
 
 | Link | Page |
 | --- | --- |
-| `#/BR` | Brazil |
-| `#/BR/farming` | farming in Brazil |
-| `#/BR/farming/region/PA` | the state of Pará, on the farming map |
-| `#/BR/city/recife` | the city of Recife |
-| `#/world/gdppc` | GDP per person in all countries |
-| `#/about` | sources, licences and methods |
+| `/brazil` | Brazil |
+| `/brazil/farming` | farming in Brazil |
+| `/brazil/farming/region/para` | the state of Pará, on the farming map |
+| `/brazil/city/recife` | the city of Recife |
+| `/world/gdp-per-person` | GDP per person in all countries |
+| `/about` | sources, licences and methods |
+| `/passport` | the countries that you have opened, as stamps with a date |
+
+Country codes (`/br`), other names (`/holland`) and the old links (`/#/BR`) lead to the same pages.
 
 ## Run locally
 
@@ -37,11 +40,15 @@ bun run preview
 
 The `checks` workflow runs the first three commands on each pull request and on `main`.
 
-Serve the generated `dist/` directory at the root of a static site. The atlas needs no application server, database or API keys.
+`bun run build` also writes each page as an HTML file with its text and figures, so that search engines and link previews can read it: about 6,350 files, plus `sitemap.xml` and `robots.txt`. `scripts/prerender.mjs` stops the build when a page lacks its figures or a link leads nowhere. Pages with fewer than 60 words stay out of the sitemap. Cities have no file of their own; their links open with the page of the country, and the app then shows the city.
+
+Serve the generated `dist/` directory at the root of a static site that serves `brazil.html` at `/brazil` and follows the rules in `public/_redirects`. Cloudflare does both. The atlas needs no application server, database or API keys.
 
 ## Deployment
 
-The repository is connected to Cloudflare Pages. Each merge to `main` publishes the site at <https://what-about-countries.pages.dev>. The preview image address in `index.html` uses that address; change it there if the site moves.
+The repository is connected to Cloudflare Pages. Each merge to `main` publishes the site at <https://what-about-countries.pages.dev>.
+
+The main address is <https://wac.earth>, set as `SITE` in `src/atlas/page.ts`. The links for search engines, the sitemap and the preview images start with it, so the domain must be a custom domain of the Pages project before a release that names it.
 
 The commands below publish the same build by hand as Cloudflare Workers static assets.
 
@@ -53,7 +60,7 @@ To use Workers Builds in place of Pages, connect the repository to it. Use `main
 
 ## Data and privacy
 
-- The passport that you choose for the visa map stays in the browser's local storage. Clearing site data removes it.
+- The stamps on the page “My passport”, the passport that you choose for the visa map and your choice of light or dark stay in the browser's local storage. Clearing site data removes them all. “Clear my passport” removes the stamps.
 - The site serves its own fonts and flags. Optional pronunciation uses the browser's speech service. Some voices may use a network service. The phonetic guide remains available without audio.
 - Local radio contacts the [Radio Browser](https://www.radio-browser.info/) directory only after you select Find stations. A station receives a request from your browser when you play it.
 - The page “Culture” loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. A symbol stands in when a picture is missing.
@@ -75,4 +82,4 @@ The atlas data in `public/data/atlas/`, `src/data/indicators.json` and `src/data
 
 Run `bun run build:places` after you edit a region file or an alias. The tests fail when the index is stale. Run `bun run fetch:almanac` at least once a year, because the holiday calendar ends with next year. Review the diff before you commit it.
 
-The share preview uses `public/og.png`. Some services need a full address for the image. After you choose a domain, write the full address in the `og:image` tag in `index.html`.
+The share preview uses `public/og.png`. `src/prerender.tsx` writes its full address, the title and the description into each page.

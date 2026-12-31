@@ -10,8 +10,8 @@ function Mark({ item }: { item: LegendItem }) {
 }
 
 export function Legend({ legend, pick, onPick, right }: { legend: LegendData; pick?: string; onPick: (pick?: string) => void; right?: boolean }) {
-  // On a phone the open key would hide most of the map.
-  const [open, setOpen] = useState(() => matchMedia('(width >= 900px)').matches);
+  // On a phone the open key would hide most of the map. The build has no screen to ask.
+  const [open, setOpen] = useState(() => typeof matchMedia === 'function' && matchMedia('(width >= 900px)').matches);
   return (
     <details className={`legend ${right ? 'at-right' : ''}`} open={open} onToggle={e => setOpen(e.currentTarget.open)}>
       <summary><strong>{legend.title}</strong>{legend.estimate && <em className="estimate">estimate</em>}<ChevronDown aria-hidden="true" />{legend.unit && <span>{legend.unit}</span>}</summary>

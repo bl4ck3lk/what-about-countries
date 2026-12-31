@@ -57,7 +57,7 @@ export function Search({ route }: { route: Route }) {
     // The address of a region or a town comes from the file of its country.
     const { loadPlace } = await import('./atlas/data'), { regionSlug, townSlugs } = await import('./atlas/route');
     const map = await loadPlace(item.cc!).catch(() => undefined);
-    if (item.region !== undefined) go({ cc: item.cc, subject: 'overview', region: map?.regions ? regionSlug(map.regions[item.region].k) : undefined });
+    if (item.region !== undefined) go({ cc: item.cc, subject: 'overview', region: map?.regions ? regionSlug(map.regions[item.region]) : undefined });
     else go({ cc: item.cc, subject: 'overview', city: map?.towns ? townSlugs(map.towns)[item.town!] : slug(item.name) });
   }
   function key(e: KeyboardEvent) {

@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { goodName, GOODS, GOOD_GROUPS, type GoodGroup, type Profile, type Site } from '../atlas/data';
 import { fixed, inText, large, ordinal, percent, significant, tonnes, whole } from '../atlas/format';
 import { regionWord } from '../atlas/regions';
-import { regionSlug, routeHash } from '../atlas/route';
+import { regionSlug, routePath } from '../atlas/route';
 import { FUELS, fuelColour } from '../atlas/scales';
 import { Bars } from '../charts/Bars';
 import { Figure } from '../charts/Figure';
@@ -85,7 +85,7 @@ function RegionMines() {
   if (rows.length < 2) return null;
   type Row = typeof rows[number];
   const columns: Column<Row>[] = [
-    { id: 'name', head: one.charAt(0).toUpperCase() + one.slice(1), left: true, by: x => x.r.n, cell: x => <a href={routeHash({ cc: country.iso2, subject: 'energy', region: regionSlug(x.r.k) })}>{x.r.n}</a> },
+    { id: 'name', head: one.charAt(0).toUpperCase() + one.slice(1), left: true, by: x => x.r.n, cell: x => <a href={routePath({ cc: country.iso2, subject: 'energy', region: regionSlug(x.r) })}>{x.r.n}</a> },
     { id: 'goods', head: 'Mines and makes', left: true, cell: x => <span className="goods">{x.goods.slice(0, 6).map(([g]) => <span key={g}><GoodMark good={g} />{goodName(g)}</span>)}{x.goods.length > 6 && <span>and {x.goods.length - 6} more</span>}</span> },
     { id: 'sites', head: 'Sites', by: x => x.sites, cell: x => x.sites },
   ];

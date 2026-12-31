@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { isCapital, type RegionInfo, type Series, type Site } from '../atlas/data';
 import { closed, fixed, hectares, inText, km2, large, ordinal, people, percent, perKm2, sentence, whole } from '../atlas/format';
 import { INCOME_YEARS, croplandShare, densityOf, latestIncome, nationalIncome, regionWord, relativeIncome } from '../atlas/regions';
-import { SUBJECTS, routeHash, type Subject } from '../atlas/route';
+import { SUBJECTS, routePath, type Subject } from '../atlas/route';
 import { fuelColour } from '../atlas/scales';
 import { Bars } from '../charts/Bars';
 import { Climate, climateTable } from '../charts/Climate';
@@ -15,7 +15,7 @@ import { usePanel } from './context';
 import { PlantSources } from './Energy';
 import { heads } from './Farming';
 import { Heritage } from './Heritage';
-import { OWN } from './Stats';
+import { OWN, WORLD } from './Stats';
 import { Back, Estimate, Facts, GoodMark, LocalName, Method, Part, Source, TownSource, useMore } from './parts';
 
 /** Place of a value among all regions of the country, the largest first */
@@ -38,7 +38,7 @@ export function RegionCard({ index }: { index: number }) {
   parts.sort((a, b) => Number(b[0] === route.subject) - Number(a[0] === route.subject));
   return (
     <>
-      <Back href={routeHash({ cc: country.iso2, subject: route.subject })}>{country.name}{route.subject !== 'overview' && `: ${topic.name}`}</Back>
+      <Back href={routePath({ cc: country.iso2, subject: route.subject })}>{country.name}{route.subject !== 'overview' && `: ${topic.name}`}</Back>
       <h1>{r.n}</h1>
       <LocalName text={r.native} name={r.n} cc={country.iso2} />
       <p className="lead">{closed(sentence(r.what ?? `${r.kind ?? one} of ${inText(country.name)}`))}</p>
@@ -47,7 +47,7 @@ export function RegionCard({ index }: { index: number }) {
         ['People', r.pop !== undefined && <>{people(r.pop)} {r.popYear ? `in ${r.popYear}` : <Estimate />}<small>{ordinal(place(all.map(x => x.pop), r.pop))} of {all.filter(x => x.pop !== undefined).length}</small></>],
         ['Density', density !== null && <>{perKm2(density)} people per km²{r.lakes && ' of land'} {!r.popYear && <Estimate />}</>],
         ['Area', <>{km2(r.km2)}<small>{ordinal(place(all.map(x => x.km2), r.km2))} of {all.length}{r.lakes && `, with ${km2(r.lakes)} of lakes`}</small></>],
-        ['Seat', seat && <a href={routeHash({ cc: country.iso2, subject: route.subject, city: towns[r.seat!] })}>{seat[0]}</a>],
+        ['Seat', seat && <a href={routePath({ cc: country.iso2, subject: route.subject, city: towns[r.seat!] })}>{seat[0]}</a>],
       ]} />
       {r.popYear && <p className="source">People: census or official estimate, from {map!.popFrom}.</p>}
       <Texts kind="regions" index={index} />
@@ -62,7 +62,7 @@ function Income({ r }: { r: RegionInfo }) {
   const average = nationalIncome(map!.regions!), own = latestIncome(r), share = relativeIncome(r, average);
   if (own === null || share === null) return null;
   const spread = (values: (number | null)[]): Series => [INCOME_YEARS[0], Array.from({ length: INCOME_YEARS[INCOME_YEARS.length - 1] - INCOME_YEARS[0] + 1 }, (_, i) => { const k = INCOME_YEARS.indexOf(INCOME_YEARS[0] + i); return k < 0 ? null : values[k] ?? null; })];
-  const lines: Line[] = [{ name: r.n, colour: OWN, data: spread(r.income!) }, { name: `${country.name}, average`, colour: '#7d8893', data: spread(average) }];
+  const lines: Line[] = [{ name: r.n, colour: OWN, data: spread(r.income!) }, { name: `${country.name}, average`, colour: WORLD, data: spread(average) }];
   const money = (v: number) => `$${whole(Number(v.toPrecision(3)))}`;
   return (
     <Part title="Income" estimate>
@@ -135,7 +135,7 @@ function Towns({ index }: { index: number }) {
   if (!own.length) return null;
   return (
     <Part title="Cities and towns">
-      <Bars bars={list.shown.map(({ t, i }) => ({ key: String(i), value: t[3], text: t[3] ? people(t[3]) : 'no figure', note: isCapital(t) ? 'capital of the country' : map!.regions![index].seat === i ? 'seat of the region' : undefined, label: <a href={routeHash({ cc: country.iso2, subject: route.subject, city: towns[i] })}>{t[0]}</a> }))} />
+      <Bars bars={list.shown.map(({ t, i }) => ({ key: String(i), value: t[3], text: t[3] ? people(t[3]) : 'no figure', note: isCapital(t) ? 'capital of the country' : map!.regions![index].seat === i ? 'seat of the region' : undefined, label: <a href={routePath({ cc: country.iso2, subject: route.subject, city: towns[i] })}>{t[0]}</a> }))} />
       {list.button}
       <TownSource towns={list.shown.map(x => x.t)} />
     </Part>

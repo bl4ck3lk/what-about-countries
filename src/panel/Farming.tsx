@@ -1,7 +1,7 @@
 import type { Ranked, RegionInfo } from '../atlas/data';
 import { hectares, large, ordinal, percent, tonnes, whole } from '../atlas/format';
 import { croplandShare, regionWord } from '../atlas/regions';
-import { regionSlug, routeHash } from '../atlas/route';
+import { regionSlug, routePath } from '../atlas/route';
 import { Bars } from '../charts/Bars';
 import { Figure } from '../charts/Figure';
 import { usePanel } from './context';
@@ -64,7 +64,7 @@ function RegionCrops() {
   if (rows.length < 2) return null;
   type Row = { r: RegionInfo; i: number };
   const columns: Column<Row>[] = [
-    { id: 'name', head: one.charAt(0).toUpperCase() + one.slice(1), left: true, by: x => x.r.n, cell: x => <a href={routeHash({ cc: country.iso2, subject: 'farming', region: regionSlug(x.r.k) })}>{x.r.n}</a> },
+    { id: 'name', head: one.charAt(0).toUpperCase() + one.slice(1), left: true, by: x => x.r.n, cell: x => <a href={routePath({ cc: country.iso2, subject: 'farming', region: regionSlug(x.r) })}>{x.r.n}</a> },
     { id: 'crops', head: 'Main crops by area', left: true, cell: x => x.r.crops!.slice(0, 4).map(c => c[0]).join(', ') },
     { id: 'area', head: 'Harvested', by: x => x.r.cropland, cell: x => <>{hectares(x.r.cropland ?? 0)}<small>{percent(croplandShare(x.r) ?? 0)} of the land</small></> },
   ];

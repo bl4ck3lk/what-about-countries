@@ -1,18 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useReducer, useState } from 'react';
+import type { Loader } from './data';
 
 export interface Loaded<T> { value?: T; failed: boolean; retry: () => void }
 
-/** One file of the atlas. The value always belongs to `key`: an earlier country never shows under a new name. */
-export function useFile<T>(load: (key: string) => Promise<T>, key: string | undefined): Loaded<T> {
-  const [state, setState] = useState<{ key?: string; value?: T; failed?: boolean }>({});
-  const [attempt, setAttempt] = useState(0);
+/** One file of the atlas. A file that has arrived before is there at once. */
+export function useFile<T>(load: Loader<T>, key: string | undefined): Loaded<T> {
+  const [failed, setFailed] = useState<string>(), [attempt, setAttempt] = useState(0), [, redraw] = useReducer((n: number) => n + 1, 0);
+  const value = key ? load.peek(key) : undefined;
   useEffect(() => {
-    if (!key) return;
+    if (!key || load.peek(key)) return;
     let live = true;
-    load(key).then(value => { if (live) setState({ key, value }); }, () => { if (live) setState({ key, failed: true }); });
+    setFailed(undefined);
+    load(key).then(() => { if (live) redraw(); }, () => { if (live) setFailed(key); });
     return () => { live = false; };
   }, [load, key, attempt]);
-  const retry = useCallback(() => { setState({}); setAttempt(n => n + 1); }, []);
-  const own = key !== undefined && state.key === key;
-  return { value: own ? state.value : undefined, failed: own && !!state.failed, retry };
+  const retry = useCallback(() => setAttempt(n => n + 1), []);
+  return { value, failed: !value && !!key && failed === key, retry };
 }

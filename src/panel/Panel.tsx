@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { PlaceMap, Profile, WorldValues } from '../atlas/data';
 import { inText, sentence } from '../atlas/format';
-import type { Route, Subject } from '../atlas/route';
+import { routePath, type Route, type Subject } from '../atlas/route';
 import type { Loaded } from '../atlas/useFile';
 import type { Almanac } from '../data/almanac';
 import type { Place } from '../types/country';
@@ -13,6 +13,7 @@ import { Farming } from './Farming';
 import { Finance } from './Finance';
 import { Land } from './Land';
 import { Overview } from './Overview';
+import { Passport } from './Passport';
 import { People } from './People';
 import { RegionCard } from './RegionCard';
 import { Regions } from './Regions';
@@ -37,7 +38,7 @@ interface Props extends Omit<PanelState, 'country' | 'profile' | 'map' | 'compar
 export function Panel({ route, country, profile, map, region, town, year, onYear, ...shared }: Props) {
   const box = useRef<HTMLElement>(null);
   const [compare, setCompare] = useState<string[]>([]);
-  const at = [route.cc, route.subject, route.region, route.city, route.stat, route.about].join('/');
+  const at = [routePath(route), route.missing].join();
   const shown = useRef(at);
   // A new page starts at its top, and the keyboard continues there.
   useEffect(() => {
@@ -51,7 +52,7 @@ export function Panel({ route, country, profile, map, region, town, year, onYear
 
   return (
     <main id="content" ref={box} className={`panel about-${route.about ? 'data' : country ? route.subject : 'world'}`} tabIndex={-1}>
-      {route.about ? <About /> : !country ? route.stat ? <Ranking stat={route.stat} world={shared.world} year={year} onYear={onYear} /> : <Start />
+      {route.missing ? <Missing /> : route.about ? <About /> : route.passport ? <Passport still={shared.still} /> : !country ? route.stat ? <Ranking stat={route.stat} world={shared.world} year={year} onYear={onYear} /> : <Start />
         : profile.failed ? <Failed name={country.name} retry={profile.retry} />
         : !profile.value ? <Waiting name={country.name} />
         : <PanelContext.Provider value={{ ...shared, route, country, profile: profile.value, map: map.value, compare, onCompare: setCompare }}>
@@ -67,7 +68,7 @@ function Page({ route, country, map, region, town }: { route: Route; country: Pl
     if (!map.value) return <Waiting name={country.name} />;
     if (region !== undefined) return <RegionCard key={region} index={region} />;
     if (town !== undefined) return <TownCard key={town} index={town} />;
-    return <><h1>Not found</h1><p className="lead">{sentence(inText(country.name))} has no {route.region ? 'region' : 'city or town'} with the address “{route.region ?? route.city}”.</p><p><a className="text-link" href={`#/${country.iso2}/regions`}>All regions and cities of {inText(country.name)}</a></p></>;
+    return <><h1>Not found</h1><p className="lead">{sentence(inText(country.name))} has no {route.region ? 'region' : 'city or town'} with the address “{route.region ?? route.city}”.</p><p><a className="text-link" href={routePath({ cc: country.iso2, subject: 'regions' })}>All regions and cities of {inText(country.name)}</a></p></>;
   }
   const Subject = PAGES[route.subject];
   return (
@@ -79,5 +80,6 @@ function Page({ route, country, map, region, town }: { route: Route; country: Pl
     </>
   );
 }
+const Missing = () => <><h1>Page not found</h1><p className="lead">No page of the atlas has this address.</p><p>Search for a country, a region, a city or a statistic, or go to the <a className="text-link" href="/">start page</a>.</p></>;
 const Waiting = ({ name }: { name: string }) => <><h1>{name}</h1><p role="status" className="soft">Loading the figures…</p></>;
 const Failed = ({ name, retry }: { name: string; retry: () => void }) => <><h1>{name}</h1><p role="alert">The figures did not load. Check your connection. <button type="button" className="action" onClick={retry}>Try again</button></p></>;

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { large, percent } from '../atlas/format';
 import { useWidth } from './scale';
 
-const MEN = '#257de0', WOMEN = '#f47230';
+const MEN = 'var(--series-1)', WOMEN = 'var(--series-2)';
 export const AGES = Array.from({ length: 21 }, (_, i) => i === 20 ? '100+' : `${i * 5}–${i * 5 + 4}`);
 
 /** Men on the left, women on the right, the youngest at the bottom. `most` keeps the scale while the year changes. */
@@ -21,15 +21,15 @@ export function Pyramid({ men, women, most, year }: { men: number[]; women: numb
     <div ref={box} className="chart">
       <ul className="chart-keys split"><li><i className="block" style={{ background: MEN }} />Men</li><li><i className="block" style={{ background: WOMEN }} />Women</li></ul>
       <div className="chart-box">
-        <svg width={width} height={height} role="img" tabIndex={0} aria-label={`People by age and sex in ${year}. Use the up and down arrow keys to read each age group.`}
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0} aria-label={`People by age and sex in ${year}. Use the up and down arrow keys to read each age group.`}
           onPointerMove={e => { const i = 20 - Math.floor((e.clientY - e.currentTarget.getBoundingClientRect().top) / row); setAge(i >= 0 && i <= 20 ? i : null); }}
           onPointerLeave={() => setAge(null)} onBlur={() => setAge(null)}
           onKeyDown={e => { const n = { ArrowUp: Math.min(20, (age ?? -1) + 1), ArrowDown: Math.max(0, (age ?? 21) - 1) }[e.key]; if (n !== undefined) { e.preventDefault(); setAge(n); } }}>
           {AGES.map((a, i) => {
             const y = (20 - i) * row + 1;
             return <g key={a} opacity={age === null || age === i ? 1 : 0.55}>
-              {men[i] > 0 && <path d={bar(side, y, Math.max(0.5, size(men[i])), true)} fill={MEN} />}
-              {women[i] > 0 && <path d={bar(side + middle, y, Math.max(0.5, size(women[i])), false)} fill={WOMEN} />}
+              {men[i] > 0 && <path d={bar(side, y, Math.max(0.5, size(men[i])), true)} style={{ fill: MEN }} />}
+              {women[i] > 0 && <path d={bar(side + middle, y, Math.max(0.5, size(women[i])), false)} style={{ fill: WOMEN }} />}
               {i % 2 === 0 && <text x={side + middle / 2} y={y + 9.5} textAnchor="middle">{a}</text>}
             </g>;
           })}

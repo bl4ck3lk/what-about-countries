@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FORECAST_AFTER, type Shares as ShareList } from '../atlas/data';
 import { closed, inText, large, ordinal, people, percent, sentence, statValue, whole } from '../atlas/format';
-import { routeHash } from '../atlas/route';
+import { routePath } from '../atlas/route';
 import { Bars, Shares } from '../charts/Bars';
 import { Figure } from '../charts/Figure';
 import { LineChart, at, lineTable, type Line } from '../charts/LineChart';
@@ -37,9 +37,9 @@ export function People() {
           <h3>Largest cities and towns</h3>
           <Bars bars={map.towns.map((t, i) => [t, i] as const).filter(([t]) => t[3] > 0).slice(0, 8).map(([t, i]) => ({
             key: `${t[0]}${i}`, value: t[3], text: people(t[3]), note: map.regions?.[t[4] ?? -1]?.n,
-            label: <a href={routeHash({ cc: country.iso2, subject: 'people', city: towns[i] })}>{t[0]}</a>,
+            label: <a href={routePath({ cc: country.iso2, subject: 'people', city: towns[i] })}>{t[0]}</a>,
           }))} />
-          <TownSource towns={map.towns.filter(t => t[3] > 0).slice(0, 8)}><a className="text-link" href={`#/${country.iso2}/regions`}>All cities and towns</a></TownSource>
+          <TownSource towns={map.towns.filter(t => t[3] > 0).slice(0, 8)}><a className="text-link" href={routePath({ cc: country.iso2, subject: 'regions' })}>All cities and towns</a></TownSource>
         </>}
       </Part>
       {f.ethnic && <Part title="Ethnic groups"><Groups shares={f.ethnic} /></Part>}
@@ -75,7 +75,7 @@ function Ages({ pyramid }: { pyramid: Record<string, [number[], number[]]> }) {
 }
 
 // Dark to light, like the density on the map.
-const SETTLED = [{ name: 'Cities', colour: '#5e2678', ink: '#fff' }, { name: 'Towns and suburbs', colour: '#8d55a6', ink: '#fff' }, { name: 'Rural areas', colour: '#d3b9de', ink: '#1b2733' }];
+const SETTLED = [{ name: 'Cities', colour: 'var(--purple-6)', ink: 'var(--paper)' }, { name: 'Towns and suburbs', colour: 'var(--towns)', ink: '#fff' }, { name: 'Rural areas', colour: 'var(--purple-2)', ink: 'var(--ink)' }];
 /** The shares of the people in cities, in towns and in rural areas, by one definition for all countries. */
 function Living({ rows }: { rows: Record<string, [number, number, number]> }) {
   const years = Object.entries(rows).sort((a, b) => Number(a[0]) - Number(b[0])), text = (v: number) => `${whole(v)}%`;

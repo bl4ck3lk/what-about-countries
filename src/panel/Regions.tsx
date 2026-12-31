@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { isCapital, isGuess, isSeat, type RegionInfo, type TownRow } from '../atlas/data';
 import { inText, km2, people, perKm2, sentence, simple, whole } from '../atlas/format';
 import { densityOf, nationalIncome, popSource, regionWord, relativeIncome } from '../atlas/regions';
-import { regionSlug, routeHash } from '../atlas/route';
+import { regionSlug, routePath } from '../atlas/route';
 import { usePanel } from './context';
 import { Method, Part, TownSource } from './parts';
 import { Table, type Column } from './Table';
@@ -22,7 +22,7 @@ export function Regions() {
 }
 
 function RegionTable({ one, many }: { one: string; many: string }) {
-  const { country, map, onOutline, towns } = usePanel();
+  const { country, map, onOutline, towns, still } = usePanel();
   const rows = useMemo(() => {
     const average = nationalIncome(map!.regions!);
     return map!.regions!.map((r, i) => ({ r, i, income: relativeIncome(r, average), density: densityOf(r) }));
@@ -34,7 +34,7 @@ function RegionTable({ one, many }: { one: string; many: string }) {
   const columns: Column<Row>[] = [
     { id: 'name', head: sentence(one), left: true, by: x => x.r.n, cell: x => {
       const seat = x.r.seat === undefined ? undefined : map!.towns?.[x.r.seat];
-      return <><a href={routeHash({ cc: country.iso2, subject: 'regions', region: regionSlug(x.r.k) })}>{x.r.n}</a>{seat && <small>Seat: <a href={routeHash({ cc: country.iso2, subject: 'regions', city: towns[x.r.seat!] })}>{seat[0]}</a></small>}</>;
+      return <><a href={routePath({ cc: country.iso2, subject: 'regions', region: regionSlug(x.r) })}>{x.r.n}</a>{seat && <small>Seat: <a href={routePath({ cc: country.iso2, subject: 'regions', city: towns[x.r.seat!] })}>{seat[0]}</a></small>}</>;
     } },
     ...(counted ? [
       { id: 'pop', head: 'People', by: (x: Row) => x.r.pop, cell: (x: Row) => x.r.pop === undefined ? '' : <>{people(x.r.pop)}{origin(x.r)}</> },
@@ -45,7 +45,7 @@ function RegionTable({ one, many }: { one: string; many: string }) {
   ];
   return (
     <Part title={sentence(many)} estimate={counted > 0 && source.estimate}>
-      <Table label={`${sentence(many)} of ${inText(country.name)}`} rows={rows} columns={columns} id={x => x.i} start={counted ? 'pop' : 'area'} noun={many} first={15} onPoint={x => onOutline(x?.i)} />
+      <Table label={`${sentence(many)} of ${inText(country.name)}`} rows={rows} columns={columns} id={x => x.i} start={counted ? 'pop' : 'area'} noun={many} first={15} keep={still} onPoint={x => onOutline(x?.i)} />
       {counted > 0 && !source.estimate && <p className="source">People: {source.text}.</p>}
       <Method kinds={[...(counted > 0 && source.estimate ? ['pop' as const] : []), ...(incomes ? ['income' as const] : [])]}>
         {source.estimate && counted > 0 ? incomes ? 'People, density and income are estimates.' : 'People and density are estimates.' : 'Income is an estimate.'}
@@ -63,7 +63,7 @@ function TownTable({ one }: { one: string }) {
   const wanted = simple(query), shown = wanted ? rows.filter(({ t }) => simple(`${t[0]} ${t[7] ?? ''}`).includes(wanted)) : rows;
   const region = (t: TownRow) => map!.regions?.[t[4] ?? -1]?.n;
   const columns: Column<Row>[] = [
-    { id: 'name', head: 'City or town', left: true, by: x => x.t[0], cell: x => <><a href={routeHash({ cc: country.iso2, subject: 'regions', city: towns[x.i] })}>{x.t[0]}</a>{(isCapital(x.t) || isSeat(x.t)) && <small>{isCapital(x.t) ? 'Capital of the country' : `Seat of ${region(x.t) ?? `a ${one}`}`}</small>}</> },
+    { id: 'name', head: 'City or town', left: true, by: x => x.t[0], cell: x => <><a href={routePath({ cc: country.iso2, subject: 'regions', city: towns[x.i] })}>{x.t[0]}</a>{(isCapital(x.t) || isSeat(x.t)) && <small>{isCapital(x.t) ? 'Capital of the country' : `Seat of ${region(x.t) ?? `a ${one}`}`}</small>}</> },
     ...(map!.regions ? [{ id: 'region', head: sentence(one), left: true, by: (x: Row) => region(x.t), cell: (x: Row) => region(x.t) ?? '' }] : []),
     { id: 'pop', head: 'People', by: x => x.t[3] || null, cell: x => x.t[3] ? <>{people(x.t[3])}{isGuess(x.t) ? <small>estimate</small> : x.t[14] && <small>{x.t[14]}</small>}</> : '' },
   ];

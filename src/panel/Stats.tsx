@@ -1,6 +1,7 @@
 import { ChevronDown, X } from 'lucide-react';
 import { FORECAST_AFTER, INDICATORS, SOURCES, type Series } from '../atlas/data';
 import { inText, isForecast, ordinal, statUnit, statValue } from '../atlas/format';
+import { routePath } from '../atlas/route';
 import { SERIES } from '../atlas/scales';
 import { Figure } from '../charts/Figure';
 import { LineChart, Spark, lineTable, type Line } from '../charts/LineChart';
@@ -10,8 +11,8 @@ import { latestValues } from '../map/scenes';
 import { usePanel } from './context';
 import { StatSources, external } from './parts';
 
-export const OWN = '#a0245e';
-const WORLD = '#7d8893', OTHERS = [SERIES[0], SERIES[3], SERIES[2]];
+export const OWN = 'var(--accent)', WORLD = 'var(--world)';
+const OTHERS = [SERIES[0], SERIES[3], SERIES[2]];
 
 /** "of land" for a value that already ends with a percent sign, else the whole unit */
 const unitNote = (id: string) => statUnit(id).replace(/^%\s*/, '');
@@ -73,7 +74,7 @@ function Detail({ id }: { id: string }) {
         : <p className="soft" role="status">Loading the other countries…</p>}
       <p className="stat-links">
         {view !== 'countries' && <button type="button" className="quiet" onClick={() => onShow('countries')}>Show all countries on the map</button>}
-        <a className="text-link" href={`#/world/${id}`}>Full ranking</a>
+        <a className="text-link" href={routePath({ subject: 'overview', stat: id })}>Full ranking</a>
         <span className="source">Source: {own_ ? SOURCES[own_]?.[0] ?? own_ : <a {...external} href={link}>{source}</a>}</span>
       </p>
     </div>
