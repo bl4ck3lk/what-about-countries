@@ -171,7 +171,7 @@ def heritage():
     """Adds new sites, renews names, texts and the mark for danger, and takes out sites that left the list. Returns lines for the report."""
     import heritage as source
     if "World Heritage" in held: return []
-    listed = {int(s["id_no"]) for s in read(RAW / "unesco/whc.json")}
+    listed = {int(s["id_no"]): source.MORE.get(s["id_no"]) or s["iso_codes"] for s in read(RAW / "unesco/whc.json")}  # site -> its states
     files = {cc: read(OUT / f"places/{cc}.json") for cc in PLACES}
     known = {h[0] for f in files.values() for h in f.get("heritage", [])}
     if len(listed) < 0.97 * len(known): held["World Heritage"] = f"has {len(listed)} sites, the atlas {len(known)}"; return []
@@ -186,7 +186,7 @@ def heritage():
                 was = rows[id_]; at = was[4:6] if len(was) > 5 and was[4] is not None else None; region = was[6] if len(was) > 6 else -1
                 new[id_] = curly(source.row(h | {"at": at, "parts": was[8] if len(was) > 8 else 1}, region))
                 if new[id_] != was: report.append(f"{place(cc)}: {plain(was[1])}" + (" (now in danger)" if len(new[id_]) > 7 and new[id_][7] and not (len(was) > 7 and was[7]) else " (no longer in danger)" if len(was) > 7 and was[7] and not (len(new[id_]) > 7 and new[id_][7]) else " (name or kind changed)"))
-            elif id_ not in known:
+            elif id_ not in known or cc in listed[id_]:  # the simplified outlines alone would put known sites into neighbours too
                 new[id_] = curly(source.row(h, -1 if h.get("region") is None else int(h["region"]))); report.append(f"{place(cc)}: {plain(h['name'])} (new)")
         for id_, was in rows.items():
             if id_ in listed: new.setdefault(id_, was)
