@@ -71,6 +71,8 @@ To use Workers Builds in place of Pages, connect the repository to it. Use `main
 | `src/data/holidays.json` | Nager.Date, this year and the next | `bun run fetch:almanac` |
 | `src/data/visas.json` | Passport Index dataset | `bun run fetch:almanac` |
 
+The atlas data in `public/data/atlas/`, `src/data/indicators.json` and `src/data/goods.json` comes from the scripts in `scripts/atlas/`. [Their README](scripts/atlas/README.md) lists every source with its licence, says which figures are estimates and how to rebuild the files. Parts of the data fall under the Open Database License and CC BY-SA 4.0.
+
 Run `bun run build:places` after you edit a region file or an alias. The tests fail when the index is stale. Run `bun run fetch:almanac` at least once a year, because the holiday calendar ends with next year. Review the diff before you commit it.
 
 The share preview uses `public/og.png`. Some services need a full address for the image. After you choose a domain, write the full address in the `og:image` tag in `index.html`.
