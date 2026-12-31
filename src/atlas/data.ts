@@ -69,7 +69,7 @@ export interface Profile {
   /** Year: share of the people in cities, in towns and in rural areas */ living?: Record<string, [cities: number, towns: number, rural: number]>;
   climate?: { tas: number[]; pr: number[]; tasmin?: number[]; tasmax?: number[]; src?: string };
   farm?: { crops?: [name: string, tonnes: number, rank: Num, share: Num, hectares: Num, year: number][]; animals?: Ranked[]; herds?: Ranked[] };
-  minerals?: [key: string, name: string, what: string, tonnes: number, rank: Num, share: Num, reserves: Num, reservesShare: Num][];
+  minerals?: [key: string, name: string, what: string, tonnes: Num, rank: Num, share: Num, reserves: Num, reservesShare: Num][];
   energy?: {
     electricity?: { from: number } & Record<string, Num[] | number>;
     primary?: { year: number } & Record<string, number>;

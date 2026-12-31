@@ -25,7 +25,7 @@ export function Energy() {
       <h1>Mining and energy</h1>
       <p className="lead">{[
         top.length > 0 && `Among the five largest producers of ${top.length > 1 ? `${top.slice(0, -1).join(', ')} and ${top[top.length - 1]}` : top[0]}.`,
-        green && `Renewable sources gave ${percent(green[0])} of the electricity in ${green[1]}.`,
+        green && `Renewable sources gave ${percent(green[0])} of the electricity produced in ${green[1]}.`,
       ].filter(Boolean).join(' ')}</p>
       <Topic id="mining" />
       {minerals.length > 0 && <Part title="Minerals and metals">
@@ -43,7 +43,7 @@ export function Energy() {
 
 const MINERAL_COLUMNS: Column<Mineral>[] = [
   { id: 'name', head: 'Mineral', left: true, by: m => m[1], cell: m => <span className="with-mark"><GoodMark good={m[0]} /><span>{m[1]}<small>{m[2]}</small></span></span> },
-  { id: 'output', head: 'Output', by: m => m[3], cell: m => tonnes(m[3], m[0]) },
+  { id: 'output', head: 'Output', by: m => m[3], cell: m => m[3] === null ? 'no data' : tonnes(m[3], m[0]) },
   { id: 'share', head: 'Of the world', by: m => m[5], cell: m => m[5] === null ? '' : <>{percent(m[5])}{m[4] && <small>{ordinal(m[4])}</small>}</> },
   { id: 'reserves', head: 'Reserves', by: m => m[6], cell: m => m[6] ? <>{tonnes(m[6], m[0])}{m[7] ? <small>{percent(m[7])} of the world</small> : null}</> : '' },
 ];

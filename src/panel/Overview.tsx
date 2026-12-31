@@ -110,6 +110,7 @@ function Neighbours() {
 }
 
 const SECTION = { farm: 'farming', mine: 'energy', energy: 'energy' } as const;
+const ELECTRICITY = new Set(['Hydropower', 'Nuclear power', 'Wind power', 'Solar power']);
 /** What the country produces that counts in the world, in order of its share. */
 function Leads() {
   const { country, profile } = usePanel();
@@ -122,7 +123,7 @@ function Leads() {
         label: <a href={`#/${country.iso2}/${SECTION[kind]}`}>{kind === 'mine' && <GoodMark good={key} />}{kind === 'mine' ? profile.minerals?.find(m => m[0] === key)?.[1] ?? goodName(key) : key}</a>,
         note: rank === 1 ? 'largest producer' : `${ordinal(rank)} largest producer`,
       }))} />
-      <Source names={[...(leads.some(l => l[0] === 'farm') ? ['fao' as const] : []), ...(leads.some(l => l[0] === 'mine') ? ['usgs' as const] : []), ...(leads.some(l => l[0] === 'energy') ? ['eia' as const] : [])]}>Share of world output in the latest year.</Source>
+      <Source names={[...(leads.some(l => l[0] === 'farm') ? ['fao' as const] : []), ...(leads.some(l => l[0] === 'mine') ? ['usgs' as const] : []), ...(leads.some(l => l[0] === 'energy' && !ELECTRICITY.has(l[1])) ? ['eia' as const] : []), ...(leads.some(l => ELECTRICITY.has(l[1])) ? ['owid' as const] : [])]}>Share of world output in the latest year.</Source>
     </Part>
   );
 }

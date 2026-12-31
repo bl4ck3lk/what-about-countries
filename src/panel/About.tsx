@@ -46,6 +46,7 @@ export function About() {
       </Part>
       <Part title="What the atlas leaves out">
         <p>It does not name presidents, prime ministers or mayors in office, because no free source keeps them reliably up to date. Where no source gives a fact about a country, the page leaves it out. Credit ratings, company accounts and full lists of mines exist only in paid databases.</p>
+        <p>Some values in the sources cannot be right, such as a tax revenue of 61,000% of GDP. The atlas leaves them out. Where a world average of the World Bank contains such values, the atlas calculates it again without them.</p>
       </Part>
       <Part title="Sources and licences">
         <dl className="facts wide">{SOURCES.map(([what, list]) => <div key={what}><dt>{what}</dt><dd><ul>{list.map(([name, href, note]) => <li key={name}><a {...external} className="text-link" href={href}>{name}</a>, {note}</li>)}</ul></dd></div>)}</dl>

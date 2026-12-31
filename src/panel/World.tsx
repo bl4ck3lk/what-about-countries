@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { FORECAST_AFTER, INDICATORS, SOURCES, type Indicator, type WorldValues } from '../atlas/data';
-import { statUnit, statValue } from '../atlas/format';
+import { sentence, statUnit, statValue } from '../atlas/format';
 import { go } from '../atlas/route';
 import type { Loaded } from '../atlas/useFile';
 import { at } from '../charts/LineChart';
@@ -69,12 +69,12 @@ export function Ranking({ stat, world, year, onYear }: { stat: string; world: Lo
     { id: 'value', head: statUnit(stat) || 'Value', by: r => r.value, cell: r => <>{statValue(stat, r.value, 'short')}{r.year !== year && <small>{r.year}</small>}</> },
   ];
   const all = file?.v.WLD, world_ = all && (year ? at(all, year) : at(all, Math.min(FORECAST_AFTER, all[0] + all[1].length - 1)));
-  const [source, link] = SOURCES[t.src];
+  const [source, link] = SOURCES[t.src], unit = statUnit(stat);
   return (
     <>
       <StatPicker value={stat} />
       <h1>{t.label}</h1>
-      <p className="lead">{[statUnit(stat) && `${statUnit(stat).charAt(0).toUpperCase()}${statUnit(stat).slice(1)}.`, world_ !== undefined && world_ !== null && `World: ${statValue(stat, world_)}.`].filter(Boolean).join(' ')}</p>
+      <p className="lead">{[unit && `${/^(?:kWh|kg|km|mm|t)\b/.test(unit) ? unit : sentence(unit)}.`, world_ !== undefined && world_ !== null && `World: ${statValue(stat, world_)}.`].filter(Boolean).join(' ')}</p>
       {world.failed ? <p role="alert">The figures did not load. Check your connection. <button type="button" className="quiet" onClick={world.retry}>Try again</button></p>
         : !file ? <p role="status" className="soft">Loading the figures…</p>
         : <>

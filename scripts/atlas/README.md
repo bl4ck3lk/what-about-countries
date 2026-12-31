@@ -61,6 +61,8 @@ Regions in 160 places have an official population instead, from a census or a st
 
 - **Total area** comes from the Demographic Yearbook of the United Nations. The World Bank adds the territorial sea of Canada, Norway and others. `OWN_AREA` lists the places where the area of the outline counts instead, and why.
 - **Age.** A figure from before 2000 is not used. A figure gets a rank only when it is at most 12 years older than the newest one.
+- **Errors of the sources.** `clean()` takes out values that cannot be right. The World Bank gives Somalia a tax revenue of 61,000% of GDP, and Venezuela industry of 0% from 1991 to 2011. `LIMITS`, `NO_ZERO`, `STEADY` and `WRONG` in `indicators.py` hold the rules, and the log of the step names every value left out. The world averages of the World Bank contain these errors. Where they change an average by more than 3%, `clean()` calculates it again from the other countries.
+- **Electricity.** Use per person comes from the World Bank, and for places without it from Our World in Data. Production by source comes from Our World in Data. Its figures have steps of 0.01 TWh, so 12 places that never made 0.1 TWh in a year have no such figures.
 - **Minerals.** The output comes from the tables of world production in the USGS Mineral Commodity Summaries. The USGS Minerals Yearbook fills in the countries that these leave out. The yearbook lists an ore beside the concentrate made from it, and ammonia beside the urea made from it. `one_stage()` counts only one of the two. It also leaves out other products, such as synthetic gypsum and pellets from imported ore.
 
 ## Facts and texts about countries
