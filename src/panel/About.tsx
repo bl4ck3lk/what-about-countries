@@ -54,7 +54,10 @@ export function About() {
         <p>The border files and the lists of power stations in this atlas are derived from OpenStreetMap. They are available under the <a {...external} className="text-link" href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
       </Part>
       <Part title="Privacy">
-        <p>The atlas has no accounts, no advertising and no tracking. Maps and figures come from this site alone. Three things ask another service, and only on the page “Culture”: covers of films, books and songs load from Metahub, Open Library and the Cover Art Archive; the radio asks the Radio Browser directory when you press the button; a voice for phrases can come from your browser’s speech service. Your choice of light or dark, the passport that you choose for the visa map and the stamps in “<a className="text-link" href="/passport">My passport</a>”, with their dates, stay in your browser.</p>
+        <p>The atlas has no accounts or advertising. Your colour theme, the passport you choose for visas and the dated stamps in “<a className="text-link" href="/passport">My passport</a>” stay in your browser.</p>
+        <p>We use <a {...external} className="text-link" href="https://umami.is/privacy">Umami</a> to count visits and see which pages people read. It uses your IP address to estimate your location. It also receives the referring page and details about your browser and device.</p>
+        <p>We count country selections from the map and search, visits to the visa map, radio and pronunciation playback, and clicks on film, book and song links. We exclude search text and honour your browser’s Do Not Track setting.</p>
+        <p>Maps and figures come from this site. On the Culture page, Metahub, Open Library and the Cover Art Archive supply cover images. Radio Browser supplies the station list when you ask for it. Your browser may use an online speech service to pronounce phrases.</p>
       </Part>
     </>
   );

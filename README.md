@@ -66,7 +66,8 @@ To use Workers Builds in place of Pages, connect the repository to it. Use `main
 - The page “Culture” loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. A symbol stands in when a picture is missing.
 - Links to films, books and songs open matched titles or searches on external sites. Playback depends on the service and region. When you change a pick, update or remove its catalog IDs in `src/data/media.json`.
 - Time zones, figures, holidays, texts and visa rules are baked into the build. The site does not call those services. Visa rules change often; the panel shows the date of the data and tells readers to check official advice.
-- The site serves all map data itself. The map contacts no other service, so no other service learns which country a reader opens.
+- The site serves all map data itself. Only `https://wac.earth` loads Umami Cloud. It records page paths, referrers, device information and approximate visitor locations. URL queries and fragments are excluded. The tracker respects Do Not Track.
+- In Umami, use Pages for countries, subjects, places and `/passport`. In Events, filter `country_selected` by `source` (map or search). The other events count visa map opens, radio and pronunciation starts, and clicks on film, book and song links. The atlas sends no search text, passport choices or stamp data.
 - The world view uses [Natural Earth](https://www.naturalearthdata.com/) boundaries. Run `bun run fetch:topo` only to refresh them.
 
 ## Refresh the data

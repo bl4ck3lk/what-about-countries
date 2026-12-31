@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Search as Lens, X } from 'lucide-react';
+import { track } from './atlas/analytics';
 import { INDICATORS, loadSearch, type SearchList } from './atlas/data';
 import { people, simple } from './atlas/format';
 import { go, slug, type Route } from './atlas/route';
@@ -53,7 +54,11 @@ export function Search({ route }: { route: Route }) {
 
   async function choose(item: Found) {
     setOpen(false); setText(''); input.current?.blur();
-    if (item.route) { go(item.route); return; }
+    if (item.route) {
+      if (item.group === 'Countries') track('country_selected', { source: 'search', country: item.id });
+      go(item.route);
+      return;
+    }
     // The address of a region or a town comes from the file of its country.
     const { loadPlace } = await import('./atlas/data'), { regionSlug, townSlugs } = await import('./atlas/route');
     const map = await loadPlace(item.cc!).catch(() => undefined);

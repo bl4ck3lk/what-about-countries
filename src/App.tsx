@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { track, trackPage } from './atlas/analytics';
 import { loadFarmland, loadGeo, loadPlace, loadProfile, loadWorldValues } from './atlas/data';
 import { inText } from './atlas/format';
 import { FIRST_STAT, pageTitle } from './atlas/page';
@@ -67,6 +68,7 @@ export default function App({ route, still }: { route: Route; still?: boolean })
   useEffect(() => {
     document.title = pageTitle(route, region !== undefined ? map.value?.regions?.[region].n : town !== undefined ? map.value?.towns?.[town][0] : undefined);
     if (region !== undefined) openRegion(region, true); // an old link names the region by its code
+    trackPage();
   }, [route, map.value, region, town]);
 
   const openTown = (i: number) => cc && go({ cc, subject, city: towns[i] });
@@ -76,8 +78,14 @@ export default function App({ route, still }: { route: Route; still?: boolean })
       <Header route={route} />
       {country && <SubjectBar country={country} route={route} />}
       <AtlasMap open={cc} place={place} views={views} view={view} pick={pick} region={region} town={town} outlined={outlined} spot={spot} name={name}
-        onView={id => choose({ view: id, pick: undefined })} onPick={value => choose({ pick: value })}
-        onCountry={code => go({ cc: code, subject: cc ? subject : 'overview' })}
+        onView={id => {
+          choose({ view: id, pick: undefined });
+          if (id === 'passport' && view.id !== id) track('visa_map_opened');
+        }} onPick={value => choose({ pick: value })}
+        onCountry={code => {
+          track('country_selected', { source: 'map', country: code });
+          go({ cc: code, subject: cc ? subject : 'overview' });
+        }}
         onRegion={i => i === region ? go({ cc, subject }) : openRegion(i)} onTown={openTown} />
       <Panel route={route} country={country} profile={profile} map={map} region={region} town={town} towns={towns}
         almanac={almanac} view={view.id} pick={pick} stat={opened} onStat={id => choose({ stat: id ?? '' })}
