@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
+import { track } from '../atlas/analytics';
 import type { Place } from '../types/country';
 
 interface Station { stationuuid: string; name: string; url_resolved: string; tags: string; hls: number }
@@ -45,7 +46,7 @@ export function Radio({ place }: { place: Place }) {
     }
     player.src = station.url_resolved;
     setPlaying(station.stationuuid);
-    player.play().catch(() => {
+    player.play().then(() => track('radio_started'), () => {
       setPlaying(current => current === station.stationuuid ? undefined : current);
       setBroken(station.stationuuid);
     });

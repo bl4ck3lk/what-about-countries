@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Play, Square } from 'lucide-react';
+import { track } from '../atlas/analytics';
 import type { CountryDossier } from '../types/country';
 
 // These are languages of the phrases, not the official languages. Pairs refer
@@ -145,6 +146,7 @@ export function PhraseBook({ country }: { country: CountryDossier }) {
     speech.rate = slow ? 0.65 : 1;
     setFailed(null);
     setPlaying({ index, slow });
+    speech.onstart = () => track('pronunciation_started');
     speech.onboundary = e => {
       if (utterance.current !== speech || e.name !== 'word') return;
       const start = e.charIndex;

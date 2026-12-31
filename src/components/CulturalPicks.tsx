@@ -1,4 +1,5 @@
 import { BookOpen, Clapperboard, Music2 } from 'lucide-react';
+import { track } from '../atlas/analytics';
 import type { CountryDossier, MediaPick } from '../types/country';
 import catalog from '../data/media.json';
 
@@ -52,7 +53,7 @@ export function CulturalPicks({ country }: { country: CountryDossier }) {
             <h3>{pick.title}</h3>
             <p className="soft">{label} by {pick.creator}, {pick.year}</p>
             <p>{pick.note}</p>
-            <p className="links">{links(kind, pick, ids).map(([name, href]) => <a key={name} {...external} className="text-link" href={href}>{name}</a>)}</p>
+            <p className="links">{links(kind, pick, ids).map(([name, href]) => <a key={name} {...external} className="text-link" href={href} onClick={() => track(`${kind}_link_clicked`)}>{name}</a>)}</p>
           </div>
         </li>
       );
