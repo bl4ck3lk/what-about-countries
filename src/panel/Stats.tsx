@@ -11,8 +11,8 @@ import { latestValues } from '../map/scenes';
 import { usePanel } from './context';
 import { StatSources, external } from './parts';
 
-export const OWN = '#a0245e';
-const WORLD = '#7d8893', OTHERS = [SERIES[0], SERIES[3], SERIES[2]];
+export const OWN = 'var(--accent)', WORLD = 'var(--world)';
+const OTHERS = [SERIES[0], SERIES[3], SERIES[2]];
 
 /** "of land" for a value that already ends with a percent sign, else the whole unit */
 const unitNote = (id: string) => statUnit(id).replace(/^%\s*/, '');
