@@ -115,6 +115,13 @@ def calm(name):
     return re.sub(r"(?<!\w)(?<!\.)[^\W\d_]+", lambda m: small.get(m[0], m[0].capitalize()) if m[0] in change else m[0], name)
 
 
+def trimmed(row):
+    """Drop empty values from the end of a list."""
+    while row and row[-1] in (None, ""):
+        row.pop()
+    return row
+
+
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")

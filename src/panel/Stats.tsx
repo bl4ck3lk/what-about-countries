@@ -1,5 +1,5 @@
 import { ChevronDown, X } from 'lucide-react';
-import { FORECAST_AFTER, INDICATORS, SOURCES, type Series } from '../atlas/data';
+import { INDICATORS, SOURCES, lastYear, type Series } from '../atlas/data';
 import { inText, isForecast, ordinal, statUnit, statValue } from '../atlas/format';
 import { routePath } from '../atlas/route';
 import { SERIES } from '../atlas/scales';
@@ -29,7 +29,7 @@ export function Stats({ ids, sources = true }: { ids: string[]; sources?: boolea
         return (
           <li key={id} className={open ? 'open' : undefined}>
             <button type="button" aria-expanded={open} onClick={() => onStat(open ? undefined : id)}>
-              <span className="stat-name">{INDICATORS[id].label}<small>{[unitNote(id), `${year}${isForecast(year) ? ' forecast' : ''}`].filter(Boolean).join(', ')}</small></span>
+              <span className="stat-name">{INDICATORS[id].label}<small>{[unitNote(id), `${year}${isForecast(id, year) ? ' forecast' : ''}`].filter(Boolean).join(', ')}</small></span>
               {series ? <Spark data={series} /> : <span />}
               <span className="stat-value"><strong>{statValue(id, value, 'short').replace(/ (tn|bn|m)$/, (_, s: string) => ` ${{ tn: 'trillion', bn: 'billion', m: 'million' }[s]}`)}</strong><small>{rank ? `${ordinal(rank)} of ${of}` : ''}</small></span>
               <ChevronDown aria-hidden="true" />
@@ -60,7 +60,7 @@ function Detail({ id }: { id: string }) {
   return (
     <div className="stat-detail">
       {years > 1
-        ? <Figure title={t.label} unit={statUnit(id)} table={() => lineTable(lines, text)}><LineChart lines={lines} text={text} forecastAfter={FORECAST_AFTER} label={`${t.label} of ${inText(country.name)} by year`} /></Figure>
+        ? <Figure title={t.label} unit={statUnit(id)} table={() => lineTable(lines, text)}><LineChart lines={lines} text={text} forecastAfter={lastYear(id)} label={`${t.label} of ${inText(country.name)} by year`} /></Figure>
         : <p className="soft">The source gives one figure only.</p>}
       {years > 1 && options.length > 0 && <div className="compare">
         {others.map(cc => <button type="button" key={cc} onClick={() => onCompare(compare.filter(c => c !== cc))}>{name(cc)}<X aria-label="Remove" /></button>)}
@@ -69,7 +69,7 @@ function Detail({ id }: { id: string }) {
           {options.map(([cc, label]) => <option key={cc} value={cc}>{label}</option>)}
         </select>}
       </div>}
-      {world.value ? <Strip stat={id} cc={country.iso2} values={latestValues(world.value)} />
+      {world.value ? <Strip stat={id} cc={country.iso2} values={latestValues(world.value, undefined, lastYear(id))} />
         : world.failed ? <p role="alert">The figures of the other countries did not load. <button type="button" className="quiet" onClick={world.retry}>Try again</button></p>
         : <p className="soft" role="status">Loading the other countries…</p>}
       <p className="stat-links">

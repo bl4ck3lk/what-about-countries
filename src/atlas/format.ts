@@ -1,4 +1,4 @@
-import { FORECAST_AFTER, INDICATORS, type Indicator } from './data';
+import { INDICATORS, lastYear, type Indicator } from './data';
 
 const cache = new Map<string, Intl.NumberFormat>();
 function formatter(options: Intl.NumberFormatOptions) {
@@ -56,7 +56,7 @@ export function statUnit(id: string) {
   return t.suf.trim() || (id.endsWith('ppp') ? 'international dollars' : t.pre === '$' ? 'US dollars' : id === 'hdi' ? 'index from 0 to 1' : id === 'fertility' ? 'births per woman' : id === 'pop' || id === 'labour' || id === 'troops' ? 'people' : '');
 }
 
-export const isForecast = (year: number) => year > FORECAST_AFTER;
+export const isForecast = (id: string, year: number) => year > lastYear(id);
 
 export function ordinal(n: number) {
   const tail = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';

@@ -1,4 +1,4 @@
-import { loadTexts, type HeritageRow } from '../atlas/data';
+import { HERITAGE_READ, loadTexts, type HeritageRow } from '../atlas/data';
 import { inText, whole } from '../atlas/format';
 import { HERITAGE } from '../atlas/scales';
 import { useFile } from '../atlas/useFile';
@@ -26,7 +26,7 @@ export function Heritage({ sites, title = 'World Heritage', first = 5, regions }
         </li>;
       })}</ul>
       {list.button}
-      <p className="source">Source: <a {...external} href="https://whc.unesco.org/en/list/">UNESCO World Heritage List</a>, December 2026. Texts under <a {...external} href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; long ones are shortened.</p>
+      <p className="source">Source: <a {...external} href="https://whc.unesco.org/en/list/">UNESCO World Heritage List</a>, {HERITAGE_READ}. Texts under <a {...external} href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; long ones are shortened.</p>
     </Part>
   );
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { FORECAST_AFTER, INDICATORS, SOURCES, type Indicator, type WorldValues } from '../atlas/data';
+import { INDICATORS, SOURCES, lastYear, type Indicator, type WorldValues } from '../atlas/data';
 import { sentence, statUnit, statValue } from '../atlas/format';
 import { go, routePath } from '../atlas/route';
 import type { Loaded } from '../atlas/useFile';
@@ -58,19 +58,19 @@ export function Ranking({ stat, world, year, onYear }: { stat: string; world: Lo
   const span = useMemo(() => {
     let first = Infinity, last = -Infinity;
     for (const [from, values] of Object.values(file?.v ?? {})) { first = Math.min(first, from); last = Math.max(last, from + values.length - 1); }
-    return [first, Math.min(last, FORECAST_AFTER)];
-  }, [file]);
+    return [first, Math.min(last, lastYear(stat))];
+  }, [file, stat]);
   type Row = { cc: string; value: number; year: number; rank: number };
   const rows = useMemo(() => {
-    const list = [...latestValues(file, year)].map(([cc, [value, y]]) => ({ cc, value, year: y, rank: 0 })).filter(r => COUNTRY_BY_ISO2.has(r.cc) && r.cc !== 'AQ').sort((a, b) => b.value - a.value); // Antarctica is no country
+    const list = [...latestValues(file, year, lastYear(stat))].map(([cc, [value, y]]) => ({ cc, value, year: y, rank: 0 })).filter(r => COUNTRY_BY_ISO2.has(r.cc) && r.cc !== 'AQ').sort((a, b) => b.value - a.value); // Antarctica is no country
     list.forEach((r, i) => { r.rank = i && list[i - 1].value === r.value ? list[i - 1].rank : i + 1; });
     return list;
-  }, [file, year]);
+  }, [file, year, stat]);
   const columns: Column<Row>[] = [
     { id: 'name', head: 'Country', left: true, by: r => COUNTRY_BY_ISO2.get(r.cc)!.name, cell: r => <span className="with-mark">{stat !== 'exchange' && <b className="rank">{r.rank}</b>}<a href={routePath({ cc: r.cc, subject: 'overview' })}><Flag place={{ iso2: r.cc }} />{COUNTRY_BY_ISO2.get(r.cc)!.name}</a></span> },
     { id: 'value', head: statUnit(stat) || 'Value', by: r => r.value, cell: r => <>{statValue(stat, r.value, 'short')}{r.year !== year && <small>{r.year}</small>}</> },
   ];
-  const all = file?.v.WLD, world_ = all && (year ? at(all, year) : at(all, Math.min(FORECAST_AFTER, all[0] + all[1].length - 1)));
+  const all = file?.v.WLD, world_ = all && (year ? at(all, year) : at(all, Math.min(lastYear(stat), all[0] + all[1].length - 1)));
   const [source, link] = SOURCES[t.src], unit = statUnit(stat);
   return (
     <>

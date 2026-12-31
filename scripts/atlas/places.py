@@ -14,9 +14,9 @@ import numpy as np
 import pandas as pd
 import shapely
 
-from common import OUT, PLACES, RAW, REPO, WORK, calm, curly, fold, outlines, slug, write_json
+from common import OUT, PLACES, RAW, REPO, WORK, calm, curly, fold, outlines, slug, trimmed, write_json
 from goods import CROPS
-from heritage import heritage
+from heritage import heritage, row
 from links import distance
 from minerals import GOODS, GROUPS, good_of
 from names import AREAS, BY_NAME, KIND_OF, KINDS, NOTES, RENAME, STATUS
@@ -26,13 +26,6 @@ KM = 111.195
 
 def rounded(value, digits=0):
     return None if value is None or (isinstance(value, float) and math.isnan(value)) else round(float(value), digits) if digits else int(round(float(value)))
-
-
-def trimmed(row):
-    """Drop empty values from the end of a list."""
-    while row and row[-1] in (None, ""):
-        row.pop()
-    return row
 
 
 # ---------------------------------------------------------------- mountains and physical names
@@ -340,8 +333,7 @@ def place(cc):
         "sites": [site_record(s, index) for s in mine], "power": [[*p[:5], index.get(p[5], -1)] for p in D.power.get(cc, {}).get("plants", [])],
         # capacity of the listed stations in % of the national capacity, by kind; and of all stations in the sums by region, where the list holds only the largest ones
         "cover": D.power.get(cc, {}).get("cover"), "known": D.power.get(cc, {}).get("known"),
-        # UNESCO number, name, year, 0 cultural 1 natural 2 mixed, lng, lat, region, 1 in danger, parts of the site in this place
-        "heritage": [trimmed([h["id"], h["name"], h["year"], h["kind"], *([round(v, 4) for v in h["at"]] if h["at"] else (None, None)), index.get(h["region"], -1), 1 if h["danger"] else None, h["parts"] if h["parts"] > 1 else None]) for h in listed],
+        "heritage": [row(h, index.get(h["region"], -1)) for h in listed],
         "airports": airport_rows(cc, rows), "ports": port_rows(land, rows),
         "peaks": mountains(cc, land, area, D.peaks, D.atlas.iloc[D.atlas_tree.query(land, predicate="dwithin", distance=0.03)]) if cc != "AQ" else [],
         "nature": physical(cc, land, area, D.shapes, D.shape_tree), "relief": [{"f": r["f"].split("/")[-1], "box": r["box"]} for r in D.relief.get(cc, [])],

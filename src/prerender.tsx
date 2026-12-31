@@ -2,7 +2,7 @@
  *  `scripts/prerender.mjs` runs this program once, after the build. */
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from './App';
-import { INDICATORS, goodName, loadPlace, loadWorldValues, type PlaceMap, type RegionInfo } from './atlas/data';
+import { INDICATORS, goodName, lastYear, loadPlace, loadWorldValues, type PlaceMap, type RegionInfo } from './atlas/data';
 import { inText, km2, people, shorten, statValue } from './atlas/format';
 import { SITE, SITE_NAME, pageTitle, prepare } from './atlas/page';
 import { popSource } from './atlas/regions';
@@ -22,7 +22,7 @@ const named = (title: string, names: string[] = []) => names.length > 0 && `${ti
 /** What a search engine shows below the title: the first sentences of the page, with its figures. */
 async function describe(route: Route, content: string, map?: PlaceMap, region?: RegionInfo) {
   if (route.stat) {
-    const values = [...latestValues(await loadWorldValues(route.stat))].filter(([cc]) => COUNTRY_BY_ISO2.has(cc) && cc !== 'AQ').sort((a, b) => b[1][0] - a[1][0]);
+    const values = [...latestValues(await loadWorldValues(route.stat), undefined, lastYear(route.stat))].filter(([cc]) => COUNTRY_BY_ISO2.has(cc) && cc !== 'AQ').sort((a, b) => b[1][0] - a[1][0]);
     return `${INDICATORS[route.stat].label}: ${values.length} countries and territories on a world map and in a ranking. Highest: ${list(values.slice(0, 3).map(([cc, [v]]) => `${inText(COUNTRY_BY_ISO2.get(cc)!.name)} (${statValue(route.stat!, v, 'short')})`))}.`;
   }
   if (!route.cc && !route.about && !route.passport) return `An atlas of ${ALL_COUNTRIES.length} countries and territories: land, climate, people, economy, finance, farming, mining, energy, regions and cities, on one map, with the source of each figure.`;

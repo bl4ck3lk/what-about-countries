@@ -1,3 +1,4 @@
+import { HERITAGE_READ } from '../atlas/data';
 import { ESTIMATES } from '../atlas/regions';
 import { Part, external } from './parts';
 
@@ -14,7 +15,7 @@ const SOURCES: SourceRow[] = [
   ['Trade', [['BACI by CEPII, 2024', 'https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37', 'from UN Comtrade, Etalab 2.0']]],
   ['Climate', [['World Bank, Climate Change Knowledge Portal', 'https://climateknowledgeportal.worldbank.org/', 'averages of countries, 1991 to 2020'], ['CHELSA', 'https://chelsa-climate.org/', 'climate maps and regions, 1981 to 2010, CC0']]],
   ['Population and income by region', [['Wikidata', 'https://www.wikidata.org/', 'censuses and official estimates, CC0'], ['Wikipedia', 'https://en.wikipedia.org/', 'censuses and official estimates where Wikidata has none, CC BY-SA 4.0'], ['WorldPop, 2025', 'https://hub.worldpop.org/', 'CC BY 4.0'], ['Kummu and others, 2024', 'https://doi.org/10.5281/zenodo.18429133', 'income, CC BY 4.0']]],
-  ['Airports, heritage, holidays and visas', [['OurAirports', 'https://ourairports.com/', 'public domain'], ['UNESCO World Heritage List, December 2026', 'https://data.unesco.org/explore/dataset/whc001/', 'sites and their descriptions, CC BY-SA 4.0'], ['Nager.Date', 'https://date.nager.at/', 'MIT'], ['Passport Index', 'https://www.passportindex.org/', 'visa rules']]],
+  ['Airports, heritage, holidays and visas', [['OurAirports', 'https://ourairports.com/', 'public domain'], [`UNESCO World Heritage List, ${HERITAGE_READ}`, 'https://data.unesco.org/explore/dataset/whc001/', 'sites and their descriptions, CC BY-SA 4.0'], ['Nager.Date', 'https://date.nager.at/', 'MIT'], ['Passport Index', 'https://www.passportindex.org/', 'visa rules']]],
 ];
 
 export function About() {
