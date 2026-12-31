@@ -55,6 +55,17 @@ describe('The passport of a browser', () => {
     expect([...kept]).toEqual([]);
   });
 
+  it('keeps the stamps of a visit when the browser has no room for them', async () => {
+    kept.set('wac_passport', '[{"code":"PE"}]');
+    const { setItem } = localStorage, page = await visit();
+    localStorage.setItem = () => { throw new Error('full'); };
+    page.stamp('BR'); page.stamp('JP');
+    expect([list(), [...page.wet]]).toEqual([['PE'], ['BR', 'JP']]);
+    localStorage.setItem = setItem;
+    page.stamp('FR');
+    expect(list()).toEqual(['FR', 'JP', 'BR', 'PE']);
+  });
+
   it('works in a browser that keeps nothing', async () => {
     const blocked = () => { throw new Error('blocked'); };
     vi.stubGlobal('localStorage', { getItem: blocked, setItem: blocked, removeItem: blocked });

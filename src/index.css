@@ -157,11 +157,11 @@ button:disabled { cursor: default; }
   .bars li { grid-template-columns: minmax(0, 8.6em) minmax(30px, 1fr) minmax(4.6em, auto); column-gap: 10px; }
   .facts > div { grid-template-columns: 7.6em minmax(0, 1fr); }
 }
+/* The row has room for one link. The start page links to the other two. */
+@media (width < 680px) { .head nav a:not(:last-child) { display: none; } }
 @media (width < 480px) {
   .head { gap: 8px; }
   .logo { font-size: clamp(14px, 4.4vw, 17px); }
-  /* The start page links to the other two. */
-  .head nav a:not(:last-child) { display: none; }
   /* The field is short until somebody types in it. With a text in it, it takes the whole row. */
   .search input:placeholder-shown:not(:focus) { padding-right: 0; }
   .search input:not(:focus)::placeholder { color: transparent; }

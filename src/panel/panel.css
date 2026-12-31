@@ -214,3 +214,8 @@ table.rows + .quiet { margin-top: 10px; }
 .stamps a:hover { scale: 1.05; }
 .own-stamp { flex: none; width: 96px; min-height: 96px; margin: -4px 0 0 auto; }
 .own-stamp a { display: block; border-radius: 50%; }
+/* Where a long name does not fit between the flag and the stamp, the flag stands above the name. */
+@media (width < 480px), (900px <= width < 1260px) {
+  .place-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .own-stamp { grid-area: 1 / 2 / span 2; }
+}

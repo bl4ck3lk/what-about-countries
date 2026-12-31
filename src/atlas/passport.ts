@@ -22,11 +22,13 @@ export function readStamps(raw: string | null): Stamp[] {
 
 const NONE: Stamp[] = [];
 let stamps: Stamp[] | undefined;
+/** The browser refused the last list, because it keeps nothing or has no room left. The stamps then last for this visit. */
+let refused = false;
 const listeners = new Set<() => void>();
 /** New stamps that no page has shown yet */
 export const wet = new Set<string>();
 function load() {
-  // A browser that keeps nothing: the stamps then last for this visit.
+  if (refused && stamps) return stamps;
   try { stamps = readStamps(localStorage.getItem(KEY) ?? localStorage.getItem(OLD)); } catch { stamps ??= NONE; }
   return stamps;
 }
@@ -36,7 +38,8 @@ function keep(next: Stamp[]) {
     if (next.length) localStorage.setItem(KEY, JSON.stringify(next.map(({ cc, date }) => ({ code: cc, date }))));
     else localStorage.removeItem(KEY);
     localStorage.removeItem(OLD);
-  } catch { /* As above. */ }
+    refused = false;
+  } catch { refused = true; }
   for (const tell of listeners) tell();
 }
 
