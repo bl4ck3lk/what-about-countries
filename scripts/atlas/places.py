@@ -338,7 +338,8 @@ def place(cc):
         # people in the whole district that an estimate replaces, km² of the municipality that the figure covers, year of the figure, people of the urban area around the town, year of that figure
         "towns": [trimmed([t["name"], t["lng"], t["lat"], t["pop"], index.get(t["region"], -1), (1 if t["capital"] else 0) + (2 if t["seat"] else 0) + (4 if t.get("guess") else 0) + (8 if t["urban"] else 0) + (16 if t["un"] else 0), t["elev"], t["local"], t["what"], t.get("air"), t.get("port"), tz.index(t["tz"]) or None, t.get("wide") or None, t.get("land") or None, t["year"], *(t["around"] or [])]) for t in rows], "tz": tz,
         "sites": [site_record(s, index) for s in mine], "power": [[*p[:5], index.get(p[5], -1)] for p in D.power.get(cc, {}).get("plants", [])],
-        "cover": D.power.get(cc, {}).get("cover"),  # capacity of the listed stations in % of the national capacity, by kind
+        # capacity of the listed stations in % of the national capacity, by kind; and of all stations in the sums by region, where the list holds only the largest ones
+        "cover": D.power.get(cc, {}).get("cover"), "known": D.power.get(cc, {}).get("known"),
         # UNESCO number, name, year, 0 cultural 1 natural 2 mixed, lng, lat, region, 1 in danger, parts of the site in this place
         "heritage": [trimmed([h["id"], h["name"], h["year"], h["kind"], *([round(v, 4) for v in h["at"]] if h["at"] else (None, None)), index.get(h["region"], -1), 1 if h["danger"] else None, h["parts"] if h["parts"] > 1 else None]) for h in listed],
         "airports": airport_rows(cc, rows), "ports": port_rows(land, rows),
