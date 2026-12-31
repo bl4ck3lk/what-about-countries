@@ -62,7 +62,7 @@ addProtocol('land', async ({ url }, abort) => {
   return { data: await answer.arrayBuffer() };
 });
 
-const SOURCES = ['veil', 'context', 'regions', 'outline', 'band', 'lines', 'disputed', 'rivers', 'lakes', 'towns', 'sites', 'plants', 'airports', 'ports', 'peaks', 'nature', 'heritage', 'names', 'farm', 'rail', 'road'] as const;
+const SOURCES = ['far', 'context', 'regions', 'outline', 'band', 'lines', 'disputed', 'rivers', 'lakes', 'towns', 'sites', 'plants', 'airports', 'ports', 'peaks', 'nature', 'heritage', 'names', 'farm', 'rail', 'road'] as const;
 
 const label = (extra: Record<string, unknown> = {}) => ({ 'text-font': SANS, 'text-size': 12, 'text-max-width': 8, 'text-padding': 3, ...extra });
 const halo = (colour: string, width = 1.3, back = 'rgba(255,255,255,.86)') => ({ 'text-color': colour, 'text-halo-color': back, 'text-halo-width': width, 'text-halo-blur': 0.4 });
@@ -76,9 +76,6 @@ function layers(): LayerSpecification[] {
     { id: 'back', type: 'background', paint: { 'background-color': COLOURS.sea } },
     { id: 'sea', type: 'raster', source: 'sea', paint: { 'raster-opacity': byZoom(0, 0.95, 4, 0.75, 7, 0.4), 'raster-saturation': -0.12, 'raster-fade-duration': 0 } },
     { id: 'w-base', type: 'fill', source: 'world', paint: { 'fill-color': COLOURS.land } },
-    // With a place open, the detailed neighbours replace the coarse world map inside the area around the place.
-    { id: 'p-far', type: 'fill', source: 'veil', paint: { 'fill-color': COLOURS.land, 'fill-antialias': false } },
-    { id: 'p-near', type: 'fill', source: 'context', paint: { 'fill-color': COLOURS.land, 'fill-antialias': false } },
     // One pixel of this picture is 5 km wide. Close up it would only blur the coast.
     { id: 'land', type: 'raster', source: 'land', paint: { 'raster-fade-duration': 0, 'raster-opacity': byZoom(6, 1, 8, 0) } },
     { id: 'w-fill', type: 'fill', source: 'world', layout: { visibility: 'none' }, paint: { 'fill-color': '#e4e4e0', 'fill-opacity': 0.94 } },
@@ -86,8 +83,11 @@ function layers(): LayerSpecification[] {
     { id: 'w-lines-dark', type: 'line', source: 'world-lines', paint: { 'line-color': '#5d6873', 'line-width': byZoom(0, 0.35, 4, 0.7), 'line-opacity': 0.75 } },
     // One place
     // Other land is quiet. The files of a place hold its neighbours in detail for the area around it, and the coarse world map covers the rest.
-    { id: 'p-veil', type: 'fill', source: 'veil', paint: { 'fill-color': '#f1f0ec', 'fill-opacity': 0.72, 'fill-antialias': false } },
-    { id: 'p-context', type: 'fill', source: 'context', paint: { 'fill-color': '#f1f0ec', 'fill-opacity': 0.72, 'fill-antialias': false } },
+    // Fills are opaque, with the pictures of the land faintly over them: MapLibre cuts a shape into triangles, and near an enclave some of
+    // them overlap. A transparent fill would show the overlap as a wedge.
+    { id: 'p-far', type: 'fill', source: 'far', paint: { 'fill-color': '#f1f0ec', 'fill-antialias': false } },
+    { id: 'p-near', type: 'fill', source: 'context', paint: { 'fill-color': '#f1f0ec', 'fill-antialias': false } },
+    { id: 'p-land', type: 'raster', source: 'land', paint: { 'raster-fade-duration': 0, 'raster-saturation': -0.45, 'raster-opacity': byZoom(6, 0.21, 8, 0) } },
     { id: 'p-base', type: 'fill', source: 'regions', paint: { 'fill-color': COLOURS.land } },
     { id: 'p-shade', type: 'fill', source: 'regions', layout: { visibility: 'none' }, paint: { 'fill-color': '#e4e4e0' } },
     { id: 'p-farm', type: 'circle', source: 'farm', layout: { visibility: 'none' }, paint: {} },
@@ -222,7 +222,7 @@ export class AtlasMap {
     if (region && this.scene?.place?.map.regions?.length) return { kind: 'region', index: region.properties.i as number };
     const name = ask(['w-dots', 'w-names'], 4);
     if (name) return { kind: 'country', cc: name.properties.cc as string };
-    const next = ask(['p-context', 'w-base']);
+    const next = ask(['p-near', 'w-base']);
     const cc = (next?.properties.cc ?? next?.properties.iso2) as string | undefined;
     if (cc && cc !== this.scene?.place?.cc && COUNTRY_BY_ISO2.has(cc)) return { kind: 'country', cc };
     return null;
@@ -267,7 +267,7 @@ export class AtlasMap {
     const get = (object: GeometryCollection) => feature(geo as unknown as Topology, object) as FeatureCollection;
     const line = (object: GeometryCollection, k: string) => get(object).features.map(f => ({ ...f, properties: { k } }));
     this.set('context', get(o.context));
-    this.set('veil', outside(this.countries.features.filter(f => f.properties?.iso2 !== place.cc), geo.windows));
+    this.set('far', outside(this.countries.features.filter(f => f.properties?.iso2 !== place.cc), geo.windows));
     this.set('regions', get(o.regions));
     this.set('disputed', get(o.disputed));
     this.set('lines', [...line(o.regionLines, 'region'), ...line(o.coast, 'coast'), ...line(o.countryLines, 'country'), ...line(o.disputedLines, 'disputed')]);
@@ -327,14 +327,15 @@ export class AtlasMap {
     const near = !!place && !countries, quiet = near && place.cc !== 'AQ';
     map.setPaintProperty('land', 'raster-saturation', quiet ? -0.45 : 0);
     map.setPaintProperty('land', 'raster-opacity', byZoom(6, quiet ? 0.75 : 1, 8, 0));
-    map.setLayerZoomRange('w-base', 0, quiet ? Math.max(this.near, 0.1) : 24);
+    for (const id of ['w-base', 'land']) map.setLayerZoomRange(id, 0, quiet ? Math.max(this.near, 0.1) : 24);
     for (const id of ['p-disputed', 'p-lakes', 'p-rivers', 'p-coast', 'p-country-lines', 'p-disputed-lines', 'p-region-lines']) this.show(id, near);
-    for (const id of ['p-far', 'p-near', 'p-veil', 'p-context', 'p-base']) this.show(id, quiet);
-    const relief = near && ['relief', 'heritage'].includes(paint.kind);
+    for (const id of ['p-far', 'p-near', 'p-land', 'p-base']) this.show(id, quiet);
+    const political = near && paint.kind === 'political', regions = near && paint.kind === 'regions', relief = near && ['relief', 'heritage'].includes(paint.kind);
     for (const id of this.images.filter(i => i.startsWith('p-relief'))) {
       this.show(id, near && !['rain', 'warmth', 'density'].includes(paint.kind));
       map.setPaintProperty(id, 'raster-saturation', relief ? 0 : -1);
-      map.setPaintProperty(id, 'raster-opacity', relief ? 1 : 0.4);
+      map.setPaintProperty(id, 'raster-opacity', relief ? 1 : political ? 0.11 : 0.4);
+      map.moveLayer(id, political ? 'p-farm' : 'p-shade');
       map.setPaintProperty(id, 'raster-brightness-min', relief ? 0 : 0.35);
     }
     for (const kind of ['density', 'rain', 'warmth'] as const) {
@@ -343,11 +344,9 @@ export class AtlasMap {
       if (wanted && !own.length) (place!.map.relief ?? []).forEach((r, i) => { this.image(`p-${kind}-${i}`, kind, r.f, r.box); map.setLayerZoomRange(`p-${kind}-${i}`, Math.max(0, this.near), 24); });
       for (const id of own) this.show(id, wanted);
     }
-    const political = near && paint.kind === 'political', regions = near && paint.kind === 'regions';
     this.show('p-shade', political || regions);
     if (political) map.setPaintProperty('p-shade', 'fill-color', politicalColours(place!.geo));
     if (regions) map.setPaintProperty('p-shade', 'fill-color', ['match', ['get', 'i'], ...paint.colours.flatMap((c, i) => [i, c ?? '#dedfdc']), '#dedfdc'] as unknown as ExpressionSpecification);
-    map.setPaintProperty('p-shade', 'fill-opacity', political ? 0.72 : 1);
     map.setPaintProperty('p-region-lines', 'line-color', regions ? '#ffffff' : ['rain', 'warmth'].includes(paint.kind) ? 'rgba(255,255,255,.75)' : '#46525d');
 
     const marks: Partial<Record<Paint['kind'], string[]>> = {
@@ -506,7 +505,7 @@ export function regionBox(geo: Geo, index: number): Box {
   return [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad];
 }
 
-const PASTELS = ['#e8d5b0', '#c9d8b6', '#e3c1bb', '#bfd3dc', '#d5c7e0', '#f0e3a8'];
+const PASTELS = ['#ebdbbc', '#d2ddc1', '#e7cbc5', '#c9d9e0', '#dbd0e3', '#f1e6b6'];
 /** Pale fills in which no two neighbouring regions share a colour. */
 function politicalColours(geo: Geo): ExpressionSpecification {
   const parts = geo.objects.regions.geometries as unknown as { arcs?: unknown[]; properties: { i: number } }[];
