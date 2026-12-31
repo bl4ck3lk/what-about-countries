@@ -76,7 +76,7 @@ export function LineChart({ lines, text, axis = text, forecastAfter = Infinity, 
             {l.next.length > 1 && <path d={path(l.next)} className="line forecast" />}
             {l.sparse && l.points.map(([a, b]) => <circle key={a} cx={x(a)} cy={y(b)} r={2.6} fill="currentColor" />)}
           </g>)}
-          {reading.map(l => <circle key={l.name} cx={spot} cy={y(l.value!)} r={5} fill={l.colour} stroke="#fff" strokeWidth={2} />)}
+          {reading.map(l => <circle key={l.name} cx={spot} cy={y(l.value!)} r={5} className="spot" style={{ fill: l.colour }} />)}
         </svg>
         {year !== null && reading.length > 0 && <div className="chart-tip" style={spot > width * 0.6 ? { right: width - spot + 12 } : { left: spot + 12 }}>
           <span>{year}{year > forecastAfter ? ' (projection)' : ''}</span>

@@ -1,0 +1,87 @@
+/* Every colour of the site, first for the light page, then for the dark one. The code names a colour by its variable. The map cannot
+   read variables, so it asks the page for the values (`real` in src/atlas/theme.ts).
+   On the dark page a scale starts near the colour of the page and gets lighter with the value. The pictures of population density,
+   rain and warmth exist only in the light colours of purple, rain and warmth (scripts/atlas/layers.py). The map turns them into the
+   dark ones (`NIGHT` in src/atlas/scales.ts), and a test compares the two. */
+:root {
+  color-scheme: light;
+  --paper: #fff; --tint: #f2f5f7; --ink: #1b2733; --soft: #52606d; --line: #d9dfe4; --grid: #e4e9ed; --mid: #aeb9c2; --dim: #7d8893;
+  /* Magenta marks what is open: the border band on the map, the line in a chart, the chosen subject. */
+  --accent: #a0245e; --accent-tint: #f8edf3;
+  --edge: rgb(27 39 51 / .16); --shadow: 0 1px 2px rgb(27 39 51 / .14), 0 4px 16px rgb(27 39 51 / .1);
+  --shadow-high: 0 0 0 1px rgb(27 39 51 / .1), 0 10px 32px rgb(27 39 51 / .2);
+  --tip: #1b2733; --tip-ink: #fff; --tip-soft: #d3dbe2;
+
+  /* Scales */
+  --purple-1: #e9dcee; --purple-2: #d3b9de; --purple-3: #b98fca; --purple-4: #9c66b3; --purple-5: #7d4397; --purple-6: #5e2678; --purple-7: #3d1452;
+  --rain-1: #e3edf4; --rain-2: #c0d7e7; --rain-3: #9bc0da; --rain-4: #74a6c9; --rain-5: #4f89b3; --rain-6: #316b98; --rain-7: #19507b; --rain-8: #083558;
+  --warmth-1: #2f5f98; --warmth-2: #6d93bd; --warmth-3: #a3bdd5; --warmth-4: #cfdbe3; --warmth-5: #ebe7df; --warmth-6: #f3cfab; --warmth-7: #e9a877; --warmth-8: #d67a4b; --warmth-9: #b04a2b;
+  --around-1: #9a4a1c; --around-2: #cf8048; --around-3: #ecc2a0; --around-4: #e9e7e2; --around-5: #a9c9e0; --around-6: #5b93bf; --around-7: #22608f;
+  --blue-1: #dce9f5; --blue-2: #b9d3ea; --blue-3: #8fb8dc; --blue-4: #639bc9; --blue-5: #3f7db0; --blue-6: #275f92; --blue-7: #12406b;
+  --green-1: #e1ecd6; --green-2: #c2dbb0; --green-3: #9bc487; --green-4: #72a961; --green-5: #4f8b45; --green-6: #346c30; --green-7: #1d4c1e;
+  --ochre-1: #f7e3d0; --ochre-2: #efc6a0; --ochre-3: #e3a26d; --ochre-4: #d07f42; --ochre-5: #b26027; --ochre-6: #8c4718; --ochre-7: #61300f;
+  --teal-1: #d8ecea; --teal-2: #b0d8d4; --teal-3: #82bfba; --teal-4: #55a39e; --teal-5: #348681; --teal-6: #1f6864; --teal-7: #0e4946;
+
+  /* Groups, in the order in which charts take them. Checked for colour-blind readers. */
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
+  --world: #7d8893; --heat: #c2512f; --towns: #8d55a6; --visa: #e8d9c5; --other-crop: #a3a89f;
+  --sector-1: #4f8b45; --sector-2: #b26027; --sector-3: #3f7db0;
+  --fuel-coal: #3c4753; --fuel-gas: #c2683a; --fuel-oil: #7c3f1d; --fuel-nuclear: #7a4fc0; --fuel-hydro: #257de0; --fuel-wind: #00a287; --fuel-solar: #e39b00; --fuel-biomass: #4c8b2b; --fuel-geothermal: #c93b52; --fuel-other: #8a8f98;
+
+  /* Marks with a white sign inside */
+  --good-fuel: #3c4753; --good-precious: #a87b00; --good-steel: #8b3a2b; --good-base: #b35a1f; --good-tech: #0f766e; --good-industrial: #5a4aa8; --good-building: #6b7280;
+  --heritage-culture: #8a5a00; --heritage-nature: #3a7a3c; --heritage-mixed: #6a5795;
+  --plane: #2b5c8a; --anchor: #0f6f78;
+
+  /* The ink of the stamps of each continent, and its tone on the map of the passport */
+  --stamp-africa: #96601c; --stamp-americas: #2f6b4a; --stamp-asia: #a63d36; --stamp-europe: #2f5c96; --stamp-oceania: #6b4c92; --stamp-antarctica: #4d5b68;
+  --seen-africa: #cfae80; --seen-americas: #92b8a1; --seen-asia: #d59a94; --seen-europe: #92aed1; --seen-oceania: #b3a0cb; --seen-antarctica: #a4aeb7;
+
+  /* Map */
+  --map-space: #d5e3ea; --map-sea: #d5e3ea; --map-land: #f6f5f1; --map-quiet: #f1f0ec; --map-empty: #dedfdc; --map-lake: #c3dae5; --map-shore: #7fafc9; --map-river: #5f9cbd;
+  --map-gap: #fff; --map-gap-soft: rgba(255, 255, 255, .75); --map-region: #46525d; --map-coast: #6f96aa; --map-border: #59636e; --map-claim: #7a3d48; --map-hatch: rgba(120, 60, 70, .55);
+  --map-road: #c8893a; --map-rail: #39434e; --map-peak: #6b4a2f;
+  --map-1: #ebdbbc; --map-2: #d2ddc1; --map-3: #e7cbc5; --map-4: #c9d9e0; --map-5: #dbd0e3; --map-6: #f1e6b6;
+  --halo: rgba(255, 255, 255, .86); --halo-soft: rgba(255, 255, 255, .72); --halo-sea: rgba(226, 238, 243, .7);
+  --name-country: #24313d; --name-city: #33404c; --name-region: #6b5a72; --name-sea: #3e7391; --name-water: #35708f; --name-nature: #6b4a2f; --name-peak: #5b3f28; --name-heritage: #5c3d00; --name-port: #0b545b; --name-airport: #1f466b;
+}
+
+/* Paper stays light. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #141b22; --tint: #1d262f; --ink: #e6ebef; --soft: #a3afba; --line: #2d3944; --grid: #27323c; --mid: #5a6975; --dim: #7d8b97;
+    --accent: #ec80aa; --accent-tint: #37212d;
+    --edge: rgb(255 255 255 / .2); --shadow: 0 0 0 1px rgb(255 255 255 / .07), 0 4px 18px rgb(0 0 0 / .45);
+    --shadow-high: 0 0 0 1px rgb(255 255 255 / .1), 0 10px 32px rgb(0 0 0 / .6);
+    --tip: #33414d; --tip-ink: #fff; --tip-soft: #c9d3db;
+
+    --purple-1: #3b2d40; --purple-2: #51355d; --purple-3: #6d3f80; --purple-4: #894ea2; --purple-5: #a363bf; --purple-6: #bb7ed7; --purple-7: #d0a3e6;
+    --rain-1: #29343c; --rain-2: #30495a; --rain-3: #365e7b; --rain-4: #40769c; --rain-5: #4f8fbd; --rain-6: #66a5d6; --rain-7: #7fbbea; --rain-8: #9fd0f6;
+    --warmth-1: #6da1df; --warmth-2: #507aa8; --warmth-3: #3f5b75; --warmth-4: #37444d; --warmth-5: #3e3a31; --warmth-6: #724b24; --warmth-7: #a8612b; --warmth-8: #d97441; --warmth-9: #fa8b69;
+    --around-1: #faa270; --around-2: #d37d40; --around-3: #7e512b; --around-4: #3b3934; --around-5: #33566f; --around-6: #4784b4; --around-7: #6cb0e3;
+    --blue-1: #293f57; --blue-2: #2f557a; --blue-3: #356e9c; --blue-4: #4486ba; --blue-5: #60a2d8; --blue-6: #86beee; --blue-7: #b5d9fa;
+    --green-1: #2d442c; --green-2: #375e34; --green-3: #45783c; --green-4: #579245; --green-5: #76ad58; --green-6: #9ac876; --green-7: #c2e0a1;
+    --ochre-1: #533520; --ochre-2: #76451f; --ochre-3: #985620; --ochre-4: #ba6825; --ochre-5: #d88444; --ochre-6: #eea471; --ochre-7: #fcc8a5;
+    --teal-1: #224442; --teal-2: #235d5a; --teal-3: #297772; --teal-4: #2e918c; --teal-5: #47aea8; --teal-6: #72c9c2; --teal-7: #a7e2dd;
+
+    --series-1: #87aaf0; --series-2: #e47b28; --series-3: #07ab7b; --series-4: #ffc65f; --series-5: #ec86bf; --series-6: #327b33; --series-7: #8270ec; --series-8: #d23b4d;
+    --world: #5f6d79; --heat: #f0805c; --towns: #8650a0; --visa: #4a4238; --other-crop: #8b9188;
+    --sector-1: #9ac876; --sector-2: #c46a2c; --sector-3: #60a2d8;
+    --fuel-coal: #cfe0f2; --fuel-gas: #ee987e; --fuel-oil: #9c5a23; --fuel-nuclear: #b799f6; --fuel-hydro: #0078c8; --fuel-wind: #66cebd; --fuel-solar: #ffc63f; --fuel-biomass: #73b142; --fuel-geothermal: #da405b; --fuel-other: #8a8e9b;
+
+    --good-fuel: #4a5763; --good-precious: #94700e; --good-steel: #ab4d3b; --good-base: #b45c22; --good-tech: #17807a; --good-industrial: #7563cb; --good-building: #6c7885;
+    --heritage-culture: #9a6b12; --heritage-nature: #3d8440; --heritage-mixed: #7e69b0;
+    --plane: #3d78b0; --anchor: #187f8a;
+
+    --stamp-africa: #dea466; --stamp-americas: #80c39a; --stamp-asia: #f69186; --stamp-europe: #89b4ed; --stamp-oceania: #bfa0eb; --stamp-antarctica: #a6b3bf;
+    --seen-africa: #946734; --seen-americas: #497f60; --seen-asia: #a7574f; --seen-europe: #5273a0; --seen-oceania: #7d649f; --seen-antarctica: #69737c;
+
+    --map-space: #0b151d; --map-sea: #0a2338; --map-land: #27313a; --map-quiet: #1a2127; --map-empty: #20282f; --map-lake: #17303f; --map-shore: #3d6a84; --map-river: #4a86a8;
+    --map-gap: #10171d; --map-gap-soft: rgba(16, 23, 29, .7); --map-region: #8c9aa6; --map-coast: #55809a; --map-border: #93a0ab; --map-claim: #d99aa6; --map-hatch: rgba(226, 160, 172, .5);
+    --map-road: #d9a05a; --map-rail: #c3ccd4; --map-peak: #d8b48c;
+    --map-1: #66502b; --map-2: #45603c; --map-3: #70463f; --map-4: #35566b; --map-5: #574570; --map-6: #6d6a2a;
+    --halo: rgba(16, 23, 29, .86); --halo-soft: rgba(16, 23, 29, .7); --halo-sea: rgba(15, 29, 40, .7);
+    --name-country: #dde5eb; --name-city: #c3ced7; --name-region: #c9b6d4; --name-sea: #7fb2cf; --name-water: #8fc0da; --name-nature: #dcb98f; --name-peak: #dcc0a2; --name-heritage: #e8c583; --name-port: #7fd0d6; --name-airport: #a3c8ec;
+  }
+}

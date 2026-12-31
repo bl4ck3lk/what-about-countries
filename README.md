@@ -2,7 +2,7 @@
 
 A world atlas in the browser. It covers 250 countries and territories, with the source and the year of each figure.
 
-Select a country to see its regions and cities on the map and its figures beside it. Ten subjects change both at once: overview, land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. For example, “Farming” shows what each region grows, and “Mining and energy” shows mines, wells and power stations. Each region and each city has a page of its own. “Compare countries” colours the world by any of 120 statistics, for any year on record. “My passport” keeps a dated stamp of each country that you open, and marks these countries on the map.
+Select a country to see its regions and cities on the map and its figures beside it. Ten subjects change both at once: overview, land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. For example, “Farming” shows what each region grows, and “Mining and energy” shows mines, wells and power stations. Each region and each city has a page of its own. “Compare countries” colours the world by any of 120 statistics, for any year on record. “My passport” keeps a dated stamp of each country that you open, and marks these countries on the map. The site is light or dark like your system, and a button in the header changes it.
 
 Each page has its own link:
 
@@ -60,7 +60,7 @@ To use Workers Builds in place of Pages, connect the repository to it. Use `main
 
 ## Data and privacy
 
-- The stamps on the page “My passport” and the passport that you choose for the visa map stay in the browser's local storage. Clearing site data removes both. “Clear my passport” removes the stamps.
+- The stamps on the page “My passport”, the passport that you choose for the visa map and your choice of light or dark stay in the browser's local storage. Clearing site data removes them all. “Clear my passport” removes the stamps.
 - The site serves its own fonts and flags. Optional pronunciation uses the browser's speech service. Some voices may use a network service. The phonetic guide remains available without audio.
 - Local radio contacts the [Radio Browser](https://www.radio-browser.info/) directory only after you select Find stations. A station receives a request from your browser when you play it.
 - The page “Culture” loads posters from Metahub, book covers from Open Library and album art from the Cover Art Archive. These services receive image requests from your browser. A symbol stands in when a picture is missing.

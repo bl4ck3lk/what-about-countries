@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
+    <!-- The colours of the reader, before the first paint: src/atlas/theme.ts -->
+    <script>
+      (() => {
+        let own; try { own = localStorage.getItem('wac_theme'); } catch {}
+        if (own !== 'dark' && (own === 'light' || !matchMedia('(prefers-color-scheme: dark)').matches)) return;
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#141b22';
+      })();
+    </script>
     <!-- The build puts the title, the description and the links of each page here, and its text below: src/prerender.tsx -->
     <title>What About Countries</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

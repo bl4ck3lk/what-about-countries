@@ -3,7 +3,7 @@ import type { Feature, MultiPolygon, Polygon } from 'geojson';
 import { feature } from 'topojson-client';
 import { loadOutlines, type Outlines } from '../atlas/data';
 import { fullDate } from '../atlas/format';
-import { INKS } from '../atlas/scales';
+import { inkOf } from '../atlas/scales';
 import { useFile } from '../atlas/useFile';
 import type { Place } from '../types/country';
 
@@ -62,7 +62,7 @@ export function Stamp({ place, date, fresh }: { place: Place; date?: string; fre
   const [top, bottom] = ringWords(place), [a, b] = [...place.iso2].map(c => c.charCodeAt(0));
   const text = (words: string) => { const spaced = words.length < 17; return { fontSize: Math.min(9.4, 176 / words.length), letterSpacing: spaced ? 0.9 : 0.2 }; };
   return (
-    <svg className={`stamp ${fresh ? 'fresh' : ''}`} viewBox="0 0 120 120" aria-hidden="true" style={{ color: INKS[place.region][0], '--turn': `${(a * 7 + b * 13) % 19 - 9}deg` } as CSSProperties}>
+    <svg className={`stamp ${fresh ? 'fresh' : ''}`} viewBox="0 0 120 120" aria-hidden="true" style={{ color: inkOf(place.region), '--turn': `${(a * 7 + b * 13) % 19 - 9}deg` } as CSSProperties}>
       <circle cx="60" cy="60" r="57.6" strokeWidth="1.9" strokeDasharray={`${40 + a % 30} .8 ${60 + b % 50} 1.2`} />
       <circle cx="60" cy="60" r="54.4" strokeWidth=".6" />
       <circle cx="60" cy="60" r="40" strokeWidth=".9" />

@@ -4,6 +4,7 @@ import { feature } from 'topojson-client';
 import type { FeatureCollection } from 'geojson';
 import { loadOutlines, loadTexts, loadWorld, type Site } from '../atlas/data';
 import { shorten, whole } from '../atlas/format';
+import { useDark } from '../atlas/theme';
 import { useFile } from '../atlas/useFile';
 import { AtlasMap as Controller, type Hit, type PlaceOnMap } from './controller';
 import { describe, hatchedKind, heritageKind, plantSource, siteOutput, siteSource, type Description } from './describe';
@@ -40,6 +41,7 @@ export function AtlasMap(props: Props) {
   const [failed, setFailed] = useState(false);
   const [hover, setHover] = useState<{ text: Description; x: number; y: number } | null>(null);
   const [card, setCard] = useState<Card>();
+  const dark = useDark();
   const latest = useRef(props);
   latest.current = props;
 
@@ -69,6 +71,7 @@ export function AtlasMap(props: Props) {
 
   useEffect(() => { setCard(undefined); setHover(null); }, [place, view.id]);
   useEffect(() => { void map?.apply({ open, place, paint: view.paint, region, town }); }, [map, open, place, view.paint, region, town]);
+  useEffect(() => { void map?.recolour(); }, [map, dark]);
   useEffect(() => { map?.outline(outlined ?? -1); }, [map, outlined]);
   useEffect(() => {
     map?.locate(spot?.at, spot?.name);
