@@ -21,7 +21,7 @@ export function Strip({ stat, cc, values }: { stat: string; cc: string; values: 
   const shown = near ? values.get(near) : undefined, middle = places[Math.floor(places.length / 2)];
   return (
     <div ref={box} className="chart strip">
-      <svg width={width} height={48} role="img" aria-label={`${COUNTRY_BY_ISO2.get(cc)?.name}: ${statValue(stat, own[0])}. The middle country, ${COUNTRY_BY_ISO2.get(middle.code)?.name}: ${statValue(stat, middle.v)}.`}
+      <svg width={width} height={48} viewBox={`0 0 ${width} 48`} role="img" aria-label={`${COUNTRY_BY_ISO2.get(cc)?.name}: ${statValue(stat, own[0])}. The middle country, ${COUNTRY_BY_ISO2.get(middle.code)?.name}: ${statValue(stat, middle.v)}.`}
         onPointerMove={e => { const at = e.clientX - e.currentTarget.getBoundingClientRect().left; setNear(places.reduce((a, b) => Math.abs(x(b.v) - at) < Math.abs(x(a.v) - at) ? b : a).code); }}
         onPointerLeave={() => setNear(undefined)}>
         {places.map(p => <line key={p.code} x1={x(p.v)} x2={x(p.v)} y1={16} y2={32} className="stroke" />)}

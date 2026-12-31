@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { FORECAST_AFTER, INDICATORS, SOURCES, type Indicator, type WorldValues } from '../atlas/data';
 import { sentence, statUnit, statValue } from '../atlas/format';
-import { go } from '../atlas/route';
+import { go, routePath } from '../atlas/route';
 import type { Loaded } from '../atlas/useFile';
 import { at } from '../charts/LineChart';
 import { Flag } from '../components/Flag';
@@ -31,7 +31,6 @@ export function StatPicker({ value }: { value?: string }) {
 /** The start page: what the atlas holds, and every country by continent. */
 export function Start() {
   const [continent, setContinent] = useState<Region>('Africa');
-  const places = ALL_COUNTRIES.filter(c => c.region === continent);
   return (
     <>
       <h1>Every country, in maps and figures</h1>
@@ -39,11 +38,11 @@ export function Start() {
       <p>Each country opens with its own map and ten subjects: land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. Each figure names its source and its year.</p>
       <Part title="Countries and territories">
         <Choice label="Continent" options={CONTINENTS.map(c => [c, c] as const)} value={continent} onChange={setContinent} />
-        <ul className="places columns">{places.map(c => <li key={c.iso2}><a href={`#/${c.iso2}`}><Flag place={c} />{c.name}</a></li>)}</ul>
+        {CONTINENTS.map(name => <ul key={name} className="places columns" hidden={name !== continent}>{ALL_COUNTRIES.filter(c => c.region === name).map(c => <li key={c.iso2}><a href={routePath({ cc: c.iso2, subject: 'overview' })}><Flag place={c} />{c.name}</a></li>)}</ul>)}
       </Part>
       <Part title="Compare countries">
         <p>Shade the globe by a statistic and read the full ranking.</p>
-        <ul className="places columns">{FAVOURITES.map(id => <li key={id}><a href={`#/world/${id}`}>{INDICATORS[id].label}</a></li>)}</ul>
+        <ul className="places columns">{FAVOURITES.map(id => <li key={id}><a href={routePath({ subject: 'overview', stat: id })}>{INDICATORS[id].label}</a></li>)}</ul>
         <StatPicker />
       </Part>
     </>
@@ -65,7 +64,7 @@ export function Ranking({ stat, world, year, onYear }: { stat: string; world: Lo
     return list;
   }, [file, year]);
   const columns: Column<Row>[] = [
-    { id: 'name', head: 'Country', left: true, by: r => COUNTRY_BY_ISO2.get(r.cc)!.name, cell: r => <span className="with-mark">{stat !== 'exchange' && <b className="rank">{r.rank}</b>}<a href={`#/${r.cc}`}><Flag place={{ iso2: r.cc }} />{COUNTRY_BY_ISO2.get(r.cc)!.name}</a></span> },
+    { id: 'name', head: 'Country', left: true, by: r => COUNTRY_BY_ISO2.get(r.cc)!.name, cell: r => <span className="with-mark">{stat !== 'exchange' && <b className="rank">{r.rank}</b>}<a href={routePath({ cc: r.cc, subject: 'overview' })}><Flag place={{ iso2: r.cc }} />{COUNTRY_BY_ISO2.get(r.cc)!.name}</a></span> },
     { id: 'value', head: statUnit(stat) || 'Value', by: r => r.value, cell: r => <>{statValue(stat, r.value, 'short')}{r.year !== year && <small>{r.year}</small>}</> },
   ];
   const all = file?.v.WLD, world_ = all && (year ? at(all, year) : at(all, Math.min(FORECAST_AFTER, all[0] + all[1].length - 1)));
@@ -85,8 +84,8 @@ export function Ranking({ stat, world, year, onYear }: { stat: string; world: Lo
             {year !== undefined && <button type="button" className="quiet" onClick={() => onYear(undefined)}>Latest</button>}
           </div>}
           {year !== undefined && <p className="soft">A country without a figure for {year} shows its last earlier one, ten years back at most.</p>}
-          {rows.length ? <Table key={stat} label={`${t.label} by country`} rows={rows} columns={columns} id={r => r.cc} start="value" noun="places" first={30} /> : <p>No country has a figure for {year}.</p>}
           <p className="source">Source: <a {...external} href={link.replace(/indicator\/$/, '')}>{source}</a>.{Object.keys(file.src ?? {}).length > 0 && ' Some places come from another source, which their own page names.'}</p>
+          {rows.length ? <Table key={stat} label={`${t.label} by country`} rows={rows} columns={columns} id={r => r.cc} start="value" first={rows.length} /> : <p>No country has a figure for {year}.</p>}
         </>}
     </>
   );

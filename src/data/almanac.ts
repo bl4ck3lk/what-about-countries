@@ -18,12 +18,14 @@ export interface Visas {
   passports: Record<string, [string, string]>;
 }
 
-function once<T>(load: () => Promise<{ default: unknown }>) {
-  let pending: Promise<T> | undefined;
-  return () => pending ??= load().then(module => module.default as T).catch(error => {
+/** Reads one file once. `peek` returns it if it has arrived before. */
+export type Once<T> = (() => Promise<T>) & { peek: () => T | undefined };
+function once<T>(load: () => Promise<{ default: unknown }>): Once<T> {
+  let pending: Promise<T> | undefined, value: T | undefined;
+  return Object.assign(() => pending ??= load().then(module => value = module.default as T).catch(error => {
     pending = undefined; // Allow a later attempt.
     throw error;
-  });
+  }), { peek: () => value });
 }
 
 export const loadAlmanac = once<Record<string, Almanac>>(() => import('./almanac.json'));

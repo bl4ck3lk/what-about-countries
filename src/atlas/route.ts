@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { getCountryByIso2 } from '../data/countries';
-import { INDICATORS } from './data';
+import { ALL_COUNTRIES } from '../data/countries';
+import { INDICATORS, type RegionInfo } from './data';
 import { simple } from './format';
 
 export const SUBJECTS = [
@@ -19,52 +19,80 @@ export type Subject = typeof SUBJECTS[number]['id'];
 
 /**
  * The address is the only record of what is open:
- *   #/BR   #/BR/farming   #/BR/farming/region/PA   #/BR/city/recife   #/world/gdppc   #/about
+ *   /brazil   /brazil/farming   /brazil/farming/region/para   /brazil/city/recife   /world/gdp-per-person   /about
  */
-export interface Route { cc?: string; subject: Subject; region?: string; city?: string; stat?: string; about?: boolean }
+export interface Route { cc?: string; subject: Subject; region?: string; city?: string; stat?: string; about?: boolean; /** No page has this address */ missing?: boolean }
 
-export function parseRoute(hash: string): Route {
-  let text = hash.replace(/^#\/?/, '');
-  try { text = decodeURIComponent(text); } catch { /* Not a valid encoding: read the address as it stands. */ }
-  const [first = '', ...rest] = text.split('/').filter(Boolean);
-  if (first === 'about') return { subject: 'overview', about: true };
-  if (first.toLowerCase() === 'world') return { subject: 'overview', stat: Object.hasOwn(INDICATORS, rest[0] ?? '') ? rest[0] : undefined };
-  const cc = getCountryByIso2(first)?.iso2;
-  if (!cc) return { subject: 'overview' };
-  const subject = SUBJECTS.find(s => s.id === rest[0])?.id;
-  const [kind, name] = subject ? rest.slice(1) : rest;
-  return { cc, subject: subject ?? 'overview', region: kind === 'region' ? name : undefined, city: kind === 'city' ? name : undefined };
+/** "São Paulo" → "sao-paulo" */
+export const slug = (name: string) => simple(name).replaceAll(' ', '-');
+
+const countrySlugs = new Map(ALL_COUNTRIES.map(c => [c.iso2, slug(c.name)]));
+// The label of this one holds an amount of money, which an address cannot show well.
+const statSlugs = new Map(Object.entries(INDICATORS).map(([id, t]) => [id, id === 'poverty' ? 'extreme-poverty' : slug(t.label)]));
+const turned = (names: Map<string, string>) => [...names].map(([id, name]) => [name, id] as const);
+// Codes and other names, such as "br" and "holland", lead to the same page. The main names come last, so that they win.
+const countries = new Map([...ALL_COUNTRIES.flatMap(c => [c.iso2.toLowerCase(), ...(c.aliases ?? []).map(slug)].map(name => [name, c.iso2] as const)), ...turned(countrySlugs)]);
+const stats = new Map([...Object.keys(INDICATORS).map(id => [id, id] as const), ...turned(statSlugs)]);
+
+export function parseRoute(path: string): Route {
+  let text = path;
+  try { text = decodeURIComponent(path); } catch { /* Not a valid encoding: read the address as it stands. */ }
+  const [first, ...rest] = text.toLowerCase().split('/').filter(Boolean), missing: Route = { subject: 'overview', missing: true };
+  if (!first) return { subject: 'overview' };
+  if (first === 'about') return rest.length ? missing : { subject: 'overview', about: true };
+  if (first === 'world') return rest.length === 1 && stats.has(rest[0]) ? { subject: 'overview', stat: stats.get(rest[0]) } : missing;
+  const cc = countries.get(first), subject = SUBJECTS.find(s => s.id === rest[0])?.id, [kind, name, ...more] = subject ? rest.slice(1) : rest;
+  if (!cc || more.length) return missing;
+  const route: Route = { cc, subject: subject ?? 'overview' };
+  return !kind ? route : name && (kind === 'region' || kind === 'city') ? { ...route, [kind]: name } : missing;
 }
 
-export function routeHash({ cc, subject, region, city, stat, about }: Route) {
-  if (about) return '#/about';
-  if (!cc) return stat ? `#/world/${stat}` : '#/';
-  return [`#/${cc}`, subject !== 'overview' && subject, region && `region/${region}`, !region && city && `city/${city}`].filter(Boolean).join('/');
+export function routePath({ cc, subject, region, city, stat, about }: Route) {
+  if (about) return '/about';
+  if (!cc) return stat ? `/world/${statSlugs.get(stat)}` : '/';
+  return [`/${countrySlugs.get(cc)}`, subject !== 'overview' && subject, region ? `region/${region}` : city && `city/${city}`].filter(Boolean).join('/');
 }
 
+const MOVED = 'atlas-moved';
 export function go(route: Route, replace = false) {
-  const hash = routeHash(route);
-  if (hash === (location.hash || '#/')) return;
-  history[replace ? 'replaceState' : 'pushState'](null, '', hash);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  const path = encodeURI(routePath(route));
+  if (path === location.pathname + location.hash) return;
+  history[replace ? 'replaceState' : 'pushState'](null, '', path);
+  // This link names the main address of the page that the server sent. Browsers share it in place of the open address.
+  document.querySelector('link[rel="canonical"]')?.remove();
+  window.dispatchEvent(new Event(MOVED));
 }
 
-let last = { hash: '\0', route: { subject: 'overview' } as Route };
+/** Gives a page its main address: after an old link ("/#/BR/farming"), a code ("/br") or another name ("/usa"). */
+export function tidyAddress() {
+  const old = location.hash.startsWith('#/'), route = parseRoute(old ? location.hash.slice(1) : location.pathname);
+  if (old || !route.missing) go(route, true);
+}
+
+/** Opens links between the pages without a new download. All other links work as usual. */
+export function followLinks() {
+  document.addEventListener('click', e => {
+    const link = (e.target as Element).closest?.('a');
+    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target || link.hash || link.origin !== location.origin) return;
+    const route = parseRoute(link.pathname);
+    if (route.missing) return;
+    e.preventDefault();
+    go(route);
+  });
+}
+
+let last = { path: '', route: { subject: 'overview' } as Route };
 function current() {
-  if (last.hash !== location.hash) last = { hash: location.hash, route: parseRoute(location.hash) };
+  if (last.path !== location.pathname) last = { path: location.pathname, route: parseRoute(location.pathname) };
   return last.route;
 }
 function subscribe(change: () => void) {
-  window.addEventListener('hashchange', change);
+  window.addEventListener(MOVED, change);
   window.addEventListener('popstate', change);
-  return () => { window.removeEventListener('hashchange', change); window.removeEventListener('popstate', change); };
+  return () => { window.removeEventListener(MOVED, change); window.removeEventListener('popstate', change); };
 }
 export const useRoute = () => useSyncExternalStore(subscribe, current);
 
-/** "São Paulo" → "sao-paulo" */
-export function slug(name: string) {
-  return simple(name).replaceAll(' ', '-');
-}
 /** One address part for each town. Towns with the same name get a number in order of size. */
 export function townSlugs(towns: { 0: string }[]) {
   const seen = new Map<string, number>();
@@ -74,5 +102,11 @@ export function townSlugs(towns: { 0: string }[]) {
     return n > 1 ? `${s}-${n}` : s;
   });
 }
-/** Region keys start with the code of the country that publishes them ("BR-PA"); the address leaves that part out. */
-export const regionSlug = (key: string) => key.slice(3);
+/** No two regions of a country share a name. */
+export const regionSlug = (region: RegionInfo) => slug(region.n);
+/** The region that an address names: "para", or its code "pa" as in old links. */
+export function findRegion(regions: RegionInfo[] | undefined, name: string | undefined) {
+  if (!name || !regions) return;
+  const named = regions.findIndex(r => regionSlug(r) === name), i = named < 0 ? regions.findIndex(r => r.k.slice(3).toLowerCase() === name) : named;
+  return i < 0 ? undefined : i;
+}

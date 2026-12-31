@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FORECAST_AFTER, type Shares as ShareList } from '../atlas/data';
 import { closed, inText, large, ordinal, people, percent, sentence, statValue, whole } from '../atlas/format';
-import { routeHash } from '../atlas/route';
+import { routePath } from '../atlas/route';
 import { Bars, Shares } from '../charts/Bars';
 import { Figure } from '../charts/Figure';
 import { LineChart, at, lineTable, type Line } from '../charts/LineChart';
@@ -37,9 +37,9 @@ export function People() {
           <h3>Largest cities and towns</h3>
           <Bars bars={map.towns.map((t, i) => [t, i] as const).filter(([t]) => t[3] > 0).slice(0, 8).map(([t, i]) => ({
             key: `${t[0]}${i}`, value: t[3], text: people(t[3]), note: map.regions?.[t[4] ?? -1]?.n,
-            label: <a href={routeHash({ cc: country.iso2, subject: 'people', city: towns[i] })}>{t[0]}</a>,
+            label: <a href={routePath({ cc: country.iso2, subject: 'people', city: towns[i] })}>{t[0]}</a>,
           }))} />
-          <TownSource towns={map.towns.filter(t => t[3] > 0).slice(0, 8)}><a className="text-link" href={`#/${country.iso2}/regions`}>All cities and towns</a></TownSource>
+          <TownSource towns={map.towns.filter(t => t[3] > 0).slice(0, 8)}><a className="text-link" href={routePath({ cc: country.iso2, subject: 'regions' })}>All cities and towns</a></TownSource>
         </>}
       </Part>
       {f.ethnic && <Part title="Ethnic groups"><Groups shares={f.ethnic} /></Part>}

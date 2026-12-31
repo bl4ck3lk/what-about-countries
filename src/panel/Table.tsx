@@ -15,6 +15,8 @@ interface Props<T> {
   label: string; rows: T[]; columns: Column<T>[]; id: (row: T) => string | number;
   /** Column that orders the rows at the start */
   start: string; first?: number; noun?: string;
+  /** Keeps the rows after the first ones in the page, out of sight. Search engines follow their links. */
+  keep?: boolean;
   onPoint?: (row: T | undefined) => void;
   marked?: (row: T) => boolean;
 }
@@ -27,7 +29,7 @@ function compare(a: Key, b: Key) {
 const kind = (c: { left?: boolean; extra?: boolean }) => c.left ? 'left' : c.extra ? 'extra' : undefined;
 
 /** Rows that the reader can order by each column. Figures start with the largest, names with A. */
-export function Table<T>({ label, rows, columns, id, start, first = 12, noun = 'rows', onPoint, marked }: Props<T>) {
+export function Table<T>({ label, rows, columns, id, start, first = 12, noun = 'rows', keep, onPoint, marked }: Props<T>) {
   const [order, setOrder] = useState({ by: start, turned: false });
   const [all, setAll] = useState(false);
   const key = columns.find(c => c.id === order.by)?.by;
@@ -35,7 +37,7 @@ export function Table<T>({ label, rows, columns, id, start, first = 12, noun = '
     const x = key(a), y = key(b), missing = x === null || x === undefined || y === null || y === undefined;
     return compare(x, y) * (order.turned && !missing ? -1 : 1);
   }) : rows;
-  const more = rows.length > first + 2, shown = more && !all ? sorted.slice(0, first) : sorted;
+  const more = rows.length > first + 2, folded = more && !all, shown = folded && !keep ? sorted.slice(0, first) : sorted;
   return (
     <>
       <div className="table-box" role="region" aria-label={label} tabIndex={0}>
@@ -47,7 +49,7 @@ export function Table<T>({ label, rows, columns, id, start, first = 12, noun = '
             </th>;
           })}</tr></thead>
           <tbody onMouseLeave={() => onPoint?.(undefined)}>{shown.map((row, i) => (
-            <tr key={id(row)} className={marked?.(row) ? 'marked' : undefined} onMouseEnter={() => onPoint?.(row)} onFocus={() => onPoint?.(row)} onBlur={() => onPoint?.(undefined)}>
+            <tr key={id(row)} hidden={folded && i >= first} className={marked?.(row) ? 'marked' : undefined} onMouseEnter={() => onPoint?.(row)} onFocus={() => onPoint?.(row)} onBlur={() => onPoint?.(undefined)}>
               {columns.map((c, k) => k === 0 ? <th key={c.id} scope="row" className={kind(c)}>{c.cell(row, i)}</th> : <td key={c.id} className={kind(c)}>{c.cell(row, i)}</td>)}
             </tr>
           ))}</tbody>

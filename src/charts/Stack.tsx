@@ -35,7 +35,7 @@ export function Stack({ from, layers, text, label, height = 210 }: { from: numbe
     <div ref={box} className="chart">
       <ul className="chart-keys">{[...layers].reverse().map(l => <li key={l.name}><i className="block" style={{ background: l.colour }} />{l.name}</li>)}</ul>
       <div className="chart-box">
-        <svg width={width} height={height} role="img" tabIndex={0} aria-label={`${label}. Use the left and right arrow keys to read each year.`}
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0} aria-label={`${label}. Use the left and right arrow keys to read each year.`}
           onPointerMove={follow} onPointerDown={follow} onPointerLeave={() => setSpot(null)} onKeyDown={step} onBlur={() => setSpot(null)}>
           {marks.map(m => <g key={m}><line x1={left} x2={width - right} y1={y(m)} y2={y(m)} className={m ? 'grid' : 'axis'} /><text x={left - 8} y={y(m) + 4} textAnchor="end">{text(m)}</text></g>)}
           {areas.map(a => <path key={a.name} d={a.d} fill={a.colour} stroke="#fff" strokeWidth={1} strokeLinejoin="round" />)}

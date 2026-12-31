@@ -8,6 +8,8 @@
 
 .chart { position: relative; }
 .chart-box { position: relative; }
+/* A page starts as plain HTML with charts of one width. The app then measures the screen and draws them again. */
+:is(.chart, .strip) svg { max-width: 100%; }
 .chart svg { display: block; overflow: visible; }
 .chart svg[tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .chart text { font: 400 12px var(--sans); fill: var(--soft); font-variant-numeric: tabular-nums; }

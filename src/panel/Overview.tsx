@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { REGIMES, goodName, isCapital, type CountryFacts } from '../atlas/data';
 import { closed, inText, ordinal, percent, sentence, whole } from '../atlas/format';
-import { routeHash } from '../atlas/route';
+import { routePath } from '../atlas/route';
 import { Bars } from '../charts/Bars';
 import { Flag, flagUrl } from '../components/Flag';
 import { COUNTRY_BY_ISO2, getNearbyCountries, isTerritory } from '../data/countries';
@@ -48,7 +48,7 @@ export function Overview() {
         <Facts rows={[
           ['Form of government', told(f.government)],
           ['Democracy', f.regime && <>{f.regime[0]}<small>{REGIMES[f.regime[0]]} Classification by the <a href="https://v-dem.net/" {...external}>V-Dem Institute</a> for {f.regime[1]}</small></>],
-          ['Capital', f.capital ?? (seat >= 0 && <a href={routeHash({ cc: country.iso2, subject: 'overview', city: towns[seat] })}>{map!.towns![seat][0]}</a>)],
+          ['Capital', f.capital ?? (seat >= 0 && <a href={routePath({ cc: country.iso2, subject: 'overview', city: towns[seat] })}>{map!.towns![seat][0]}</a>)],
           ['Regions', f.divisions && sentence(f.divisions)],
           ['Parliament', parliament && <>{parliament.name}{parliament.houses && <small>Two houses: {parliament.houses.join(' and ')}</small>}</>],
           ['Member of', f.memberships && <>{f.memberships}<small>Main organisations, December 2026</small></>],
@@ -102,9 +102,9 @@ function Neighbours() {
     <Part title={borders ? 'Neighbours' : 'Nearby'}>
       {borders ? <>
         <p>{coast ? `The coast is about ${km(coast)} long.` : 'The country has no sea coast.'}</p>
-        <Bars bars={places(borders).map(({ place, length, note }) => ({ key: place.iso2, value: length ?? 0, text: length === null ? '' : km(length), note, label: <a href={`#/${place.iso2}`}><Flag place={place} />{place.name}</a> }))} />
+        <Bars bars={places(borders).map(({ place, length, note }) => ({ key: place.iso2, value: length ?? 0, text: length === null ? '' : km(length), note, label: <a href={routePath({ cc: place.iso2, subject: 'overview' })}><Flag place={place} />{place.name}</a> }))} />
         <Source names={['overture']}>Lengths: {LENGTHS}</Source>
-      </> : <ul className="places">{getNearbyCountries(country, 8).map(c => <li key={c.iso2}><a href={`#/${c.iso2}`}><Flag place={c} />{c.name}</a></li>)}</ul>}
+      </> : <ul className="places">{getNearbyCountries(country, 8).map(c => <li key={c.iso2}><a href={routePath({ cc: c.iso2, subject: 'overview' })}><Flag place={c} />{c.name}</a></li>)}</ul>}
     </Part>
   );
 }
@@ -120,7 +120,7 @@ function Leads() {
     <Part title="What it produces for the world">
       <Bars most={Math.max(10, ...leads.map(l => l[3]))} bars={leads.map(([kind, key, rank, share]) => ({
         key: kind + key, value: share, text: percent(share),
-        label: <a href={`#/${country.iso2}/${SECTION[kind]}`}>{kind === 'mine' && <GoodMark good={key} />}{kind === 'mine' ? profile.minerals?.find(m => m[0] === key)?.[1] ?? goodName(key) : key}</a>,
+        label: <a href={routePath({ cc: country.iso2, subject: SECTION[kind] })}>{kind === 'mine' && <GoodMark good={key} />}{kind === 'mine' ? profile.minerals?.find(m => m[0] === key)?.[1] ?? goodName(key) : key}</a>,
         note: rank === 1 ? 'largest producer' : `${ordinal(rank)} largest producer`,
       }))} />
       <Source names={[...(leads.some(l => l[0] === 'farm') ? ['fao' as const] : []), ...(leads.some(l => l[0] === 'mine') ? ['usgs' as const] : []), ...(leads.some(l => l[0] === 'energy' && !ELECTRICITY.has(l[1])) ? ['eia' as const] : []), ...(leads.some(l => ELECTRICITY.has(l[1])) ? ['owid' as const] : [])]}>Share of world output in the latest year.</Source>

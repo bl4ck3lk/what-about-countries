@@ -5,7 +5,7 @@ import { find } from '../Search';
 import { INDICATORS, type Num, type PlaceMap, type RegionInfo, type SearchList, type Site, type TownRow, type WorldValues } from '../atlas/data';
 import { closed, inText, large, latLng, ordinal, percent, shorten, statValue, tonnes } from '../atlas/format';
 import { INCOME_YEARS, cropShares, densityOf, nationalIncome, popSource, regionWord, relativeGrowth, relativeIncome, townSource } from '../atlas/regions';
-import { parseRoute, regionSlug, routeHash, slug, townSlugs, type Route } from '../atlas/route';
+import { findRegion, parseRoute, regionSlug, routePath, slug, townSlugs, type Route } from '../atlas/route';
 import { DENSITY, classOf, statClasses } from '../atlas/scales';
 import { ALL_COUNTRIES } from '../data/countries';
 import { outlines, outside, wholeOutline } from '../map/clip';
@@ -19,28 +19,42 @@ const read = <T,>(name: string) => JSON.parse(fs.readFileSync(path.join(folder, 
 
 describe('Addresses', () => {
   it('reads back every kind of address that it writes', () => {
-    const routes: Route[] = [
-      { subject: 'overview' }, { subject: 'overview', about: true }, { subject: 'overview', stat: 'gdppc' },
-      { cc: 'BR', subject: 'overview' }, { cc: 'BR', subject: 'farming' }, { cc: 'BR', subject: 'farming', region: 'PA' },
-      { cc: 'BR', subject: 'overview', city: 'sao-paulo' }, { cc: 'RU', subject: 'land', city: 'йошкар-ола' },
+    const routes: [string, Route][] = [
+      ['/', { subject: 'overview' }], ['/about', { subject: 'overview', about: true }], ['/world/gdp-per-person', { subject: 'overview', stat: 'gdppc' }],
+      ['/brazil', { cc: 'BR', subject: 'overview' }], ['/brazil/farming', { cc: 'BR', subject: 'farming' }],
+      ['/brazil/region/para', { cc: 'BR', subject: 'overview', region: 'para' }], ['/brazil/farming/region/para', { cc: 'BR', subject: 'farming', region: 'para' }],
+      ['/cote-divoire/city/abidjan', { cc: 'CI', subject: 'overview', city: 'abidjan' }], ['/russia/land/city/йошкар-ола', { cc: 'RU', subject: 'land', city: 'йошкар-ола' }],
     ];
-    for (const route of routes) expect(parseRoute(encodeURI(routeHash(route))), routeHash(route)).toEqual({ region: undefined, city: undefined, ...(route.cc ? {} : { region: undefined }), ...route });
-  });
-
-  it('opens the start page for an address that it does not know', () => {
-    for (const hash of ['', '#', '#/', '#/ZZ', '#/%E0%A4%A', '#/world', '#/world/constructor', '#/world/nothing']) {
-      expect(parseRoute(hash), hash).toMatchObject({ subject: 'overview' });
-      expect(parseRoute(hash).cc ?? parseRoute(hash).stat, hash).toBeUndefined();
+    for (const [path, route] of routes) {
+      expect(routePath(route)).toBe(path);
+      expect(parseRoute(encodeURI(path)), path).toEqual(route);
     }
-    expect(parseRoute('#/br/unknown')).toMatchObject({ cc: 'BR', subject: 'overview' });
   });
 
-  it('gives every region and every town of a country an address of its own', () => {
-    expect(slug('São Paulo')).toBe('sao-paulo');
-    expect(slug('Łódź')).toBe('lodz');
+  it('accepts codes, other names and the parts of old links', () => {
+    for (const path of ['/BR', '/br/', '/Brazil']) expect(parseRoute(path), path).toEqual({ cc: 'BR', subject: 'overview' });
+    expect([parseRoute('/holland/people'), parseRoute('/turkey')]).toEqual([{ cc: 'NL', subject: 'people' }, { cc: 'TR', subject: 'overview' }]);
+    expect(parseRoute('/world/gdppc')).toEqual({ subject: 'overview', stat: 'gdppc' });
+    const { regions } = read<PlaceMap>('places/BR.json'), para = regions!.findIndex(r => r.n === 'Pará');
+    expect([findRegion(regions, 'para'), findRegion(regions, parseRoute('/BR/farming/region/PA').region)]).toEqual([para, para]);
+    expect([findRegion(regions, 'atlantis'), findRegion(regions, undefined), findRegion(undefined, 'para')]).toEqual([undefined, undefined, undefined]);
+  });
+
+  it('knows an address without a page', () => {
+    for (const path of ['/zz', '/%E0%A4%A', '/world', '/world/constructor', '/world/nothing', '/about/us', '/constructor', '/brazil/unknown', '/brazil/region', '/brazil/region/para/more', '/brazil/farming/para', '/data/atlas']) {
+      expect(parseRoute(path), path).toEqual({ subject: 'overview', missing: true });
+    }
+  });
+
+  it('gives every country, statistic, region and town an address of its own', () => {
+    expect([slug('São Paulo'), slug('Łódź'), slug("Côte d'Ivoire")]).toEqual(['sao-paulo', 'lodz', 'cote-divoire']);
+    const twice = (names: string[]) => names.filter((n, i) => !n || names.indexOf(n) !== i);
+    expect(twice([...ALL_COUNTRIES.map(c => routePath({ cc: c.iso2, subject: 'overview' })), ...Object.keys(INDICATORS).map(stat => routePath({ subject: 'overview', stat })), '/', '/about', '/world', '/data', '/assets'])).toEqual([]);
     for (const { iso2: cc } of ALL_COUNTRIES) {
+      expect(parseRoute(routePath({ cc, subject: 'overview' })).cc).toBe(cc);
       const map = read<PlaceMap>(`places/${cc}.json`);
-      for (const names of [(map.regions ?? []).map(r => regionSlug(r.k)), townSlugs(map.towns ?? [])]) expect(names.filter((n, i) => names.indexOf(n) !== i), cc).toEqual([]);
+      expect(twice((map.regions ?? []).map(regionSlug)), cc).toEqual([]);
+      expect(twice(townSlugs(map.towns ?? [])), cc).toEqual([]);
     }
   });
 });

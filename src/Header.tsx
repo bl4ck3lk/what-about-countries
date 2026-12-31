@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { SUBJECTS, routeHash, type Route } from './atlas/route';
+import { SUBJECTS, routePath, type Route } from './atlas/route';
 import { inText } from './atlas/format';
 import { Flag } from './components/Flag';
 import type { Place } from './types/country';
@@ -8,11 +8,11 @@ import { Search } from './Search';
 export function Header({ route }: { route: Route }) {
   return (
     <header className="head">
-      <a className="logo" href="#/">What About Countries</a>
+      <a className="logo" href="/">What About Countries</a>
       <Search route={route} />
       <nav aria-label="Site">
-        <a href="#/world/gdppc" aria-current={!route.cc && !!route.stat ? 'page' : undefined}>Compare countries</a>
-        <a href="#/about" aria-current={route.about ? 'page' : undefined}>About the data</a>
+        <a href={routePath({ subject: 'overview', stat: 'gdppc' })} aria-current={!route.cc && !!route.stat ? 'page' : undefined}>Compare countries</a>
+        <a href="/about" aria-current={route.about ? 'page' : undefined}>About the data</a>
       </nav>
     </header>
   );
@@ -27,9 +27,9 @@ export function SubjectBar({ country, route }: { country: Place; route: Route })
   }, [route.subject]);
   return (
     <div className="subjects">
-      <a className="subjects-place" href={`#/${country.iso2}`}><Flag place={country} /><b>{country.name}</b></a>
+      <a className="subjects-place" href={routePath({ cc: country.iso2, subject: 'overview' })}><Flag place={country} /><b>{country.name}</b></a>
       <nav ref={bar} aria-label={`Subjects for ${inText(country.name)}`}>
-        {SUBJECTS.map(s => <a key={s.id} href={routeHash({ cc: country.iso2, subject: s.id })} aria-current={s.id === route.subject ? 'page' : undefined}>{s.name}</a>)}
+        {SUBJECTS.map(s => <a key={s.id} href={routePath({ cc: country.iso2, subject: s.id })} aria-current={s.id === route.subject ? 'page' : undefined}>{s.name}</a>)}
       </nav>
     </div>
   );

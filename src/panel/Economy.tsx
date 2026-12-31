@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TRADE_SECTORS } from '../atlas/data';
 import { inText, large, ordinal, percent, sentence, statValue, whole } from '../atlas/format';
 import { latestIncome, nationalIncome, regionWord, relativeIncome } from '../atlas/regions';
-import { regionSlug, routeHash } from '../atlas/route';
+import { regionSlug, routePath } from '../atlas/route';
 import { Bars, Segments, type Part as Slice } from '../charts/Bars';
 import { Figure } from '../charts/Figure';
 import { Flag } from '../components/Flag';
@@ -60,7 +60,7 @@ function RegionIncome() {
       <p>Output per person in 2024, in dollars of equal buying power. The average of the whole country is ${whole(Number(average[average.length - 1]!.toPrecision(3)))}.</p>
       <Bars onPoint={key => onOutline(key === undefined ? undefined : Number(key))} bars={list.shown.map(({ r, i, own, share }) => ({
         key: String(i), value: own!, text: `$${whole(Number(own!.toPrecision(3)))}`, note: `${whole(share!)}% of the average`,
-        label: <a href={routeHash({ cc: country.iso2, subject: 'economy', region: regionSlug(r.k) })}>{r.n}</a>,
+        label: <a href={routePath({ cc: country.iso2, subject: 'economy', region: regionSlug(r) })}>{r.n}</a>,
       }))} />
       {list.button}
       <Method kinds={['income']} />
@@ -85,7 +85,7 @@ function Trade() {
         <Bars bars={goods.shown.map(([name, value, share, world]) => ({ key: name, label: name, value, text: percent(share), note: `${money(value)}${world >= 1 ? `, ${percent(world)} of world trade` : ''}` }))} />{goods.button}
       </Figure>
       <Figure title={selling ? 'Main buyers' : 'Main suppliers'} unit={`% of all ${selling ? 'exports' : 'imports'}`} table={() => ({ head: ['Country', 'Value', '% of the total'], rows: flow.partners.map(([cc, v, s]) => [COUNTRY_BY_ISO2.get(cc)?.name ?? cc, money(v), percent(s)]) })}>
-        <Bars bars={partners.shown.map(([cc, value, share]) => ({ key: cc, value, text: percent(share), note: money(value), label: <a href={`#/${cc}/economy`}><Flag place={{ iso2: cc }} />{COUNTRY_BY_ISO2.get(cc)?.name ?? cc}</a> }))} />{partners.button}
+        <Bars bars={partners.shown.map(([cc, value, share]) => ({ key: cc, value, text: percent(share), note: money(value), label: <a href={routePath({ cc, subject: 'economy' })}><Flag place={{ iso2: cc }} />{COUNTRY_BY_ISO2.get(cc)?.name ?? cc}</a> }))} />{partners.button}
       </Figure>
       <Source names={['baci']} />
     </Part>

@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useReducer } from 'react';
+import type { Once } from '../data/almanac';
 
 /** The result of a loader, or undefined while it loads or after it fails. */
-export function useLoaded<T>(load: (() => Promise<T>) | false) {
-  const [value, setValue] = useState<T>();
+export function useLoaded<T>(load: Once<T> | false) {
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
-    if (!load) return;
+    if (!load || load.peek()) return;
     let live = true;
-    load().then(result => { if (live) setValue(result); }, () => { /* The section stays hidden. */ });
+    load().then(() => { if (live) redraw(); }, () => { /* The section stays hidden. */ });
     return () => { live = false; };
   }, [load]);
-  return value;
+  return load ? load.peek() : undefined;
 }

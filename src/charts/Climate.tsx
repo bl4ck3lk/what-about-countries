@@ -31,7 +31,7 @@ export function Climate({ data, name }: { data: ClimateData; name: string }) {
   return (
     <div ref={box} className="chart">
       <div className="chart-box">
-        <svg width={width} height={high + rain} role="img" tabIndex={0} aria-label={`Climate of ${name} by month. Use the left and right arrow keys to read each month.`}
+        <svg width={width} height={high + rain} viewBox={`0 0 ${width} ${high + rain}`} role="img" tabIndex={0} aria-label={`Climate of ${name} by month. Use the left and right arrow keys to read each month.`}
           onPointerMove={follow} onPointerDown={follow} onPointerLeave={() => setMonth(null)} onKeyDown={step} onBlur={() => setMonth(null)}>
           {heat.map(m => <g key={m}><line x1={left} x2={width - right} y1={y(m)} y2={y(m)} className="grid" /><text x={left - 8} y={y(m) + 4} textAnchor="end">{fixed(m, 0)}°</text></g>)}
           {month !== null && <rect x={spot - slot / 2} y={4} width={slot} height={high + rain - 24} className="month" />}

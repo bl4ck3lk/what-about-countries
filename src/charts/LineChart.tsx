@@ -66,7 +66,7 @@ export function LineChart({ lines, text, axis = text, forecastAfter = Infinity, 
     <div ref={box} className="chart">
       {lines.length > 1 && <ul className="chart-keys">{drawn.map(l => <li key={l.name}><i style={{ background: l.colour }} />{l.name}</li>)}</ul>}
       <div className="chart-box">
-        <svg width={width} height={height} role="img" aria-label={`${label}. Use the left and right arrow keys to read each year.`} aria-describedby={status} tabIndex={0}
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${label}. Use the left and right arrow keys to read each year.`} aria-describedby={status} tabIndex={0}
           onPointerMove={follow} onPointerDown={follow} onPointerLeave={() => setYear(null)} onKeyDown={step} onBlur={() => setYear(null)}>
           {marks.map(m => <g key={m}><line x1={left} x2={width - right} y1={y(m)} y2={y(m)} className={m === 0 && marks[0] < 0 ? 'axis' : 'grid'} /><text x={left - 8} y={y(m) + 4} textAnchor="end">{tick(m)}</text></g>)}
           {yearMarks.map(t => <text key={t} x={x(t)} y={height - 6} textAnchor={x(t) > width - 26 ? 'end' : x(t) < left + 10 ? 'start' : 'middle'}>{t}</text>)}

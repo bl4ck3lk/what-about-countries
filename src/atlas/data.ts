@@ -128,7 +128,7 @@ export interface WorldLabels {
 export interface WorldValues { v: Record<string, Series>; src?: Record<string, string> }
 export interface SearchList { regions: [string, number, string, string?][]; towns: [string, number, string, number, string?][] }
 
-const kept = new Map<string, Promise<unknown>>();
+const kept = new Map<string, Promise<unknown>>(), arrived = new Map<string, unknown>();
 
 /** Reads one file once. A failed read is forgotten, so that a later attempt can succeed. */
 function read<T>(name: string): Promise<T> {
@@ -138,20 +138,25 @@ function read<T>(name: string): Promise<T> {
       if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
       return answer.json() as Promise<T>;
     });
-    pending.catch(() => kept.delete(name));
+    pending.then(value => arrived.set(name, value), () => kept.delete(name));
     kept.set(name, pending);
   }
   return pending;
 }
 
-export const loadProfile = (cc: string) => read<Profile>(`profile/${cc}.json`);
-export const loadPlace = (cc: string) => read<PlaceMap>(`places/${cc}.json`);
-export const loadGeo = (cc: string) => read<Geo>(`geo/${cc}.json`);
-export const loadTexts = (cc: string) => read<Texts>(`text/${cc}.json`);
-export const loadFarmland = (cc: string) => read<Farmland>(`farm/${cc}.json`);
+/** Reads the files of one kind. `peek` returns a file that has arrived before. */
+export type Loader<T> = ((key: string) => Promise<T>) & { peek: (key: string) => T | undefined };
+const files = <T,>(name: (key: string) => string): Loader<T> =>
+  Object.assign((key: string) => read<T>(name(key)), { peek: (key: string) => arrived.get(name(key)) as T | undefined });
+
+export const loadProfile = files<Profile>(cc => `profile/${cc}.json`);
+export const loadPlace = files<PlaceMap>(cc => `places/${cc}.json`);
+export const loadGeo = files<Geo>(cc => `geo/${cc}.json`);
+export const loadTexts = files<Texts>(cc => `text/${cc}.json`);
+export const loadFarmland = files<Farmland>(cc => `farm/${cc}.json`);
 export const loadTransport = (cc: string) => read<Transport>(`transport/${cc}.json`);
 export const loadWorld = () => read<WorldLabels>('world.json');
-export const loadWorldValues = (id: string) => read<WorldValues>(`world/${id}.json`);
+export const loadWorldValues = files<WorldValues>(id => `world/${id}.json`);
 export const loadSearch = () => read<SearchList>('search.json');
 export const imageUrl = (kind: 'relief' | 'density' | 'rain' | 'warmth', file: string) => `${import.meta.env.BASE_URL}data/atlas/${kind}/${file}`;
 

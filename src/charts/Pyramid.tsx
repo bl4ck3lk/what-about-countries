@@ -21,7 +21,7 @@ export function Pyramid({ men, women, most, year }: { men: number[]; women: numb
     <div ref={box} className="chart">
       <ul className="chart-keys split"><li><i className="block" style={{ background: MEN }} />Men</li><li><i className="block" style={{ background: WOMEN }} />Women</li></ul>
       <div className="chart-box">
-        <svg width={width} height={height} role="img" tabIndex={0} aria-label={`People by age and sex in ${year}. Use the up and down arrow keys to read each age group.`}
+        <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0} aria-label={`People by age and sex in ${year}. Use the up and down arrow keys to read each age group.`}
           onPointerMove={e => { const i = 20 - Math.floor((e.clientY - e.currentTarget.getBoundingClientRect().top) / row); setAge(i >= 0 && i <= 20 ? i : null); }}
           onPointerLeave={() => setAge(null)} onBlur={() => setAge(null)}
           onKeyDown={e => { const n = { ArrowUp: Math.min(20, (age ?? -1) + 1), ArrowDown: Math.max(0, (age ?? 21) - 1) }[e.key]; if (n !== undefined) { e.preventDefault(); setAge(n); } }}>

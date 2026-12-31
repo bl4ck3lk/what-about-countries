@@ -50,10 +50,10 @@ export function Culture() {
 }
 
 function Holidays() {
-  const { country, almanac } = usePanel();
+  const { country, almanac, still } = usePanel();
   const all = useLoaded(loadHolidays), tz = almanac?.[country.iso2]?.tz ?? 'UTC', today = localDate(tz, new Date());
   const next = Object.entries(all?.[country.iso2] ?? {}).filter(([date]) => date >= today).sort().slice(0, 10);
-  if (!next.length) return null;
+  if (!next.length || still) return null;
   return (
     <Part title="Next public holidays">
       <dl className="facts dates">{next.map(([date, name]) => <div key={date}><dt>{new Date(date).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</dt><dd>{name.replaceAll("'", '’')}</dd></div>)}</dl>

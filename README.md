@@ -8,12 +8,14 @@ Each page has its own link:
 
 | Link | Page |
 | --- | --- |
-| `#/BR` | Brazil |
-| `#/BR/farming` | farming in Brazil |
-| `#/BR/farming/region/PA` | the state of Pará, on the farming map |
-| `#/BR/city/recife` | the city of Recife |
-| `#/world/gdppc` | GDP per person in all countries |
-| `#/about` | sources, licences and methods |
+| `/brazil` | Brazil |
+| `/brazil/farming` | farming in Brazil |
+| `/brazil/farming/region/para` | the state of Pará, on the farming map |
+| `/brazil/city/recife` | the city of Recife |
+| `/world/gdp-per-person` | GDP per person in all countries |
+| `/about` | sources, licences and methods |
+
+Country codes (`/br`), other names (`/holland`) and the old links (`/#/BR`) lead to the same pages.
 
 ## Run locally
 
@@ -37,11 +39,15 @@ bun run preview
 
 The `checks` workflow runs the first three commands on each pull request and on `main`.
 
-Serve the generated `dist/` directory at the root of a static site. The atlas needs no application server, database or API keys.
+`bun run build` also writes each page as an HTML file with its text and figures, so that search engines and link previews can read it: about 6,350 files, plus `sitemap.xml` and `robots.txt`. `scripts/prerender.mjs` stops the build when a page lacks its figures or a link leads nowhere. Pages with fewer than 60 words stay out of the sitemap. Cities have no file of their own; their links open with the page of the country, and the app then shows the city.
+
+Serve the generated `dist/` directory at the root of a static site that serves `brazil.html` at `/brazil` and follows the rules in `public/_redirects`. Cloudflare does both. The atlas needs no application server, database or API keys.
 
 ## Deployment
 
-The repository is connected to Cloudflare Pages. Each merge to `main` publishes the site at <https://what-about-countries.pages.dev>. The preview image address in `index.html` uses that address; change it there if the site moves.
+The repository is connected to Cloudflare Pages. Each merge to `main` publishes the site at <https://what-about-countries.pages.dev>.
+
+The main address is <https://wac.earth>, set as `SITE` in `src/atlas/page.ts`. The links for search engines, the sitemap and the preview images start with it, so the domain must be a custom domain of the Pages project before a release that names it.
 
 The commands below publish the same build by hand as Cloudflare Workers static assets.
 
@@ -75,4 +81,4 @@ The atlas data in `public/data/atlas/`, `src/data/indicators.json` and `src/data
 
 Run `bun run build:places` after you edit a region file or an alias. The tests fail when the index is stale. Run `bun run fetch:almanac` at least once a year, because the holiday calendar ends with next year. Review the diff before you commit it.
 
-The share preview uses `public/og.png`. Some services need a full address for the image. After you choose a domain, write the full address in the `og:image` tag in `index.html`.
+The share preview uses `public/og.png`. `src/prerender.tsx` writes its full address, the title and the description into each page.
