@@ -18,7 +18,7 @@ from common import OUT, PLACES, RAW, WORK, each, write_json
 from goods import CROPS
 from relief import climate, sample, shapes_of
 
-# Class limits and colours. The app shows the same values in its legends (src/atlas/scales.ts).
+# Class limits and colours. The app shows the same limits (src/atlas/scales.ts) and colours (src/colours.css) in its legends. A test compares them.
 DENSITY = ([1, 5, 25, 100, 250, 1000, 5000], ["e9dcee", "d3b9de", "b98fca", "9c66b3", "7d4397", "5e2678", "3d1452"])
 RAIN = ([0, 50, 250, 500, 1000, 1500, 2000, 3000], ["e3edf4", "c0d7e7", "9bc0da", "74a6c9", "4f89b3", "316b98", "19507b", "083558"])
 WARMTH = ([-99, -10, 0, 5, 10, 15, 20, 25, 28], ["2f5f98", "6d93bd", "a3bdd5", "cfdbe3", "ebe7df", "f3cfab", "e9a877", "d67a4b", "b04a2b"])

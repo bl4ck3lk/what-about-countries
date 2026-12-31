@@ -4,28 +4,35 @@ import { INDICATORS, type GoodGroup, type Indicator } from './data';
 /** Class limits and colours. `scripts/atlas/layers.py` paints the images with the same limits and colours. */
 export interface Classes { limits: number[]; colours: string[]; labels: string[] }
 
+/** The steps of a scale. The colours themselves stand in src/colours.css, for the light and for the dark page. */
+const steps = (scale: string, count = 7) => Array.from({ length: count }, (_, i) => `var(--${scale}-${i + 1})`);
+
 const between = (limits: number[], text: (v: number) => string) =>
   limits.map((from, i) => i === limits.length - 1 ? `${text(from)} or more` : `${text(from)} to ${text(limits[i + 1])}`);
 
 export const DENSITY: Classes = {
   limits: [1, 5, 25, 100, 250, 1000, 5000],
-  colours: ['#e9dcee', '#d3b9de', '#b98fca', '#9c66b3', '#7d4397', '#5e2678', '#3d1452'],
+  colours: steps('purple'),
   labels: ['1 to 5', '5 to 25', '25 to 100', '100 to 250', '250 to 1,000', '1,000 to 5,000', '5,000 or more'],
 };
 export const RAIN: Classes = {
   limits: [0, 50, 250, 500, 1000, 1500, 2000, 3000],
-  colours: ['#e3edf4', '#c0d7e7', '#9bc0da', '#74a6c9', '#4f89b3', '#316b98', '#19507b', '#083558'],
+  colours: steps('rain', 8),
   labels: ['under 50', '50 to 250', '250 to 500', '500 to 1,000', '1,000 to 1,500', '1,500 to 2,000', '2,000 to 3,000', '3,000 or more'],
 };
 export const WARMTH: Classes = {
   limits: [-99, -10, 0, 5, 10, 15, 20, 25, 28],
-  colours: ['#2f5f98', '#6d93bd', '#a3bdd5', '#cfdbe3', '#ebe7df', '#f3cfab', '#e9a877', '#d67a4b', '#b04a2b'],
+  colours: steps('warmth', 9),
   labels: ['under −10', '−10 to 0', '0 to 5', '5 to 10', '10 to 15', '15 to 20', '20 to 25', '25 to 28', '28 or more'],
 };
+/** Settings that turn the pictures of these three into the colours of the dark page: light and dark change places, each hue stays.
+ *  MapLibre applies them to a pixel in this order. */
+export const NIGHT = { 'raster-hue-rotate': 180, 'raster-saturation': 0.25, 'raster-brightness-min': 0.96, 'raster-brightness-max': 0.14 };
+
 /** Income of a region compared with the country's average, in percent. */
 export const RELATIVE: Classes = {
   limits: [0, 50, 75, 90, 110, 133, 200],
-  colours: ['#9a4a1c', '#cf8048', '#ecc2a0', '#e9e7e2', '#a9c9e0', '#5b93bf', '#22608f'],
+  colours: steps('around'),
   labels: ['under half', '50 to 75%', '75 to 90%', '90 to 110%', '110 to 133%', '133 to 200%', 'more than double'],
 };
 /** Growth of income since 1990 compared with the country's growth: 1 = the same. */
@@ -35,13 +42,9 @@ export const GROWTH: Classes = {
   labels: ['far slower', 'slower', 'a little slower', 'like the country', 'a little faster', 'faster', 'far faster'],
 };
 
-const BLUE = ['#dce9f5', '#b9d3ea', '#8fb8dc', '#639bc9', '#3f7db0', '#275f92', '#12406b'];
-const PURPLE = DENSITY.colours;
-const GREEN = ['#e1ecd6', '#c2dbb0', '#9bc487', '#72a961', '#4f8b45', '#346c30', '#1d4c1e'];
-const OCHRE = ['#f7e3d0', '#efc6a0', '#e3a26d', '#d07f42', '#b26027', '#8c4718', '#61300f'];
-const TEAL = ['#d8ecea', '#b0d8d4', '#82bfba', '#55a39e', '#348681', '#1f6864', '#0e4946'];
+export const RAMPS = { BLUE: steps('blue'), PURPLE: DENSITY.colours, GREEN: steps('green'), OCHRE: steps('ochre'), TEAL: steps('teal') };
+const { BLUE, PURPLE, GREEN, OCHRE, TEAL } = RAMPS;
 const RAMP: Record<Indicator['subject'], string[]> = { land: GREEN, people: PURPLE, economy: BLUE, finance: TEAL, farming: GREEN, energy: OCHRE, transport: BLUE, government: TEAL };
-export const RAMPS = { BLUE, PURPLE, GREEN, OCHRE, TEAL };
 const DIVERGING = RELATIVE.colours;
 
 export const classOf = (classes: Classes, v: number) => {
@@ -81,10 +84,10 @@ export function quantileClasses(values: number[], ramp: string[], text: (v: numb
 
 /** Classes for a statistic that can be above or below a natural middle, such as growth. */
 export function divergingClasses(values: number[], middle: number, text: (v: number) => string): Classes {
-  const steps = [...new Set(limitsAt(values.map(v => Math.abs(v - middle)), [0.2, 0.5, 0.8]))].filter(v => v > 0).sort((x, y) => x - y);
-  if (!steps.length) steps.push(1);
-  const limits = [-Infinity, ...[...steps].reverse().map(s => middle - s), ...steps.map(s => middle + s)];
-  const colours = steps.length === 3 ? DIVERGING : steps.length === 2 ? DIVERGING.filter((_, i) => i !== 0 && i !== 6) : [DIVERGING[1], DIVERGING[3], DIVERGING[5]];
+  const distances = [...new Set(limitsAt(values.map(v => Math.abs(v - middle)), [0.2, 0.5, 0.8]))].filter(v => v > 0).sort((x, y) => x - y);
+  if (!distances.length) distances.push(1);
+  const limits = [-Infinity, ...[...distances].reverse().map(d => middle - d), ...distances.map(d => middle + d)];
+  const colours = distances.length === 3 ? DIVERGING : distances.length === 2 ? DIVERGING.filter((_, i) => i !== 0 && i !== 6) : [DIVERGING[1], DIVERGING[3], DIVERGING[5]];
   const labels = limits.map((from, i) => i === 0 ? `under ${text(limits[1])}` : i === limits.length - 1 ? `${text(from)} or more` : `${text(from)} to ${text(limits[i + 1])}`);
   return { limits, colours, labels };
 }
@@ -95,27 +98,22 @@ export function statClasses(id: string, values: number[], text: (v: number) => s
 }
 
 /** One colour per product group. The symbol in the marker names the product, so colour is only a second cue. */
-export const GROUP_COLOUR: Record<GoodGroup, string> = {
-  fuel: '#3c4753', precious: '#a87b00', steel: '#8b3a2b', base: '#b35a1f', tech: '#0f766e', industrial: '#5a4aa8', building: '#6b7280',
-};
+export const goodColour = (group: GoodGroup) => `var(--good-${group})`;
 
 /** The ink of the passport stamps of each continent, and its lighter tone for the map of the passport */
-export const INKS: Record<Region, [ink: string, tone: string]> = {
-  Africa: ['#96601c', '#cfae80'], Americas: ['#2f6b4a', '#92b8a1'], Asia: ['#a63d36', '#d59a94'],
-  Europe: ['#2f5c96', '#92aed1'], Oceania: ['#6b4c92', '#b3a0cb'], Antarctica: ['#4d5b68', '#a4aeb7'],
-};
+export const inkOf = (region: Region) => `var(--stamp-${region.toLowerCase()})`, toneOf = (region: Region) => `var(--seen-${region.toLowerCase()})`;
 
 /** The three kinds of World Heritage, in the order of UNESCO's list */
-export const HERITAGE: [string, string][] = [['Cultural', '#8a5a00'], ['Natural', '#3a7a3c'], ['Mixed', '#6a5795']];
+export const HERITAGE: [string, string][] = [['Cultural', 'var(--heritage-culture)'], ['Natural', 'var(--heritage-nature)'], ['Mixed', 'var(--heritage-mixed)']];
 
 export const FUELS: [string, string][] = [
-  ['Coal', '#3c4753'], ['Gas', '#c2683a'], ['Oil', '#7c3f1d'], ['Nuclear', '#7a4fc0'], ['Hydro', '#257de0'], ['Wind', '#00a287'], ['Solar', '#e39b00'],
-  ['Biomass', '#4c8b2b'], ['Geothermal', '#c93b52'], ['Waste', '#8a8f98'], ['Other', '#8a8f98'],
+  ...['Coal', 'Gas', 'Oil', 'Nuclear', 'Hydro', 'Wind', 'Solar', 'Biomass', 'Geothermal'].map((fuel): [string, string] => [fuel, `var(--fuel-${fuel.toLowerCase()})`]),
+  ['Waste', 'var(--fuel-other)'], ['Other', 'var(--fuel-other)'],
 ];
-export const fuelColour = (fuel: string) => FUELS.find(f => f[0] === fuel)?.[1] ?? '#8a8f98';
+export const fuelColour = (fuel: string) => FUELS.find(f => f[0] === fuel)?.[1] ?? 'var(--fuel-other)';
 
 /** Chart colours in the order in which series take them (checked for colour-blind readers). */
-export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+export const SERIES = steps('series', 8);
 
 const CROP_SLOT: Record<string, number> = {
   'Wheat': 3, 'Maize': 1, 'Rice': 2, 'Soya beans': 5, 'Sugar cane': 6, 'Cotton': 0, 'Coffee': 7, 'Oil palm': 4, 'Barley': 0, 'Potatoes': 4, 'Rapeseed': 2, 'Sunflowers': 1, 'Olives': 5, 'Grapes': 6,
@@ -131,4 +129,4 @@ export function cropColours(crops: string[]): Map<string, string> {
   for (const crop of late) { const [slot] = free; free.delete(slot); out.set(crop, SERIES[slot]); }
   return new Map(crops.slice(0, 8).map(c => [c, out.get(c)!]));
 }
-export const OTHER_CROP = '#a3a89f';
+export const OTHER_CROP = 'var(--other-crop)';

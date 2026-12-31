@@ -1,7 +1,7 @@
 import { FORECAST_AFTER, GOODS, GOOD_GROUPS, INDICATORS, SOURCES, type GoodGroup, type Num, type PlaceMap, type WorldValues } from '../atlas/data';
 import { compact, fixed, fullDate, inText, large, statUnit, statValue, whole } from '../atlas/format';
 import { ESTIMATES, croplandShare, densityOf, latestIncome, livestockUnits, nationalIncome, popSource, relativeGrowth, relativeIncome } from '../atlas/regions';
-import { DENSITY, FUELS, GROUP_COLOUR, GROWTH, HERITAGE, INKS, OTHER_CROP, RAIN, RAMPS, RELATIVE, WARMTH, colourOf, cropColours, quantileClasses, statClasses, type Classes } from '../atlas/scales';
+import { DENSITY, FUELS, GROWTH, HERITAGE, OTHER_CROP, RAIN, RAMPS, RELATIVE, WARMTH, colourOf, cropColours, goodColour, quantileClasses, statClasses, toneOf, type Classes } from '../atlas/scales';
 import type { Stamp } from '../atlas/passport';
 import type { Subject } from '../atlas/route';
 import { codes, type Visas } from '../data/almanac';
@@ -76,7 +76,7 @@ export function statView(stat: string, world: WorldValues | undefined, year?: nu
 export function exploredView(stamps: Stamp[]): View {
   const own = new Map(stamps.map(s => [s.cc, s.date]));
   return {
-    id: 'passport', name: 'My passport', paint: { kind: 'countries', colours: new Map(stamps.map(({ cc }) => [cc, INKS[COUNTRY_BY_ISO2.get(cc)!.region][1]])) },
+    id: 'passport', name: 'My passport', paint: { kind: 'countries', colours: new Map(stamps.map(({ cc }) => [cc, toneOf(COUNTRY_BY_ISO2.get(cc)!.region)])) },
     country: cc => { const date = own.get(cc); return date ? `First opened on ${fullDate(date)}` : own.has(cc) ? 'Explored' : 'Still to explore'; },
   };
 }
@@ -85,7 +85,7 @@ export interface SceneInput { cc: string; subject: Subject; map?: PlaceMap; crop
 
 /** Where the passport of a country goes without a visa. */
 function passportView(cc: string, visas: Visas): View {
-  const [free, online] = visas.passports[cc].map(codes), rules = [['No visa', RAMPS.TEAL[5]], ['Visa on arrival or online', RAMPS.TEAL[2]], ['Visa before travel', '#e8d9c5']] as const;
+  const [free, online] = visas.passports[cc].map(codes), rules = [['No visa', RAMPS.TEAL[5]], ['Visa on arrival or online', RAMPS.TEAL[2]], ['Visa before travel', 'var(--visa)']] as const;
   const colours = new Map(Object.keys(visas.passports).filter(to => to !== cc).map(to => [to, rules[free.has(to) ? 0 : online.has(to) ? 1 : 2][1]]));
   return {
     id: 'passport', name: 'Visas', paint: { kind: 'countries', colours },
@@ -150,7 +150,7 @@ export function viewsFor({ cc, subject, map, crops, stat, world, visas, pick }: 
         {
           id: 'sites', name: 'Mines, wells and works', paint: { kind: 'sites', good: pick },
           legend: {
-            title: groups.size ? 'Mines, wells and works' : 'No mapped sites', items: (Object.keys(GOOD_GROUPS) as GoodGroup[]).filter(g => groups.has(g)).map(g => ({ label: GOOD_GROUPS[g], colour: GROUP_COLOUR[g] })),
+            title: groups.size ? 'Mines, wells and works' : 'No mapped sites', items: (Object.keys(GOOD_GROUPS) as GoodGroup[]).filter(g => groups.has(g)).map(g => ({ label: GOOD_GROUPS[g], colour: goodColour(g) })),
             note: 'The symbol names the product. USGS Minerals Yearbook 2024 and older USGS maps, Wikidata, Jasansky et al.',
           },
         },
@@ -166,7 +166,7 @@ export function viewsFor({ cc, subject, map, crops, stat, world, visas, pick }: 
     }
     case 'transport': return [{
       id: 'transport', name: 'Transport', paint: { kind: 'transport' },
-      legend: { title: 'Transport', hint: 'Zoom in to see more airports and ports.', note: 'Natural Earth, OurAirports.', items: [{ label: 'Railway', shape: 'rail', colour: '#39434e' }, { label: 'Main road', shape: 'line', colour: '#c8893a' }, { label: 'Airport with scheduled flights', icon: 'plane' }, { label: 'Sea port', icon: 'anchor' }] },
+      legend: { title: 'Transport', hint: 'Zoom in to see more airports and ports.', note: 'Natural Earth, OurAirports.', items: [{ label: 'Railway', shape: 'rail', colour: 'var(--map-rail)' }, { label: 'Main road', shape: 'line', colour: 'var(--map-road)' }, { label: 'Airport with scheduled flights', icon: 'plane' }, { label: 'Sea port', icon: 'anchor' }] },
     }];
     case 'regions': return regions.length > 1
       ? [{ id: 'political', name: 'Regions', paint: { kind: 'political' }, value: i => { const r = regions[i]; return r?.pop ? r.popYear ? `${large(r.pop)} people in ${r.popYear}` : `about ${large(r.pop)} people` : null; } }, relief]
