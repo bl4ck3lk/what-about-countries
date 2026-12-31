@@ -2,19 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { LocateFixed, Minus, Plus, X } from 'lucide-react';
 import { feature } from 'topojson-client';
 import type { FeatureCollection } from 'geojson';
-import type { GeometryCollection, Topology } from 'topojson-specification';
-import { loadTexts, loadWorld, type Site } from '../atlas/data';
+import { loadOutlines, loadTexts, loadWorld, type Site } from '../atlas/data';
 import { shorten, whole } from '../atlas/format';
 import { useFile } from '../atlas/useFile';
 import { AtlasMap as Controller, type Hit, type PlaceOnMap } from './controller';
 import { describe, hatchedKind, heritageKind, plantSource, siteOutput, siteSource, type Description } from './describe';
 import type { View } from './scenes';
 import { Legend } from './Legend';
-
-const loadCountries = () => fetch(`${import.meta.env.BASE_URL}data/world-50m.topo.json`).then(answer => {
-  if (!answer.ok) throw new Error(`world map: ${answer.status}`);
-  return answer.json() as Promise<Topology<{ countries: GeometryCollection }>>;
-});
 
 interface Props {
   /** The country that is open, and its files when they have arrived */
@@ -53,7 +47,7 @@ export function AtlasMap(props: Props) {
     let live = true, controller: Controller | undefined;
     // The pills on the map are pictures with text, so their font has to be there first.
     const font = document.fonts.load('600 10.5px "Atlas Sans Semibold"').catch(() => undefined);
-    Promise.all([loadCountries(), loadWorld(), font]).then(([topology, world]) => {
+    Promise.all([loadOutlines('50m'), loadWorld(), font]).then(([topology, world]) => {
       if (!live || !box.current) return;
       controller = new Controller(box.current, feature(topology, topology.objects.countries) as FeatureCollection, world);
       controller.onHover = (hit, { x, y }) => {

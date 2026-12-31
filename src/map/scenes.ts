@@ -1,7 +1,8 @@
 import { FORECAST_AFTER, GOODS, GOOD_GROUPS, INDICATORS, SOURCES, type GoodGroup, type Num, type PlaceMap, type WorldValues } from '../atlas/data';
 import { compact, fixed, fullDate, inText, large, statUnit, statValue, whole } from '../atlas/format';
 import { ESTIMATES, croplandShare, densityOf, latestIncome, livestockUnits, nationalIncome, popSource, relativeGrowth, relativeIncome } from '../atlas/regions';
-import { DENSITY, FUELS, GROUP_COLOUR, GROWTH, HERITAGE, OTHER_CROP, RAIN, RAMPS, RELATIVE, WARMTH, colourOf, cropColours, quantileClasses, statClasses, type Classes } from '../atlas/scales';
+import { DENSITY, FUELS, GROUP_COLOUR, GROWTH, HERITAGE, INKS, OTHER_CROP, RAIN, RAMPS, RELATIVE, WARMTH, colourOf, cropColours, quantileClasses, statClasses, type Classes } from '../atlas/scales';
+import type { Stamp } from '../atlas/passport';
 import type { Subject } from '../atlas/route';
 import { codes, type Visas } from '../data/almanac';
 import { COUNTRY_BY_ISO2 } from '../data/countries';
@@ -68,6 +69,15 @@ export function statView(stat: string, world: WorldValues | undefined, year?: nu
       note: `${year ? `${year}, or the last earlier figure` : 'Latest year of each country'}. Grey: no data. ${SOURCES[t.src][0]}.`,
     },
     country: cc => { const value = values.get(cc); return value ? `${statValue(stat, value[0])} in ${value[1]}` : 'No data'; },
+  };
+}
+
+/** The countries in the reader's passport, in the ink of their stamps */
+export function exploredView(stamps: Stamp[]): View {
+  const own = new Map(stamps.map(s => [s.cc, s.date]));
+  return {
+    id: 'passport', name: 'My passport', paint: { kind: 'countries', colours: new Map(stamps.map(({ cc }) => [cc, INKS[COUNTRY_BY_ISO2.get(cc)!.region][1]])) },
+    country: cc => { const date = own.get(cc); return date ? `First opened on ${fullDate(date)}` : own.has(cc) ? 'Explored' : 'Still to explore'; },
   };
 }
 

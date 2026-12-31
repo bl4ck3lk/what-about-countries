@@ -1,3 +1,4 @@
+import type { Region } from '../types/country';
 import { INDICATORS, type GoodGroup, type Indicator } from './data';
 
 /** Class limits and colours. `scripts/atlas/layers.py` paints the images with the same limits and colours. */
@@ -96,6 +97,12 @@ export function statClasses(id: string, values: number[], text: (v: number) => s
 /** One colour per product group. The symbol in the marker names the product, so colour is only a second cue. */
 export const GROUP_COLOUR: Record<GoodGroup, string> = {
   fuel: '#3c4753', precious: '#a87b00', steel: '#8b3a2b', base: '#b35a1f', tech: '#0f766e', industrial: '#5a4aa8', building: '#6b7280',
+};
+
+/** The ink of the passport stamps of each continent, and its lighter tone for the map of the passport */
+export const INKS: Record<Region, [ink: string, tone: string]> = {
+  Africa: ['#96601c', '#cfae80'], Americas: ['#2f6b4a', '#92b8a1'], Asia: ['#a63d36', '#d59a94'],
+  Europe: ['#2f5c96', '#92aed1'], Oceania: ['#6b4c92', '#b3a0cb'], Antarctica: ['#4d5b68', '#a4aeb7'],
 };
 
 /** The three kinds of World Heritage, in the order of UNESCO's list */

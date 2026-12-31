@@ -125,16 +125,17 @@ export interface WorldLabels {
   towns: [string, number, number, number, string, number][];
   water: [string, number, number, number, number, number][];
 }
+export type Outlines = Topology<{ countries: GeometryCollection<{ iso2: string; name: string }> }>;
 export interface WorldValues { v: Record<string, Series>; src?: Record<string, string> }
 export interface SearchList { regions: [string, number, string, string?][]; towns: [string, number, string, number, string?][] }
 
 const kept = new Map<string, Promise<unknown>>(), arrived = new Map<string, unknown>();
 
-/** Reads one file once. A failed read is forgotten, so that a later attempt can succeed. */
+/** Reads one file of `public/data` once. A failed read is forgotten, so that a later attempt can succeed. */
 function read<T>(name: string): Promise<T> {
   let pending = kept.get(name) as Promise<T> | undefined;
   if (!pending) {
-    pending = fetch(`${import.meta.env.BASE_URL}data/atlas/${name}`).then(answer => {
+    pending = fetch(`${import.meta.env.BASE_URL}data/${name}`).then(answer => {
       if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
       return answer.json() as Promise<T>;
     });
@@ -149,15 +150,17 @@ export type Loader<T> = ((key: string) => Promise<T>) & { peek: (key: string) =>
 const files = <T,>(name: (key: string) => string): Loader<T> =>
   Object.assign((key: string) => read<T>(name(key)), { peek: (key: string) => arrived.get(name(key)) as T | undefined });
 
-export const loadProfile = files<Profile>(cc => `profile/${cc}.json`);
-export const loadPlace = files<PlaceMap>(cc => `places/${cc}.json`);
-export const loadGeo = files<Geo>(cc => `geo/${cc}.json`);
-export const loadTexts = files<Texts>(cc => `text/${cc}.json`);
-export const loadFarmland = files<Farmland>(cc => `farm/${cc}.json`);
-export const loadTransport = (cc: string) => read<Transport>(`transport/${cc}.json`);
-export const loadWorld = () => read<WorldLabels>('world.json');
-export const loadWorldValues = files<WorldValues>(id => `world/${id}.json`);
-export const loadSearch = () => read<SearchList>('search.json');
+export const loadProfile = files<Profile>(cc => `atlas/profile/${cc}.json`);
+export const loadPlace = files<PlaceMap>(cc => `atlas/places/${cc}.json`);
+export const loadGeo = files<Geo>(cc => `atlas/geo/${cc}.json`);
+export const loadTexts = files<Texts>(cc => `atlas/text/${cc}.json`);
+export const loadFarmland = files<Farmland>(cc => `atlas/farm/${cc}.json`);
+export const loadTransport = (cc: string) => read<Transport>(`atlas/transport/${cc}.json`);
+export const loadWorld = () => read<WorldLabels>('atlas/world.json');
+export const loadWorldValues = files<WorldValues>(id => `atlas/world/${id}.json`);
+export const loadSearch = () => read<SearchList>('atlas/search.json');
+/** The outlines of all countries, at a scale of 1:50 million */
+export const loadOutlines = files<Outlines>(scale => `world-${scale}.topo.json`);
 export const imageUrl = (kind: 'relief' | 'density' | 'rain' | 'warmth', file: string) => `${import.meta.env.BASE_URL}data/atlas/${kind}/${file}`;
 
 export const isCapital = (t: TownRow) => ((t[5] ?? 0) & 1) > 0;

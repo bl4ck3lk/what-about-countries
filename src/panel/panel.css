@@ -200,3 +200,17 @@ table.rows + .quiet { margin-top: 10px; }
 .stations button:hover { background: var(--tint); }
 .stations svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
 .stations small { display: block; color: var(--soft); font-size: 12.5px; }
+
+/* Passport stamps */
+.stamp { display: block; width: 100%; rotate: var(--turn); }
+.stamp circle { fill: none; stroke: currentColor; }
+.stamp text { fill: currentColor; font-family: var(--sans); font-weight: 600; text-anchor: middle; text-transform: uppercase; }
+.stamp-shape { fill: currentColor; opacity: .62; }
+.stamp.fresh { animation: press .34s cubic-bezier(.2, .9, .3, 1); }
+/* A larger start would make the page wider than a phone for a moment. */
+@keyframes press { from { scale: 1.2; opacity: 0; } 50% { opacity: 1; } 70% { scale: .96; } }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px 20px; margin: 24px 0 8px; }
+.stamps a { display: block; border-radius: 50%; transition: scale .16s; }
+.stamps a:hover { scale: 1.05; }
+.own-stamp { flex: none; width: 96px; min-height: 96px; margin: -4px 0 0 auto; }
+.own-stamp a { display: block; border-radius: 50%; }

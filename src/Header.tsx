@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { SUBJECTS, routePath, type Route } from './atlas/route';
 import { inText } from './atlas/format';
+import { useStamps } from './atlas/passport';
 import { Flag } from './components/Flag';
 import type { Place } from './types/country';
 import { Search } from './Search';
 
 export function Header({ route }: { route: Route }) {
+  const { length } = useStamps();
   return (
     <header className="head">
       <a className="logo" href="/">What About Countries</a>
@@ -13,6 +15,7 @@ export function Header({ route }: { route: Route }) {
       <nav aria-label="Site">
         <a href={routePath({ subject: 'overview', stat: 'gdppc' })} aria-current={!route.cc && !!route.stat ? 'page' : undefined}>Compare countries</a>
         <a href="/about" aria-current={route.about ? 'page' : undefined}>About the data</a>
+        <a href="/passport" aria-current={route.passport ? 'page' : undefined}>Passport{length > 0 && <b>{length}<span className="sr-only"> countries</span></b>}</a>
       </nav>
     </header>
   );

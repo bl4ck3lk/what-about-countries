@@ -53,7 +53,7 @@ export function About() {
         <p>The border files and the lists of power stations in this atlas are derived from OpenStreetMap. They are available under the <a {...external} className="text-link" href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
       </Part>
       <Part title="Privacy">
-        <p>The atlas has no accounts, no advertising and no tracking. Maps and figures come from this site alone. Three things ask another service, and only on the page “Culture”: covers of films, books and songs load from Metahub, Open Library and the Cover Art Archive; the radio asks the Radio Browser directory when you press the button; a voice for phrases can come from your browser’s speech service. The passport that you choose stays in your browser.</p>
+        <p>The atlas has no accounts, no advertising and no tracking. Maps and figures come from this site alone. Three things ask another service, and only on the page “Culture”: covers of films, books and songs load from Metahub, Open Library and the Cover Art Archive; the radio asks the Radio Browser directory when you press the button; a voice for phrases can come from your browser’s speech service. The passport that you choose for the visa map and the stamps in “<a className="text-link" href="/passport">My passport</a>”, with their dates, stay in your browser.</p>
       </Part>
     </>
   );

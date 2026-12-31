@@ -23,9 +23,9 @@ const TITLES: Record<Subject, string> = {
   culture: 'culture, phrases, films, World Heritage and visas',
 };
 /** The title of the browser tab and of the result in a search engine. `part` is the name of the open region or city. */
-export function pageTitle({ cc, subject, region, stat, about, missing }: Route, part?: string) {
+export function pageTitle({ cc, subject, region, stat, about, passport, missing }: Route, part?: string) {
   const country = getCountryByIso2(cc);
-  const own = missing ? 'Page not found' : about ? 'About the data: sources, licences and methods'
+  const own = missing ? 'Page not found' : about ? 'About the data: sources, licences and methods' : passport ? 'My passport'
     : country ? part ? `${part}, ${country.name}: ${region ? 'people, income, farming and mines' : 'population, position and surroundings'}` : `${country.name}: ${TITLES[subject]}`
     : stat ? `${INDICATORS[stat].label}: world map and ranking of countries` : '';
   return own ? `${own} | ${SITE_NAME}` : `${SITE_NAME}: a world atlas of maps and figures`;
