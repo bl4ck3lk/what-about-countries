@@ -128,7 +128,7 @@ function Sites({ sites }: { sites: Site[] }) {
         </select>
       </label>
       <Table key={chosen} label={`Mines, wells and works of ${inText(country.name)}`} rows={rows} columns={columns} id={s => sites.indexOf(s)} start="" noun="sites" />
-      <p className="source">Largest first. Source: USGS Minerals Yearbook 2024 and older USGS maps, Wikidata, Jasansky et al. Each site on the map names its own source.</p>
+      <p className="source">In order of the estimated value of the output. Where the sources give no capacity, the order is rough. Source: USGS Minerals Yearbook 2024 and older USGS maps, Wikidata, Jasansky et al. Each site on the map names its own source.</p>
     </Part>
   );
 }

@@ -151,6 +151,7 @@ describe('Power stations', () => {
   it('says how much of the national capacity the list holds', () => {
     expect(plantCover({ cover: { Burned: 98, Hydro: 101 } })).toBe('');
     expect(plantCover({ cover: { Burned: 98, Wind: 7, Solar: 3 } })).toBe('The map shows 7% of the wind capacity and 3% of the solar capacity of the country; solar panels on roofs are not included.');
+    expect(plantCover({ cover: { Wind: 7, Hydro: 40, Burned: 60 } })).toBe('The map shows 7% of the wind capacity, 40% of the hydropower capacity and 60% of the coal, gas, oil and biomass capacity of the country.');
     expect(plantCover({ cover: { Nuclear: 262 } })).toBe('The listed nuclear stations have more capacity than the national statistics count. Some may be newer than the statistics, idle, damaged or closed.');
   });
 

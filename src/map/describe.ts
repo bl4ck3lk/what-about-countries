@@ -29,7 +29,7 @@ const PLANT_KINDS: Record<string, string> = { Burned: 'coal, gas, oil and biomas
  */
 export function plantCover({ cover = {}, known }: Pick<PlaceMap, 'cover' | 'known'> = {}, sums = false): string {
   const all = Object.entries(sums && known || cover), low = all.filter(([, share]) => share < 75), high = all.filter(([, share]) => share > 125);
-  const parts = low.map(([kind, share]) => `${share}% of the ${PLANT_KINDS[kind] ?? kind} capacity`).join(', ').replace(/, ([^,]*)$/, ' and $1');
+  const shares = low.map(([kind, share]) => `${share}% of the ${PLANT_KINDS[kind] ?? kind} capacity`), parts = [shares.slice(0, -1).join(', '), ...shares.slice(-1)].filter(Boolean).join(' and ');
   const held = parts && `${parts} of the country${low.some(([kind]) => kind === 'Solar') ? '; solar panels on roofs are not included' : ''}`;
   return [
     known && (sums ? 'The sums count every station that the sources know. The list and the map show only the largest ones of the country.' : `The map shows only the largest stations${held && `: ${held}`}.`),
