@@ -31,10 +31,10 @@ export function TownCard({ index }: { index: number }) {
       <p className="lead">{closed(what ? sentence(what) : role)}</p>
       <Facts rows={[
         ['People', pop > 0 && <>{people(pop)} {year ? `in ${year}` : isGuess(t) && <Estimate />}<small>{ordinal(rank)} of the {towns.length} cities and towns in this atlas</small>
-          {isGuess(t) && <small>People in the dense area around the town, from the WorldPop grid of 2025. The published figures disagree with it.</small>}
+          {isGuess(t) && <small>People in the dense area around the town, from the WorldPop grid of 2025. No published figure fits the town itself.</small>}
           {isUrban(t) && <small>The figure covers the urban area with its suburbs.</small>}
           {around && <small>The urban area with its suburbs has {people(around)} people ({aroundYear}).</small>}
-          {wide && <small>The whole district has {people(wide)} people.</small>}
+          {wide && <small>The whole administrative area has {people(wide)} people.</small>}
           {land && <small>The figure covers the whole municipality of {km2(land)}, not only the built-up town.</small>}</>],
         ['Role', what && (isCapital(t) || (isSeat(t) && region)) ? role : undefined],
         ['Region', region && <a href={routeHash({ cc: country.iso2, subject: route.subject, region: regionSlug(region.k) })}>{region.n}</a>],

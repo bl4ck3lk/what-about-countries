@@ -50,7 +50,7 @@ export function townSource(towns: TownRow[]): { listed: boolean; others: boolean
   return { listed: known.some(t => isListed(t) || t[15]), others: !known.length || known.some(t => !isListed(t)), note: [
     years.length > 0 && `Census or official estimate, ${years[0] === last ? last : `${years[0]} to ${last}`}.`,
     years.length < known.length && (years.length ? 'The source states no year for the other figures.' : known.length > 1 && 'The years differ.'),
-    known.some(isGuess) && 'Estimates come from the WorldPop grid, where the sources disagree with each other.',
+    known.some(isGuess) && 'Estimates come from the WorldPop grid, where no published figure fits the town.',
   ].filter(Boolean).join(' ') };
 }
 

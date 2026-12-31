@@ -90,7 +90,7 @@ export interface RegionInfo {
 }
 export type TownRow = [name: string, lng: number, lat: number, pop: number, region?: number, flags?: number, elev?: Num, local?: string | null,
   what?: string | null, air?: string | null, port?: string | null, tz?: Num,
-  /** People of the whole district around a town */ wide?: Num, /** km² of the municipality that the figure for people covers */ land?: Num,
+  /** People of the whole administrative area around a town */ wide?: Num, /** km² of the municipality that the figure for people covers */ land?: Num,
   /** Year of the figure for people */ year?: Num, /** People of the urban area around the city */ around?: Num, aroundYear?: Num];
 export interface Site {
   n: string; at?: [number, number]; r?: number; g: [key: string, capacity?: Num, unit?: string | null, form?: string | null, shared?: Num][];

@@ -304,14 +304,56 @@ WRONG = {"The two official languages are English and French.",
          "The House of Representatives has eighteen standing committees ranging in size from 20 to 50 members and the Senate has sixteen ranging from 10 to 45 members.", "Each of the above periods is marked by a dramatic change from the preceding time period, providing a way to define the history."}
 
 
-def tidy(text, limit=430):
+# Pronunciations, numbers of references and notes to the editors in square brackets, positions that stand there twice, the name of a picture:
+# "Nikki [ni.ki] is", "in 2010.[1]", "the 2022 census [INDEC]", "at 33.3036°N 62.14°E / 33.3036; 62.14"
+NOISE = re.compile(r"(?:\s*(?:[A-Z][a-z]+(?: pronunciation)?: ?|pronounced ))?\s*\[(?:[^\]]*[ˈˌː\u0250-\u02af\u0300-\u036f][^\]]*|[a-zæøœ]{1,4}(?:\.[a-zæøœ]{1,4})+|[\d\s¹²³]+|[a-c]|fr|fa|de|es|INDEC|link removed|disputed statement)\]"
+                   r"|\ufeff?\s*/ ?-?\d+\.\d+; ?-?\d+\.\d+|\s*Archived \d{4}-\d\d-\d\d at the Wayback Machine|^.{0,80}\.(?:jpe?g|png|svg) (?=[A-Z])")
+
+
+def commas(text):
+    """People with a comma before the last three digits: "a population of 40.090" is 40,090, but "an area of 38.447 km²" stays."""
+    out, end = "", 0
+    for m in re.finditer(r"(?<![\d.,-])\d{1,3}(?:\.\d{3})+(?![\d.,]*\d)", text):
+        out += text[end : m.start()]; end, after = m.end(), text[m.end() : m.end() + 24]
+        people = re.match(r" (?:inhabitants|people|persons|residents|males|females|of them)\b", after) or re.search(r"\bpopulations?\b(?!.*\bdensity\b)[^.;]*$", out[-70:]) and not re.match(r"\s*(?:[mb]illion|k?m\b|k?m²|sq|hectare|%|/)", after)
+        out += m[0].replace(".", ",") if people else m[0]
+    return out + text[end:]
+
+
+def paired(text):
+    """Every bracket with its partner: a lone ")" goes, a lone "(" is closed before the next comma or at the end of the sentence."""
+    out, opened = [], []
+    for c in text:
+        if c == ")" and not opened: continue
+        if c == ")": opened.pop()
+        if c == "(": opened.append(len(out))
+        out.append(c)
+    text = "".join(out)
+    for at in reversed(opened):
+        at += re.search(r",(?= )|\.(?= [A-Z]|$)|$", text[at:]).start(); text = f"{text[:at]}){text[at:]}"
+    return text
+
+
+def mend(text, name=None):
+    """An introduction without the faults that lost templates leave in the plain text. `name` stands in when the subject is lost."""
+    text = re.sub(r"^((?:(?! is | was | lies )[^()]){2,120}?)[ ,;]*\([^()]*?[,;]?(?= (?:is|was|lies) )", lambda m: m[1] + "," * ("," in m[1]), text)  # "Kushtia (Bengali: কুষ্টিয়া is a city"
+    if name:
+        text = re.sub(rf"^{re.escape(name)}(?=(?:is|was) )", lambda m: f"{name} ", text)  # "Emmeloordis the administrative centre"
+        text = re.sub(r"^(?:(?:(?!\. )[^()]){0,200}?\),? )?(?=(?:is|was) )", lambda m: f"{name} ", text, count=1)  # "is a town in Norway", "Wynyard wi-nyuhd) is a town"
+    text = re.sub(r"(\d) (\d{4} [Cc]ensus\))", r"\1 (\2", text.replace(" (a and ", " and "))
+    text = re.sub(r"(?<=[a-z\d)])\.(?=[A-Z][a-z])", ". ", re.sub(r"(?<=[a-z]),(?=[A-Za-z])", ", ", text))
+    return commas(re.sub(r"^((?:(?! is | was )[^,.;()]){2,60})[,;]+(?= (?:is|was) )", r"\1", text))  # "Ratlam, is a city"
+
+
+def tidy(text, limit=430, name=None):
     """First sentences of an introduction, without pronunciations and other names in brackets."""
-    text = re.sub(r"\b(k?m|mi)([23])\b", lambda m: m[1] + "²³"[int(m[2]) - 2], re.sub(r"\s+", " ", text or "").strip())
-    text = re.sub(r"\(\s*;\s*", "(", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text))  # "Semey (; Kazakh: …", "[[Middle Mortlock Islands]]"
+    text = NOISE.sub("", re.sub(r"\s+", " ", text or "").strip())
+    text = re.sub(r"\b(k?m|mi)([23])\b", lambda m: m[1] + "²³"[int(m[2]) - 2], text.strip())
+    text = re.sub(r"\(\s*[;,]\s*", "(", re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text))  # "Semey (; Kazakh: …", "[[Middle Mortlock Islands]]"
     head, tail = text[:700], text[700:]
     for _ in range(4):
         head = re.sub(r"\s*\((?:[^()])*\)", lambda m: m.group(0) if re.fullmatch(r"\s*\((?:[\d,.]+ (?:sq )?(?:mi|ft|km²?|m|miles|feet)|\d[\d,.\s–-]*)\)", m.group(0)) else "", head)
-    text = neat(re.sub(r"\s+([,.;:])", r"\1", re.sub(r",\s*,", ",", head) + tail))
+    text = mend(neat(re.sub(r"\s+([,.;:])", r"\1", re.sub(r",\s*,", ",", head) + tail)), name)
     text = curly(re.sub(r',(?=\.)|(?<=[^.]\.)(["”]?)\.(?!\.)', r"\1", text))
     sentences = []
     for piece in re.findall(r".+?(?:[.!?](?=\s+[A-Z0-9\"“‘(])|$)", text):
@@ -331,7 +373,7 @@ def tidy(text, limit=430):
         if out and len(out) + len(sentence) > limit:
             break
         out += sentence
-    out = out.strip()
+    out = paired(out.strip())
     if len(out) <= limit + 160:
         return out
     stops = [m.start() for m in re.finditer(r"[;,] ", out[:limit])]

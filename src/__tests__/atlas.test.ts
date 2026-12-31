@@ -131,7 +131,7 @@ describe('Regions', () => {
     expect(townSource([town(900, 2018, 16), town(800, 2024, 16), town(0)])).toEqual({ listed: true, others: false, note: 'Census or official estimate, 2018 to 2024.' });
     expect(townSource([town(900, 2018, 16), town(800, 2024)])).toEqual({ listed: true, others: true, note: 'Census or official estimate, 2018 to 2024.' });
     expect(townSource([town(900, 2020), town(800)]).note).toBe('Census or official estimate, 2020. The source states no year for the other figures.');
-    expect(townSource([town(900), town(800, undefined, 4)])).toEqual({ listed: false, others: true, note: 'The years differ. Estimates come from the WorldPop grid, where the sources disagree with each other.' });
+    expect(townSource([town(900), town(800, undefined, 4)])).toEqual({ listed: false, others: true, note: 'The years differ. Estimates come from the WorldPop grid, where no published figure fits the town.' });
   });
 
   it('counts people per km² of land, without the large lakes', () => {
