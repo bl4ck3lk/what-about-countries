@@ -10,6 +10,7 @@ The report is report.md in that folder.
 import json
 import math
 import re
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
@@ -128,10 +129,12 @@ def energy(profiles):
     import nation as n
     if missing := [k for k in ("electricity", "fuels", "oil reserves", "gas reserves") if k in held]:
         held["energy"] = "needs " + ", ".join(missing); return []
-    new = json.loads(json.dumps(curly(n.energy()))); had = lambda blocks, part: sum(1 for b in blocks if b.get(part))
-    for part in ("electricity", "primary", "output", "history", "use", "reserves", "capacity"):
-        a, b = had([p.get("energy", {}) for p in profiles.values()], part), had(new.values(), part)
-        if b < 0.9 * a: held["energy"] = f"has {b} of {a} places for “{part}”"; return []
+    new = json.loads(json.dumps(curly(n.energy())))
+    # Places for each block, and for each fuel in it: ("reserves", "oil") -> 98
+    count = lambda blocks: Counter(name for b in blocks for part, v in b.items() for name in [(part,), *((part, fuel) for fuel in (v if isinstance(v, dict) else ()))])
+    after = count(new.values())
+    for name, places in count(p.get("energy", {}) for p in profiles.values()).items():
+        if after[name] < 0.9 * places - 1: held["energy"] = f"has {after[name]} of {places} places for “{', '.join(name)}”"; return []
     changed = []
     for cc, p in profiles.items():
         if p.get("energy", {}) == new[cc]: continue
@@ -160,6 +163,7 @@ def published_outlines(name, cc):
             rings = [r for r in map(ring, part) if len(r) > 3]
             if rings: shapes.append(shapely.make_valid(shapely.Polygon(rings[0], rings[1:]))); keys.append(g["properties"].get("i", -1))
     if name == "countries": return gpd.GeoDataFrame({"cc": [cc]}, geometry=[shapely.union_all(shapes)])
+    if not read(OUT / f"places/{cc}.json").get("regions"): shapes, keys = [], []  # the map file holds the whole place there
     return gpd.GeoDataFrame({"key": keys}, geometry=shapes)
 
 

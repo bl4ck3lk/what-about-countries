@@ -14,7 +14,7 @@ export interface Indicator {
   section: string; label: string; pre: string; suf: string; style: 'c' | 'f'; dec: number; src: string;
   /** The natural middle of the scale, such as 0 for growth. Without one, the scale runs from low to high. */
   around?: number;
-  /** The last year with results, where forecasts of the source begin earlier than FORECAST_AFTER. */
+  /** The last year with results, where forecasts of the source begin earlier than FORECAST_AFTER. It counts for all places, so that a ranking compares one year. */
   until?: number;
 }
 export const INDICATORS = indicatorTable.table as unknown as Record<string, Indicator>;
