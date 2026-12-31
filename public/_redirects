@@ -1,0 +1,4 @@
+# A region has one page for all subjects, and a city opens with the page of its country. The app then reads the address.
+/:country/:subject/region/:name /:country/region/:name 200
+/:country/:subject/city/:name /:country/:subject 200
+/:country/city/:name /:country 200

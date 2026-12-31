@@ -6,11 +6,7 @@ import catalog from '../data/media.json';
 
 await Promise.all(ALL_COUNTRIES.map(loadDossier));
 
-function render(code: string, kind: 'movie' | 'book' | 'song') {
-  return renderToStaticMarkup(
-    <CulturalPicks country={peekDossier(getCountryByIso2(code)!)!} kind={kind} onSelect={() => {}} />
-  );
-}
+const render = (code: string) => renderToStaticMarkup(<CulturalPicks country={peekDossier(getCountryByIso2(code)!)!} />);
 
 describe('Cultural picks', () => {
   it('keeps catalog identifiers scoped to known countries and services', () => {
@@ -29,32 +25,33 @@ describe('Cultural picks', () => {
   });
 
   it('pairs the poster and film link, and offers a direct trailer and book edition', () => {
-    const movie = render('JP', 'movie');
-    expect(movie).toContain('https://images.metahub.space/poster/medium/tt0245429/img');
-    expect(movie).toContain('https://letterboxd.com/imdb/tt0245429');
-    expect(movie).toContain('https://www.youtube.com/watch?v=QRQMNr5gQ8k');
-    expect(movie).toContain('https://covers.openlibrary.org/b/olid/OL24240971M-M.jpg?default=false');
-    expect(render('JP', 'book')).toContain('https://openlibrary.org/books/OL24240971M');
+    const page = render('JP');
+    expect(page).toContain('https://images.metahub.space/poster/medium/tt0245429/img');
+    expect(page).toContain('https://letterboxd.com/imdb/tt0245429');
+    expect(page).toContain('https://www.youtube.com/watch?v=QRQMNr5gQ8k');
+    expect(page).toContain('https://covers.openlibrary.org/b/olid/OL24240971M-M.jpg?default=false');
+    expect(page).toContain('https://openlibrary.org/books/OL24240971M');
   });
 
   it('opens matched songs and falls back independently for each service', () => {
-    const song = render('BR', 'song');
+    const page = render('BR');
     const { title, creator } = peekDossier(getCountryByIso2('BR')!)!.culture.song;
     const query = encodeURIComponent(`${title} ${creator}`);
-    expect(song).toContain('https://music.apple.com/us/song/1473969682');
-    expect(song).toContain('https://music.youtube.com/search?q=' + query);
-    expect(song).toContain('https://open.spotify.com/search/' + query);
-    expect(render('GB', 'song')).toContain('https://open.spotify.com/track/404wwPAxFU5W2fvNUb1MlE');
-    expect(song).toContain('https://coverartarchive.org/release/');
+    expect(page).toContain('https://music.apple.com/us/song/1473969682');
+    expect(page).toContain('https://music.youtube.com/search?q=' + query);
+    expect(page).toContain('https://open.spotify.com/search/' + query);
+    expect(render('GB')).toContain('https://open.spotify.com/track/404wwPAxFU5W2fvNUb1MlE');
+    expect(page).toContain('https://coverartarchive.org/release/');
   });
 
-  it('keeps the illustrations and searches when no catalog match exists', () => {
-    const movie = render('WF', 'movie');
-    expect(movie).not.toContain('<img');
-    expect(movie.match(/class="pick-cover /g)).toHaveLength(3);
-    expect(movie).toContain('https://letterboxd.com/search/Wallis%20et%20Futuna');
-    expect(movie).toContain('https://www.youtube.com/results?search_query=Wallis%20et%20Futuna');
-    expect(render('WF', 'book')).toContain('https://openlibrary.org/search?q=The%20Wallisians');
-    expect(render('WF', 'song')).toContain('https://music.apple.com/us/search?term=Soamako');
+  it('says that a link is a search when no catalog match exists', () => {
+    const page = render('WF');
+    expect(page).not.toContain('<img');
+    expect(page.match(/class="cover"/g)).toHaveLength(3);
+    expect(page).toContain('https://letterboxd.com/search/Wallis%20et%20Futuna');
+    expect(page).toContain('https://www.youtube.com/results?search_query=Wallis%20et%20Futuna');
+    expect(page).toContain('https://openlibrary.org/search?q=The%20Wallisians');
+    expect(page).toContain('https://music.apple.com/us/search?term=Soamako');
+    expect(page).toContain('>Search Apple Music<');
   });
 });

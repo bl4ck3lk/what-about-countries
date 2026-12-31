@@ -5,6 +5,7 @@ import { feature } from 'topojson-client';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 import type { FeatureCollection, Geometry } from 'geojson';
 import type { CountryDossier, PhraseType, Region } from '../src/types/country.ts';
+import { validateAtlas } from './validate-atlas.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -113,11 +114,6 @@ function validateEntry(
   }
   if (!isFiniteNumberInRange(entry.lng, -180, 180)) {
     errors.push(`${prefix}: lng must be a number in [-180, 180] (got ${JSON.stringify(entry.lng)})`);
-  }
-  if (!isFiniteNumberInRange(entry.zoomAltitude, 0.3, 3.0)) {
-    errors.push(
-      `${prefix}: zoomAltitude must be a number in [0.3, 3.0] (got ${JSON.stringify(entry.zoomAltitude)})`
-    );
   }
 
   if (!Array.isArray(entry.officialLanguages) || entry.officialLanguages.length === 0) {
@@ -263,8 +259,10 @@ async function main() {
     errors.push(`Failed to load/validate TopoJSON at ${TOPO_PATH}: ${(err as Error).message}`);
   }
 
+  const atlas = await validateAtlas(ROOT_DIR);
+  errors.push(...atlas.errors);
+
   const pinpointOnly = allEntries.filter((e) => !topoIso2s.has(e.iso2));
-  const microstateFlagged = allEntries.filter((e) => e.isMicrostate);
 
   console.log('=== What About Countries? Data Validation Summary ===');
   for (const fileName of REGION_FILES) {
@@ -274,7 +272,8 @@ async function main() {
   console.log(`  TopoJSON polygons (features):  ${topoPolygonCount}`);
   console.log(`  TopoJSON unique ISO2 codes:    ${topoIso2s.size}`);
   console.log(`  Pinpoint-only dossiers (no 50m polygon): ${pinpointOnly.length}`);
-  console.log(`  Dossiers flagged isMicrostate: ${microstateFlagged.length}`);
+
+  console.log(`  Atlas: ${atlas.summary}`);
 
   if (pinpointOnly.length > 0) {
     console.log(

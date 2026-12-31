@@ -2,8 +2,8 @@
 // The site itself never calls these services; it only reads the JSON written here.
 //
 //   IANA tz database   time zone of each capital            public domain
-//   World Bank         population, area, life expectancy…   CC BY 4.0
-//   Wikidata           article titles, World Heritage sites CC0
+//   World Bank         population, area                     CC BY 4.0
+//   Wikidata           article titles                       CC0
 //   Nager.Date         public holidays                      MIT
 //   Passport Index     visa requirements                    MIT (ilyankou/passport-index-dataset)
 import fs from 'node:fs/promises';
@@ -59,17 +59,13 @@ for (const code of codes) {
   almanac[code].tz = tz;
 }
 
-// --- World Bank: the most recent value of each indicator.
-const indicators = {
-  pop: 'SP.POP.TOTL', area: 'AG.SRF.TOTL.K2', life: 'SP.DYN.LE00.IN',
-  online: 'IT.NET.USER.ZS', urban: 'SP.URB.TOTL.IN.ZS',
-};
-for (const [key, id] of Object.entries(indicators)) {
+// --- World Bank: the most recent population and area. They only serve to find countries of a similar size;
+// the statistics that the site shows come from scripts/atlas.
+for (const [key, id] of [['pop', 'SP.POP.TOTL'], ['area', 'AG.SRF.TOTL.K2']]) {
   const [, rows] = await get(`https://api.worldbank.org/v2/country/all/indicator/${id}?format=json&mrnev=1&per_page=400`);
   for (const row of rows) {
     if (!codes.has(row.country.id) || row.value == null) continue;
-    almanac[row.country.id][key] = key === 'pop' || key === 'area' ? Math.round(row.value) : Math.round(row.value * 10) / 10;
-    if (key === 'pop') almanac[row.country.id].year = Number(row.date);
+    almanac[row.country.id][key] = Math.round(row.value);
   }
 }
 
@@ -100,7 +96,7 @@ for (const code of codes) {
   if (!almanac[code].area) miss('area', code);
 }
 
-// --- Wikidata: English Wikipedia and Wikivoyage titles, and World Heritage sites.
+// --- Wikidata: English Wikipedia and Wikivoyage titles.
 async function sparql(query) {
   const result = await get('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(query));
   return result.results.bindings.map(row => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, v.value])));
@@ -120,19 +116,6 @@ for (const key of ['wiki', 'voyage']) {
     const pick = options.find(option => option === names[code]) ?? options.sort((a, b) => a.length - b.length)[0];
     if (pick) almanac[code][key] = pick; else miss(key, code);
   }
-}
-// The fixed join order keeps this query inside the time limit of the service.
-const sites = await sparql(`SELECT ?id ?name ?iso ?coord WHERE {
-  hint:Query hint:optimizer "None".
-  ?site wdt:P757 ?id. ?site wdt:P17 ?c. ?c wdt:P297 ?iso. ?site wdt:P625 ?coord.
-  ?site rdfs:label ?name. FILTER(LANG(?name) = "en") }`);
-const seen = new Set();
-for (const { id, name, iso, coord } of sites.sort((a, b) => a.id.localeCompare(b.id) || a.iso.localeCompare(b.iso))) {
-  // Serial sites list each part as "1234-005". Keep one pin for the whole site.
-  const [lng, lat] = coord.match(/-?[\d.]+/g).map(Number);
-  if (!/^\d+$/.test(id) || !codes.has(iso) || seen.has(id + iso)) continue;
-  seen.add(id + iso);
-  (almanac[iso].sites ??= []).push([Number(id), name, Math.round(lat * 100) / 100, Math.round(lng * 100) / 100]);
 }
 
 // --- Nager.Date: nationwide public holidays for this year and the next.
@@ -166,5 +149,5 @@ await write('almanac.json', almanac);
 await write('holidays.json', holidays);
 await write('visas.json', { fetched, passports: visas });
 console.log(`Wrote almanac for ${codes.size} places, holidays for ${Object.keys(holidays).length}, ` +
-  `visa rules for ${Object.keys(visas).length} passports, ${seen.size} heritage sites.`);
+  `visa rules for ${Object.keys(visas).length} passports.`);
 for (const [kind, list] of Object.entries(gaps)) console.log(`No ${kind}: ${list.sort().join(' ')}`);

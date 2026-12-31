@@ -10,45 +10,43 @@
     "sovereignty": "Sovereign State",
     "lat": 17.0608,
     "lng": -61.7964,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wah gwaan?",
         "transliteration": "wah gwaan",
-        "english": "What's going on? / How are you?",
-        "context": "Warm Caribbean patois greeting that immediately drops formal barriers from St. John's markets to beachside lime spots.",
+        "english": "What’s going on? / How are you?",
+        "context": "Warm Caribbean patois greeting that immediately drops formal barriers from St. John’s markets to beachside lime spots.",
         "type": "greeting"
       },
       {
         "native": "Me deh yah, man",
         "transliteration": "mee deh yah, mahn",
-        "english": "I'm right here, doing alright",
-        "context": "The relaxed, authentic Antiguan answer to 'how are you'—locals smile wide when a visitor uses it with island cadence.",
+        "english": "I’m right here, doing alright",
+        "context": "The relaxed, authentic Antiguan answer to ‘how are you’—locals smile wide when a visitor uses it with island cadence.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Antigua famously boasts 365 beaches—one for every day of the year—and its sister island Barbuda is home to the Western Hemisphere's largest frigatebird sanctuary.",
-    "insiderKnowledge": "Never skip Sunday evening at Shirley Heights: locals and sailors gather above English Harbour for steelpan bands, reggae, rum punch, and sunset views over Nelson's Dockyard.",
+    "curiousFact": "Antigua famously boasts 365 beaches—one for every day of the year—and its sister island Barbuda is home to the Western Hemisphere’s largest frigatebird sanctuary.",
+    "insiderKnowledge": "Never skip Sunday evening at Shirley Heights: locals and sailors gather above English Harbour for steelpan bands, reggae, rum punch, and sunset views over Nelson’s Dockyard.",
     "culture": {
       "movie": {
         "title": "The Sweetest Mango",
         "creator": "Howard Allen",
         "year": 2001,
-        "note": "Antigua and Barbuda's first locally produced feature film, a breezy romantic comedy celebrating island life and returning diaspora."
+        "note": "Antigua and Barbuda’s first locally produced feature film, a breezy romantic comedy celebrating island life and returning diaspora."
       },
       "book": {
         "title": "A Small Place",
         "creator": "Jamaica Kincaid",
         "year": 1988,
-        "note": "A blazing, poetic essay-book by Antigua's celebrated author confronting colonialism, tourism, and fierce love for her homeland."
+        "note": "A blazing, poetic essay-book by Antigua’s celebrated author confronting colonialism, tourism, and fierce love for her homeland."
       },
       "song": {
         "title": "Workey Workey",
         "creator": "Burning Flames",
         "year": 1990,
-        "note": "Antigua's legendary soca band turned this high-energy track into an unstoppable Carnival road-march anthem across the Caribbean."
+        "note": "Antigua’s legendary soca band turned this high-energy track into an unstoppable Carnival road-march anthem across the Caribbean."
       }
     },
     "neighbors": ["KN", "DM", "LC"]
@@ -64,26 +62,25 @@
     "sovereignty": "Sovereign State",
     "lat": -38.4161,
     "lng": -63.6167,
-    "zoomAltitude": 1.45,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Che, todo bien?",
         "transliteration": "cheh, TOH-doh byehn",
         "english": "Hey, everything good?",
-        "context": "'Che' is Argentina's unmistakable conversational exclamation—drop it naturally in Buenos Aires and you sound like a porteño.",
+        "context": "‘Che’ is Argentina’s unmistakable conversational exclamation—drop it naturally in Buenos Aires and you sound like a porteño.",
         "type": "greeting"
       },
       {
         "native": "¡Qué buena onda!",
         "transliteration": "keh BWEH-nah OHN-dah",
         "english": "What great vibes!",
-        "context": "Used for cool people, great music, or generous gestures—Argentines live by 'buena onda' and love hearing it.",
+        "context": "Used for cool people, great music, or generous gestures—Argentines live by ‘buena onda’ and love hearing it.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Argentina has the highest number of psychologists per capita in the world (especially in Buenos Aires's 'Villa Freud' neighborhood), and it's where the first animated feature film ever made ('El Apóstol', 1917) was created.",
-    "insiderKnowledge": "When passed a gourd of yerba mate, never move the metal straw (bombilla) and only say 'gracias' when you've had enough—saying thank you tells the host to stop pouring for you.",
+    "curiousFact": "Argentina has the highest number of psychologists per capita in the world (especially in Buenos Aires’s ‘Villa Freud’ neighborhood), and it’s where the first animated feature film ever made (‘El Apóstol’, 1917) was created.",
+    "insiderKnowledge": "When passed a gourd of yerba mate, never move the metal straw (bombilla) and only say ‘gracias’ when you’ve had enough—saying thank you tells the host to stop pouring for you.",
     "culture": {
       "movie": {
         "title": "The Secret in Their Eyes (El secreto de sus ojos)",
@@ -117,15 +114,13 @@
     "sovereignty": "Sovereign State",
     "lat": 25.0343,
     "lng": -77.3963,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "What's da vibe, bey?",
         "transliteration": "wahts dah vyb, bay",
-        "english": "What's the vibe, friend?",
-        "context": "'Bey' (short for boy/buddy) is the quintessential Bahamian term of endearment for anyone you're chatting with.",
+        "english": "What’s the vibe, friend?",
+        "context": "‘Bey’ (short for boy/buddy) is the quintessential Bahamian term of endearment for anyone you’re chatting with.",
         "type": "greeting"
       },
       {
@@ -136,8 +131,8 @@
         "type": "funny"
       }
     ],
-    "curiousFact": "The Bahamas archipelago spans 700 islands and over 2,400 cays, and is home to Dean's Blue Hole on Long Island—at 202 meters, one of the deepest saltwater blue holes on Earth.",
-    "insiderKnowledge": "For real Bahamian soul, skip resort buffets and head to Nassau's Arawak Cay ('The Fish Fry') for fresh cracked conch—and if you're there at Christmas or New Year's, nothing rivals the booming cowbells and goatskin drums of Junkanoo.",
+    "curiousFact": "The Bahamas archipelago spans 700 islands and over 2,400 cays, and is home to Dean’s Blue Hole on Long Island—at 202 meters, one of the deepest saltwater blue holes on Earth.",
+    "insiderKnowledge": "For real Bahamian soul, skip resort buffets and head to Nassau’s Arawak Cay (‘The Fish Fry’) for fresh cracked conch—and if you’re there at Christmas or New Year’s, nothing rivals the booming cowbells and goatskin drums of Junkanoo.",
     "culture": {
       "movie": {
         "title": "Rain",
@@ -155,7 +150,7 @@
         "title": "Who Let the Dogs Out",
         "creator": "Baha Men",
         "year": 2000,
-        "note": "Nassau's Grammy-winning Junkanoo-pop explosion that turned a Caribbean carnival chant into a global stadium staple."
+        "note": "Nassau’s Grammy-winning Junkanoo-pop explosion that turned a Caribbean carnival chant into a global stadium staple."
       }
     },
     "neighbors": ["US", "CU", "HT"]
@@ -171,15 +166,13 @@
     "sovereignty": "Sovereign State",
     "lat": 13.1939,
     "lng": -59.5432,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wuhloss! How yuh doin'?",
         "transliteration": "wuh-LAHS, how yuh DOO-in",
         "english": "Whoa! How are you doing?",
-        "context": "Bajan dialect is warm and musical—greeting everyone you pass with 'Good morning' or 'Good afternoon' is mandatory island manners.",
+        "context": "Bajan dialect is warm and musical—greeting everyone you pass with ‘Good morning’ or ‘Good afternoon’ is mandatory island manners.",
         "type": "greeting"
       },
       {
@@ -209,7 +202,7 @@
         "title": "Pon de Replay",
         "creator": "Rihanna",
         "year": 2005,
-        "note": "Bridgetown's global icon fusing dancehall, soca, and pop to put Barbados permanently on the world's speakers."
+        "note": "Bridgetown’s global icon fusing dancehall, soca, and pop to put Barbados permanently on the world’s speakers."
       }
     },
     "neighbors": ["LC", "VC", "GD", "TT"]
@@ -225,14 +218,13 @@
     "sovereignty": "Sovereign State",
     "lat": 17.1899,
     "lng": -88.4976,
-    "zoomAltitude": 0.7,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Weh di go aan?",
         "transliteration": "weh dee goh ahn",
-        "english": "What's going on?",
-        "context": "Belizean Kriol unites the country's Mayan, Creole, Garifuna, and Mestizo communities—saying this earns instant warmth.",
+        "english": "What’s going on?",
+        "context": "Belizean Kriol unites the country’s Mayan, Creole, Garifuna, and Mestizo communities—saying this earns instant warmth.",
         "type": "greeting"
       },
       {
@@ -244,25 +236,25 @@
       }
     ],
     "curiousFact": "Belize is the only Central American country whose official language is English, and its offshore Barrier Reef is the second largest in the world—home to the iconic 300-meter-wide Great Blue Hole.",
-    "insiderKnowledge": "There is not a single McDonald's, Burger King, or Starbucks in the entire country; instead, every table holds a bottle of fiery Marie Sharp's habanero sauce, Belize's true national condiment.",
+    "insiderKnowledge": "There is not a single McDonald’s, Burger King, or Starbucks in the entire country; instead, every table holds a bottle of fiery Marie Sharp’s habanero sauce, Belize’s true national condiment.",
     "culture": {
       "movie": {
         "title": "The Mosquito Coast",
         "creator": "Peter Weir",
         "year": 1986,
-        "note": "Filmed deep in Belize's rivers and jungles, showcasing the country's untamed tropical beauty."
+        "note": "Filmed deep in Belize’s rivers and jungles, showcasing the country’s untamed tropical beauty."
       },
       "book": {
         "title": "Beka Lamb",
         "creator": "Zee Edgell",
         "year": 1982,
-        "note": "Belize's most beloved novel, chronicling a spirited teenage girl growing up in 1950s Belize City during the independence movement."
+        "note": "Belize’s most beloved novel, chronicling a spirited teenage girl growing up in 1950s Belize City during the independence movement."
       },
       "song": {
         "title": "Wátina",
         "creator": "Andy Palacio & The Garifuna Collective",
         "year": 2007,
-        "note": "A radiant, UNESCO-celebrated Garifuna paranda album that brought Belize's Afro-Indigenous soul to the world stage."
+        "note": "A radiant, UNESCO-celebrated Garifuna paranda album that brought Belize’s Afro-Indigenous soul to the world stage."
       }
     },
     "neighbors": ["MX", "GT", "HN"]
@@ -278,7 +270,6 @@
     "sovereignty": "Sovereign State",
     "lat": -16.2902,
     "lng": -63.5887,
-    "zoomAltitude": 1.2,
     "officialLanguages": ["Spanish", "Quechua", "Aymara", "Guaraní"],
     "phrases": [
       {
@@ -292,12 +283,12 @@
         "native": "¡Yapa, caserita!",
         "transliteration": "YAH-pah, kah-seh-REE-tah",
         "english": "A little extra, dear vendor!",
-        "context": "Asking your favorite market lady ('caserita') for a 'yapa' (a tiny bonus scoop of fruit or juice) is a cherished daily ritual.",
+        "context": "Asking your favorite market lady (‘caserita’) for a ‘yapa’ (a tiny bonus scoop of fruit or juice) is a cherished daily ritual.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Salar de Uyuni is the world's largest salt flat—so astonishingly flat and reflective after rain that NASA uses it to calibrate Earth-orbiting satellites—and La Paz runs the world's highest urban cable-car transit network.",
-    "insiderKnowledge": "Before taking your first sip of beer or chicha, spill a tiny drop onto the ground ('ch'alla') as a quiet thank-you to Pachamama (Mother Earth).",
+    "curiousFact": "Salar de Uyuni is the world’s largest salt flat—so astonishingly flat and reflective after rain that NASA uses it to calibrate Earth-orbiting satellites—and La Paz runs the world’s highest urban cable-car transit network.",
+    "insiderKnowledge": "Before taking your first sip of beer or chicha, spill a tiny drop onto the ground (‘ch’alla’) as a quiet thank-you to Pachamama (Mother Earth).",
     "culture": {
       "movie": {
         "title": "Utama",
@@ -309,13 +300,13 @@
         "title": "Raza de Bronce (Race of Bronze)",
         "creator": "Alcides Arguedas",
         "year": 1919,
-        "note": "A landmark Andean novel exposing the struggles and resilience of Bolivia's Indigenous Aymara communities."
+        "note": "A landmark Andean novel exposing the struggles and resilience of Bolivia’s Indigenous Aymara communities."
       },
       "song": {
         "title": "Llorando se fue",
         "creator": "Los Kjarkas",
         "year": 1981,
-        "note": "The haunting Bolivian saya classic that inspired the global 'Lambada' dance craze—and whose panpipes echo across the Andes."
+        "note": "The haunting Bolivian saya classic that inspired the global ‘Lambada’ dance craze—and whose panpipes echo across the Andes."
       }
     },
     "neighbors": ["BR", "PY", "AR", "CL", "PE"]
@@ -331,14 +322,13 @@
     "sovereignty": "Sovereign State",
     "lat": -14.235,
     "lng": -51.9253,
-    "zoomAltitude": 1.65,
     "officialLanguages": ["Portuguese"],
     "phrases": [
       {
         "native": "Tudo bem? / Tudo joia!",
         "transliteration": "TOO-doo beng / TOO-doo ZHOY-ah",
-        "english": "All good? / Everything's a jewel!",
-        "context": "Brazil's sunny, melodic greeting—almost always paired with a warm smile, a hug, or a thumbs-up.",
+        "english": "All good? / Everything’s a jewel!",
+        "context": "Brazil’s sunny, melodic greeting—almost always paired with a warm smile, a hug, or a thumbs-up.",
         "type": "greeting"
       },
       {
@@ -349,8 +339,8 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Brazil's Amazon rainforest generates roughly 20% of the world's river water flowing into the oceans, and São Paulo hosts the largest Japanese diaspora community outside Japan.",
-    "insiderKnowledge": "Never flash the American 'OK' hand gesture (thumb and index circle)—in Brazil it's an obscene insult! Use an enthusiastic thumbs-up instead, and remember that 'agora' (now) can still mean 20 minutes from now.",
+    "curiousFact": "Brazil’s Amazon rainforest generates roughly 20% of the world’s river water flowing into the oceans, and São Paulo hosts the largest Japanese diaspora community outside Japan.",
+    "insiderKnowledge": "Never flash the American ‘OK’ hand gesture (thumb and index circle)—in Brazil it’s an obscene insult. Use an enthusiastic thumbs-up instead, and remember that ‘agora’ (now) can still mean 20 minutes from now.",
     "culture": {
       "movie": {
         "title": "City of God (Cidade de Deus)",
@@ -362,7 +352,7 @@
         "title": "The Hour of the Star",
         "creator": "Clarice Lispector",
         "year": 1977,
-        "note": "A radiant, heartbreaking modernist gem about Macabéa, a quiet northeastern typist navigating Rio's indifference."
+        "note": "A radiant, heartbreaking modernist gem about Macabéa, a quiet northeastern typist navigating Rio’s indifference."
       },
       "song": {
         "title": "Garota de Ipanema (The Girl from Ipanema)",
@@ -384,32 +374,31 @@
     "sovereignty": "Sovereign State",
     "lat": 56.1304,
     "lng": -106.3468,
-    "zoomAltitude": 1.7,
     "officialLanguages": ["English", "French"],
     "phrases": [
       {
         "native": "Hey there! / Bonjour!",
         "transliteration": "hay thehr / bohn-ZHOOR",
         "english": "Hello!",
-        "context": "In Montreal, shopkeepers seamlessly greet you with 'Bonjour-Hi!'—pick either language and they switch effortlessly.",
+        "context": "In Montreal, shopkeepers seamlessly greet you with ‘Bonjour-Hi!’—pick either language and they switch effortlessly.",
         "type": "greeting"
       },
       {
         "native": "Double-double, please!",
         "transliteration": "DUH-buhl DUH-buhl pleez",
         "english": "Coffee with two creams and two sugars",
-        "context": "Canada's unofficial national coffee order at Tim Hortons—say it in a snowstorm wearing a 'toque' (beanie) and you're basically local.",
+        "context": "Canada’s unofficial national coffee order at Tim Hortons—say it in a snowstorm wearing a ‘toque’ (beanie) and you’re basically local.",
         "type": "funny"
       }
     ],
     "curiousFact": "Canada contains more than half of all the natural lakes on Earth (over 879,000), and its coastline is the longest of any country—stretching over 202,000 kilometers.",
-    "insiderKnowledge": "Canadians say 'sorry' so reflexively—even when someone else bumps into them—that several provinces passed 'Apology Acts' clarifying that saying 'sorry' is not a legal admission of guilt.",
+    "insiderKnowledge": "Canadians say ‘sorry’ so reflexively—even when someone else bumps into them—that several provinces passed ‘Apology Acts’ clarifying that saying ‘sorry’ is not a legal admission of guilt.",
     "culture": {
       "movie": {
         "title": "Incendies",
         "creator": "Denis Villeneuve",
         "year": 2010,
-        "note": "A shattering, Oscar-nominated Québécois masterpiece following twins unraveling their late mother's astonishing past."
+        "note": "A shattering, Oscar-nominated Québécois masterpiece following twins unraveling their late mother’s astonishing past."
       },
       "book": {
         "title": "Anne of Green Gables",
@@ -421,7 +410,7 @@
         "title": "Hallelujah",
         "creator": "Leonard Cohen",
         "year": 1984,
-        "note": "Montreal's poet laureate of gravel and grace crafting one of modern music's most transcendent hymns."
+        "note": "Montreal’s poet laureate of gravel and grace crafting one of modern music’s most transcendent hymns."
       }
     },
     "neighbors": ["US"]
@@ -437,14 +426,13 @@
     "sovereignty": "Sovereign State",
     "lat": -35.6751,
     "lng": -71.543,
-    "zoomAltitude": 1.45,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Hola po! ¿Cómo estai?",
         "transliteration": "OH-lah poh, KOH-moh ehs-TY",
         "english": "Hi there! How are you?",
-        "context": "Chileans end sentences with 'po' (short for 'pues')—tacking it onto 'sí po' or 'ya po' delights locals immediately.",
+        "context": "Chileans end sentences with ‘po’ (short for ‘pues’)—tacking it onto ‘sí po’ or ‘ya po’ delights locals immediately.",
         "type": "greeting"
       },
       {
@@ -455,8 +443,8 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Chile's Atacama Desert is the driest non-polar desert on Earth—some weather stations there have never recorded a single drop of rain—making its skies the premier window for the world's largest astronomical telescopes.",
-    "insiderKnowledge": "Chileans rarely eat a heavy sit-down dinner; instead, around 6–8 PM families gather for 'la once' (tea, crusty marraqueta bread, mashed avocado, and pastries)—and when a minor earthquake hits, locals barely pause their conversation.",
+    "curiousFact": "Chile’s Atacama Desert is the driest non-polar desert on Earth—some weather stations there have never recorded a single drop of rain—making its skies the premier window for the world’s largest astronomical telescopes.",
+    "insiderKnowledge": "Chileans rarely eat a heavy sit-down dinner; instead, around 6–8 PM families gather for ‘la once’ (tea, crusty marraqueta bread, mashed avocado, and pastries)—and when a minor earthquake hits, locals barely pause their conversation.",
     "culture": {
       "movie": {
         "title": "A Fantastic Woman (Una mujer fantástica)",
@@ -474,7 +462,7 @@
         "title": "Gracias a la Vida",
         "creator": "Violeta Parra",
         "year": 1966,
-        "note": "A luminous, achingly grateful folk hymn by Chile's beloved matriarch of Nueva Canción."
+        "note": "A luminous, achingly grateful folk hymn by Chile’s beloved matriarch of Nueva Canción."
       }
     },
     "neighbors": ["PE", "BO", "AR"]
@@ -490,26 +478,25 @@
     "sovereignty": "Sovereign State",
     "lat": 4.5709,
     "lng": -74.2973,
-    "zoomAltitude": 1.2,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Quiubo, parce!",
         "transliteration": "KYOO-boh, PAHR-seh",
-        "english": "What's up, buddy!",
-        "context": "Classic Medellín warmth—'parce' (short for parcero) is affectionate slang for a close friend across Colombia.",
+        "english": "What’s up, buddy!",
+        "context": "Classic Medellín warmth—‘parce’ (short for parcero) is affectionate slang for a close friend across Colombia.",
         "type": "greeting"
       },
       {
         "native": "¡Qué chévere!",
         "transliteration": "keh CHEH-veh-reh",
         "english": "How awesome!",
-        "context": "Colombians are famously polite and expressive—respond with '¡Con mucho gusto!' (with great pleasure) instead of 'de nada'.",
+        "context": "Colombians are famously polite and expressive—respond with ‘¡Con mucho gusto!’ (with great pleasure) instead of ‘de nada’.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Colombia has more bird species (nearly 2,000) than any other country on Earth, is the only South American nation bordering both the Pacific Ocean and the Caribbean Sea, and produces over 70% of the world's emeralds.",
-    "insiderKnowledge": "Always spell it 'Colombia' (never 'Columbia'), and don't be startled if someone drops melted white cheese directly into your hot chocolate in Bogotá—it's a beloved comfort classic.",
+    "curiousFact": "Colombia has more bird species (nearly 2,000) than any other country on Earth, is the only South American nation bordering both the Pacific Ocean and the Caribbean Sea, and produces over 70% of the world’s emeralds.",
+    "insiderKnowledge": "Always spell it ‘Colombia’ (never ‘Columbia’), and don’t be startled if someone drops melted white cheese directly into your hot chocolate in Bogotá—it’s a beloved comfort classic.",
     "culture": {
       "movie": {
         "title": "Embrace of the Serpent (El abrazo de la serpiente)",
@@ -527,7 +514,7 @@
         "title": "La Pollera Colorá",
         "creator": "Wilson Choperena & Juan Madera",
         "year": 1960,
-        "note": "Colombia's jubilant cumbia anthem celebrating the swirling red skirts of the Caribbean coast."
+        "note": "Colombia’s jubilant cumbia anthem celebrating the swirling red skirts of the Caribbean coast."
       }
     },
     "neighbors": ["PA", "VE", "BR", "PE", "EC"]
@@ -543,26 +530,25 @@
     "sovereignty": "Sovereign State",
     "lat": 9.7489,
     "lng": -83.7534,
-    "zoomAltitude": 0.75,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Pura Vida!",
         "transliteration": "POO-rah VEE-dah",
         "english": "Pure life! (Hello / Thank you / All good!)",
-        "context": "Costa Rica's all-purpose greeting, farewell, and life philosophy—it means slowing down and savoring every sunrise.",
+        "context": "Costa Rica’s all-purpose greeting, farewell, and life philosophy—it means slowing down and savoring every sunrise.",
         "type": "greeting"
       },
       {
         "native": "¡Tuanis, mae!",
         "transliteration": "TWAH-nees, my",
         "english": "Awesome, dude!",
-        "context": "Quintessential Tico slang—'mae' works for friends of any gender, and 'tuanis' means super cool.",
+        "context": "Quintessential Tico slang—‘mae’ works for friends of any gender, and ‘tuanis’ means super cool.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Costa Rica permanently abolished its standing army in 1948, redirecting military funds into education and conservation—and despite covering just 0.03% of Earth's surface, it shelters roughly 5% of the planet's biodiversity.",
-    "insiderKnowledge": "Outside major avenues, Costa Ricans rarely use street numbers for directions; instead you'll hear '200 meters north of the old fig tree, then 50 meters west of the red pulpería'.",
+    "curiousFact": "Costa Rica permanently abolished its standing army in 1948, redirecting military funds into education and conservation—and despite covering just 0.03% of Earth’s surface, it shelters roughly 5% of the planet’s biodiversity.",
+    "insiderKnowledge": "Outside major avenues, Costa Ricans rarely use street numbers for directions; instead you’ll hear ‘200 meters north of the old fig tree, then 50 meters west of the red pulpería’.",
     "culture": {
       "movie": {
         "title": "Clara Sola",
@@ -596,32 +582,31 @@
     "sovereignty": "Sovereign State",
     "lat": 21.5218,
     "lng": -77.7812,
-    "zoomAltitude": 0.95,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¿Qué bolá, asere?",
         "transliteration": "keh boh-LAH, ah-SEH-reh",
-        "english": "What's up, my friend?",
-        "context": "Havana's coolest, most authentic street greeting—hearing it from a visitor sparks instant laughter and fist bumps.",
+        "english": "What’s up, my friend?",
+        "context": "Havana’s coolest, most authentic street greeting—hearing it from a visitor sparks instant laughter and fist bumps.",
         "type": "greeting"
       },
       {
         "native": "¡No es fácil!",
         "transliteration": "noh ehs FAH-seel",
-        "english": "It's not easy!",
-        "context": "Spoken with a wry smile and a shrug, this is Cuba's universal philosophy for navigating everyday hurdles with wit and grace.",
+        "english": "It’s not easy!",
+        "context": "Spoken with a wry smile and a shrug, this is Cuba’s universal philosophy for navigating everyday hurdles with wit and grace.",
         "type": "funny"
       }
     ],
     "curiousFact": "Cuba is home to the bee hummingbird—the smallest bird on Earth, weighing less than a U.S. penny—and has one of the highest doctor-to-patient ratios in the world.",
-    "insiderKnowledge": "When walking up to any line in Cuba, always ask '¿El último?' ('Who's last?') so you claim your invisible spot in the queue—people often stand in the shade across the street while waiting their turn.",
+    "insiderKnowledge": "When walking up to any line in Cuba, always ask ‘¿El último?’ (‘Who’s last?’) so you claim your invisible spot in the queue—people often stand in the shade across the street while waiting their turn.",
     "culture": {
       "movie": {
         "title": "Strawberry and Chocolate (Fresa y chocolate)",
         "creator": "Tomás Gutiérrez Alea & Juan Carlos Tabío",
         "year": 1993,
-        "note": "Cuba's Oscar-nominated classic celebrating an unlikely, transformative friendship between a fiery young communist and a cultured gay artist in Havana."
+        "note": "Cuba’s Oscar-nominated classic celebrating an unlikely, transformative friendship between a fiery young communist and a cultured gay artist in Havana."
       },
       "book": {
         "title": "Before Night Falls",
@@ -633,7 +618,7 @@
         "title": "Chan Chan",
         "creator": "Buena Vista Social Club (Compay Segundo)",
         "year": 1997,
-        "note": "Four hypnotic guitar chords of Cuban son that carried Havana's golden-age musicians into living rooms worldwide."
+        "note": "Four hypnotic guitar chords of Cuban son that carried Havana’s golden-age musicians into living rooms worldwide."
       }
     },
     "neighbors": ["US", "BS", "JM", "HT", "MX"]
@@ -649,45 +634,43 @@
     "sovereignty": "Sovereign State",
     "lat": 15.415,
     "lng": -61.371,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Sa ka fèt?",
         "transliteration": "sah kah feht",
-        "english": "What's happening? (Kwéyòl)",
-        "context": "While English is official, Antillean Creole (Kwéyòl) is the island's heartbeat—open with this in Roseau and watch faces light up.",
+        "english": "What’s happening? (Kwéyòl)",
+        "context": "While English is official, Antillean Creole (Kwéyòl) is the island’s heartbeat—open with this in Roseau and watch faces light up.",
         "type": "greeting"
       },
       {
         "native": "Mwen la, tou dousman",
         "transliteration": "mwen lah, too doos-mahn",
-        "english": "I'm here, taking it easy",
-        "context": "The mellow, classic Kwéyòl reply—perfect after a hike through Dominica's emerald rainforests and hot springs.",
+        "english": "I’m here, taking it easy",
+        "context": "The mellow, classic Kwéyòl reply—perfect after a hike through Dominica’s emerald rainforests and hot springs.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Nicknamed the 'Nature Island', Dominica boasts 365 rivers, the world's second-largest thermally active Boiling Lake, and the world's first dedicated sperm whale marine reserve—plus its flag is one of only two national flags featuring purple.",
-    "insiderKnowledge": "Always pronounce it 'Dom-in-EE-ka' (never 'Do-MIN-i-ka'), and never confuse it with the Dominican Republic—locals are fiercely proud of their untouched volcanic paradise and Kalinago Indigenous heritage.",
+    "curiousFact": "Nicknamed the ‘Nature Island’, Dominica boasts 365 rivers, the world’s second-largest thermally active Boiling Lake, and the world’s first dedicated sperm whale marine reserve—plus its flag is one of only two national flags featuring purple.",
+    "insiderKnowledge": "Always pronounce it ‘Dom-in-EE-ka’ (never ‘Do-MIN-i-ka’), and never confuse it with the Dominican Republic—locals are fiercely proud of their untouched volcanic paradise and Kalinago Indigenous heritage.",
     "culture": {
       "movie": {
-        "title": "Pirates of the Caribbean: Dead Man's Chest",
+        "title": "Pirates of the Caribbean: Dead Man’s Chest",
         "creator": "Gore Verbinski",
         "year": 2006,
-        "note": "Showcases Dominica's jaw-dropping Indian River, emerald gorges, and towering waterfalls in all their wild glory."
+        "note": "Showcases Dominica’s jaw-dropping Indian River, emerald gorges, and towering waterfalls in all their wild glory."
       },
       "book": {
         "title": "Wide Sargasso Sea",
         "creator": "Jean Rhys",
         "year": 1966,
-        "note": "Dominica-born Jean Rhys's haunting, lushly written feminist prequel to 'Jane Eyre', steeped in the island's rain-drenched mountains."
+        "note": "Dominica-born Jean Rhys’s haunting, lushly written feminist prequel to ‘Jane Eyre’, steeped in the island’s rain-drenched mountains."
       },
       "song": {
         "title": "Balance Batty",
         "creator": "WCK (Windward Caribbean Kulture)",
         "year": 1990,
-        "note": "Dominica's trailblazing band invented Bouyon music, fusing traditional Jing Ping accordion rhythms with high-octane carnival drums."
+        "note": "Dominica’s trailblazing band invented Bouyon music, fusing traditional Jing Ping accordion rhythms with high-octane carnival drums."
       }
     },
     "neighbors": ["AG", "LC", "VC"]
@@ -703,26 +686,25 @@
     "sovereignty": "Sovereign State",
     "lat": 18.7357,
     "lng": -70.1627,
-    "zoomAltitude": 0.8,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Klk! (¿Qué lo qué?)",
         "transliteration": "keh loh keh",
-        "english": "What's up?!",
-        "context": "Dominican Spanish's iconic rapid-fire greeting—drop '¿Qué lo qué?' in Santo Domingo and you'll instantly earn a grin.",
+        "english": "What’s up?!",
+        "context": "Dominican Spanish’s iconic rapid-fire greeting—drop ‘¿Qué lo qué?’ in Santo Domingo and you’ll instantly earn a grin.",
         "type": "greeting"
       },
       {
         "native": "¡Dime a ver, tigre!",
         "transliteration": "DEE-meh ah vehr, TEE-greh",
-        "english": "Tell me what's going on, street-smart friend!",
-        "context": "In the DR, calling someone 'tigre' (or 'tíguere') is playful praise for being clever, charming, and resourceful.",
+        "english": "Tell me what’s going on, street-smart friend!",
+        "context": "In the DR, calling someone ‘tigre’ (or ‘tíguere’) is playful praise for being clever, charming, and resourceful.",
         "type": "funny"
       }
     ],
     "curiousFact": "Santo Domingo is the oldest continuously inhabited European-founded city in the Americas (1496), and the Dominican Republic is the only place on Earth where the ocean-blue gemstone larimar is found.",
-    "insiderKnowledge": "Baseball ('pelota') is woven into every neighborhood street corner, and a neighborhood 'colmado' (corner grocery) doubles as the local social club, domino hall, and open-air bachata dance floor after sunset.",
+    "insiderKnowledge": "Baseball (‘pelota’) is woven into every neighborhood street corner, and a neighborhood ‘colmado’ (corner grocery) doubles as the local social club, domino hall, and open-air bachata dance floor after sunset.",
     "culture": {
       "movie": {
         "title": "Cocote",
@@ -756,25 +738,24 @@
     "sovereignty": "Sovereign State",
     "lat": -1.8312,
     "lng": -78.1834,
-    "zoomAltitude": 0.9,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¿Cómo está? / ¡Hola, ñaño!",
         "transliteration": "KOH-moh ehs-TAH / OH-lah NYAH-nyoh",
         "english": "How are you? / Hey, brother!",
-        "context": "'Ñaño' (brother) and 'ñaña' (sister) come from Kichwa and are used lovingly among friends all across Ecuador.",
+        "context": "‘Ñaño’ (brother) and ‘ñaña’ (sister) come from Kichwa and are used lovingly among friends all across Ecuador.",
         "type": "greeting"
       },
       {
         "native": "¡Achachay!",
         "transliteration": "ah-chah-CHY",
-        "english": "Brrr, it's freezing!",
+        "english": "Brrr, it’s freezing!",
         "context": "A Kichwa-rooted exclamation heard constantly on chilly Andean mornings in Quito—locals smile when outsiders pick it up.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Because Earth bulges at the equator, the summit of Ecuador's Mount Chimborazo is the point on Earth's surface farthest from the center of the planet—and closest to the stars—beating Mount Everest by over 2 kilometers.",
+    "curiousFact": "Because Earth bulges at the equator, the summit of Ecuador’s Mount Chimborazo is the point on Earth’s surface farthest from the center of the planet—and closest to the stars—beating Mount Everest by over 2 kilometers.",
     "insiderKnowledge": "Panama hats actually come from Ecuador (handwoven in Montecristi from toquilla palm), and in 2008 Ecuador became the first country in the world to grant legally enforceable rights to Nature in its constitution.",
     "culture": {
       "movie": {
@@ -793,7 +774,7 @@
         "title": "Nuestro Juramento",
         "creator": "Julio Jaramillo",
         "year": 1957,
-        "note": "Guayaquil's velvet-voiced 'Nightingale of America' delivering a timeless bolero-pasillo played across all of Latin America."
+        "note": "Guayaquil’s velvet-voiced ‘Nightingale of America’ delivering a timeless bolero-pasillo played across all of Latin America."
       }
     },
     "neighbors": ["CO", "PE"]
@@ -809,26 +790,25 @@
     "sovereignty": "Sovereign State",
     "lat": 13.7942,
     "lng": -88.8965,
-    "zoomAltitude": 0.65,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Quiubo, chero!",
         "transliteration": "KYOO-boh, CHEH-roh",
-        "english": "What's up, pal!",
-        "context": "'Chero' is signature Salvadoran slang for a good friend—say it at a pupusería and you'll immediately get extra curtido.",
+        "english": "What’s up, pal!",
+        "context": "‘Chero’ is signature Salvadoran slang for a good friend—say it at a pupusería and you’ll immediately get extra curtido.",
         "type": "greeting"
       },
       {
         "native": "¡Qué chivo!",
         "transliteration": "keh CHEE-voh",
         "english": "How cool! (lit. What a goat!)",
-        "context": "El Salvador's unmistakable word for anything awesome—from Pacific surf breaks to volcanic sunsets.",
+        "context": "El Salvador’s unmistakable word for anything awesome—from Pacific surf breaks to volcanic sunsets.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Known as the 'Land of Volcanoes', tiny El Salvador packs over 20 volcanoes into an area the size of Massachusetts—including Izalco, which erupted so steadily for nearly 200 years that sailors called it the 'Lighthouse of the Pacific'.",
-    "insiderKnowledge": "Never eat a pupusa with a fork and knife! Authentic Salvadoran etiquette demands tearing into the warm cheese-and-bean-stuffed corn masa with your fingers, piled high with tangy pickled cabbage (curtido).",
+    "curiousFact": "Known as the ‘Land of Volcanoes’, tiny El Salvador packs over 20 volcanoes into an area the size of Massachusetts—including Izalco, which erupted so steadily for nearly 200 years that sailors called it the ‘Lighthouse of the Pacific’.",
+    "insiderKnowledge": "Never eat a pupusa with a fork and knife. Authentic Salvadoran etiquette demands tearing into the warm cheese-and-bean-stuffed corn masa with your fingers, piled high with tangy pickled cabbage (curtido).",
     "culture": {
       "movie": {
         "title": "Innocent Voices (Voces inocentes)",
@@ -846,7 +826,7 @@
         "title": "El Carbonero",
         "creator": "Pancho Lara",
         "year": 1934,
-        "note": "El Salvador's beloved second national anthem, celebrating the humble charcoal seller walking down from the volcanoes."
+        "note": "El Salvador’s beloved second national anthem, celebrating the humble charcoal seller walking down from the volcanoes."
       }
     },
     "neighbors": ["GT", "HN", "NI"]
@@ -862,33 +842,31 @@
     "sovereignty": "Sovereign State",
     "lat": 12.1165,
     "lng": -61.679,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wah happenin', boss?",
         "transliteration": "wah HAH-puh-nin, bahs",
-        "english": "What's happening, friend?",
-        "context": "Warm and friendly along St. George's horseshoe harbor—always greet drivers and shopkeepers before launching into a question.",
+        "english": "What’s happening, friend?",
+        "context": "Warm and friendly along St. George’s horseshoe harbor—always greet drivers and shopkeepers before launching into a question.",
         "type": "greeting"
       },
       {
         "native": "Yuh limin'?",
         "transliteration": "yuh LY-min",
         "english": "Are you hanging out / chilling?",
-        "context": "'Liming' is the high art of relaxed Caribbean socializing over spiced rum, music, and good conversation.",
+        "context": "‘Liming’ is the high art of relaxed Caribbean socializing over spiced rum, music, and good conversation.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Known as the 'Isle of Spice', Grenada is one of the world's top nutmeg producers—even placing a nutmeg pod on its national flag—and created the world's very first Underwater Sculpture Park in Molinere Bay.",
-    "insiderKnowledge": "Every Grenadian swears by 'Oil Down', a rich one-pot feast of breadfruit, salted meat, dumplings, callaloo, and turmeric simmered in coconut milk—and nutmeg ice cream is a non-negotiable island treat.",
+    "curiousFact": "Known as the ‘Isle of Spice’, Grenada is one of the world’s top nutmeg producers—even placing a nutmeg pod on its national flag—and created the world’s very first Underwater Sculpture Park in Molinere Bay.",
+    "insiderKnowledge": "Every Grenadian swears by ‘Oil Down’, a rich one-pot feast of breadfruit, salted meat, dumplings, callaloo, and turmeric simmered in coconut milk—and nutmeg ice cream is a non-negotiable island treat.",
     "culture": {
       "movie": {
         "title": "Forward Ever: The Killing of a Revolution",
         "creator": "Bruce Paddington",
         "year": 2013,
-        "note": "A compelling documentary illuminating Grenada's pivotal 1979–1983 revolutionary era through the voices of those who lived it."
+        "note": "A compelling documentary illuminating Grenada’s pivotal 1979–1983 revolutionary era through the voices of those who lived it."
       },
       "book": {
         "title": "Angel",
@@ -900,7 +878,7 @@
         "title": "Old Woman Alone",
         "creator": "Tallpree",
         "year": 1999,
-        "note": "Grenada's iconic Jab Jab soca anthem that unleashes Spicemas carnival revelers painted in charcoal and oil at dawn."
+        "note": "Grenada’s iconic Jab Jab soca anthem that unleashes Spicemas carnival revelers painted in charcoal and oil at dawn."
       }
     },
     "neighbors": ["VC", "TT", "BB"]
@@ -916,14 +894,13 @@
     "sovereignty": "Sovereign State",
     "lat": 15.7835,
     "lng": -90.2308,
-    "zoomAltitude": 0.85,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Qué onda, vos!",
         "transliteration": "keh OHN-dah, vohs",
-        "english": "What's up, friend!",
-        "context": "Guatemalans ('Chapines') use 'vos' warmly with friends, and greeting elders with 'Buenos días' is deeply valued.",
+        "english": "What’s up, friend!",
+        "context": "Guatemalans (‘Chapines’) use ‘vos’ warmly with friends, and greeting elders with ‘Buenos días’ is deeply valued.",
         "type": "greeting"
       },
       {
@@ -935,7 +912,7 @@
       }
     ],
     "curiousFact": "Guatemala is the heartland of ancient Maya civilization, home to over 20 living Mayan languages, and the birthplace of instant coffee—invented by Belgian-Guatemalan chemist George Washington in 1906.",
-    "insiderKnowledge": "Every town's handwoven Maya traje (huipil blouse) carries distinct geometric patterns and colors that immediately tell locals which exact highland village the weaver hails from.",
+    "insiderKnowledge": "Every town’s handwoven Maya traje (huipil blouse) carries distinct geometric patterns and colors that immediately tell locals which exact highland village the weaver hails from.",
     "culture": {
       "movie": {
         "title": "Ixcanul",
@@ -947,7 +924,7 @@
         "title": "Men of Maize (Hombres de maíz)",
         "creator": "Miguel Ángel Asturias",
         "year": 1949,
-        "note": "Nobel laureate Asturias's mythic masterpiece blending Maya cosmology from the Popol Vuh with lyrical Latin American modernism."
+        "note": "Nobel laureate Asturias’s mythic masterpiece blending Maya cosmology from the Popol Vuh with lyrical Latin American modernism."
       },
       "song": {
         "title": "Luna de Xelajú",
@@ -969,25 +946,24 @@
     "sovereignty": "Sovereign State",
     "lat": 4.8604,
     "lng": -58.9302,
-    "zoomAltitude": 0.9,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wah deh pon, bai?",
         "transliteration": "wah deh pohn, by",
-        "english": "What's going on, buddy?",
+        "english": "What’s going on, buddy?",
         "context": "Guyanese Creolese blends English, West African, and Indian roots—dropping this greeting in Georgetown instantly breaks the ice.",
         "type": "greeting"
       },
       {
         "native": "Ah go buss a lime",
         "transliteration": "ah goh buhs ah lym",
-        "english": "I'm going to hang out with friends",
-        "context": "Guyana is culturally Caribbean despite sitting on the South American mainland—'bussing a lime' over El Dorado rum is a weekend staple.",
+        "english": "I’m going to hang out with friends",
+        "context": "Guyana is culturally Caribbean despite sitting on the South American mainland—‘bussing a lime’ over El Dorado rum is a weekend staple.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Guyana is the only English-speaking country in South America, over 85% of it is pristine Amazonian rainforest, and its Kaieteur Falls is the world's largest single-drop waterfall by volume—nearly five times taller than Niagara Falls.",
+    "curiousFact": "Guyana is the only English-speaking country in South America, over 85% of it is pristine Amazonian rainforest, and its Kaieteur Falls is the world’s largest single-drop waterfall by volume—nearly five times taller than Niagara Falls.",
     "insiderKnowledge": "Culturally, Guyanese feel far closer to the Caribbean (playing cricket, dancing soca and chutney, and eating roti and pepperpot) than to their Spanish- and Portuguese-speaking mainland neighbors.",
     "culture": {
       "movie": {
@@ -1000,13 +976,13 @@
         "title": "Palace of the Peacock",
         "creator": "Wilson Harris",
         "year": 1960,
-        "note": "A visionary, dreamlike river-journey novel deep into Guyana's interior exploring myth, memory, and multicultural heritage."
+        "note": "A visionary, dreamlike river-journey novel deep into Guyana’s interior exploring myth, memory, and multicultural heritage."
       },
       "song": {
         "title": "Electric Avenue",
         "creator": "Eddy Grant",
         "year": 1982,
-        "note": "Guyanese-born icon Eddy Grant's blazing reggae-funk protest anthem that conquered global charts."
+        "note": "Guyanese-born icon Eddy Grant’s blazing reggae-funk protest anthem that conquered global charts."
       }
     },
     "neighbors": ["VE", "BR", "SR"]
@@ -1022,25 +998,24 @@
     "sovereignty": "Sovereign State",
     "lat": 18.9712,
     "lng": -72.2852,
-    "zoomAltitude": 0.75,
     "officialLanguages": ["French", "Haitian Creole"],
     "phrases": [
       {
         "native": "Sak pase?",
         "transliteration": "sahk pah-SEH",
-        "english": "What's happening?",
-        "context": "Haiti's iconic Creole greeting—always answer 'N'ap boule!' (nahp boo-LEH, 'We're hanging in / burning bright!').",
+        "english": "What’s happening?",
+        "context": "Haiti’s iconic Creole greeting—always answer ‘N’ap boule!’ (nahp boo-LEH, ‘We’re hanging in / burning bright!’).",
         "type": "greeting"
       },
       {
         "native": "Dèyè mòn gen mòn",
         "transliteration": "deh-YEH mohn gen mohn",
         "english": "Beyond mountains, there are mountains",
-        "context": "Haiti's most famous proverb—meaning once you overcome one challenge, another awaits, so keep climbing with courage.",
+        "context": "Haiti’s most famous proverb—meaning once you overcome one challenge, another awaits, so keep climbing with courage.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "In 1804, Haiti became the world's first independent Black republic and the only nation born from a successful revolution by enslaved people—and its original Taíno name, Ayiti, means 'Land of High Mountains'.",
+    "curiousFact": "In 1804, Haiti became the world’s first independent Black republic and the only nation born from a successful revolution by enslaved people—and its original Taíno name, Ayiti, means ‘Land of High Mountains’.",
     "insiderKnowledge": "Every January 1st, Haitians everywhere share golden Soup Joumou (squash soup)—once forbidden to enslaved people by French colonists, now a UNESCO-recognized dish of freedom and independence.",
     "culture": {
       "movie": {
@@ -1075,14 +1050,13 @@
     "sovereignty": "Sovereign State",
     "lat": 15.2,
     "lng": -86.2419,
-    "zoomAltitude": 0.85,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Qué pedos, alero!",
         "transliteration": "keh PEH-dohs, ah-LEH-roh",
-        "english": "What's up, my wingman!",
-        "context": "'Alero' (wingman/close pal) is pure Honduran ('Catracho') warmth—locals immediately grin when visitors use it.",
+        "english": "What’s up, my wingman!",
+        "context": "‘Alero’ (wingman/close pal) is pure Honduran (‘Catracho’) warmth—locals immediately grin when visitors use it.",
         "type": "greeting"
       },
       {
@@ -1093,8 +1067,8 @@
         "type": "funny"
       }
     ],
-    "curiousFact": "Every year between May and July, the town of Yoro experiences 'Lluvia de Peces' (Rain of Fish), a mysterious weather phenomenon in which hundreds of live silver fish appear across the ground after fierce thunderstorms.",
-    "insiderKnowledge": "Hondurans call themselves 'Catrachos', and no visit is complete without a baleada—a thick handmade flour tortilla folded over refried red beans, tangy mantequilla crema, and crumbly cheese.",
+    "curiousFact": "Every year between May and July, the town of Yoro experiences ‘Lluvia de Peces’ (Rain of Fish), a mysterious weather phenomenon in which hundreds of live silver fish appear across the ground after fierce thunderstorms.",
+    "insiderKnowledge": "Hondurans call themselves ‘Catrachos’, and no visit is complete without a baleada—a thick handmade flour tortilla folded over refried red beans, tangy mantequilla crema, and crumbly cheese.",
     "culture": {
       "movie": {
         "title": "Amor y Frijoles (Love and Beans)",
@@ -1106,13 +1080,13 @@
         "title": "Prisión Verde (Green Prison)",
         "creator": "Ramón Amaya Amador",
         "year": 1950,
-        "note": "Honduras's most famous novel, exposing the grit and solidarity of banana-plantation workers on the north coast."
+        "note": "Honduras’s most famous novel, exposing the grit and solidarity of banana-plantation workers on the north coast."
       },
       "song": {
         "title": "Sopa de Caracol",
         "creator": "Banda Blanca",
         "year": 1990,
-        "note": "An irresistible Garifuna-punta dance smash from San Pedro Sula that had all of Latin America singing 'Watanegui consup!'"
+        "note": "An irresistible Garifuna-punta dance smash from San Pedro Sula that had all of Latin America singing ‘Watanegui consup!’"
       }
     },
     "neighbors": ["GT", "SV", "NI", "BZ"]
@@ -1128,26 +1102,25 @@
     "sovereignty": "Sovereign State",
     "lat": 18.1096,
     "lng": -77.2975,
-    "zoomAltitude": 0.7,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wah gwaan?",
         "transliteration": "wah gwaan",
-        "english": "What's going on?",
-        "context": "Jamaica's world-famous Patois greeting—pair it with 'Mi deh yah, irie' ('I'm here, all good') for instant smiles.",
+        "english": "What’s going on?",
+        "context": "Jamaica’s world-famous Patois greeting—pair it with ‘Mi deh yah, irie’ (‘I’m here, all good’) for instant smiles.",
         "type": "greeting"
       },
       {
         "native": "Wi likkle but wi tallawah!",
         "transliteration": "wee LIK-uhl buht wee tah-lah-WAH",
         "english": "We are small, but we are mighty!",
-        "context": "Jamaica's proudest proverb—capturing how an island of 2.8 million gave the world reggae, ska, dub, dancehall, and the fastest sprinters on Earth.",
+        "context": "Jamaica’s proudest proverb—capturing how an island of 2.8 million gave the world reggae, ska, dub, dancehall, and the fastest sprinters on Earth.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Jamaica's flag is the only national flag in the world that contains neither red, white, nor blue—and the island was the first tropical nation ever to enter a Winter Olympics bobsled team.",
-    "insiderKnowledge": "The best jerk chicken isn't at fancy hotels—it's cooked slowly over green pimento wood and corrugated tin at roadside 'jerk pans', eaten alongside festival dumplings and cold Ting grapefruit soda.",
+    "curiousFact": "Jamaica’s flag is the only national flag in the world that contains neither red, white, nor blue—and the island was the first tropical nation ever to enter a Winter Olympics bobsled team.",
+    "insiderKnowledge": "The best jerk chicken isn’t at fancy hotels—it’s cooked slowly over green pimento wood and corrugated tin at roadside ‘jerk pans’, eaten alongside festival dumplings and cold Ting grapefruit soda.",
     "culture": {
       "movie": {
         "title": "The Harder They Come",
@@ -1181,26 +1154,25 @@
     "sovereignty": "Sovereign State",
     "lat": 23.6345,
     "lng": -102.5528,
-    "zoomAltitude": 1.4,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¿Qué onda, güey?",
         "transliteration": "keh OHN-dah, way",
-        "english": "What's up, dude?",
-        "context": "Casual, lively Mexican warmth among friends—for strangers or elders, always open with a polite 'Buenos días' and '¡Provecho!' at meals.",
+        "english": "What’s up, dude?",
+        "context": "Casual, lively Mexican warmth among friends—for strangers or elders, always open with a polite ‘Buenos días’ and ‘¡Provecho!’ at meals.",
         "type": "greeting"
       },
       {
         "native": "¡Ahorita!",
         "transliteration": "ah-oh-REE-tah",
         "english": "Right now (or in 5 minutes, or tomorrow, or never)",
-        "context": "Mexico's hilariously elastic time-warp word—locals love joking about how 'ahorita' depends entirely on context.",
+        "context": "Mexico’s hilariously elastic time-warp word—locals love joking about how ‘ahorita’ depends entirely on context.",
         "type": "funny"
       }
     ],
     "curiousFact": "Mexico gave the world chocolate, tomatoes, vanilla, avocados, and color television (invented by Guillermo González Camarena in 1940)—and the Great Pyramid of Cholula is the largest pyramid by volume on Earth.",
-    "insiderKnowledge": "Whenever you walk past people eating—even total strangers at a street taco stand—saying '¡Provecho!' ('Enjoy your meal!') is a cherished courtesy that always earns a warm smile.",
+    "insiderKnowledge": "Whenever you walk past people eating—even total strangers at a street taco stand—saying ‘¡Provecho!’ (‘Enjoy your meal!’) is a cherished courtesy that always earns a warm smile.",
     "culture": {
       "movie": {
         "title": "Roma",
@@ -1234,26 +1206,25 @@
     "sovereignty": "Sovereign State",
     "lat": 12.8654,
     "lng": -85.2072,
-    "zoomAltitude": 0.85,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Ideay, maje!",
         "transliteration": "ee-deh-AY, MAH-heh",
-        "english": "Hey, what's up, buddy!",
-        "context": "'Ideay' is Nicaragua's signature all-purpose opener—expresses greeting, curiosity, or playful surprise all at once.",
+        "english": "Hey, what’s up, buddy!",
+        "context": "‘Ideay’ is Nicaragua’s signature all-purpose opener—expresses greeting, curiosity, or playful surprise all at once.",
         "type": "greeting"
       },
       {
         "native": "¡Tuani!",
         "transliteration": "TWAH-nee",
         "english": "Cool! / Awesome!",
-        "context": "Heard everywhere from Granada's colonial plazas to Ometepe's volcanic beaches—locals beam when visitors use Nica slang.",
+        "context": "Heard everywhere from Granada’s colonial plazas to Ometepe’s volcanic beaches—locals beam when visitors use Nica slang.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Lake Nicaragua is the only freshwater lake in the world known to have hosted oceanic bull sharks, and it holds Ometepe—a twin-volcano island rising straight out of the water.",
-    "insiderKnowledge": "Nicaraguans are deeply proud of being a 'land of poets' (home to Rubén Darío), and like Costa Ricans, Managua addresses are famously given relative to vanished pre-1972 earthquake landmarks like 'where the little tree used to be'.",
+    "insiderKnowledge": "Nicaraguans are deeply proud of being a ‘land of poets’ (home to Rubén Darío), and like Costa Ricans, Managua addresses are famously given relative to vanished pre-1972 earthquake landmarks like ‘where the little tree used to be’.",
     "culture": {
       "movie": {
         "title": "La Yuma",
@@ -1265,13 +1236,13 @@
         "title": "Azul...",
         "creator": "Rubén Darío",
         "year": 1888,
-        "note": "The revolutionary collection of poems and stories by Nicaragua's literary giant that sparked the Spanish-language Modernismo movement."
+        "note": "The revolutionary collection of poems and stories by Nicaragua’s literary giant that sparked the Spanish-language Modernismo movement."
       },
       "song": {
         "title": "Nicaragua, Nicaragüita",
         "creator": "Carlos Mejía Godoy",
         "year": 1979,
-        "note": "A tender, joyful acoustic folk ode to Nicaragua's lakes, marimbas, and spirit that virtually every Nica knows by heart."
+        "note": "A tender, joyful acoustic folk ode to Nicaragua’s lakes, marimbas, and spirit that virtually every Nica knows by heart."
       }
     },
     "neighbors": ["HN", "CR", "SV"]
@@ -1287,21 +1258,20 @@
     "sovereignty": "Sovereign State",
     "lat": 8.538,
     "lng": -80.7821,
-    "zoomAltitude": 0.8,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¿Qué xopá, fren?",
         "transliteration": "keh soh-PAH, frehn",
-        "english": "What's happening, friend?",
-        "context": "'Xopá' flips the syllables of '¿Qué pasó?'—pure Panamanian street flair that always earns a huge smile.",
+        "english": "What’s happening, friend?",
+        "context": "‘Xopá’ flips the syllables of ‘¿Qué pasó?’—pure Panamanian street flair that always earns a huge smile.",
         "type": "greeting"
       },
       {
         "native": "¡Está pritty!",
         "transliteration": "ehs-TAH PREE-tee",
-        "english": "That's awesome / super nice!",
-        "context": "Borrowed from English 'pretty' and given a joyful Panamanian twist—used for music, food, and good times alike.",
+        "english": "That’s awesome / super nice!",
+        "context": "Borrowed from English ‘pretty’ and given a joyful Panamanian twist—used for music, food, and good times alike.",
         "type": "funny"
       }
     ],
@@ -1312,19 +1282,19 @@
         "title": "Plaza Catedral",
         "creator": "Abner Benaim",
         "year": 2021,
-        "note": "A poignant, Oscar-shortlisted drama set in Panama City's Casco Viejo about an unexpected bond between a grieving architect and a street-smart boy."
+        "note": "A poignant, Oscar-shortlisted drama set in Panama City’s Casco Viejo about an unexpected bond between a grieving architect and a street-smart boy."
       },
       "book": {
         "title": "Loma Ardiente y Vestida de Sol",
         "creator": "Rafael Pernett y Morales",
         "year": 1974,
-        "note": "A beloved, razor-sharp satirical portrait of Panama City's bustling neighborhoods and vibrant working-class voices."
+        "note": "A beloved, razor-sharp satirical portrait of Panama City’s bustling neighborhoods and vibrant working-class voices."
       },
       "song": {
         "title": "Pedro Navaja",
         "creator": "Rubén Blades & Willie Colón",
         "year": 1978,
-        "note": "Panamanian legend Rubén Blades's cinematic salsa storytelling masterpiece that changed Latin music forever."
+        "note": "Panamanian legend Rubén Blades’s cinematic salsa storytelling masterpiece that changed Latin music forever."
       }
     },
     "neighbors": ["CR", "CO"]
@@ -1340,38 +1310,37 @@
     "sovereignty": "Sovereign State",
     "lat": -23.4425,
     "lng": -58.4438,
-    "zoomAltitude": 1.0,
     "officialLanguages": ["Spanish", "Guaraní"],
     "phrases": [
       {
         "native": "Mba'éichapa?",
         "transliteration": "mbah-AY-shah-pah",
         "english": "How are you? (Guaraní)",
-        "context": "Paraguay is the most genuinely bilingual nation in the Americas—reply 'Iporã!' ('Great!') and locals will treat you like family.",
+        "context": "Paraguay is the most genuinely bilingual nation in the Americas—reply ‘Iporã!’ (‘Great!’) and locals will treat you like family.",
         "type": "greeting"
       },
       {
         "native": "¡Jahápy!",
         "transliteration": "jah-HAH-pih",
-        "english": "Let's go!",
-        "context": "Playful, energetic Jopara (Spanish-Guaraní mix) heard everywhere from Asunción's markets to riverfront picnics.",
+        "english": "Let’s go!",
+        "context": "Playful, energetic Jopara (Spanish-Guaraní mix) heard everywhere from Asunción’s markets to riverfront picnics.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Paraguay's national flag is one of the only flags in the world with two completely different emblems on its front and back—and the country generates virtually 100% of its electricity from hydropower, led by the colossal Itaipú Dam.",
-    "insiderKnowledge": "Unlike Argentina and Uruguay's hot mate, Paraguayans drink 'tereré'—ice-cold yerba mate infused with crushed medicinal herbs (yuyos)—carrying a thermos everywhere even in 40°C heat.",
+    "curiousFact": "Paraguay’s national flag is one of the only flags in the world with two completely different emblems on its front and back—and the country generates virtually 100% of its electricity from hydropower, led by the colossal Itaipú Dam.",
+    "insiderKnowledge": "Unlike Argentina and Uruguay’s hot mate, Paraguayans drink ‘tereré’—ice-cold yerba mate infused with crushed medicinal herbs (yuyos)—carrying a thermos everywhere even in 40°C heat.",
     "culture": {
       "movie": {
         "title": "7 Boxes (7 Cajas)",
         "creator": "Juan Carlos Maneglia & Tana Schémbori",
         "year": 2012,
-        "note": "A breathless, wildly entertaining thriller chasing a wheelbarrow delivery boy through Asunción's labyrinthine Mercado 4."
+        "note": "A breathless, wildly entertaining thriller chasing a wheelbarrow delivery boy through Asunción’s labyrinthine Mercado 4."
       },
       "book": {
         "title": "I, the Supreme (Yo el Supremo)",
         "creator": "Augusto Roa Bastos",
         "year": 1974,
-        "note": "A towering Latin American literary masterpiece dissecting power and history through Paraguay's enigmatic 19th-century ruler."
+        "note": "A towering Latin American literary masterpiece dissecting power and history through Paraguay’s enigmatic 19th-century ruler."
       },
       "song": {
         "title": "Recuerdos de Ypacaraí",
@@ -1393,38 +1362,37 @@
     "sovereignty": "Sovereign State",
     "lat": -9.19,
     "lng": -75.0152,
-    "zoomAltitude": 1.25,
     "officialLanguages": ["Spanish", "Quechua", "Aymara"],
     "phrases": [
       {
         "native": "¡Hola, causa! / Allillanchu",
         "transliteration": "OH-lah KOW-sah / ah-yee-YAHN-choo",
         "english": "Hey, close friend! / How are you? (Quechua)",
-        "context": "'Causa' is affectionate Peruvian slang for a best buddy (as well as a delicious layered potato dish)—always wins an instant smile.",
+        "context": "‘Causa’ is affectionate Peruvian slang for a best buddy (as well as a delicious layered potato dish)—always wins an instant smile.",
         "type": "greeting"
       },
       {
         "native": "¡Qué paja!",
         "transliteration": "keh PAH-hah",
         "english": "How awesome!",
-        "context": "In Peru, '¡Qué paja!' means 'super cool'—which hilariously surprises visitors from Spain or Argentina where the word means something totally different!",
+        "context": "In Peru, ‘¡Qué paja!’ means ‘super cool’—which hilariously surprises visitors from Spain or Argentina where the word means something totally different!",
         "type": "funny"
       }
     ],
     "curiousFact": "Peru is the birthplace of the potato—cultivating over 3,800 native varieties in every color from purple to bright gold—and the Amazon River begins high in the Peruvian Andes.",
-    "insiderKnowledge": "True Limeños only eat ceviche at lunchtime (never dinner), because the fish must be morning-fresh—and you're expected to sip the fiery leftover citrus marinade ('leche de tigre') straight from the bowl.",
+    "insiderKnowledge": "True Limeños only eat ceviche at lunchtime (never dinner), because the fish must be morning-fresh—and you’re expected to sip the fiery leftover citrus marinade (‘leche de tigre’) straight from the bowl.",
     "culture": {
       "movie": {
         "title": "The Milk of Sorrow (La teta asustada)",
         "creator": "Claudia Llosa",
         "year": 2009,
-        "note": "A haunting, Berlin Golden Bear winner weaving Quechua song and memory into a young woman's journey of healing in Lima."
+        "note": "A haunting, Berlin Golden Bear winner weaving Quechua song and memory into a young woman’s journey of healing in Lima."
       },
       "book": {
         "title": "The Time of the Hero (La ciudad y los perros)",
         "creator": "Mario Vargas Llosa",
         "year": 1963,
-        "note": "Nobel laureate Vargas Llosa's explosive debut novel set inside a strict Lima military academy."
+        "note": "Nobel laureate Vargas Llosa’s explosive debut novel set inside a strict Lima military academy."
       },
       "song": {
         "title": "El Cóndor Pasa",
@@ -1446,45 +1414,43 @@
     "sovereignty": "Sovereign State",
     "lat": 17.3578,
     "lng": -62.783,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wha'ppen?",
         "transliteration": "wah-PEN",
-        "english": "What's happening?",
-        "context": "Friendly, breezy Kittitian greeting heard from Basseterre's Circus clocktower to the ferry landing in Charlestown, Nevis.",
+        "english": "What’s happening?",
+        "context": "Friendly, breezy Kittitian greeting heard from Basseterre’s Circus clocktower to the ferry landing in Charlestown, Nevis.",
         "type": "greeting"
       },
       {
         "native": "Irie, man!",
         "transliteration": "EYE-ree, mahn",
-        "english": "Everything's peaceful and good!",
-        "context": "Captures the unhurried two-island rhythm—especially on quiet Nevis, which doesn't have a single traffic light.",
+        "english": "Everything’s peaceful and good!",
+        "context": "Captures the unhurried two-island rhythm—especially on quiet Nevis, which doesn’t have a single traffic light.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Saint Kitts and Nevis is the smallest sovereign state in the Western Hemisphere by both area and population—and Nevis is the birthplace of U.S. Founding Father Alexander Hamilton.",
-    "insiderKnowledge": "There are reportedly more wild vervet monkeys on Saint Kitts and Nevis than there are human residents—watch your rum punch on beach loungers, because the monkeys love sipping left-behind drinks!",
+    "insiderKnowledge": "There are reportedly more wild vervet monkeys on Saint Kitts and Nevis than there are human residents—watch your rum punch on beach loungers, because the monkeys love sipping left-behind drinks.",
     "culture": {
       "movie": {
         "title": "A Caribbean Dream",
         "creator": "Shakirah Bourne",
         "year": 2017,
-        "note": "A vibrant Eastern Caribbean adaptation of Shakespeare's 'A Midsummer Night's Dream' steeped in island folklore and carnival spirit."
+        "note": "A vibrant Eastern Caribbean adaptation of Shakespeare’s ‘A Midsummer Night’s Dream’ steeped in island folklore and carnival spirit."
       },
       "book": {
         "title": "A State of Independence",
         "creator": "Caryl Phillips",
         "year": 1986,
-        "note": "Saint Kitts-born novelist Caryl Phillips's poignant portrait of a man returning to his Caribbean island on the eve of independence."
+        "note": "Saint Kitts-born novelist Caryl Phillips’s poignant portrait of a man returning to his Caribbean island on the eve of independence."
       },
       "song": {
         "title": "Sugar Mas Soca (De Journey)",
         "creator": "King Konris",
         "year": 2010,
-        "note": "Kittitian calypso monarch King Konris celebrating the proud rhythms of Saint Kitts's year-end Sugar Mas carnival."
+        "note": "Kittitian calypso monarch King Konris celebrating the proud rhythms of Saint Kitts’s year-end Sugar Mas carnival."
       }
     },
     "neighbors": ["AG", "DM", "LC"]
@@ -1500,45 +1466,43 @@
     "sovereignty": "Sovereign State",
     "lat": 13.9094,
     "lng": -60.9789,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Sa ka fèt?",
         "transliteration": "sah kah feht",
-        "english": "What's going on? (Kwéyòl)",
-        "context": "Saint Lucian Creole (Kwéyòl) is spoken with deep pride—reply 'Mwen la!' ('I'm here / doing fine!') for instant local warmth.",
+        "english": "What’s going on? (Kwéyòl)",
+        "context": "Saint Lucian Creole (Kwéyòl) is spoken with deep pride—reply ‘Mwen la!’ (‘I’m here / doing fine!’) for instant local warmth.",
         "type": "greeting"
       },
       {
         "native": "Tout bagay anfòm!",
         "transliteration": "too bah-GY ahn-FOHM",
         "english": "Everything is great!",
-        "context": "Say this with a cold Piton beer in hand at Gros Islet's Friday Night Street Party and you'll fit right in.",
+        "context": "Say this with a cold Piton beer in hand at Gros Islet’s Friday Night Street Party and you’ll fit right in.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Saint Lucia has produced two Nobel Prize winners (Derek Walcott in Literature and Sir W. Arthur Lewis in Economics)—the highest number of Nobel laureates per capita in the world—and is the only sovereign nation named after a real historical woman.",
-    "insiderKnowledge": "Every Friday night, the fishing village of Gros Islet shuts down its streets for the island's legendary 'Jump Up' block party—booming speakers, grilled snapper, and dancing until sunrise.",
+    "insiderKnowledge": "Every Friday night, the fishing village of Gros Islet shuts down its streets for the island’s legendary ‘Jump Up’ block party—booming speakers, grilled snapper, and dancing until sunrise.",
     "culture": {
       "movie": {
         "title": "Fire in the Water",
         "creator": "Daviyn Joseph",
         "year": 2019,
-        "note": "A vivid Saint Lucian short celebrating the island's volcanic beauty, Kwéyòl heritage, and coastal storytelling."
+        "note": "A vivid Saint Lucian short celebrating the island’s volcanic beauty, Kwéyòl heritage, and coastal storytelling."
       },
       "book": {
         "title": "Omeros",
         "creator": "Derek Walcott",
         "year": 1990,
-        "note": "Nobel laureate Walcott's transcendent epic poem reimagining Homer's 'Iliad' through Saint Lucian fishermen beneath the twin Pitons."
+        "note": "Nobel laureate Walcott’s transcendent epic poem reimagining Homer’s ‘Iliad’ through Saint Lucian fishermen beneath the twin Pitons."
       },
       "song": {
         "title": "Pressure Boom",
         "creator": "Ricky T",
         "year": 2007,
-        "note": "Saint Lucia's explosive soca star whose high-energy anthems powered the island's signature Dennery Segment sound across the Caribbean."
+        "note": "Saint Lucia’s explosive soca star whose high-energy anthems powered the island’s signature Dennery Segment sound across the Caribbean."
       }
     },
     "neighbors": ["DM", "VC", "BB"]
@@ -1554,45 +1518,43 @@
     "sovereignty": "Sovereign State",
     "lat": 12.9843,
     "lng": -61.2872,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wah ah gwaan, Vincy?",
         "transliteration": "wah ah gwaan, VIN-see",
-        "english": "What's happening, friend?",
-        "context": "Locals affectionately call themselves 'Vincies'—using the nickname with a warm smile opens immediate conversation.",
+        "english": "What’s happening, friend?",
+        "context": "Locals affectionately call themselves ‘Vincies’—using the nickname with a warm smile opens immediate conversation.",
         "type": "greeting"
       },
       {
         "native": "We jammin' still!",
         "transliteration": "wee JAH-min stil",
-        "english": "We're still having a great time!",
-        "context": "Captures the irrepressible joy of Vincy Mas, the islands' vibrant June–July carnival celebration.",
+        "english": "We’re still having a great time!",
+        "context": "Captures the irrepressible joy of Vincy Mas, the islands’ vibrant June–July carnival celebration.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Kingstown's Botanical Gardens, founded in 1765, are the oldest in the Western Hemisphere—and still grow a direct descendant of the original breadfruit tree brought from Tahiti by Captain Bligh.",
-    "insiderKnowledge": "While mainland St. Vincent is lush, volcanic, and black-sand dramatic, the 31 Grenadine islands to its south (like Bequia and Tobago Cays) are turquoise sailor's paradises linked by daily inter-island ferries.",
+    "curiousFact": "Kingstown’s Botanical Gardens, founded in 1765, are the oldest in the Western Hemisphere—and still grow a direct descendant of the original breadfruit tree brought from Tahiti by Captain Bligh.",
+    "insiderKnowledge": "While mainland St. Vincent is lush, volcanic, and black-sand dramatic, the 31 Grenadine islands to its south (like Bequia and Tobago Cays) are turquoise sailor’s paradises linked by daily inter-island ferries.",
     "culture": {
       "movie": {
         "title": "White Squall",
         "creator": "Ridley Scott",
         "year": 1996,
-        "note": "Filmed in the sparkling waters and harbors of St. Vincent and Bequia, showcasing the Grenadines' storied sailing culture."
+        "note": "Filmed in the sparkling waters and harbors of St. Vincent and Bequia, showcasing the Grenadines’ storied sailing culture."
       },
       "book": {
-        "title": "Shake Keane's One a Week with Water",
-        "creator": "Ellsworth 'Shake' Keane",
+        "title": "Shake Keane’s One a Week with Water",
+        "creator": "Ellsworth ‘Shake’ Keane",
         "year": 1979,
-        "note": "Jazz-infused, playful poetry by St. Vincent's legendary trumpeter-poet celebrating Vincy speech and island life."
+        "note": "Jazz-infused, playful poetry by St. Vincent’s legendary trumpeter-poet celebrating Vincy speech and island life."
       },
       "song": {
         "title": "Turn Me On",
         "creator": "Kevin Lyttle",
         "year": 2003,
-        "note": "A silky soca-R&B smash by St. Vincent's own Kevin Lyttle that conquered dance floors worldwide."
+        "note": "A silky soca-R&B smash by St. Vincent’s own Kevin Lyttle that conquered dance floors worldwide."
       }
     },
     "neighbors": ["LC", "GD", "BB"]
@@ -1608,44 +1570,43 @@
     "sovereignty": "Sovereign State",
     "lat": 3.9193,
     "lng": -56.0278,
-    "zoomAltitude": 0.85,
     "officialLanguages": ["Dutch"],
     "phrases": [
       {
         "native": "Fa waka?",
         "transliteration": "fah WAH-kah",
         "english": "How are you? (lit. How are you walking?)",
-        "context": "Sranan Tongo is Suriname's joyful lingua franca uniting Afro-Surinamese, Hindustani, Javanese, Indigenous, and Chinese communities.",
+        "context": "Sranan Tongo is Suriname’s joyful lingua franca uniting Afro-Surinamese, Hindustani, Javanese, Indigenous, and Chinese communities.",
         "type": "greeting"
       },
       {
         "native": "No spang!",
         "transliteration": "noh spahng",
-        "english": "No worries! / Don't stress!",
-        "context": "Paramaribo's signature laid-back motto—pair it with 'Mi de bun' ('I'm doing good') and locals will beam.",
+        "english": "No worries! / Don’t stress!",
+        "context": "Paramaribo’s signature laid-back motto—pair it with ‘Mi de bun’ (‘I’m doing good’) and locals will beam.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Suriname is the most densely forested country on Earth—over 93% untouched Amazon rainforest—and in downtown Paramaribo, a historic synagogue and a major mosque stand peacefully side by side, sharing the same parking lot.",
-    "insiderKnowledge": "Surinamese food is one of the planet's best-kept secrets: in a single Paramaribo block you can eat Javanese bami, Hindustani roti, Creole pom, and Chinese-Surinamese moksi meti—and Sunday mornings belong to songbird-singing competitions in the square!",
+    "insiderKnowledge": "Surinamese food is one of the planet’s best-kept secrets: in a single Paramaribo block you can eat Javanese bami, Hindustani roti, Creole pom, and Chinese-Surinamese moksi meti—and Sunday mornings belong to songbird-singing competitions in the square.",
     "culture": {
       "movie": {
         "title": "Wan Pipel (One People)",
         "creator": "Pim de la Parra",
         "year": 1976,
-        "note": "Suriname's beloved post-independence classic celebrating love across ethnic lines and the vibrant soul of Paramaribo."
+        "note": "Suriname’s beloved post-independence classic celebrating love across ethnic lines and the vibrant soul of Paramaribo."
       },
       "book": {
         "title": "We Slaves of Suriname",
         "creator": "Anton de Kom",
         "year": 1934,
-        "note": "A fearless, landmark anti-colonial history by Suriname's national hero chronicling Maroon and Indigenous resistance."
+        "note": "A fearless, landmark anti-colonial history by Suriname’s national hero chronicling Maroon and Indigenous resistance."
       },
       "song": {
         "title": "Blaka Rosoe",
         "creator": "Lieve Hugo",
         "year": 1974,
-        "note": "The King of Kaseko blending brass, Caribbean rhythm, and Sranan Tongo joy into Suriname's unmistakable party sound."
+        "note": "The King of Kaseko blending brass, Caribbean rhythm, and Sranan Tongo joy into Suriname’s unmistakable party sound."
       }
     },
     "neighbors": ["GY", "BR"]
@@ -1661,45 +1622,43 @@
     "sovereignty": "Sovereign State",
     "lat": 10.6918,
     "lng": -61.2225,
-    "zoomAltitude": 0.5,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wha' happenin', pardner?",
         "transliteration": "wah HAH-puh-nin, PAHD-nuh",
-        "english": "What's happening, friend?",
+        "english": "What’s happening, friend?",
         "context": "Trini English has an infectious sing-song cadence—warm, witty, and always ready for a good story.",
         "type": "greeting"
       },
       {
         "native": "Come leh we lime!",
         "transliteration": "kuhm leh wee lym",
-        "english": "Come, let's hang out!",
-        "context": "Trinidad invented the word 'liming'—the sacred art of gathering with friends over doubles (curried chickpea flatbread) and laughter.",
+        "english": "Come, let’s hang out!",
+        "context": "Trinidad invented the word ‘liming’—the sacred art of gathering with friends over doubles (curried chickpea flatbread) and laughter.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Trinidad and Tobago invented the steelpan—the only acoustic musical instrument invented in the 20th century—as well as calypso, soca, and the limbo dance, and holds the world's largest natural asphalt deposit (Pitch Lake).",
-    "insiderKnowledge": "Every Trini morning begins at a roadside stand ordering 'doubles'—specify 'slight pepper' unless you want Scotch bonnet fire—and remember: Trinidad is the high-energy carnival powerhouse, while sister island Tobago is the serene beach escape.",
+    "curiousFact": "Trinidad and Tobago invented the steelpan—the only acoustic musical instrument invented in the 20th century—as well as calypso, soca, and the limbo dance, and holds the world’s largest natural asphalt deposit (Pitch Lake).",
+    "insiderKnowledge": "Every Trini morning begins at a roadside stand ordering ‘doubles’—specify ‘slight pepper’ unless you want Scotch bonnet fire—and remember: Trinidad is the high-energy carnival powerhouse, while sister island Tobago is the serene beach escape.",
     "culture": {
       "movie": {
         "title": "Green Days by the River",
         "creator": "Michael Mooleedhar",
         "year": 2017,
-        "note": "A lush, sun-drenched adaptation of Michael Anthony's classic Trinidadian coming-of-age novel set in 1950s Mayaro."
+        "note": "A lush, sun-drenched adaptation of Michael Anthony’s classic Trinidadian coming-of-age novel set in 1950s Mayaro."
       },
       "book": {
         "title": "A House for Mr Biswas",
         "creator": "V. S. Naipaul",
         "year": 1961,
-        "note": "Nobel laureate Naipaul's richly comic, deeply moving masterpiece about one Indo-Trinidadian man's lifelong quest for independence and a home of his own."
+        "note": "Nobel laureate Naipaul’s richly comic, deeply moving masterpiece about one Indo-Trinidadian man’s lifelong quest for independence and a home of his own."
       },
       "song": {
         "title": "Jean and Dinah",
         "creator": "Mighty Sparrow",
         "year": 1956,
-        "note": "The Calypso King of the World's razor-sharp, jubilant Port of Spain classic that defined Caribbean musical satire."
+        "note": "The Calypso King of the World’s razor-sharp, jubilant Port of Spain classic that defined Caribbean musical satire."
       }
     },
     "neighbors": ["VE", "GD", "BB"]
@@ -1715,21 +1674,20 @@
     "sovereignty": "Sovereign State",
     "lat": 37.0902,
     "lng": -95.7129,
-    "zoomAltitude": 1.65,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Hey, how's it going?",
         "transliteration": "hay, howz it GOH-in",
         "english": "Hello! (Casual greeting)",
-        "context": "Americans ask 'How are you?' to total strangers in passing—it's a friendly wave in words, not an invitation for a full medical history.",
+        "context": "Americans ask ‘How are you?’ to total strangers in passing—it’s a friendly wave in words, not an invitation for a full medical history.",
         "type": "greeting"
       },
       {
         "native": "Bless your heart!",
         "transliteration": "bles yoor hahrt",
-        "english": "How sweet... (or Southern code for 'oh, you poor clueless soul')",
-        "context": "In the American South, this syrupy phrase can be genuine affection or the politest roast you'll ever receive.",
+        "english": "How sweet... (or Southern code for ‘oh, you poor clueless soul’)",
+        "context": "In the American South, this syrupy phrase can be genuine affection or the politest roast you’ll ever receive.",
         "type": "funny"
       }
     ],
@@ -1752,7 +1710,7 @@
         "title": "What a Wonderful World",
         "creator": "Louis Armstrong",
         "year": 1967,
-        "note": "New Orleans's jazz titan delivering pure, gravelly tenderness that still reminds the planet to pause and smile."
+        "note": "New Orleans’s jazz titan delivering pure, gravelly tenderness that still reminds the planet to pause and smile."
       }
     },
     "neighbors": ["CA", "MX", "BS", "CU"]
@@ -1768,26 +1726,25 @@
     "sovereignty": "Sovereign State",
     "lat": -32.5228,
     "lng": -55.7658,
-    "zoomAltitude": 0.9,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Bo, todo bien?",
         "transliteration": "boh, TOH-doh byehn",
         "english": "Hey buddy, all good?",
-        "context": "While Argentines say 'che', Uruguayans punctuate sentences with 'bo'—hearing it in Montevideo immediately makes locals grin.",
+        "context": "While Argentines say ‘che’, Uruguayans punctuate sentences with ‘bo’—hearing it in Montevideo immediately makes locals grin.",
         "type": "greeting"
       },
       {
         "native": "¡Ta, impecable!",
         "transliteration": "tah, eem-peh-KAH-bleh",
         "english": "Okay, spotless / awesome!",
-        "context": "'Ta' is Uruguay's ultimate one-syllable Swiss Army knife—means 'okay', 'got it', 'enough', or 'let's go'.",
+        "context": "‘Ta’ is Uruguay’s ultimate one-syllable Swiss Army knife—means ‘okay’, ‘got it’, ‘enough’, or ‘let’s go’.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Uruguay hosted and won the very first FIFA World Cup in 1930, has the world's longest national anthem (over five minutes long), and generates over 95% of its electricity from renewable wind, solar, and hydro power.",
-    "insiderKnowledge": "Virtually every Uruguayan walks along Montevideo's seaside Rambla carrying a thermos of hot water tucked under one arm and a mate gourd in the other hand—even while riding a bicycle.",
+    "curiousFact": "Uruguay hosted and won the very first FIFA World Cup in 1930, has the world’s longest national anthem (over five minutes long), and generates over 95% of its electricity from renewable wind, solar, and hydro power.",
+    "insiderKnowledge": "Virtually every Uruguayan walks along Montevideo’s seaside Rambla carrying a thermos of hot water tucked under one arm and a mate gourd in the other hand—even while riding a bicycle.",
     "culture": {
       "movie": {
         "title": "Whisky",
@@ -1799,7 +1756,7 @@
         "title": "Open Veins of Latin America",
         "creator": "Eduardo Galeano",
         "year": 1971,
-        "note": "Montevideo's beloved poet-journalist crafting a passionate, lyrical reckoning with five centuries of Latin American history."
+        "note": "Montevideo’s beloved poet-journalist crafting a passionate, lyrical reckoning with five centuries of Latin American history."
       },
       "song": {
         "title": "La Cumparsita",
@@ -1821,25 +1778,24 @@
     "sovereignty": "Sovereign State",
     "lat": 6.4238,
     "lng": -66.5897,
-    "zoomAltitude": 1.15,
     "officialLanguages": ["Spanish"],
     "phrases": [
       {
         "native": "¡Épale, pana!",
         "transliteration": "EH-pah-leh, PAH-nah",
         "english": "Hey there, buddy!",
-        "context": "'Épale' and 'pana' (close friend) radiate unmistakable Venezuelan warmth—drop them and watch a big smile appear.",
+        "context": "‘Épale’ and ‘pana’ (close friend) radiate unmistakable Venezuelan warmth—drop them and watch a big smile appear.",
         "type": "greeting"
       },
       {
         "native": "¡Qué chévere!",
         "transliteration": "keh CHEH-veh-reh",
         "english": "How awesome!",
-        "context": "Venezuela's favorite expression of joy—used for everything from a crispy Reina Pepiada arepa to a baseball home run.",
+        "context": "Venezuela’s favorite expression of joy—used for everything from a crispy Reina Pepiada arepa to a baseball home run.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Venezuela is home to Angel Falls—at 979 meters, the tallest uninterrupted waterfall on Earth—and Lake Maracaibo's Catatumbo Lightning, where up to 28 lightning bolts flash every minute for hundreds of nights a year.",
+    "curiousFact": "Venezuela is home to Angel Falls—at 979 meters, the tallest uninterrupted waterfall on Earth—and Lake Maracaibo’s Catatumbo Lightning, where up to 28 lightning bolts flash every minute for hundreds of nights a year.",
     "insiderKnowledge": "Every Venezuelan has a strong, joyful opinion about their favorite arepa filling (Reina Pepiada avocado-chicken salad vs. Pelúa shredded beef and gouda)—and at Christmas, entire families unite to wrap hundreds of leaf-steamed hallacas together.",
     "culture": {
       "movie": {
@@ -1852,13 +1808,13 @@
         "title": "Doña Bárbara",
         "creator": "Rómulo Gallegos",
         "year": 1929,
-        "note": "Venezuela's towering classic of the sweeping Apure plains, immortalizing one of Latin American literature's fiercest heroines."
+        "note": "Venezuela’s towering classic of the sweeping Apure plains, immortalizing one of Latin American literature’s fiercest heroines."
       },
       "song": {
         "title": "Caballo Viejo",
         "creator": "Simón Díaz",
         "year": 1980,
-        "note": "Tío Simón's beloved llanero folk masterpiece—later adapted by the Gipsy Kings as 'Bamboleo'—celebrating late-blooming love."
+        "note": "Tío Simón’s beloved llanero folk masterpiece—later adapted by the Gipsy Kings as ‘Bamboleo’—celebrating late-blooming love."
       }
     },
     "neighbors": ["CO", "BR", "GY", "TT"]
