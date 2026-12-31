@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { fullDate } from '../atlas/format';
 import { clearStamps, useStamps, wet } from '../atlas/passport';
 import { routePath } from '../atlas/route';
-import { INKS } from '../atlas/scales';
+import { inkOf } from '../atlas/scales';
 import { Bars } from '../charts/Bars';
 import { Stamp, stampLabel } from '../components/Stamp';
 import { ALL_COUNTRIES, COUNTRY_BY_ISO2 } from '../data/countries';
@@ -32,7 +32,7 @@ export function Passport({ still }: { still?: boolean }) {
         {stamps.length > 0 && <Part title="By continent">
           <Bars most={1} bars={CONTINENTS.map(name => {
             const all = ALL_COUNTRIES.filter(c => c.region === name).length, own = all - left.filter(c => c.region === name).length;
-            return { key: name, label: name, value: own / all, text: `${own} of ${all}`, colour: INKS[name][0] };
+            return { key: name, label: name, value: own / all, text: `${own} of ${all}`, colour: inkOf(name) };
           })} />
         </Part>}
         {left.length > 0 && <Part title="Still to explore">

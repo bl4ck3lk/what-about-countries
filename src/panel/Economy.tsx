@@ -37,10 +37,10 @@ export function Economy() {
 function Output() {
   const { profile: { now } } = usePanel();
   const { agri, industry, services } = now;
-  const known = [['Agriculture', agri, '#4f8b45'], ['Industry and construction', industry, '#b26027'], ['Services', services, '#3f7db0']] as const;
+  const known = [['Agriculture', agri, 'var(--sector-1)'], ['Industry and construction', industry, 'var(--sector-2)'], ['Services', services, 'var(--sector-3)']] as const;
   const total = known.reduce((sum, [, v]) => sum + (v?.[0] ?? 0), 0), rest = 100 - total;
   const parts: Slice[] = known.flatMap(([name, v, colour]) => v ? [{ name, value: v[0], colour, text: percent(v[0]) }] : []);
-  if (rest > 0.5) parts.push({ name: 'Taxes on products, less subsidies', value: rest, colour: '#a7afb7', text: percent(rest) });
+  if (rest > 0.5) parts.push({ name: 'Taxes on products, less subsidies', value: rest, colour: 'var(--mid)', text: percent(rest) });
   return (
     <Part title="Where the output comes from">
       {parts.length > 2 && total < 104 && <Segments parts={parts} label="Output by sector" />}

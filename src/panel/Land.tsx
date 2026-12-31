@@ -60,8 +60,8 @@ export function Land() {
         <Source names={['geonames', 'earth', 'wikidata']} />
       </Part>}
       {(f.rivers || f.lakes) && <Part title="Rivers and lakes">
-        {f.rivers && <><h3>Longest rivers</h3><Bars colour="#3f7db0" bars={f.rivers.map(([name, length]) => ({ key: name, label: name, value: length, text: `${whole(length)} km` }))} /></>}
-        {f.lakes && <><h3>Largest lakes</h3><Bars colour="#3f7db0" bars={f.lakes.map(([name, size]) => ({ key: name, label: name, value: size, text: km2(size) }))} /></>}
+        {f.rivers && <><h3>Longest rivers</h3><Bars colour="var(--blue-5)" bars={f.rivers.map(([name, length]) => ({ key: name, label: name, value: length, text: `${whole(length)} km` }))} /></>}
+        {f.lakes && <><h3>Largest lakes</h3><Bars colour="var(--blue-5)" bars={f.lakes.map(([name, size]) => ({ key: name, label: name, value: size, text: km2(size) }))} /></>}
         <Source names={['wikidata']}>Whole length and whole area, also outside the country.</Source>
       </Part>}
 
