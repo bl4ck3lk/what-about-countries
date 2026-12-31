@@ -5,6 +5,8 @@ Three sources have dated figures. The United Nations collect censuses and offici
 and for capitals; Wikidata lists dated figures for many towns; the info boxes of Wikipedia have the newest census of most
 large cities. A dated figure replaces the one from GeoNames when it
 fits the people whom the population grid counts in the dense area around the town, or when both sources support it.
+The first sentences of an article often have a dated figure for the town itself. It replaces a figure without a year, and the one of the
+district around the town.
 
 cities.py calls settle() at its end.
 """
@@ -39,7 +41,7 @@ NO_ENTRY = {"Q3761", "Q199440"}
 # The last one of Venezuela was in 2011. Its projections up to 2015 count; later ones leave out the millions who emigrated.
 LAST_CENSUS = {"IN": 2011, "VE": 2015}
 # Rows of the table that are a whole province or district, or one half of a twin city (Sekondi), or that contradict the census: Chișinău had 532,513 people in 2014.
-WRONG = {("EC", "Santa Elena"), ("ZM", "Chipata"), ("MD", "CHISINAU (KISHINEV)"), ("MD", "Balti (Beltsy)"), ("GH", "Sekondi")}
+WRONG = {("EC", "Santa Elena"), ("ZM", "Chipata"), ("MD", "CHISINAU (KISHINEV)"), ("MD", "Balti (Beltsy)"), ("GH", "Sekondi"), ("CR", "Alajuelita"), ("CR", "La Unión")}
 # The table has only forecasts from an old census, and Wikidata has the census of this year.
 FORECASTS = {"SV": 2024}
 # Names in the table that no name of the town matches: {place: {name in the table: name in the atlas}}
@@ -50,6 +52,7 @@ ALSO = {
     "UA": {"Vinnitsa": "Vinnytsia", "Khmelnitsky (Hmilnyk)": "Khmelnytskyi", "Krementchug": "Kremenchuk"},
     "IR": {"Khoramabad": "Khorramabad", "Khomeini shahr": "Khomeyni Shahr", "Maraqeh": "Maragheh", "Bukand": "Bukan", "Marvadsht": "Marvdasht"},
     "DO": {"Santo Domingo East": "Santo Domingo Este", "Santo Domingo North": "Santo Domingo Norte", "Santo Domingo West": "Santo Domingo Oeste"},
+    "KP": {"Kim Chaek": "Kimchaek", "Jongju": "Chongju"},
     "IN": {"Delhi Municipal Corporation (DMC)": "Delhi", "Bruhat Bengaluru Mahanagara Palike (BBMP)": "Bengaluru", "Greater Mumbai": "Mumbai"},
 }
 # Cities for which both sources have only a figure of another area: people, year, km² of the municipality that the figure covers, urban area with suburbs.
@@ -61,8 +64,30 @@ HERE = {
     "Q39178": (37074, 2011, 0, False), "Q3726": (31301, 2013, 0, False), "Q41474": (12909, 2012, 0, False), "Q36281": (14725, 2011, 0, False), "Q30958": (1894, 2017, 0, False), "Q170482": (5120, 2021, 0, False),  # Port of Spain, Banjul, Kingstown, Roseau, Philipsburg, Avarua
     "Q3838": (14565700, 2020, 0, False), "Q204381": (941456, 2016, 0, False), "Q243293": (245382, 2021, 0, False), "Q157523": (47994, 2025, 0, False), "Q192176": (83200, 2018, 0, False), "Q1636296": (65714, 2022, 0, False), "Q384": (526502, 2021, 0, False), "Q33523182": (16012, 2017, 0, False),  # Kinshasa, Goma, Sekondi-Takoradi, Lesnoy, Bender, Hulhumalé, Skopje, Ya'bad
     "Q35178": (2989000, 2018, 0, True), "Q1963": (5345000, 2018, 0, True), "Q3561": (2712944, 2008, 0, False), "Q34261": (987310, 2015, 0, False), "Q3766": (1754000, 2011, 0, False),  # Kuwait City, Khartoum, Algiers, Port-au-Prince, Damascus
+    "Q576368": (153, 2004, 0, False),  # Quneitra, destroyed in 1974
+    "Q596012": (121451, 2010, 0, False), "Q1018781": (93257, 2011, 0, False), "Q4120581": (136427, 2004, 0, False),  # Temperley, San Diego in Carabobo, Sayyidah Zaynab
+    # Kamoke, Queanbeyan, Nowra, Kudrovo, Nkurenkuru, Russeifa, Anju, Pyongsong, Giv'at Ze'ev, Tzur Hadassah, Serhetabat, Qalati Ghilji, Imam Sahib, Çerkezköy, Ratchaburi, Bukama, Gonaïves, Tikrit, Loa Janan, Bagerhat
+    "Q1260929": (292023, 2023, 0, False), "Q606385": (37511, 2021, 0, False), "Q1343021": (22584, 2021, 0, False), "Q4244555": (60791, 2021, 0, False), "Q918461": (10463, 2023, 0, False), "Q2361176": (472604, 2015, 0, False),
+    "Q196236": (240117, 2008, 0, False), "Q514136": (284386, 2008, 0, False), "Q2369607": (26028, 2025, 0, False), "Q2890554": (10401, 2025, 0, False), "Q864655": (16038, 2022, 0, False), "Q527318": (49158, 2014, 0, False),
+    "Q670101": (41669, 2022, 0, False), "Q272800": (206829, 2022, 0, False), "Q1207138": (36040, 2018, 0, False), "Q2915071": (42718, 2009, 0, False), "Q852550": (356324, 2015, 0, False), "Q165444": (160000, 2012, 0, False), "Q3359155": (67471, 2020, 0, False), "Q13058909": (49073, 2011, 0, False),
     "Q131233": (63439, 2020, 0, False), "Q38834": (23221, 2016, 0, False), "Q12919": (23156, 2021, 0, False), "Q31026": (803, 2021, 0, False), "Q25923": (2417, 2020, 0, False),  # South Tarawa, Nukuʻalofa, Majuro, Yaren, Longyearbyen
 }
+# A sentence of an article with the people of the town: "As of the 2022 census, the town had a population of 14,762."
+COUNT = r"(?<![\d.,])(?<!\d, )(\d{1,3}(?:[,\u00a0 ]\d{3})+|\d{3,7})(?!\d|[.,]\d)"
+FILL = r"(?:(?:a|an|its|the|total|urban|town|was|is|of|about|around|approximately|roughly|some|over|nearly|almost|just|only|had|has|counted|recorded|itself|at) )*"
+PEOPLE = re.compile(rf"\bpopulation {FILL}{COUNT}|{COUNT} (?:inhabitants|residents|people)\b", re.I)
+# What a sentence adds about homes, groups of people and the area around the town
+ADDED = re.compile(r"[\d,]+ (?:households|families|houses|homes)(?: and| with)?|,? (?:predominantly|mostly|mainly|of (?:whom|which)|(?:and|while|whilst|whereas|compared (?:to|with)|with) (?:the|its) (?:wider|whole|entire|larger|surrounding))\b.*$", re.I)
+# Words for a larger area, for a smaller one, for other people than those who live there, and for a guess
+OTHER = re.compile(r"metropol|\bmetro\b|conurbation|agglomeration|urban area|greater |region|province|prefecture|district|county|municipal|department|canton|commune|borough|parish|governorate|division|tehsil|taluk|township|\bstate\b|country|island"
+                   r"|mandal|raion|oblast|jamoat|emirate|\blarger\b|valley|zone|woreda|administrative|jurisdiction|surrounding|\bLGA\b|local government|villages|mukim|\bblock|\bward|barrio|\bpart of|neighbou?r|suburb|town proper|km²|square kilomet|hectares|density|per km|per square"
+                   r"|visit|touris|students|killed|died|deaths|employ|soldiers|refugee|displaced|seized|fled|attack|annual|per year|seats|capacity|hospital|comprising|including|speak|estimate|calculat|~", re.I)
+VAGUE = re.compile(r"\b(?:about|around|approximately|roughly|some|over|nearly|almost|more than)\b", re.I)
+# Articles about the area around the town
+AREA = re.compile(r"^[^.]{0,160}? is (?:an?|the|one of the) (?:[\w-]+ ){0,2}(?:county|district|mukim|tehsil|taluka?|upazila|thana|sub-?district|subdivision|constituency|sum|raion|woreda)\b|^[^.,]{0,60}(?:county|district|tehsil|upazila) is\b", re.I)
+# Articles there often have the figure of the whole municipality (Croatia), of one part of the town, a private one or one from the war.
+# The figures in the articles on Nibong Tebal, Yarumal and Rrajcë are of a part, of the municipality, and of a census that did not take place.
+NOT_TOLD = {"CN", "GH", "HR", "UA", "VN", "ZA", "Q848853", "Q972405", "Q2618711"}
 # Cities that the table lists in two halves
 HALVES = {"BD": {"DHAKA": ("Dhaka North City Corporation", "Dhaka South City Corporation")}}
 
@@ -203,6 +228,23 @@ def best(t, listed, entry, whole, box):
     return got
 
 
+def told(text):
+    """(people, year): the newest dated figure that the article gives for the town itself, or None."""
+    found = []
+    if AREA.search(text or ""): return None
+    for sentence in re.split(r"(?<=[a-z\d)])\.\s+(?=[A-Z])|;\s+", text or ""):
+        sentence = ADDED.sub("", sentence)
+        if OTHER.search(sentence) or not PEOPLE.search(sentence): continue
+        years = [int(y) for y in re.findall(r"(?<![\d,.])((?:19|20)\d\d)(?!\d|[.,]\d)", sentence)]
+        counts = [n for c in re.findall(COUNT, sentence) if (n := int(re.sub(r"\D", "", c))) not in years]
+        late = [y for y in years if y >= OLD]
+        # One figure with one year, or as many figures as years, in the same order
+        pairs = list(zip(years, counts)) if len(counts) == len(years) else [(late[0], counts[0])] if len(counts) == len(late) == 1 else []
+        found += [(y, n) for y, n in pairs if n % 100 or not VAGUE.search(sentence)]  # not "about 45,000"
+    year, count = max(found, default=(0, 0))
+    return (count, year) if year >= NEW and count >= 200 else None
+
+
 def grid_only(t, got, whole):
     """True when the best figure is the one of the whole province, and the town is much smaller."""
     return near(got[0] if got else t["pop"], whole, 1.12) and 20000 <= t["dense"] < 0.8 * whole
@@ -237,6 +279,15 @@ def settle(places, regions, links, areas):
                 if not near(t["pop"], before, 1.15): t["land"] = 0
                 if t["wide"] and t["wide"] < 1.2 * t["pop"]: t["wide"] = 0
                 if not near(t["pop"], before, 1.25): changes.append((max(t["pop"], before), f"{cc} {t['name']} {before:,} -> {t['pop']:,} ({t['year']}{', UN' if t['un'] else ''}{', urban' if t['urban'] else ''})"))
+            own = told(t.get("text")) if not {cc, t["qid"]} & NOT_TOLD and t["qid"] not in HERE else None
+            if own and own[1] <= LAST_CENSUS.get(cc, 9999):
+                much, off = t["pop"] >= (1.25 if cc == "TR" else 1.6) * own[0], lambda n: abs(math.log(n / max(t["dense"], 500)))
+                # GeoNames can have a newer census than an article that is some years old.
+                if not t["year"]: better = much or near(own[0], t["pop"], 1.6 if own[1] >= 2018 else 1.05) or near(own[0], t["dense"], 1.6) and (not t["pop"] or own[0] < 3 * t["pop"])
+                else: better = much and own[1] >= t["year"] - 4 and off(t["pop"]) > off(own[0]) or cc == "TR" and own[1] > t["year"] and near(own[0], t["pop"], 1.6)
+                if better:
+                    if not near(own[0], t["pop"], 1.25): changes.append((max(t["pop"], before), f"{cc} {t['name']} {t['pop']:,} ({t['year']}) -> {own[0]:,} ({own[1]}, its article)"))
+                    dated += not t["year"]; t["pop"], t["year"] = own; t["un"], t["urban"], t["guess"], t["wide"], t["land"] = False, False, False, 0, 0
             if cc not in NO_LAND and t["region"] in areas: t["land"] = municipality(t, known.get(t["qid"], (None, None)), areas[t["region"]])
         # The urban area belongs to its largest city. The table lists it for each suburb, too.
         for i, figures in found.items():

@@ -10,38 +10,37 @@
     "sovereignty": "Sovereign State",
     "lat": 28.0339,
     "lng": 1.6596,
-    "zoomAltitude": 1.45,
     "officialLanguages": ["Arabic", "Tamazight"],
     "phrases": [
       {
         "native": "السلام عليكم، واش راك؟",
         "transliteration": "es-sa-laam a-lay-koom, wesh raak?",
         "english": "Peace be upon you, how are you?",
-        "context": "Dropping the distinctively Algerian 'wesh rak' instead of textbook Arabic immediately signals genuine warmth and familiarity.",
+        "context": "Dropping the distinctively Algerian ‘wesh rak’ instead of textbook Arabic immediately signals genuine warmth and familiarity.",
         "type": "greeting"
       },
       {
         "native": "يعطيك الصحة",
         "transliteration": "ya-teek es-sah-ha",
         "english": "May God give you health",
-        "context": "Used constantly as a heartfelt 'thank you' or 'well done,' whether for a home-cooked couscous or a clever joke.",
+        "context": "Used constantly as a heartfelt ‘thank you’ or ‘well done,’ whether for a home-cooked couscous or a clever joke.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Tassili n'Ajjer in Algeria's Sahara holds over 15,000 prehistoric rock paintings depicting hippos, crocodiles, and swimmers from when the desert was lush grassland 8,000 years ago.",
-    "insiderKnowledge": "Algerians fiercely debate the art of making 'qahwa' and never rush a café visit—sitting over a single tiny espresso for two hours to dissect football and neighborhood news is a sacred civic ritual.",
+    "curiousFact": "Tassili n’Ajjer in Algeria’s Sahara holds over 15,000 prehistoric rock paintings depicting hippos, crocodiles, and swimmers from when the desert was lush grassland 8,000 years ago.",
+    "insiderKnowledge": "Algerians fiercely debate the art of making ‘qahwa’ and never rush a café visit—sitting over a single tiny espresso for two hours to dissect football and neighborhood news is a sacred civic ritual.",
     "culture": {
       "movie": {
         "title": "The Battle of Algiers",
         "creator": "Gillo Pontecorvo",
         "year": 1966,
-        "note": "A blistering, documentary-style portrait of Algiers' anti-colonial struggle co-produced with Algerian freedom fighters."
+        "note": "A blistering, documentary-style portrait of Algiers’ anti-colonial struggle co-produced with Algerian freedom fighters."
       },
       "book": {
         "title": "The Meursault Investigation",
         "creator": "Kamel Daoud",
         "year": 2013,
-        "note": "A sharp, haunting counter-narrative that finally gives a name and voice to the murdered Algerian in Camus's The Stranger."
+        "note": "A sharp, haunting counter-narrative that finally gives a name and voice to the murdered Algerian in Camus’s The Stranger."
       },
       "song": {
         "title": "Didi",
@@ -63,32 +62,31 @@
     "sovereignty": "Sovereign State",
     "lat": -11.2027,
     "lng": 17.8739,
-    "zoomAltitude": 1.35,
     "officialLanguages": ["Portuguese"],
     "phrases": [
       {
         "native": "Mbote, tás fixe?",
         "transliteration": "mm-BOH-teh, tahsh FEESH?",
         "english": "Hello, are you doing great?",
-        "context": "Blending Kikongo 'mbote' with Luanda slang 'tás fixe' earns instant grins across markets and beachside kiosks.",
+        "context": "Blending Kikongo ‘mbote’ with Luanda slang ‘tás fixe’ earns instant grins across markets and beachside kiosks.",
         "type": "greeting"
       },
       {
         "native": "Kamba, vamos dar um toque de kizomba!",
         "transliteration": "KAHM-bah, VAH-moosh dahr oom TOH-keh deh kee-ZOHM-bah",
-        "english": "Friend, let's go dance a little kizomba!",
-        "context": "Calling someone 'kamba' (from Kimbundu for friend) is the fastest way to break the ice at any Angolan gathering.",
+        "english": "Friend, let’s go dance a little kizomba!",
+        "context": "Calling someone ‘kamba’ (from Kimbundu for friend) is the fastest way to break the ice at any Angolan gathering.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Angola is home to the giant sable antelope (palanca negra gigante), once feared extinct for decades until camera traps rediscovered a surviving herd in 2005.",
-    "insiderKnowledge": "In Luanda, Sunday is sacred for 'funge' (cassava or cornmeal mash) served with palm-oil stew—skipping the long family lunch is practically an unforgivable offense.",
+    "insiderKnowledge": "In Luanda, Sunday is sacred for ‘funge’ (cassava or cornmeal mash) served with palm-oil stew—skipping the long family lunch is practically an unforgivable offense.",
     "culture": {
       "movie": {
         "title": "Sambizanga",
         "creator": "Sarah Maldoror",
         "year": 1972,
-        "note": "A landmark of African cinema following an Angolan woman's determined search for her imprisoned husband during the independence struggle."
+        "note": "A landmark of African cinema following an Angolan woman’s determined search for her imprisoned husband during the independence struggle."
       },
       "book": {
         "title": "The Book of Chameleons",
@@ -100,7 +98,7 @@
         "title": "Sodade (Angola)",
         "creator": "Bonga",
         "year": 1972,
-        "note": "Bonga's raspy, hypnotic semba classic that became the soulful heartbeat of Angolan exile and pride."
+        "note": "Bonga’s raspy, hypnotic semba classic that became the soulful heartbeat of Angolan exile and pride."
       }
     },
     "neighbors": ["CD", "CG", "ZM", "NA"]
@@ -116,26 +114,25 @@
     "sovereignty": "Sovereign State",
     "lat": 9.3077,
     "lng": 2.3158,
-    "zoomAltitude": 0.85,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "Kú àbɔ̀ / A fɔ́n ganjí à?",
         "transliteration": "koo ah-BOH / ah fohn gahn-JEE ah?",
         "english": "Welcome / Did you wake up well?",
-        "context": "Greeting someone in Fon with 'A fɔ́n ganjí à?' shows deep respect and usually unlocks a warm, unhurried conversation.",
+        "context": "Greeting someone in Fon with ‘A fɔ́n ganjí à?’ shows deep respect and usually unlocks a warm, unhurried conversation.",
         "type": "greeting"
       },
       {
         "native": "Nú ɖagbe wɛ!",
         "transliteration": "noo dahg-beh weh!",
-        "english": "That's a good thing!",
+        "english": "That’s a good thing!",
         "context": "Beninese locals love tossing this upbeat Fon expression into conversations to celebrate good news or a tasty plate of amiwo.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Benin is the official birthplace of Vodun (Voodoo), recognized as a national religion with its own annual public holiday every January 10th.",
-    "insiderKnowledge": "Though Porto-Novo is the official capital, Cotonou is the pulsing engine of daily life—and navigating it means hopping on a yellow-shirted 'zémidjan' motorbike taxi whose drivers know every shortcut in town.",
+    "insiderKnowledge": "Though Porto-Novo is the official capital, Cotonou is the pulsing engine of daily life—and navigating it means hopping on a yellow-shirted ‘zémidjan’ motorbike taxi whose drivers know every shortcut in town.",
     "culture": {
       "movie": {
         "title": "Dahomey",
@@ -147,13 +144,13 @@
         "title": "The Viceroy of Ouidah",
         "creator": "Bruce Chatwin",
         "year": 1980,
-        "note": "A vivid historical narrative rooted in Ouidah's dramatic Atlantic past and the Kingdom of Dahomey."
+        "note": "A vivid historical narrative rooted in Ouidah’s dramatic Atlantic past and the Kingdom of Dahomey."
       },
       "song": {
         "title": "Agolo",
         "creator": "Angélique Kidjo",
         "year": 1994,
-        "note": "An electrifying Fon-language dance anthem by Benin's five-time Grammy winner celebrating the earth and ancestral rhythm."
+        "note": "An electrifying Fon-language dance anthem by Benin’s five-time Grammy winner celebrating the earth and ancestral rhythm."
       }
     },
     "neighbors": ["TG", "BF", "NE", "NG"]
@@ -169,32 +166,31 @@
     "sovereignty": "Sovereign State",
     "lat": -22.3285,
     "lng": 24.6849,
-    "zoomAltitude": 1.25,
     "officialLanguages": ["English", "Setswana"],
     "phrases": [
       {
         "native": "Dumela, o tsogile jang?",
         "transliteration": "doo-MEH-lah, oh tsoh-GEE-leh jahng?",
         "english": "Hello, how did you wake up?",
-        "context": "Adding 'Rra' (sir) or 'Mma' (ma'am) after 'Dumela' is considered the height of Batswana politeness and warmth.",
+        "context": "Adding ‘Rra’ (sir) or ‘Mma’ (ma’am) after ‘Dumela’ is considered the height of Batswana politeness and warmth.",
         "type": "greeting"
       },
       {
         "native": "Pula!",
         "transliteration": "POO-lah!",
         "english": "Rain! (Cheers / Blessings!)",
-        "context": "Because rain is life in the Kalahari, 'Pula!' is the national motto, the name of the currency, and the happiest toast you can raise.",
+        "context": "Because rain is life in the Kalahari, ‘Pula!’ is the national motto, the name of the currency, and the happiest toast you can raise.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The Okavango Delta is one of the world's rarest inland deltas—its river never reaches the ocean, instead fanning out into the Kalahari Desert to create a lush seasonal labyrinth.",
-    "insiderKnowledge": "Every Batswana community still gathers at the 'kgotla,' a traditional open-air village council where anyone may speak freely before a decision is reached—inspired by the proverb 'ntwa kgolo ke ya molomo' (the greatest battle is fought with words).",
+    "curiousFact": "The Okavango Delta is one of the world’s rarest inland deltas—its river never reaches the ocean, instead fanning out into the Kalahari Desert to create a lush seasonal labyrinth.",
+    "insiderKnowledge": "Every Batswana community still gathers at the ‘kgotla,’ a traditional open-air village council where anyone may speak freely before a decision is reached—inspired by the proverb ‘ntwa kgolo ke ya molomo’ (the greatest battle is fought with words).",
     "culture": {
       "movie": {
         "title": "A United Kingdom",
         "creator": "Amma Asante",
         "year": 2016,
-        "note": "The true story of Seretse Khama, Botswana's future founding president, whose interracial marriage shook the British Empire."
+        "note": "The true story of Seretse Khama, Botswana’s future founding president, whose interracial marriage shook the British Empire."
       },
       "book": {
         "title": "When Rain Clouds Gather",
@@ -222,7 +218,6 @@
     "sovereignty": "Sovereign State",
     "lat": 12.2383,
     "lng": -1.5616,
-    "zoomAltitude": 1.05,
     "officialLanguages": ["Mooré", "Bissa", "Dyula", "Fula"],
     "phrases": [
       {
@@ -240,8 +235,8 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The country's name itself is a linguistic mashup: 'Burkina' means 'upright' in Mooré and 'Faso' means 'fatherland' in Dyula—literally 'Land of Upright People.'",
-    "insiderKnowledge": "Ouagadougou is Africa's cinema capital—every two years, FESPACO turns the entire city into a massive open-air celebration of African filmmaking where taxi drivers debate directors like film critics.",
+    "curiousFact": "The country’s name itself is a linguistic mashup: ‘Burkina’ means ‘upright’ in Mooré and ‘Faso’ means ‘fatherland’ in Dyula—literally ‘Land of Upright People.’",
+    "insiderKnowledge": "Ouagadougou is Africa’s cinema capital—every two years, FESPACO turns the entire city into a massive open-air celebration of African filmmaking where taxi drivers debate directors like film critics.",
     "culture": {
       "movie": {
         "title": "Yaaba",
@@ -253,13 +248,13 @@
         "title": "The Parachute Drop",
         "creator": "Norbert Zongo",
         "year": 1988,
-        "note": "A razor-sharp political satire by Burkina Faso's revered investigative journalist dissecting power and corruption."
+        "note": "A razor-sharp political satire by Burkina Faso’s revered investigative journalist dissecting power and corruption."
       },
       "song": {
         "title": "Tinga",
         "creator": "Amadou Balaké",
         "year": 1979,
-        "note": "A hypnotic blend of Manding rhythms and Afro-Cuban brass from one of Ouagadougou's greatest golden-era bandleaders."
+        "note": "A hypnotic blend of Manding rhythms and Afro-Cuban brass from one of Ouagadougou’s greatest golden-era bandleaders."
       }
     },
     "neighbors": ["ML", "NE", "BJ", "TG", "GH"]
@@ -275,14 +270,13 @@
     "sovereignty": "Sovereign State",
     "lat": -3.3731,
     "lng": 29.9189,
-    "zoomAltitude": 0.72,
     "officialLanguages": ["Kirundi", "French", "English"],
     "phrases": [
       {
         "native": "Bwakeye, amahoro?",
         "transliteration": "bwah-KEH-yeh, ah-mah-HOH-roh?",
         "english": "Good morning, is there peace?",
-        "context": "In Kirundi, asking 'amahoro?' (peace) is the core of every greeting—and the joyful answer is always 'Ni amahoro!' (There is peace!).",
+        "context": "In Kirundi, asking ‘amahoro?’ (peace) is the core of every greeting—and the joyful answer is always ‘Ni amahoro!’ (There is peace!).",
         "type": "greeting"
       },
       {
@@ -293,14 +287,14 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Lake Tanganyika along Burundi's western shore is the world's second-deepest lake, holding nearly 17% of Earth's liquid surface freshwater and hundreds of cichlid fish species found nowhere else.",
-    "insiderKnowledge": "Every Saturday morning, Burundians across the country gather for 'ibikorwa rusangi'—community work projects where neighbors clean streets, repair paths, and catch up before heading to lakeside grilled 'mukeke' fish lunches.",
+    "curiousFact": "Lake Tanganyika along Burundi’s western shore is the world’s second-deepest lake, holding nearly 17% of Earth’s liquid surface freshwater and hundreds of cichlid fish species found nowhere else.",
+    "insiderKnowledge": "Every Saturday morning, Burundians across the country gather for ‘ibikorwa rusangi’—community work projects where neighbors clean streets, repair paths, and catch up before heading to lakeside grilled ‘mukeke’ fish lunches.",
     "culture": {
       "movie": {
         "title": "Gito, the Ungrateful",
         "creator": "Léonce Ngabo",
         "year": 1992,
-        "note": "Burundi's first feature film, a witty comedy about a Paris-educated returnee whose arrogance collides with homegrown wisdom."
+        "note": "Burundi’s first feature film, a witty comedy about a Paris-educated returnee whose arrogance collides with homegrown wisdom."
       },
       "book": {
         "title": "Small Country",
@@ -312,7 +306,7 @@
         "title": "Agasaza",
         "creator": "Khadja Nin",
         "year": 1996,
-        "note": "A velvety, evocative Swahili-and-Kirundi ballad by Burundi's internationally celebrated vocalist."
+        "note": "A velvety, evocative Swahili-and-Kirundi ballad by Burundi’s internationally celebrated vocalist."
       }
     },
     "neighbors": ["RW", "TZ", "CD"]
@@ -328,8 +322,6 @@
     "sovereignty": "Sovereign State",
     "lat": 16.0021,
     "lng": -24.0132,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Portuguese"],
     "phrases": [
       {
@@ -343,18 +335,18 @@
         "native": "No stress, tudo dretu!",
         "transliteration": "noh stress, TOO-doo DREH-too!",
         "english": "No stress, everything is all good!",
-        "context": "A quintessential island motto that blends Kriolu and English to capture Cabo Verde's breezy, unhurried spirit.",
+        "context": "A quintessential island motto that blends Kriolu and English to capture Cabo Verde’s breezy, unhurried spirit.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "More Cape Verdeans live in the global diaspora—especially in New England, Lisbon, and Rotterdam—than on the archipelago itself, making 'sodade' (longing) a defining national emotion.",
-    "insiderKnowledge": "Every island has its own distinct Kriolu accent and rhythm, and if you get invited for 'cachupa' (slow-cooked corn and bean stew), the best version is 'cachupa refogada' fried up with an egg the morning after.",
+    "curiousFact": "More Cape Verdeans live in the global diaspora—especially in New England, Lisbon, and Rotterdam—than on the archipelago itself, making ‘sodade’ (longing) a defining national emotion.",
+    "insiderKnowledge": "Every island has its own distinct Kriolu accent and rhythm, and if you get invited for ‘cachupa’ (slow-cooked corn and bean stew), the best version is ‘cachupa refogada’ fried up with an egg the morning after.",
     "culture": {
       "movie": {
         "title": "O Testamento do Senhor Napumoceno",
         "creator": "Francisco Manso",
         "year": 1997,
-        "note": "A charming, mischievous comedy adapted from Germano Almeida's novel about an eccentric merchant's scandalous will in Mindelo."
+        "note": "A charming, mischievous comedy adapted from Germano Almeida’s novel about an eccentric merchant’s scandalous will in Mindelo."
       },
       "book": {
         "title": "Chiquinho",
@@ -366,7 +358,7 @@
         "title": "Sodade",
         "creator": "Cesária Évora",
         "year": 1992,
-        "note": "The Barefoot Diva's haunting morna masterpiece that turned Cape Verdean longing into world music immortality."
+        "note": "The Barefoot Diva’s haunting morna masterpiece that turned Cape Verdean longing into world music immortality."
       }
     },
     "neighbors": ["SN", "MR", "GM", "GW"]
@@ -382,29 +374,28 @@
     "sovereignty": "Sovereign State",
     "lat": 7.3697,
     "lng": 12.3547,
-    "zoomAltitude": 1.15,
     "officialLanguages": ["French", "English"],
     "phrases": [
       {
         "native": "How far? / On dit quoi?",
         "transliteration": "how fah? / ohn dee kwah?",
-        "english": "What's up? / What's the word?",
+        "english": "What’s up? / What’s the word?",
         "context": "Whether in Pidgin English or Camfranglais, this breezy greeting is the universal heartbeat of Yaoundé and Douala.",
         "type": "greeting"
       },
       {
         "native": "No wahala, on est ensemble!",
         "transliteration": "noh wah-HAH-lah, ohn eh ahn-SAHM-bluh!",
-        "english": "No problem, we're in this together!",
+        "english": "No problem, we’re in this together!",
         "context": "A joyful Camfranglais phrase that mixes Pidgin and French and guarantees an instant fist bump.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Cameroon is called 'Africa in Miniature' because within one border it packs over 250 languages, rainforest, Sahara-edge savanna, beaches, and Mount Cameroon—West Africa's highest active volcano.",
-    "insiderKnowledge": "When the Indomitable Lions play football, the entire country freezes—and if you want to make friends fast, ask someone whether Douala's grilled 'poisson braisé' beats Yaoundé's 'ndolé.'",
+    "curiousFact": "Cameroon is called ‘Africa in Miniature’ because within one border it packs over 250 languages, rainforest, Sahara-edge savanna, beaches, and Mount Cameroon—West Africa’s highest active volcano.",
+    "insiderKnowledge": "When the Indomitable Lions play football, the entire country freezes—and if you want to make friends fast, ask someone whether Douala’s grilled ‘poisson braisé’ beats Yaoundé’s ‘ndolé.’",
     "culture": {
       "movie": {
-        "title": "The Fisherman's Diary",
+        "title": "The Fisherman’s Diary",
         "creator": "Enah Johnscott",
         "year": 2020,
         "note": "An inspiring drama set in a coastal fishing village about a twelve-year-old girl determined to go to school."
@@ -419,7 +410,7 @@
         "title": "Soul Makossa",
         "creator": "Manu Dibango",
         "year": 1972,
-        "note": "The sax-driven funk sensation whose 'mama-se, mama-sa, ma-makossa' chant was famously sampled by Michael Jackson and Rihanna."
+        "note": "The sax-driven funk sensation whose ‘mama-se, mama-sa, ma-makossa’ chant was famously sampled by Michael Jackson and Rihanna."
       }
     },
     "neighbors": ["NG", "TD", "CF", "CG", "GA"]
@@ -435,25 +426,24 @@
     "sovereignty": "Sovereign State",
     "lat": 6.6111,
     "lng": 20.9394,
-    "zoomAltitude": 1.2,
     "officialLanguages": ["Sango", "French"],
     "phrases": [
       {
         "native": "Bara ala! Tënë ayeke?",
         "transliteration": "BAH-rah AH-lah! TEH-neh ah-YEH-keh?",
-        "english": "Hello! What's the news?",
-        "context": "Sango is spoken by almost everyone in the country, and replying 'Tënë ayeke pëpe' (No trouble!) always earns a warm laugh.",
+        "english": "Hello! What’s the news?",
+        "context": "Sango is spoken by almost everyone in the country, and replying ‘Tënë ayeke pëpe’ (No trouble!) always earns a warm laugh.",
         "type": "greeting"
       },
       {
         "native": "Singîla mingi!",
         "transliteration": "seen-GEE-lah MEEN-gee!",
         "english": "Thank you so much!",
-        "context": "A heartfelt Sango expression that immediately bridges formality in Bangui's bustling riverside markets.",
+        "context": "A heartfelt Sango expression that immediately bridges formality in Bangui’s bustling riverside markets.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Dzanga-Sangha National Park hosts the Dzanga Bai—a mineral-rich forest clearing dubbed the 'Village of Elephants,' where up to 100 rare forest elephants gather simultaneously.",
+    "curiousFact": "Dzanga-Sangha National Park hosts the Dzanga Bai—a mineral-rich forest clearing dubbed the ‘Village of Elephants,’ where up to 100 rare forest elephants gather simultaneously.",
     "insiderKnowledge": "Central African Republic is one of the few African nations where a single indigenous lingua franca—Sango—unites nearly the entire population across dozens of ethnic groups.",
     "culture": {
       "movie": {
@@ -488,14 +478,13 @@
     "sovereignty": "Sovereign State",
     "lat": 15.4542,
     "lng": 18.7322,
-    "zoomAltitude": 1.4,
     "officialLanguages": ["Arabic", "French"],
     "phrases": [
       {
         "native": "السلام عليكم، العافية؟",
         "transliteration": "es-sa-laam a-lay-koom, al-AH-fee-yah?",
         "english": "Peace be upon you, all good?",
-        "context": "In Chadian Arabic, 'Al-afiya?' is the warm, rapid-fire way everyone checks in on your health and peace.",
+        "context": "In Chadian Arabic, ‘Al-afiya?’ is the warm, rapid-fire way everyone checks in on your health and peace.",
         "type": "greeting"
       },
       {
@@ -506,26 +495,26 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The Ennedi Plateau in northeastern Chad shelters the Guelta d'Archei—a hidden desert canyon oasis where a relict population of Nile crocodiles still survives deep inside the Sahara.",
-    "insiderKnowledge": "In N'Djamena, tea drinking is a three-round ceremony ('thé vert' poured from high above to create thick foam), and leaving after the first tiny glass is seen as rushing friendship.",
+    "curiousFact": "The Ennedi Plateau in northeastern Chad shelters the Guelta d’Archei—a hidden desert canyon oasis where a relict population of Nile crocodiles still survives deep inside the Sahara.",
+    "insiderKnowledge": "In N’Djamena, tea drinking is a three-round ceremony (‘thé vert’ poured from high above to create thick foam), and leaving after the first tiny glass is seen as rushing friendship.",
     "culture": {
       "movie": {
         "title": "A Screaming Man",
         "creator": "Mahamat-Saleh Haroun",
         "year": 2010,
-        "note": "The Cannes Jury Prize-winning drama about a proud N'Djamena hotel pool attendant forced into an agonizing moral choice."
+        "note": "The Cannes Jury Prize-winning drama about a proud N’Djamena hotel pool attendant forced into an agonizing moral choice."
       },
       "book": {
         "title": "Told by Starlight in Chad",
         "creator": "Joseph Brahim Seid",
         "year": 1962,
-        "note": "A cherished collection of Chadian oral folktales and fables preserved by one of the nation's pioneering writers."
+        "note": "A cherished collection of Chadian oral folktales and fables preserved by one of the nation’s pioneering writers."
       },
       "song": {
         "title": "Tchad",
         "creator": "Mounira Mitchala",
         "year": 2007,
-        "note": "A soulful, acoustic call for unity and joy from 'Sweet Panther,' Chad's celebrated singer-songwriter."
+        "note": "A soulful, acoustic call for unity and joy from ‘Sweet Panther,’ Chad’s celebrated singer-songwriter."
       }
     },
     "neighbors": ["LY", "SD", "CF", "CM", "NE"]
@@ -541,8 +530,6 @@
     "sovereignty": "Sovereign State",
     "lat": -11.6455,
     "lng": 43.3333,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Comorian", "Arabic", "French"],
     "phrases": [
       {
@@ -556,12 +543,12 @@
         "native": "Marahaba mengi!",
         "transliteration": "mah-rah-HAH-bah MEHN-gee!",
         "english": "Thank you very much!",
-        "context": "Used everywhere in Moroni's spice-scented alleys to express warm gratitude.",
+        "context": "Used everywhere in Moroni’s spice-scented alleys to express warm gratitude.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Comoros is the world's top producer of ylang-ylang essence—the fragrant yellow flower that gives Chanel No. 5 its signature floral heart—earning it the nickname 'The Perfume Islands.'",
-    "insiderKnowledge": "The 'Anda' (Grand Marriage) is the ultimate social milestone in Comoros: families save for years to host multi-day feasts, music, and gift exchanges that elevate a couple to full elder status.",
+    "curiousFact": "Comoros is the world’s top producer of ylang-ylang essence—the fragrant yellow flower that gives Chanel No. 5 its signature floral heart—earning it the nickname ‘The Perfume Islands.’",
+    "insiderKnowledge": "The ‘Anda’ (Grand Marriage) is the ultimate social milestone in Comoros: families save for years to host multi-day feasts, music, and gift exchanges that elevate a couple to full elder status.",
     "culture": {
       "movie": {
         "title": "La Résidence du Ylang-Ylang",
@@ -573,13 +560,13 @@
         "title": "The Kafir of Karthala",
         "creator": "Mohamed Toihiri",
         "year": 1992,
-        "note": "A sharp, satirical novel set beneath Mount Karthala's volcanic slopes exploring island politics and tradition."
+        "note": "A sharp, satirical novel set beneath Mount Karthala’s volcanic slopes exploring island politics and tradition."
       },
       "song": {
         "title": "Wassi",
         "creator": "Nawal",
         "year": 2007,
-        "note": "A mesmerizing Sufi-inspired acoustic track played on the gambusi lute by Comoros's pioneering female multi-instrumentalist."
+        "note": "A mesmerizing Sufi-inspired acoustic track played on the gambusi lute by Comoros’s pioneering female multi-instrumentalist."
       }
     },
     "neighbors": ["MG", "MZ", "TZ", "SC"]
@@ -595,32 +582,31 @@
     "sovereignty": "Sovereign State",
     "lat": -0.228,
     "lng": 15.8277,
-    "zoomAltitude": 1.15,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "Mbote! Sango nini?",
         "transliteration": "mm-BOH-teh! SAHN-goh NEE-nee?",
-        "english": "Hello! What's the news?",
-        "context": "Lingala is the soundtrack of Brazzaville, and kicking off with 'Mbote!' immediately puts locals at ease.",
+        "english": "Hello! What’s the news?",
+        "context": "Lingala is the soundtrack of Brazzaville, and kicking off with ‘Mbote!’ immediately puts locals at ease.",
         "type": "greeting"
       },
       {
         "native": "Brazza ezali kitoko!",
         "transliteration": "BRAH-zah eh-ZAH-lee kee-TOH-koh!",
         "english": "Brazzaville is gorgeous!",
-        "context": "A guaranteed crowd-pleaser—especially when complimenting the crisp outfits of the city's famous Sapeurs.",
+        "context": "A guaranteed crowd-pleaser—especially when complimenting the crisp outfits of the city’s famous Sapeurs.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Brazzaville and Kinshasa (across the Congo River) are the closest pair of national capital cities in the world, sitting directly opposite each other across a 4-kilometer stretch of water.",
-    "insiderKnowledge": "Brazzaville is the cradle of 'La Sape' (Society of Ambiance-Makers and Elegant People), where everyday workers dress in razor-sharp designer suits and stroll neighborhood streets as living performance art.",
+    "insiderKnowledge": "Brazzaville is the cradle of ‘La Sape’ (Society of Ambiance-Makers and Elegant People), where everyday workers dress in razor-sharp designer suits and stroll neighborhood streets as living performance art.",
     "culture": {
       "movie": {
         "title": "The Sapeurs of Brazzaville",
         "creator": "Héctor Mediavilla",
         "year": 2013,
-        "note": "A vibrant visual celebration of Congo's dandy fashion movement and its philosophy of dignity through style."
+        "note": "A vibrant visual celebration of Congo’s dandy fashion movement and its philosophy of dignity through style."
       },
       "book": {
         "title": "Broken Glass",
@@ -632,7 +618,7 @@
         "title": "Indépendance Cha Cha",
         "creator": "Les Bantous de la Capitale",
         "year": 1960,
-        "note": "Brazzaville's legendary rumba orchestra helped forge the brassy, swaying Congolese sound that swept the continent."
+        "note": "Brazzaville’s legendary rumba orchestra helped forge the brassy, swaying Congolese sound that swept the continent."
       }
     },
     "neighbors": ["CD", "GA", "CM", "CF", "AO"]
@@ -648,7 +634,6 @@
     "sovereignty": "Sovereign State",
     "lat": -4.0383,
     "lng": 21.7587,
-    "zoomAltitude": 1.45,
     "officialLanguages": ["French"],
     "phrases": [
       {
@@ -662,12 +647,12 @@
         "native": "Kin eza makasi!",
         "transliteration": "keen eh-zah mah-KAH-see!",
         "english": "Kinshasa is unstoppable!",
-        "context": "A classic Kinshasa boast celebrating the city's relentless hustle, humor, and world-beating nightlife.",
+        "context": "A classic Kinshasa boast celebrating the city’s relentless hustle, humor, and world-beating nightlife.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The DRC's Congo Basin is the world's second-largest tropical rainforest and the only place on Earth where wild bonobos and okapis—the 'forest giraffe'—live.",
-    "insiderKnowledge": "Congolese rumba is UNESCO-recognized intangible heritage, and locals listen for the 'sebene'—the explosive, guitar-driven second half of a song when everyone drops their chairs and hits the dance floor.",
+    "curiousFact": "The DRC’s Congo Basin is the world’s second-largest tropical rainforest and the only place on Earth where wild bonobos and okapis—the ‘forest giraffe’—live.",
+    "insiderKnowledge": "Congolese rumba is UNESCO-recognized intangible heritage, and locals listen for the ‘sebene’—the explosive, guitar-driven second half of a song when everyone drops their chairs and hits the dance floor.",
     "culture": {
       "movie": {
         "title": "Félicité",
@@ -701,32 +686,31 @@
     "sovereignty": "Sovereign State",
     "lat": 7.54,
     "lng": -5.5471,
-    "zoomAltitude": 1.05,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "Akwaba! Ça va un peu?",
         "transliteration": "ah-KWAH-bah! sah vah uhn puh?",
         "english": "Welcome! Everything going alright?",
-        "context": "Combining Akan 'Akwaba' with Abidjan's signature understated 'ça va un peu?' shows instant local charm.",
+        "context": "Combining Akan ‘Akwaba’ with Abidjan’s signature understated ‘ça va un peu?’ shows instant local charm.",
         "type": "greeting"
       },
       {
         "native": "On est gâté, y a pas drap!",
         "transliteration": "ohn eh gah-TEH, yah pah drah!",
-        "english": "We're spoiled, no worries at all!",
+        "english": "We’re spoiled, no worries at all!",
         "context": "Playful Nouchi street slang from Abidjan that guarantees a big laugh and an instant invitation to share garba.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Yamoussoukro's Basilica of Our Lady of Peace is the largest church building on Earth by area—modeled on St. Peter's in Rome, yet rising dramatically out of West African savanna.",
-    "insiderKnowledge": "Abidjan locals have their own beloved street food religion called 'garba'—crispy fried tuna over fermented cassava couscous (attiéké) topped with raw onions and fiery chili, eaten with your right hand at roadside 'garbadromes.'",
+    "curiousFact": "Yamoussoukro’s Basilica of Our Lady of Peace is the largest church building on Earth by area—modeled on St. Peter’s in Rome, yet rising dramatically out of West African savanna.",
+    "insiderKnowledge": "Abidjan locals have their own beloved street food religion called ‘garba’—crispy fried tuna over fermented cassava couscous (attiéké) topped with raw onions and fiery chili, eaten with your right hand at roadside ‘garbadromes.’",
     "culture": {
       "movie": {
         "title": "Night of the Kings",
         "creator": "Philippe Lacôte",
         "year": 2020,
-        "note": "A mesmerizing, mythic drama set inside Abidjan's Maca prison where a young inmate must spin a tale all night to survive."
+        "note": "A mesmerizing, mythic drama set inside Abidjan’s Maca prison where a young inmate must spin a tale all night to survive."
       },
       "book": {
         "title": "Aya of Yop City",
@@ -754,14 +738,12 @@
     "sovereignty": "Sovereign State",
     "lat": 11.8251,
     "lng": 42.5903,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Arabic", "French"],
     "phrases": [
       {
         "native": "Iska warran? / Ma nabad baa?",
         "transliteration": "EES-kah wahr-RAHN? / mah NAH-bahd bah?",
-        "english": "What's the news? / Is there peace?",
+        "english": "What’s the news? / Is there peace?",
         "context": "Using Somali or Afar greetings in Djibouti City immediately breaks through formal French and sparks genuine warmth.",
         "type": "greeting"
       },
@@ -769,18 +751,18 @@
         "native": "Mahadsanid, saaxiib!",
         "transliteration": "mah-hahd-SAH-need, SAH-heeb!",
         "english": "Thank you, my friend!",
-        "context": "A friendly phrase that earns big smiles over spiced Yemeni-style 'lahoh' flatbread and sweet tea.",
+        "context": "A friendly phrase that earns big smiles over spiced Yemeni-style ‘lahoh’ flatbread and sweet tea.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Lake Assal in Djibouti sits 155 meters below sea level—the lowest point on land in Africa—and is ten times saltier than the ocean, shimmering like a surreal turquoise mirror.",
-    "insiderKnowledge": "Every afternoon around 1 p.m., the blazing heat clears the streets of Djibouti City as locals retreat indoors for 'mabraze'—long, lively conversation sessions over spiced tea and news of the Horn of Africa.",
+    "insiderKnowledge": "Every afternoon around 1 p.m., the blazing heat clears the streets of Djibouti City as locals retreat indoors for ‘mabraze’—long, lively conversation sessions over spiced tea and news of the Horn of Africa.",
     "culture": {
       "movie": {
         "title": "Dhalinyaro",
         "creator": "Lula Ali Ismaïl",
         "year": 2018,
-        "note": "Djibouti's first feature film, a warm coming-of-age story following three teenage girls navigating friendship and future dreams."
+        "note": "Djibouti’s first feature film, a warm coming-of-age story following three teenage girls navigating friendship and future dreams."
       },
       "book": {
         "title": "Transit",
@@ -792,7 +774,7 @@
         "title": "Jabuuti",
         "creator": "Groupe RTD",
         "year": 2020,
-        "note": "A hypnotic fusion of Horn of Africa scales, reggae bass, and funk horns recorded by Djibouti's national radio band."
+        "note": "A hypnotic fusion of Horn of Africa scales, reggae bass, and funk horns recorded by Djibouti’s national radio band."
       }
     },
     "neighbors": ["ER", "ET", "SO"]
@@ -808,44 +790,43 @@
     "sovereignty": "Sovereign State",
     "lat": 26.8206,
     "lng": 30.8025,
-    "zoomAltitude": 1.35,
     "officialLanguages": ["Arabic"],
     "phrases": [
       {
         "native": "إزيك يا باشا؟",
         "transliteration": "ez-ZAY-yak yah BAH-shah?",
         "english": "How are you doing, boss?",
-        "context": "Egyptians playfully elevate everyone from taxi drivers to café owners to 'pasha'—saying it back gets an instant beam.",
+        "context": "Egyptians playfully elevate everyone from taxi drivers to café owners to ‘pasha’—saying it back gets an instant beam.",
         "type": "greeting"
       },
       {
         "native": "يا نهار أبيض!",
         "transliteration": "yah nah-HAR AHB-yahd!",
         "english": "Oh, what a white day! (Whoa, no way!)",
-        "context": "Egypt's iconic, theatrical exclamation of shock or delight—drop it at the right moment and the whole table will burst out laughing.",
+        "context": "Egypt’s iconic, theatrical exclamation of shock or delight—drop it at the right moment and the whole table will burst out laughing.",
         "type": "funny"
       }
     ],
     "curiousFact": "The ancient Egyptians invented toothpaste over 5,000 years ago—a surprisingly effective powder made from crushed rock salt, dried iris flowers, mint, and pepper.",
-    "insiderKnowledge": "Cairo truly comes alive after midnight: families stroll along the Nile Corniche at 1 a.m., koshary shops stay packed, and 'bukra' (tomorrow) is a delightfully elastic concept of time.",
+    "insiderKnowledge": "Cairo truly comes alive after midnight: families stroll along the Nile Corniche at 1 a.m., koshary shops stay packed, and ‘bukra’ (tomorrow) is a delightfully elastic concept of time.",
     "culture": {
       "movie": {
         "title": "Cairo Station",
         "creator": "Youssef Chahine",
         "year": 1958,
-        "note": "A sizzling, neo-realist thriller set entirely inside Cairo's bustling main train terminal, starring Chahine himself."
+        "note": "A sizzling, neo-realist thriller set entirely inside Cairo’s bustling main train terminal, starring Chahine himself."
       },
       "book": {
         "title": "Palace Walk",
         "creator": "Naguib Mahfouz",
         "year": 1956,
-        "note": "The sweeping opening volume of the Nobel laureate's Cairo Trilogy, teeming with alley gossip, revolution, and family drama."
+        "note": "The sweeping opening volume of the Nobel laureate’s Cairo Trilogy, teeming with alley gossip, revolution, and family drama."
       },
       "song": {
         "title": "Enta Omri",
         "creator": "Umm Kulthum",
         "year": 1964,
-        "note": "The transcendent, hour-long orchestral masterpiece by the 'Star of the East' that still stops Cairo cafés in their tracks."
+        "note": "The transcendent, hour-long orchestral masterpiece by the ‘Star of the East’ that still stops Cairo cafés in their tracks."
       }
     },
     "neighbors": ["LY", "SD", "IL", "PS"]
@@ -861,26 +842,25 @@
     "sovereignty": "Sovereign State",
     "lat": 1.6508,
     "lng": 10.2679,
-    "zoomAltitude": 0.72,
     "officialLanguages": ["Spanish", "French", "Portuguese"],
     "phrases": [
       {
         "native": "Mbolo! ¿Cómo estamos?",
         "transliteration": "mm-BOH-loh! KOH-moh ehs-TAH-mohs?",
         "english": "Hello! How are we doing?",
-        "context": "Opening with the Fang greeting 'Mbolo' before switching to Spanish shows warm respect for local roots.",
+        "context": "Opening with the Fang greeting ‘Mbolo’ before switching to Spanish shows warm respect for local roots.",
         "type": "greeting"
       },
       {
         "native": "Akiba, amigo!",
         "transliteration": "ah-KEE-bah, ah-MEE-goh!",
         "english": "Thank you, my friend!",
-        "context": "Saying 'Akiba' (thank you in Fang) at a Malabo market stall is an effortless icebreaker.",
+        "context": "Saying ‘Akiba’ (thank you in Fang) at a Malabo market stall is an effortless icebreaker.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Equatorial Guinea is the only sovereign nation in Africa where Spanish is the primary official language—and its capital until 2026, Malabo, sits on volcanic Bioko Island rather than the mainland.",
-    "insiderKnowledge": "On Bioko Island, locals call the coastal breeze and volcano-ringed bays home to some of the freshest 'pepesup' (fiery fish pepper soup), best eaten outdoors as tropical rain taps on tin roofs.",
+    "insiderKnowledge": "On Bioko Island, locals call the coastal breeze and volcano-ringed bays home to some of the freshest ‘pepesup’ (fiery fish pepper soup), best eaten outdoors as tropical rain taps on tin roofs.",
     "culture": {
       "movie": {
         "title": "The Writer from a Country Without Bookstores",
@@ -898,7 +878,7 @@
         "title": "Malabo",
         "creator": "Hij@s del Sol",
         "year": 1995,
-        "note": "A radiant Bubi-and-Spanish vocal track celebrating Bioko Island's ancestral rhythms and harmonies."
+        "note": "A radiant Bubi-and-Spanish vocal track celebrating Bioko Island’s ancestral rhythms and harmonies."
       }
     },
     "neighbors": ["CM", "GA", "ST"]
@@ -914,21 +894,20 @@
     "sovereignty": "Sovereign State",
     "lat": 15.1794,
     "lng": 39.7823,
-    "zoomAltitude": 0.95,
     "officialLanguages": ["Tigrinya", "Arabic", "English"],
     "phrases": [
       {
         "native": "ሰላም፣ ከመይ ኣለኻ?",
         "transliteration": "seh-LAHM, keh-MAY ah-leh-KHAH?",
         "english": "Peace, how are you? (to a man)",
-        "context": "In Tigrinya, greeting someone with 'Selam' and asking after their well-being—'Kemey alekhi?' for a woman—always brings a warm smile.",
+        "context": "In Tigrinya, greeting someone with ‘Selam’ and asking after their well-being—‘Kemey alekhi?’ for a woman—always brings a warm smile.",
         "type": "greeting"
       },
       {
         "native": "የቐንየለይ!",
         "transliteration": "yeh-keh-nyeh-LAY!",
         "english": "Thank you very much!",
-        "context": "Saying this after a freshly roasted 'bun' (coffee) ceremony in Asmara is guaranteed to earn a second cup.",
+        "context": "Saying this after a freshly roasted ‘bun’ (coffee) ceremony in Asmara is guaranteed to earn a second cup.",
         "type": "icebreaker"
       }
     ],
@@ -939,19 +918,19 @@
         "title": "White Hotel",
         "creator": "Dianne Griffin & Tobi Solvang",
         "year": 1998,
-        "note": "An evocative documentary portrait of Asmara's everyday resilience, cafés, and unforgettable characters."
+        "note": "An evocative documentary portrait of Asmara’s everyday resilience, cafés, and unforgettable characters."
       },
       "book": {
         "title": "The Conscript",
         "creator": "Ghebreyesus Hailu",
         "year": 1950,
-        "note": "One of Africa's earliest anti-colonial novels, written in Tigrinya in 1927 about Eritrean soldiers sent to fight in Libya."
+        "note": "One of Africa’s earliest anti-colonial novels, written in Tigrinya in 1927 about Eritrean soldiers sent to fight in Libya."
       },
       "song": {
         "title": "Asmarino",
         "creator": "Bereket Mengisteab",
         "year": 1974,
-        "note": "A timeless krar-lyre anthem by Eritrea's beloved musical pioneer honoring the charm of Asmara."
+        "note": "A timeless krar-lyre anthem by Eritrea’s beloved musical pioneer honoring the charm of Asmara."
       }
     },
     "neighbors": ["SD", "ET", "DJ"]
@@ -967,22 +946,20 @@
     "sovereignty": "Sovereign State",
     "lat": -26.5225,
     "lng": 31.4659,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Swazi", "English"],
     "phrases": [
       {
         "native": "Sawubona, unjani?",
         "transliteration": "sah-woo-BOH-nah, oon-JAH-nee?",
         "english": "I see you (Hello), how are you?",
-        "context": "Literally 'I see you,' this siSwati greeting acknowledges a person's full humanity before any conversation begins.",
+        "context": "Literally ‘I see you,’ this siSwati greeting acknowledges a person’s full humanity before any conversation begins.",
         "type": "greeting"
       },
       {
         "native": "Siyabonga kakhulu!",
         "transliteration": "see-yah-BOHN-gah kah-KOO-loo!",
         "english": "We thank you very much!",
-        "context": "Using the plural 'siyabonga' (we thank you) reflects the communal spirit of Swazi hospitality.",
+        "context": "Using the plural ‘siyabonga’ (we thank you) reflects the communal spirit of Swazi hospitality.",
         "type": "icebreaker"
       }
     ],
@@ -999,13 +976,13 @@
         "title": "What the Future Holds",
         "creator": "Sarah Mkhonza",
         "year": 1989,
-        "note": "Mkhonza's acclaimed novel illuminates everyday Swazi courage, family life, and sharp social wit."
+        "note": "Mkhonza’s acclaimed novel illuminates everyday Swazi courage, family life, and sharp social wit."
       },
       "song": {
         "title": "Siyajabula",
         "creator": "Bholoja",
         "year": 2009,
-        "note": "A warm, acoustic 'Swazi Soul' anthem blending siSwati harmonies with jazz guitar."
+        "note": "A warm, acoustic ‘Swazi Soul’ anthem blending siSwati harmonies with jazz guitar."
       }
     },
     "neighbors": ["ZA", "MZ"]
@@ -1021,26 +998,25 @@
     "sovereignty": "Sovereign State",
     "lat": 9.145,
     "lng": 40.4897,
-    "zoomAltitude": 1.35,
     "officialLanguages": ["Amharic", "Oromo", "Tigrinya", "Somali", "Afar"],
     "phrases": [
       {
         "native": "ሰላም፣ እንዴት ነህ?",
         "transliteration": "seh-LAHM, en-DEHT neh?",
         "english": "Peace, how are you? (to a man)",
-        "context": "Use 'endet nesh?' for a woman—and pair it with a warm shoulder bump if you're greeting an old friend.",
+        "context": "Use ‘endet nesh?’ for a woman—and pair it with a warm shoulder bump if you’re greeting an old friend.",
         "type": "greeting"
       },
       {
         "native": "ቆንጆ ነው!",
         "transliteration": "KOHN-joh now!",
-        "english": "It's beautiful / delicious!",
-        "context": "Say this after your first bite of spicy doro wat on injera and your host will immediately offer you a 'gursha' (hand-fed bite of honor).",
+        "english": "It’s beautiful / delicious!",
+        "context": "Say this after your first bite of spicy doro wat on injera and your host will immediately offer you a ‘gursha’ (hand-fed bite of honor).",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Ethiopia follows its own 13-month calendar that runs roughly seven to eight years behind the Gregorian calendar—and tells time starting at dawn, so 7:00 a.m. is 1:00 o'clock.",
-    "insiderKnowledge": "Being fed a 'gursha'—a folded piece of injera placed gently into your mouth by a friend or host—is the ultimate gesture of affection and trust at an Ethiopian table.",
+    "curiousFact": "Ethiopia follows its own 13-month calendar that runs roughly seven to eight years behind the Gregorian calendar—and tells time starting at dawn, so 7:00 a.m. is 1:00 o’clock.",
+    "insiderKnowledge": "Being fed a ‘gursha’—a folded piece of injera placed gently into your mouth by a friend or host—is the ultimate gesture of affection and trust at an Ethiopian table.",
     "culture": {
       "movie": {
         "title": "Lamb",
@@ -1052,13 +1028,13 @@
         "title": "The Shadow King",
         "creator": "Maaza Mengiste",
         "year": 2019,
-        "note": "A Booker-shortlisted epic honoring the fierce Ethiopian women warriors who resisted Mussolini's 1935 invasion."
+        "note": "A Booker-shortlisted epic honoring the fierce Ethiopian women warriors who resisted Mussolini’s 1935 invasion."
       },
       "song": {
         "title": "Tezeta (Nostalgia)",
         "creator": "Mulatu Astatke",
         "year": 1972,
-        "note": "The hypnotic, melancholic Ethio-jazz classic built on Ethiopia's signature five-note scale of longing."
+        "note": "The hypnotic, melancholic Ethio-jazz classic built on Ethiopia’s signature five-note scale of longing."
       }
     },
     "neighbors": ["ER", "DJ", "SO", "KE", "SD"]
@@ -1074,26 +1050,25 @@
     "sovereignty": "Sovereign State",
     "lat": -0.8037,
     "lng": 11.6094,
-    "zoomAltitude": 1.0,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "Mbolo! Ça dit quoi?",
         "transliteration": "mm-BOH-loh! sah dee kwah?",
-        "english": "Hello! What's going on?",
-        "context": "Saying 'Mbolo'—a warm Fang and Myene greeting—instantly melts formality in Libreville's lively waterfront cafés.",
+        "english": "Hello! What’s going on?",
+        "context": "Saying ‘Mbolo’—a warm Fang and Myene greeting—instantly melts formality in Libreville’s lively waterfront cafés.",
         "type": "greeting"
       },
       {
         "native": "On gère, y a rien!",
         "transliteration": "ohn zhehr, yah ree-YEHN!",
-        "english": "We've got it handled, no problem!",
+        "english": "We’ve got it handled, no problem!",
         "context": "Classic Gabonese street optimism that brings out an easy smile when plans shift unexpectedly.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Nearly 88% of Gabon is blanketed in rainforest, and Loango National Park is famous for its 'surfing hippos' and forest elephants strolling right out onto empty Atlantic beaches.",
-    "insiderKnowledge": "In Libreville, the weekend revolves around 'maquis'—open-air neighborhood eateries where locals gather over grilled 'poulet nyembwe' (chicken in rich palm-nut sauce) and debate football late into the humid night.",
+    "curiousFact": "Nearly 88% of Gabon is blanketed in rainforest, and Loango National Park is famous for its ‘surfing hippos’ and forest elephants strolling right out onto empty Atlantic beaches.",
+    "insiderKnowledge": "In Libreville, the weekend revolves around ‘maquis’—open-air neighborhood eateries where locals gather over grilled ‘poulet nyembwe’ (chicken in rich palm-nut sauce) and debate football late into the humid night.",
     "culture": {
       "movie": {
         "title": "Dôlè",
@@ -1105,13 +1080,13 @@
         "title": "The Fury and Cries of Women",
         "creator": "Angèle Rawiri",
         "year": 1989,
-        "note": "A groundbreaking novel by Gabon's first published female novelist exploring ambition, family pressure, and love in Libreville."
+        "note": "A groundbreaking novel by Gabon’s first published female novelist exploring ambition, family pressure, and love in Libreville."
       },
       "song": {
-        "title": "C'est Comme Ça",
+        "title": "C’est Comme Ça",
         "creator": "Pierre Akendengué",
         "year": 1974,
-        "note": "A poetic, acoustic-guitar jewel by Gabon's revered blind troubadour blending Myene melodies with French lyrics."
+        "note": "A poetic, acoustic-guitar jewel by Gabon’s revered blind troubadour blending Myene melodies with French lyrics."
       }
     },
     "neighbors": ["GQ", "CM", "CG"]
@@ -1127,15 +1102,13 @@
     "sovereignty": "Sovereign State",
     "lat": 13.4432,
     "lng": -15.3101,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "I be di? / Nanga def?",
         "transliteration": "ee beh dee? / NAHN-gah dehf?",
         "english": "How are you? (Mandinka / Wolof)",
-        "context": "Greeting someone in Mandinka ('I be di?') or Wolof ('Nanga def?') immediately shows why The Gambia is called the Smiling Coast of Africa.",
+        "context": "Greeting someone in Mandinka (‘I be di?’) or Wolof (‘Nanga def?’) immediately shows why The Gambia is called the Smiling Coast of Africa.",
         "type": "greeting"
       },
       {
@@ -1146,8 +1119,8 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The Gambia is mainland Africa's smallest country, shaped like a narrow ribbon hugging both banks of the Gambia River—barely 48 kilometers wide at its broadest point.",
-    "insiderKnowledge": "You cannot rush 'attaya' in The Gambia: brewing three tiny glasses of green tea—first bitter like life, second strong like love, third sweet like friendship—is the heartbeat of every afternoon.",
+    "curiousFact": "The Gambia is mainland Africa’s smallest country, shaped like a narrow ribbon hugging both banks of the Gambia River—barely 48 kilometers wide at its broadest point.",
+    "insiderKnowledge": "You cannot rush ‘attaya’ in The Gambia: brewing three tiny glasses of green tea—first bitter like life, second strong like love, third sweet like friendship—is the heartbeat of every afternoon.",
     "culture": {
       "movie": {
         "title": "Welcome to the Smiling Coast",
@@ -1181,26 +1154,25 @@
     "sovereignty": "Sovereign State",
     "lat": 7.9465,
     "lng": -1.0232,
-    "zoomAltitude": 0.95,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Akwaaba! Wo ho te sɛn?",
         "transliteration": "ah-KWAH-bah! woh hoh teh sehn?",
         "english": "Welcome! How are you?",
-        "context": "Opening in Twi—and replying 'Me ho yɛ!' (I'm doing great!)—instantly earns you honorary Ghanaian warmth.",
+        "context": "Opening in Twi—and replying ‘Me ho yɛ!’ (I’m doing great!)—instantly earns you honorary Ghanaian warmth.",
         "type": "greeting"
       },
       {
         "native": "Chale, Ghana jollof be the best!",
         "transliteration": "CHAH-leh, GAH-nah joh-LOHF bee deh behst!",
         "english": "Buddy, Ghana jollof is the best!",
-        "context": "Drop 'Chale' (pal) and take a stand in the legendary Ghana-vs-Nigeria Jollof Wars to ignite an instant, hilarious debate.",
+        "context": "Drop ‘Chale’ (pal) and take a stand in the legendary Ghana-vs-Nigeria Jollof Wars to ignite an instant, hilarious debate.",
         "type": "funny"
       }
     ],
-    "curiousFact": "In Ga communities around Accra, master carpenters craft 'fantasy coffins' shaped like giant fish, chili peppers, cameras, or sneakers to celebrate the deceased's life and profession.",
-    "insiderKnowledge": "Many Ghanaians share a 'day name' based on the day of the week they were born (like Kwame for a Saturday boy or Ama for a Saturday girl), and you should always greet, hand over money, or eat using your right hand.",
+    "curiousFact": "In Ga communities around Accra, master carpenters craft ‘fantasy coffins’ shaped like giant fish, chili peppers, cameras, or sneakers to celebrate the deceased’s life and profession.",
+    "insiderKnowledge": "Many Ghanaians share a ‘day name’ based on the day of the week they were born (like Kwame for a Saturday boy or Ama for a Saturday girl), and you should always greet, hand over money, or eat using your right hand.",
     "culture": {
       "movie": {
         "title": "The Burial of Kojo",
@@ -1218,7 +1190,7 @@
         "title": "All For You",
         "creator": "E.T. Mensah",
         "year": 1954,
-        "note": "The King of Highlife's joyous brass-and-guitar groove that defined Ghana's independence-era optimism."
+        "note": "The King of Highlife’s joyous brass-and-guitar groove that defined Ghana’s independence-era optimism."
       }
     },
     "neighbors": ["CI", "BF", "TG"]
@@ -1234,32 +1206,31 @@
     "sovereignty": "Sovereign State",
     "lat": 9.9456,
     "lng": -9.6966,
-    "zoomAltitude": 1.05,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "I ni sɔgɔma! / Tana ma a la?",
         "transliteration": "ee nee soh-goh-MAH! / TAH-nah mah ah lah?",
         "english": "Good morning! / Is all peaceful?",
-        "context": "In Maninka, greeting with peace ('Tana te!' — No trouble!) opens doors from Conakry's peninsula to the Fouta Djallon highlands.",
+        "context": "In Maninka, greeting with peace (‘Tana te!’ — No trouble!) opens doors from Conakry’s peninsula to the Fouta Djallon highlands.",
         "type": "greeting"
       },
       {
         "native": "I ni ce! / Jarama!",
         "transliteration": "ee nee cheh! / jah-RAH-mah!",
         "english": "Thank you! (Maninka / Pular)",
-        "context": "Knowing how to say thank you in both Maninka and Pular draws huge smiles across Guinea's richly diverse regions.",
+        "context": "Knowing how to say thank you in both Maninka and Pular draws huge smiles across Guinea’s richly diverse regions.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Guinea's Fouta Djallon highlands are known as the 'Water Tower of West Africa' because three of the continent's mightiest rivers—the Niger, Senegal, and Gambia—all begin there.",
+    "curiousFact": "Guinea’s Fouta Djallon highlands are known as the ‘Water Tower of West Africa’ because three of the continent’s mightiest rivers—the Niger, Senegal, and Gambia—all begin there.",
     "insiderKnowledge": "Guinea is the spiritual homeland of the djembe drum and the world-famous Les Ballets Africains; you will often hear spontaneous, polyrhythmic percussion rehearsals echoing from courtyards at dusk.",
     "culture": {
       "movie": {
         "title": "Allah Tantou",
         "creator": "David Achkar",
         "year": 1991,
-        "note": "A deeply moving documentary tribute to the filmmaker's father, blending intimate family archives with Guinean history."
+        "note": "A deeply moving documentary tribute to the filmmaker’s father, blending intimate family archives with Guinean history."
       },
       "book": {
         "title": "The Dark Child",
@@ -1287,32 +1258,31 @@
     "sovereignty": "Sovereign State",
     "lat": 11.8037,
     "lng": -15.1804,
-    "zoomAltitude": 0.72,
     "officialLanguages": ["Portuguese"],
     "phrases": [
       {
         "native": "Kuma ku bu sta?",
         "transliteration": "KOO-mah koo boo shtah?",
         "english": "How are you?",
-        "context": "Nearly everyone speaks Kriol in daily life, and greeting someone with 'Kuma ku bu sta?' gets an immediate warm reply: 'N sta bon!'",
+        "context": "Nearly everyone speaks Kriol in daily life, and greeting someone with ‘Kuma ku bu sta?’ gets an immediate warm reply: ‘N sta bon!’",
         "type": "greeting"
       },
       {
         "native": "No djunta mon!",
         "transliteration": "noh JOON-tah mohn!",
-        "english": "Let's join hands!",
+        "english": "Let’s join hands!",
         "context": "A beloved Kriol expression of community solidarity that locals love hearing from visitors.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Off Guinea-Bissau's coast lies the Bijagós Archipelago—88 tropical islands where rare saltwater-swimming hippos wade through mangrove lagoons and women traditionally hold key social authority.",
-    "insiderKnowledge": "Every spring, the cashew harvest transforms the entire country: locals drink fresh, tangy 'sumo de caju' squeezed straight from the cashew apple before it's fermented into fiery 'cana de caju.'",
+    "curiousFact": "Off Guinea-Bissau’s coast lies the Bijagós Archipelago—88 tropical islands where rare saltwater-swimming hippos wade through mangrove lagoons and women traditionally hold key social authority.",
+    "insiderKnowledge": "Every spring, the cashew harvest transforms the entire country: locals drink fresh, tangy ‘sumo de caju’ squeezed straight from the cashew apple before it’s fermented into fiery ‘cana de caju.’",
     "culture": {
       "movie": {
         "title": "Mortu Nega (Death Denied)",
         "creator": "Flora Gomes",
         "year": 1988,
-        "note": "Guinea-Bissau's first feature film, a poetic portrait of a woman's courage during and after the liberation war."
+        "note": "Guinea-Bissau’s first feature film, a poetic portrait of a woman’s courage during and after the liberation war."
       },
       "book": {
         "title": "The Last Tragedy",
@@ -1324,7 +1294,7 @@
         "title": "Lia",
         "creator": "Super Mama Djombo",
         "year": 1980,
-        "note": "A joyous, guitar-laced gumbe classic from the legendary Bissau band that soundtracked the nation's youth."
+        "note": "A joyous, guitar-laced gumbe classic from the legendary Bissau band that soundtracked the nation’s youth."
       }
     },
     "neighbors": ["SN", "GN", "GM"]
@@ -1340,21 +1310,20 @@
     "sovereignty": "Sovereign State",
     "lat": -0.0236,
     "lng": 37.9062,
-    "zoomAltitude": 1.15,
     "officialLanguages": ["Swahili", "English"],
     "phrases": [
       {
         "native": "Mambo! / Sasa?",
         "transliteration": "MAHM-boh! / SAH-sah?",
-        "english": "What's up? / How's it going?",
-        "context": "Skip touristy 'Jambo'—greeting Nairobi locals with 'Mambo!' and replying 'Poa!' (Cool!) earns instant street cred.",
+        "english": "What’s up? / How’s it going?",
+        "context": "Skip touristy ‘Jambo’—greeting Nairobi locals with ‘Mambo!’ and replying ‘Poa!’ (Cool!) earns instant street cred.",
         "type": "greeting"
       },
       {
         "native": "Sawa sawa, hakuna matata!",
         "transliteration": "SAH-wah SAH-wah, hah-KOO-nah mah-TAH-tah!",
         "english": "All good, no worries!",
-        "context": "Kenyans love 'sawa sawa' for confirming anything, and tossing in a cheerful 'Asante sana!' always seals the deal.",
+        "context": "Kenyans love ‘sawa sawa’ for confirming anything, and tossing in a cheerful ‘Asante sana!’ always seals the deal.",
         "type": "icebreaker"
       }
     ],
@@ -1363,21 +1332,21 @@
     "culture": {
       "movie": {
         "title": "Nairobi Half Life",
-        "creator": "David 'Tosh' Gitonga",
+        "creator": "David ‘Tosh’ Gitonga",
         "year": 2012,
-        "note": "A kinetic, gritty coming-of-age thriller following an aspiring actor trying to survive Nairobi's fast-paced streets."
+        "note": "A kinetic, gritty coming-of-age thriller following an aspiring actor trying to survive Nairobi’s fast-paced streets."
       },
       "book": {
         "title": "A Grain of Wheat",
-        "creator": "Ngũgĩ wa Thiong'o",
+        "creator": "Ngũgĩ wa Thiong’o",
         "year": 1967,
-        "note": "A towering novel of loyalty, betrayal, and hope set on the eve of Kenya's Uhuru (independence)."
+        "note": "A towering novel of loyalty, betrayal, and hope set on the eve of Kenya’s Uhuru (independence)."
       },
       "song": {
         "title": "Sura Yako",
         "creator": "Sauti Sol",
         "year": 2014,
-        "note": "The irresistible Afropop wedding anthem whose 'lipala' dance even got Barack Obama swaying in Nairobi."
+        "note": "The irresistible Afropop wedding anthem whose ‘lipala’ dance even got Barack Obama swaying in Nairobi."
       }
     },
     "neighbors": ["ET", "SO", "TZ", "UG", "SS"]
@@ -1393,30 +1362,28 @@
     "sovereignty": "Sovereign State",
     "lat": -29.6099,
     "lng": 28.2336,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Sesotho", "English"],
     "phrases": [
       {
         "native": "Khotso! O phela joang?",
         "transliteration": "KHOH-tsoh! oh PEH-lah jwahng?",
         "english": "Peace! How are you living?",
-        "context": "'Khotso' (Peace) is the traditional Basotho greeting—and replying 'Khotso, Ntate/Mme' instantly shows deep respect.",
+        "context": "‘Khotso’ (Peace) is the traditional Basotho greeting—and replying ‘Khotso, Ntate/Mme’ instantly shows deep respect.",
         "type": "greeting"
       },
       {
         "native": "Khotso, Pula, Nala!",
         "transliteration": "KHOH-tsoh, POO-lah, NAH-lah!",
         "english": "Peace, Rain, Prosperity!",
-        "context": "Lesotho's resonant national motto, often spoken as a heartfelt blessing at the close of speeches and toasts.",
+        "context": "Lesotho’s resonant national motto, often spoken as a heartfelt blessing at the close of speeches and toasts.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Lesotho is the only independent nation on Earth whose entire territory sits above 1,000 meters—earning it the nickname 'The Kingdom in the Sky,' complete with its own winter ski resort.",
-    "insiderKnowledge": "The vibrant woven Basotho blanket isn't just for mountain cold—every pattern carries meaning, and locals wear it pinned over one shoulder as a proud everyday badge of heritage from horseback herding to formal ceremonies.",
+    "curiousFact": "Lesotho is the only independent nation on Earth whose entire territory sits above 1,000 meters—earning it the nickname ‘The Kingdom in the Sky,’ complete with its own winter ski resort.",
+    "insiderKnowledge": "The vibrant woven Basotho blanket isn’t just for mountain cold—every pattern carries meaning, and locals wear it pinned over one shoulder as a proud everyday badge of heritage from horseback herding to formal ceremonies.",
     "culture": {
       "movie": {
-        "title": "This Is Not a Burial, It's a Resurrection",
+        "title": "This Is Not a Burial, It’s a Resurrection",
         "creator": "Lemohang Jeremiah Mosese",
         "year": 2019,
         "note": "A visually breathtaking, Sundance-honored drama about an 80-year-old widow fighting to stop a dam from flooding her village."
@@ -1431,7 +1398,7 @@
         "title": "Papa",
         "creator": "Sankomota",
         "year": 1983,
-        "note": "An electrifying anthem fusing traditional Basotho rhythms with jazz-rock that put Lesotho's sound on the world map."
+        "note": "An electrifying anthem fusing traditional Basotho rhythms with jazz-rock that put Lesotho’s sound on the world map."
       }
     },
     "neighbors": ["ZA", "SZ"]
@@ -1447,14 +1414,13 @@
     "sovereignty": "Sovereign State",
     "lat": 6.4281,
     "lng": -9.4295,
-    "zoomAltitude": 0.85,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "How de body?",
         "transliteration": "how deh BAH-dee?",
         "english": "How are you feeling?",
-        "context": "In Liberian Koloqua English, this warm everyday greeting is answered with 'De body fine, thank God!' and a trademark finger-snap handshake.",
+        "context": "In Liberian Koloqua English, this warm everyday greeting is answered with ‘De body fine, thank God!’ and a trademark finger-snap handshake.",
         "type": "greeting"
       },
       {
@@ -1465,7 +1431,7 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Liberia is one of only three countries in the world (alongside the US and Myanmar) that hasn't officially adopted the metric system—and its capital, Monrovia, is the only foreign capital named after a US president.",
+    "curiousFact": "Liberia is one of only three countries in the world (alongside the US and Myanmar) that hasn’t officially adopted the metric system—and its capital, Monrovia, is the only foreign capital named after a US president.",
     "insiderKnowledge": "The Liberian handshake ends with a crisp finger snap—as your hands slide apart, you pinch and snap your middle fingers together, a joyful local signature that surprises first-time visitors.",
     "culture": {
       "movie": {
@@ -1478,13 +1444,13 @@
         "title": "She Would Be King",
         "creator": "Wayétu Moore",
         "year": 2018,
-        "note": "A lush, magical-realist reimagining of Liberia's founding through three extraordinary outsiders."
+        "note": "A lush, magical-realist reimagining of Liberia’s founding through three extraordinary outsiders."
       },
       "song": {
         "title": "Sweet Liberia",
         "creator": "Miatta Fahnbulleh",
         "year": 1979,
-        "note": "A soulful, brass-kissed anthem by Liberia's beloved vocalist celebrating national pride and resilience."
+        "note": "A soulful, brass-kissed anthem by Liberia’s beloved vocalist celebrating national pride and resilience."
       }
     },
     "neighbors": ["SL", "GN", "CI"]
@@ -1500,32 +1466,31 @@
     "sovereignty": "Sovereign State",
     "lat": 26.3351,
     "lng": 17.2283,
-    "zoomAltitude": 1.4,
     "officialLanguages": ["Arabic"],
     "phrases": [
       {
         "native": "السلام عليكم، شن جوك؟",
         "transliteration": "es-sa-laam a-lay-koom, sheen JOW-ak?",
-        "english": "Peace be upon you, how's your vibe?",
-        "context": "'Shin jawwak?' is the signature Libyan Arabic greeting—friendly, laid-back, and guaranteed to spark a big grin.",
+        "english": "Peace be upon you, how’s your vibe?",
+        "context": "‘Shin jawwak?’ is the signature Libyan Arabic greeting—friendly, laid-back, and guaranteed to spark a big grin.",
         "type": "greeting"
       },
       {
         "native": "باهي هلبة!",
         "transliteration": "BAH-hee HAL-bah!",
         "english": "Very good / Awesome!",
-        "context": "'Helba' (a lot/very) is a beloved Libyan marker—drop it when praising spiced 'bazeen' or mint tea and locals will beam.",
+        "context": "‘Helba’ (a lot/very) is a beloved Libyan marker—drop it when praising spiced ‘bazeen’ or mint tea and locals will beam.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Leptis Magna on Libya's Mediterranean coast is one of the best-preserved Roman cities in the world—complete with a towering triumphal arch, amphitheater, and forum buried for centuries under protective Saharan sand.",
-    "insiderKnowledge": "Libyan red tea ('shahi ahmar') is brewed thick, syrupy, and topped with roasted peanuts or almonds—and sharing it outdoors along Tripoli's seafront after sunset is a cherished daily ritual.",
+    "curiousFact": "Leptis Magna on Libya’s Mediterranean coast is one of the best-preserved Roman cities in the world—complete with a towering triumphal arch, amphitheater, and forum buried for centuries under protective Saharan sand.",
+    "insiderKnowledge": "Libyan red tea (‘shahi ahmar’) is brewed thick, syrupy, and topped with roasted peanuts or almonds—and sharing it outdoors along Tripoli’s seafront after sunset is a cherished daily ritual.",
     "culture": {
       "movie": {
         "title": "Lion of the Desert",
         "creator": "Moustapha Akkad",
         "year": 1981,
-        "note": "A sweeping historical epic chronicling Omar Mukhtar's legendary desert resistance against Italian colonial rule."
+        "note": "A sweeping historical epic chronicling Omar Mukhtar’s legendary desert resistance against Italian colonial rule."
       },
       "book": {
         "title": "In the Country of Men",
@@ -1553,32 +1518,31 @@
     "sovereignty": "Sovereign State",
     "lat": -18.7669,
     "lng": 46.8691,
-    "zoomAltitude": 1.3,
     "officialLanguages": ["Malagasy", "French"],
     "phrases": [
       {
         "native": "Salama! Manao ahoana ianao?",
         "transliteration": "sah-LAH-mah! mah-NOW ah-WAH-nah ee-ah-NOW?",
         "english": "Peace! How are you?",
-        "context": "Malagasy is actually an Austronesian language related to Borneo's tongues—speaking it always delights locals across the island.",
+        "context": "Malagasy is actually an Austronesian language related to Borneo’s tongues—speaking it always delights locals across the island.",
         "type": "greeting"
       },
       {
         "native": "Mora mora!",
         "transliteration": "MOH-rah MOH-rah!",
         "english": "Slowly, slowly / Take it easy!",
-        "context": "Madagascar's unofficial philosophy of life—say it with a smile whenever the bush taxi runs on island time.",
+        "context": "Madagascar’s unofficial philosophy of life—say it with a smile whenever the bush taxi runs on island time.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Over 90% of Madagascar's wildlife—including all 100+ species of lemurs and six of the world's eight baobab tree species—exists nowhere else on Earth.",
-    "insiderKnowledge": "Every highland village respects local 'fady' (ancestral taboos) that can vary from one valley to the next—like not pointing at tombs or not eating pork—so asking a local about fady is a sign of genuine cultural savvy.",
+    "curiousFact": "Over 90% of Madagascar’s wildlife—including all 100+ species of lemurs and six of the world’s eight baobab tree species—exists nowhere else on Earth.",
+    "insiderKnowledge": "Every highland village respects local ‘fady’ (ancestral taboos) that can vary from one valley to the next—like not pointing at tombs or not eating pork—so asking a local about fady is a sign of genuine cultural savvy.",
     "culture": {
       "movie": {
         "title": "Mahaleo",
         "creator": "Cesar Paes & Raymond Rajaonarivelo",
         "year": 2005,
-        "note": "A joyous, deeply moving documentary following Madagascar's iconic folk-rock band—whose members are also doctors, farmers, and politicians."
+        "note": "A joyous, deeply moving documentary following Madagascar’s iconic folk-rock band—whose members are also doctors, farmers, and politicians."
       },
       "book": {
         "title": "Beyond the Rice Fields",
@@ -1606,14 +1570,13 @@
     "sovereignty": "Sovereign State",
     "lat": -13.2543,
     "lng": 34.3015,
-    "zoomAltitude": 0.95,
     "officialLanguages": ["English", "Chichewa"],
     "phrases": [
       {
         "native": "Muli bwanji?",
         "transliteration": "MOO-lee BWAHN-jee?",
         "english": "How are you?",
-        "context": "Reply 'Ndili bwino, kaya inu?' (I'm well, and you?) in Chichewa and you'll instantly feel why Malawi is called the Warm Heart of Africa.",
+        "context": "Reply ‘Ndili bwino, kaya inu?’ (I’m well, and you?) in Chichewa and you’ll instantly feel why Malawi is called the Warm Heart of Africa.",
         "type": "greeting"
       },
       {
@@ -1625,7 +1588,7 @@
       }
     ],
     "curiousFact": "Lake Malawi contains more species of fish—over 1,000, mostly dazzling endemic cichlids—than any other lake on Earth, more than all of Europe and North America combined.",
-    "insiderKnowledge": "No meal in Malawi is considered truly complete without 'nsima' (thick white maize porridge) rolled neatly into a little scoop with your right hand—locals joke that if you haven't eaten nsima, you haven't eaten yet.",
+    "insiderKnowledge": "No meal in Malawi is considered truly complete without ‘nsima’ (thick white maize porridge) rolled neatly into a little scoop with your right hand—locals joke that if you haven’t eaten nsima, you haven’t eaten yet.",
     "culture": {
       "movie": {
         "title": "The Boy Who Harnessed the Wind",
@@ -1637,13 +1600,13 @@
         "title": "The Boy Who Harnessed the Wind",
         "creator": "William Kamkwamba & Bryan Mealer",
         "year": 2009,
-        "note": "Kamkwamba's funny, luminous memoir of curiosity, library books, and rural Malawian ingenuity."
+        "note": "Kamkwamba’s funny, luminous memoir of curiosity, library books, and rural Malawian ingenuity."
       },
       "song": {
         "title": "Ndili Naye",
         "creator": "Lucius Banda",
         "year": 1998,
-        "note": "A beloved reggae-infused ballad by 'Soldier' Lucius Banda, one of Malawi's most cherished musical storytellers."
+        "note": "A beloved reggae-infused ballad by ‘Soldier’ Lucius Banda, one of Malawi’s most cherished musical storytellers."
       }
     },
     "neighbors": ["TZ", "MZ", "ZM"]
@@ -1659,14 +1622,13 @@
     "sovereignty": "Sovereign State",
     "lat": 17.5707,
     "lng": -3.9962,
-    "zoomAltitude": 1.4,
     "officialLanguages": ["Bambara", "Fula", "Songhay", "Tamasheq"],
     "phrases": [
       {
         "native": "I ni ce! I ka kɛnɛ?",
         "transliteration": "ee nee cheh! ee kah KEH-neh?",
         "english": "Hello! Are you in good health?",
-        "context": "In Bambara, greetings are a musical call-and-response—asking about someone's family ('Somɔgɔw bɛ di?') earns instant admiration.",
+        "context": "In Bambara, greetings are a musical call-and-response—asking about someone’s family (‘Somɔgɔw bɛ di?’) earns instant admiration.",
         "type": "greeting"
       },
       {
@@ -1677,14 +1639,14 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The Great Mosque of Djenné is the largest mud-brick building in the world—and every spring, the entire town turns its annual replastering ('Crépissage') into a joyous, drum-fueled race and festival.",
-    "insiderKnowledge": "Malians practice 'sinankunya' (joking cousinage): certain family surnames—like Traoré and Koné—are playfully licensed to roast each other on sight, instantly turning strangers into laughing allies.",
+    "curiousFact": "The Great Mosque of Djenné is the largest mud-brick building in the world—and every spring, the entire town turns its annual replastering (‘Crépissage’) into a joyous, drum-fueled race and festival.",
+    "insiderKnowledge": "Malians practice ‘sinankunya’ (joking cousinage): certain family surnames—like Traoré and Koné—are playfully licensed to roast each other on sight, instantly turning strangers into laughing allies.",
     "culture": {
       "movie": {
         "title": "Timbuktu",
         "creator": "Abderrahmane Sissako",
         "year": 2014,
-        "note": "An Oscar-nominated masterpiece of quiet defiance, featuring one of cinema's greatest scenes: kids playing football without a ball."
+        "note": "An Oscar-nominated masterpiece of quiet defiance, featuring one of cinema’s greatest scenes: kids playing football without a ball."
       },
       "book": {
         "title": "Sundiata: An Epic of Old Mali",
@@ -1696,7 +1658,7 @@
         "title": "Ai Du",
         "creator": "Ali Farka Touré",
         "year": 1994,
-        "note": "The Grammy-winning desert blues masterpiece proving that the Mississippi Delta's deepest guitar roots run straight back to Niafunké."
+        "note": "The Grammy-winning desert blues masterpiece proving that the Mississippi Delta’s deepest guitar roots run straight back to Niafunké."
       }
     },
     "neighbors": ["DZ", "NE", "BF", "CI", "SN"]
@@ -1712,26 +1674,25 @@
     "sovereignty": "Sovereign State",
     "lat": 21.0079,
     "lng": -10.9408,
-    "zoomAltitude": 1.35,
     "officialLanguages": ["Arabic"],
     "phrases": [
       {
         "native": "السلام عليكم، ياك لاباس؟",
         "transliteration": "es-sa-laam a-lay-koom, yahk lah-BAHS?",
         "english": "Peace be upon you, all well?",
-        "context": "In Hassaniya Arabic, greeting with 'Yaak la bas?' launches a poetic volley of mutual blessings before business ever begins.",
+        "context": "In Hassaniya Arabic, greeting with ‘Yaak la bas?’ launches a poetic volley of mutual blessings before business ever begins.",
         "type": "greeting"
       },
       {
         "native": "ما شاء الله، أتاي زين!",
         "transliteration": "mah-SHAH-al-lah, ah-TAY zayn!",
         "english": "Wonderful, this mint tea is delicious!",
-        "context": "Complimenting the thick foam ('rghwa') on a host's three-round Saharan tea ceremony is the surest way to win hearts.",
+        "context": "Complimenting the thick foam (‘rghwa’) on a host’s three-round Saharan tea ceremony is the surest way to win hearts.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "The Richat Structure—known as the 'Eye of the Sahara'—is a 40-kilometer-wide concentric geological bullseye in Mauritania's desert so unmistakable that astronauts use it as a visual landmark from orbit.",
-    "insiderKnowledge": "Mauritania operates one of the world's longest trains—up to 2.5 kilometers of iron-ore cars rumbling across the Sahara from Zouérat to Nouadhibou—and locals famously hitch free rides atop the ore wagons under the stars.",
+    "curiousFact": "The Richat Structure—known as the ‘Eye of the Sahara’—is a 40-kilometer-wide concentric geological bullseye in Mauritania’s desert so unmistakable that astronauts use it as a visual landmark from orbit.",
+    "insiderKnowledge": "Mauritania operates one of the world’s longest trains—up to 2.5 kilometers of iron-ore cars rumbling across the Sahara from Zouérat to Nouadhibou—and locals famously hitch free rides atop the ore wagons under the stars.",
     "culture": {
       "movie": {
         "title": "Waiting for Happiness (Heremakono)",
@@ -1749,7 +1710,7 @@
         "title": "Noura",
         "creator": "Noura Mint Seymali",
         "year": 2014,
-        "note": "A scorching fusion of traditional Moorish ardine harp and psychedelic desert rock by Mauritania's modern griot powerhouse."
+        "note": "A scorching fusion of traditional Moorish ardine harp and psychedelic desert rock by Mauritania’s modern griot powerhouse."
       }
     },
     "neighbors": ["MA", "DZ", "ML", "SN"]
@@ -1765,27 +1726,25 @@
     "sovereignty": "Sovereign State",
     "lat": -20.3484,
     "lng": 57.5522,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["English", "French"],
     "phrases": [
       {
         "native": "Ki manyer, to korek?",
         "transliteration": "kee mahn-YEHR, toh koh-REHK?",
-        "english": "How's it going, you doing alright?",
-        "context": "Mauritian Kreol unites the whole island—saying 'Ki manyer?' at a Port Louis dholl puri stand instantly earns a warm grin.",
+        "english": "How’s it going, you doing alright?",
+        "context": "Mauritian Kreol unites the whole island—saying ‘Ki manyer?’ at a Port Louis dholl puri stand instantly earns a warm grin.",
         "type": "greeting"
       },
       {
         "native": "Pa trakase, mari top!",
         "transliteration": "pah trah-kah-SEH, MAH-ree tohp!",
-        "english": "Don't worry, it's super awesome!",
-        "context": "In Mauritian Kreol, 'mari' means 'very/super'—tossing 'mari bon!' after tasting street food makes locals light up.",
+        "english": "Don’t worry, it’s super awesome!",
+        "context": "In Mauritian Kreol, ‘mari’ means ‘very/super’—tossing ‘mari bon!’ after tasting street food makes locals light up.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Off Mauritius's southwest tip at Le Morne, currents sweep sand down an ocean shelf to create a jaw-dropping optical illusion of an 'underwater waterfall' plunging into the Indian Ocean abyss.",
-    "insiderKnowledge": "Every Mauritian has a fiercely guarded favorite 'dholl puri' vendor—a paper-thin yellow-split-pea flatbread stuffed with bean curry and spicy rougaille that costs pennies and fuels the entire island.",
+    "curiousFact": "Off Mauritius’s southwest tip at Le Morne, currents sweep sand down an ocean shelf to create a jaw-dropping optical illusion of an ‘underwater waterfall’ plunging into the Indian Ocean abyss.",
+    "insiderKnowledge": "Every Mauritian has a fiercely guarded favorite ‘dholl puri’ vendor—a paper-thin yellow-split-pea flatbread stuffed with bean curry and spicy rougaille that costs pennies and fuels the entire island.",
     "culture": {
       "movie": {
         "title": "Lonbraz Kann",
@@ -1819,14 +1778,13 @@
     "sovereignty": "Sovereign State",
     "lat": 31.7917,
     "lng": -7.0926,
-    "zoomAltitude": 1.15,
     "officialLanguages": ["Arabic", "Tamazight"],
     "phrases": [
       {
         "native": "السلام عليكم، لا باس عليك؟",
         "transliteration": "es-sa-laam a-lay-koom, lah bahs ah-LEEK?",
         "english": "Peace be upon you, is all well with you?",
-        "context": "In Moroccan Darija, 'La bas?' is the rhythmic opener to every conversation—answer 'Hamdullah, kulshi bikhir!' and watch eyes sparkle.",
+        "context": "In Moroccan Darija, ‘La bas?’ is the rhythmic opener to every conversation—answer ‘Hamdullah, kulshi bikhir!’ and watch eyes sparkle.",
         "type": "greeting"
       },
       {
@@ -1838,25 +1796,25 @@
       }
     ],
     "curiousFact": "Founded in 859 CE in Fes by visionary scholar Fatima al-Fihri, the University of al-Qarawiyyin is recognized by UNESCO and Guinness as the oldest continually operating university on Earth.",
-    "insiderKnowledge": "When a Moroccan host pours sweet mint tea ('atay') from high above the glass, it isn't just showmanship—it aerates the tea and creates a coveted crown of foam, and refusing a glass is nearly impossible.",
+    "insiderKnowledge": "When a Moroccan host pours sweet mint tea (‘atay’) from high above the glass, it isn’t just showmanship—it aerates the tea and creates a coveted crown of foam, and refusing a glass is nearly impossible.",
     "culture": {
       "movie": {
         "title": "The Blue Caftan",
         "creator": "Maryam Touzani",
         "year": 2022,
-        "note": "A deeply tender, tactile Cannes award-winner set inside a traditional master tailor's workshop in Salé's medina."
+        "note": "A deeply tender, tactile Cannes award-winner set inside a traditional master tailor’s workshop in Salé’s medina."
       },
       "book": {
         "title": "For Bread Alone",
         "creator": "Mohamed Choukri",
         "year": 1973,
-        "note": "A raw, unforgettable Tangier memoir written by an author who didn't learn to read or write until age twenty."
+        "note": "A raw, unforgettable Tangier memoir written by an author who didn’t learn to read or write until age twenty."
       },
       "song": {
         "title": "Siniya",
         "creator": "Nass El Ghiwane",
         "year": 1971,
-        "note": "The hypnotic, acoustic-percussion anthem by the 'Rolling Stones of Africa' that revolutionized North African music."
+        "note": "The hypnotic, acoustic-percussion anthem by the ‘Rolling Stones of Africa’ that revolutionized North African music."
       }
     },
     "neighbors": ["DZ", "MR", "ES"]
@@ -1872,14 +1830,13 @@
     "sovereignty": "Sovereign State",
     "lat": -18.6657,
     "lng": 35.5296,
-    "zoomAltitude": 1.3,
     "officialLanguages": ["Portuguese"],
     "phrases": [
       {
         "native": "Xeweni! Kanimambo!",
         "transliteration": "sheh-WEH-nee! kah-nee-MAHM-boh!",
         "english": "Hello! Thank you!",
-        "context": "Dropping Changana 'Xeweni' (hello) and 'Kanimambo' (thank you) in Maputo melts hearts far faster than standard Portuguese.",
+        "context": "Dropping Changana ‘Xeweni’ (hello) and ‘Kanimambo’ (thank you) in Maputo melts hearts far faster than standard Portuguese.",
         "type": "greeting"
       },
       {
@@ -1891,7 +1848,7 @@
       }
     ],
     "curiousFact": "Mozambique is the only country in the world whose national flag features a modern rifle (an AK-47 with bayonet), paired with a hoe and an open book to symbolize defense, agriculture, and education.",
-    "insiderKnowledge": "At Maputo's famous Fish Market ('Mercado do Peixe'), you buy giant tiger prawns straight from the stalls and hand them to the neighboring open-air grillers who sizzle them in garlic and fiery piri-piri while you sip cold 2M beer.",
+    "insiderKnowledge": "At Maputo’s famous Fish Market (‘Mercado do Peixe’), you buy giant tiger prawns straight from the stalls and hand them to the neighboring open-air grillers who sizzle them in garlic and fiery piri-piri while you sip cold 2M beer.",
     "culture": {
       "movie": {
         "title": "The Train of Salt and Sugar",
@@ -1925,26 +1882,25 @@
     "sovereignty": "Sovereign State",
     "lat": -22.9576,
     "lng": 18.4904,
-    "zoomAltitude": 1.35,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Wa lalapo? / Matisa!",
         "transliteration": "wah lah-LAH-poh? / mah-TEE-sah!",
         "english": "Good morning! (Oshiwambo) / How are you? (Khoekhoegowab)",
-        "context": "Greeting someone in Oshiwambo ('Wa lalapo?' — answered 'Eewa!') shows genuine warmth beyond formal English.",
+        "context": "Greeting someone in Oshiwambo (‘Wa lalapo?’ — answered ‘Eewa!’) shows genuine warmth beyond formal English.",
         "type": "greeting"
       },
       {
         "native": "Tangi unene!",
         "transliteration": "TAHN-gee oo-NEH-neh!",
         "english": "Thank you very much!",
-        "context": "A friendly Oshiwambo thank-you that sparks immediate grins from Windhoek's cafés to the Skeleton Coast.",
+        "context": "A friendly Oshiwambo thank-you that sparks immediate grins from Windhoek’s cafés to the Skeleton Coast.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "The Namib is the oldest desert on Earth—roughly 55 million years old—and along its coast, towering apricot-colored dunes plunge directly into the icy, shipwreck-strewn Atlantic Ocean.",
-    "insiderKnowledge": "Every weekend in Windhoek, locals head to Katutura's open-air 'kapana' stalls where beef strips are sizzled on steel grates, dipped in tangy spice mix, and eaten straight off butcher paper with salsa and fat-cakes.",
+    "insiderKnowledge": "Every weekend in Windhoek, locals head to Katutura’s open-air ‘kapana’ stalls where beef strips are sizzled on steel grates, dipped in tangy spice mix, and eaten straight off butcher paper with salsa and fat-cakes.",
     "culture": {
       "movie": {
         "title": "The White Line",
@@ -1978,21 +1934,20 @@
     "sovereignty": "Sovereign State",
     "lat": 17.6078,
     "lng": 8.0817,
-    "zoomAltitude": 1.4,
     "officialLanguages": ["Hausa", "French"],
     "phrases": [
       {
         "native": "Sannu! Lafiya lau?",
         "transliteration": "SAHN-noo! lah-FEE-yah low?",
         "english": "Hello! Are you completely well?",
-        "context": "Hausa is widely spoken across Niger, and replying 'Lafiya lau, na gode!' (All well, thank you!) sparks immediate warmth.",
+        "context": "Hausa is widely spoken across Niger, and replying ‘Lafiya lau, na gode!’ (All well, thank you!) sparks immediate warmth.",
         "type": "greeting"
       },
       {
         "native": "Fofo! Mate ni go?",
         "transliteration": "FOH-foh! MAH-teh nee goh?",
         "english": "Welcome! How are you? (Zarma)",
-        "context": "Using Zarma in Niamey—especially 'Fofo!'—delights locals along the Niger River.",
+        "context": "Using Zarma in Niamey—especially ‘Fofo!’—delights locals along the Niger River.",
         "type": "icebreaker"
       }
     ],
@@ -2003,7 +1958,7 @@
         "title": "Akounak Tedalat Taha Tazoughai (Rain the Color of Blue with a Little Red in It)",
         "creator": "Christopher Kirkley",
         "year": 2015,
-        "note": "The first Tuareg-language fiction feature—a joyful, motorcycle-riding homage to Prince's Purple Rain starring guitarist Mdou Moctar in Agadez."
+        "note": "The first Tuareg-language fiction feature—a joyful, motorcycle-riding homage to Prince’s Purple Rain starring guitarist Mdou Moctar in Agadez."
       },
       "book": {
         "title": "Sarraounia",
@@ -2031,30 +1986,29 @@
     "sovereignty": "Sovereign State",
     "lat": 9.082,
     "lng": 8.6753,
-    "zoomAltitude": 1.25,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "How far? / Ẹ káàrọ̀! / Kedu? / Sannu!",
         "transliteration": "how fah? / eh KAH-roh! / KEH-doo? / SAHN-noo!",
-        "english": "What's up? (Pidgin) / Good morning (Yoruba) / How are you? (Igbo) / Hello (Hausa)",
-        "context": "With 500+ languages, Nigerian Pidgin 'How far?' unites everyone—and adding a local Yoruba, Igbo, or Hausa greeting earns instant love.",
+        "english": "What’s up? (Pidgin) / Good morning (Yoruba) / How are you? (Igbo) / Hello (Hausa)",
+        "context": "With 500+ languages, Nigerian Pidgin ‘How far?’ unites everyone—and adding a local Yoruba, Igbo, or Hausa greeting earns instant love.",
         "type": "greeting"
       },
       {
         "native": "No wahala, we move!",
         "transliteration": "noh wah-HAH-lah, wee moov!",
         "english": "No problem, we keep pushing forward!",
-        "context": "The quintessential Lagos rallying cry—say 'No wahala!' with confidence and watch everyone break into a grin.",
+        "context": "The quintessential Lagos rallying cry—say ‘No wahala!’ with confidence and watch everyone break into a grin.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Nigeria's Nollywood is the second-largest film industry on Earth by annual output—producing over 2,500 movies a year—and Lagos's Yoruba region has the highest rate of twin births in the world.",
-    "insiderKnowledge": "Never underestimate a Nigerian 'owambe' (weekend party): guests wear matching 'aso ebi' fabrics, crisp bills are 'sprayed' onto the dance floor, and smoky party jollof rice is treated as a sacred culinary benchmark.",
+    "curiousFact": "Nigeria’s Nollywood is the second-largest film industry on Earth by annual output—producing over 2,500 movies a year—and Lagos’s Yoruba region has the highest rate of twin births in the world.",
+    "insiderKnowledge": "Never underestimate a Nigerian ‘owambe’ (weekend party): guests wear matching ‘aso ebi’ fabrics, crisp bills are ‘sprayed’ onto the dance floor, and smoky party jollof rice is treated as a sacred culinary benchmark.",
     "culture": {
       "movie": {
         "title": "Mami Wata",
-        "creator": "C.J. 'Fiery' Obasi",
+        "creator": "C.J. ‘Fiery’ Obasi",
         "year": 2023,
         "note": "A hypnotic, Sundance-awarded black-and-white folkloric thriller steeped in West African coastal myth."
       },
@@ -2084,38 +2038,37 @@
     "sovereignty": "Sovereign State",
     "lat": -1.9403,
     "lng": 29.8739,
-    "zoomAltitude": 0.7,
     "officialLanguages": ["Kinyarwanda", "French", "English", "Swahili"],
     "phrases": [
       {
         "native": "Muraho! Amakuru?",
         "transliteration": "moo-RAH-hoh! ah-mah-KOO-roo?",
-        "english": "Hello! What's the news?",
-        "context": "Reply 'Ni meza!' (It's good!) in Kinyarwanda—and notice how Kigali's gentle politeness turns every greeting into a mini-ritual.",
+        "english": "Hello! What’s the news?",
+        "context": "Reply ‘Ni meza!’ (It’s good!) in Kinyarwanda—and notice how Kigali’s gentle politeness turns every greeting into a mini-ritual.",
         "type": "greeting"
       },
       {
         "native": "Murakoze cyane!",
         "transliteration": "moo-rah-KOH-zeh CHAH-neh!",
         "english": "Thank you very much!",
-        "context": "A warm Kinyarwanda staple that earns instant smiles across the 'Land of a Thousand Hills.'",
+        "context": "A warm Kinyarwanda staple that earns instant smiles across the ‘Land of a Thousand Hills.’",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Rwanda was one of the first nations on Earth to ban single-use plastic bags back in 2008—and today boasts the highest proportion of women in a national parliament anywhere in the world (over 60%).",
-    "insiderKnowledge": "On the last Saturday of every month, the entire country pauses for 'Umuganda'—a morning of community cleanups, tree planting, and neighborhood building—which is why Kigali is famously one of the cleanest cities in Africa.",
+    "insiderKnowledge": "On the last Saturday of every month, the entire country pauses for ‘Umuganda’—a morning of community cleanups, tree planting, and neighborhood building—which is why Kigali is famously one of the cleanest cities in Africa.",
     "culture": {
       "movie": {
         "title": "Neptune Frost",
         "creator": "Saul Williams & Anisia Uzeyman",
         "year": 2021,
-        "note": "A dazzling Afrofuturist sci-fi musical shot in Rwanda's lush hills, pulsing with percussion and poetic rebellion."
+        "note": "A dazzling Afrofuturist sci-fi musical shot in Rwanda’s lush hills, pulsing with percussion and poetic rebellion."
       },
       "book": {
         "title": "Our Lady of the Nile",
         "creator": "Scholastique Mukasonga",
         "year": 2012,
-        "note": "A sharp, haunting Prix Renaudot-winning novel set inside a prestigious hilltop girls' boarding school in 1970s Rwanda."
+        "note": "A sharp, haunting Prix Renaudot-winning novel set inside a prestigious hilltop girls’ boarding school in 1970s Rwanda."
       },
       "song": {
         "title": "Umunezero",
@@ -2137,33 +2090,31 @@
     "sovereignty": "Sovereign State",
     "lat": 0.1864,
     "lng": 6.6131,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Portuguese"],
     "phrases": [
       {
         "native": "Olá, tudo leve-leve?",
         "transliteration": "oh-LAH, TOO-doo LEH-veh LEH-veh?",
         "english": "Hello, everything nice and easy?",
-        "context": "'Leve-leve' (lightly, gently) is the soulful national philosophy of the islands—say it and locals immediately smile.",
+        "context": "‘Leve-leve’ (lightly, gently) is the soulful national philosophy of the islands—say it and locals immediately smile.",
         "type": "greeting"
       },
       {
         "native": "Obrigadu mêmu!",
         "transliteration": "oh-bree-GAH-doo MEH-moo!",
         "english": "Thank you truly! (Forro Creole)",
-        "context": "A warm Forro Creole expression that celebrates the islands' relaxed, neighborly rhythm.",
+        "context": "A warm Forro Creole expression that celebrates the islands’ relaxed, neighborly rhythm.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "In 1919, astronomer Arthur Eddington traveled to Príncipe Island to photograph a total solar eclipse—providing the very first experimental proof of Albert Einstein's Theory of General Relativity.",
-    "insiderKnowledge": "Life here moves strictly at 'leve-leve' pace: rush is practically illegal, and some of the world's finest single-origin dark chocolate is still crafted on historic forest 'roças' (cocoa estates) surrounded by volcanic spires like Pico Cão Grande.",
+    "curiousFact": "In 1919, astronomer Arthur Eddington traveled to Príncipe Island to photograph a total solar eclipse—providing the very first experimental proof of Albert Einstein’s Theory of General Relativity.",
+    "insiderKnowledge": "Life here moves strictly at ‘leve-leve’ pace: rush is practically illegal, and some of the world’s finest single-origin dark chocolate is still crafted on historic forest ‘roças’ (cocoa estates) surrounded by volcanic spires like Pico Cão Grande.",
     "culture": {
       "movie": {
         "title": "Mionga ki Ôbo",
         "creator": "Ângelo Torres",
         "year": 2005,
-        "note": "An evocative documentary celebrating the sea-faring folklore, canoes, and humor of São Tomé's Angolares community."
+        "note": "An evocative documentary celebrating the sea-faring folklore, canoes, and humor of São Tomé’s Angolares community."
       },
       "book": {
         "title": "Rosa do Riboque",
@@ -2175,7 +2126,7 @@
         "title": "Ngola",
         "creator": "Kalú Mendes",
         "year": 2008,
-        "note": "A breezy, guitar-laced socopé and puxa groove capturing the sunlit rhythm of São Tomé's Atlantic shores."
+        "note": "A breezy, guitar-laced socopé and puxa groove capturing the sunlit rhythm of São Tomé’s Atlantic shores."
       }
     },
     "neighbors": ["GQ", "GA", "CM", "NG"]
@@ -2191,26 +2142,25 @@
     "sovereignty": "Sovereign State",
     "lat": 14.4974,
     "lng": -14.4524,
-    "zoomAltitude": 1.0,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "Salaam aleekum! Nanga def?",
         "transliteration": "sah-LAHM ah-LAY-koom! NAHN-gah dehf?",
         "english": "Peace be upon you! How are you?",
-        "context": "Answer 'Mangi fi rekk!' (I'm right here!) in Wolof and any Dakar local will immediately treat you like family.",
+        "context": "Answer ‘Mangi fi rekk!’ (I’m right here!) in Wolof and any Dakar local will immediately treat you like family.",
         "type": "greeting"
       },
       {
         "native": "Jërejëf! Teranga moo neex!",
         "transliteration": "jeh-reh-JEHF! teh-RAHN-gah moh nekh!",
         "english": "Thank you! Senegalese hospitality is sweet!",
-        "context": "'Teranga' is Senegal's sacred code of radical hospitality—mentioning it over a shared platter of thieboudienne earns instant cheers.",
+        "context": "‘Teranga’ is Senegal’s sacred code of radical hospitality—mentioning it over a shared platter of thieboudienne earns instant cheers.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Lake Retba (Lac Rose), just north of Dakar, naturally glows bubblegum-pink thanks to salt-loving Dunaliella salina algae—and is so salty you float effortlessly like in the Dead Sea.",
-    "insiderKnowledge": "At mealtime, everyone gathers around a single huge communal platter of 'thieboudienne' (spiced fish and rice, UNESCO-listed heritage), eating strictly from the wedge directly in front of you while the host pushes the best morsels your way.",
+    "insiderKnowledge": "At mealtime, everyone gathers around a single huge communal platter of ‘thieboudienne’ (spiced fish and rice, UNESCO-listed heritage), eating strictly from the wedge directly in front of you while the host pushes the best morsels your way.",
     "culture": {
       "movie": {
         "title": "Touki Bouki",
@@ -2222,13 +2172,13 @@
         "title": "So Long a Letter",
         "creator": "Mariama Bâ",
         "year": 1979,
-        "note": "A piercing, luminous epistolary classic exploring friendship, dignity, and women's independence in post-colonial Dakar."
+        "note": "A piercing, luminous epistolary classic exploring friendship, dignity, and women’s independence in post-colonial Dakar."
       },
       "song": {
         "title": "7 Seconds",
-        "creator": "Youssou N'Dour & Neneh Cherry",
+        "creator": "Youssou N’Dour & Neneh Cherry",
         "year": 1994,
-        "note": "The soaring Wolof, French, and English classic that introduced Senegal's mbalax maestro to millions around the globe."
+        "note": "The soaring Wolof, French, and English classic that introduced Senegal’s mbalax maestro to millions around the globe."
       }
     },
     "neighbors": ["MR", "ML", "GN", "GW", "GM"]
@@ -2244,15 +2194,13 @@
     "sovereignty": "Sovereign State",
     "lat": -4.6796,
     "lng": 55.492,
-    "zoomAltitude": 0.55,
-    "isMicrostate": true,
     "officialLanguages": ["Seychellois Creole", "English", "French"],
     "phrases": [
       {
         "native": "Bonzour! Ki mannyer?",
         "transliteration": "bohn-ZOOR! kee mahn-YEHR?",
         "english": "Hello! How are you?",
-        "context": "In Seselwa Creole, answering 'Mon byen, mersi!' (I'm well, thanks!) brings out easygoing island warmth everywhere from Mahé to La Digue.",
+        "context": "In Seselwa Creole, answering ‘Mon byen, mersi!’ (I’m well, thanks!) brings out easygoing island warmth everywhere from Mahé to La Digue.",
         "type": "greeting"
       },
       {
@@ -2263,8 +2211,8 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Praslin Island's Vallée de Mai is the only natural home of the coco de mer palm, which grows the largest and heaviest seed in the entire plant kingdom—weighing up to 30 kilograms.",
-    "insiderKnowledge": "On La Digue Island, bicycles outnumber cars by hundreds to one—locals cruise barefoot past granite boulders to Anse Source d'Argent, and Victoria's tiny clocktower is affectionately treated as the center of the universe.",
+    "curiousFact": "Praslin Island’s Vallée de Mai is the only natural home of the coco de mer palm, which grows the largest and heaviest seed in the entire plant kingdom—weighing up to 30 kilograms.",
+    "insiderKnowledge": "On La Digue Island, bicycles outnumber cars by hundreds to one—locals cruise barefoot past granite boulders to Anse Source d’Argent, and Victoria’s tiny clocktower is affectionately treated as the center of the universe.",
     "culture": {
       "movie": {
         "title": "A Taste of Seychelles",
@@ -2298,26 +2246,25 @@
     "sovereignty": "Sovereign State",
     "lat": 8.4606,
     "lng": -11.7799,
-    "zoomAltitude": 0.8,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Kushe! Aw di bodi?",
         "transliteration": "KOO-sheh! ow dee BOH-dee?",
         "english": "Hello / Well done! How are you?",
-        "context": "In Krio—spoken across the whole nation—'Kushe' works as hello, well done, and sympathy all at once, and 'Di bodi fayn!' is the cheerful reply.",
+        "context": "In Krio—spoken across the whole nation—‘Kushe’ works as hello, well done, and sympathy all at once, and ‘Di bodi fayn!’ is the cheerful reply.",
         "type": "greeting"
       },
       {
         "native": "Tenki ya! Salone swit!",
         "transliteration": "TEHN-kee yah! sah-LOHN sweet!",
         "english": "Thank you! Sierra Leone is wonderful!",
-        "context": "Calling the country 'Salone' in Krio immediately signals insider affection and earns beaming grins.",
+        "context": "Calling the country ‘Salone’ in Krio immediately signals insider affection and earns beaming grins.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Fourah Bay College in Freetown, founded in 1827, was the very first Western-style university in Sub-Saharan Africa—earning Freetown its historic nickname, 'The Athens of West Africa.'",
-    "insiderKnowledge": "Ask any Sierra Leonean what dish defines home and they'll debate 'cassava leaf' versus 'potato leaf' plasas—slow-simmered savory greens over rice that inspire fierce regional pride every Sunday.",
+    "curiousFact": "Fourah Bay College in Freetown, founded in 1827, was the very first Western-style university in Sub-Saharan Africa—earning Freetown its historic nickname, ‘The Athens of West Africa.’",
+    "insiderKnowledge": "Ask any Sierra Leonean what dish defines home and they’ll debate ‘cassava leaf’ versus ‘potato leaf’ plasas—slow-simmered savory greens over rice that inspire fierce regional pride every Sunday.",
     "culture": {
       "movie": {
         "title": "Survivors",
@@ -2335,7 +2282,7 @@
         "title": "Sweet Salone",
         "creator": "S.E. Rogie",
         "year": 1965,
-        "note": "A silky, palm-wine guitar gem by Sierra Leone's pioneering acoustic master whose melodies influenced generations."
+        "note": "A silky, palm-wine guitar gem by Sierra Leone’s pioneering acoustic master whose melodies influenced generations."
       }
     },
     "neighbors": ["GN", "LR"]
@@ -2351,14 +2298,13 @@
     "sovereignty": "Sovereign State",
     "lat": 5.1521,
     "lng": 46.1996,
-    "zoomAltitude": 1.35,
     "officialLanguages": ["Somali", "Arabic"],
     "phrases": [
       {
         "native": "Iska warran? Nabad miyaa?",
         "transliteration": "EES-kah wahr-RAHN? NAH-bahd mee-YAH?",
-        "english": "What's the news? Is there peace?",
-        "context": "Somali culture prizes storytelling and news—answering 'Nabad iyo caano!' (Peace and milk!) is the ultimate poetic response.",
+        "english": "What’s the news? Is there peace?",
+        "context": "Somali culture prizes storytelling and news—answering ‘Nabad iyo caano!’ (Peace and milk!) is the ultimate poetic response.",
         "type": "greeting"
       },
       {
@@ -2369,20 +2315,20 @@
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Somalia has the longest coastline on mainland Africa (over 3,300 kilometers) and is famously called the 'Nation of Poets,' where oral verse historically settled disputes, celebrated love, and recorded history.",
-    "insiderKnowledge": "At Somali meals, you will almost always be handed a fresh banana to eat right alongside your spiced rice ('bariis') or pasta ('baasto')—a delicious sweet-and-savory pairing natives swear by.",
+    "curiousFact": "Somalia has the longest coastline on mainland Africa (over 3,300 kilometers) and is famously called the ‘Nation of Poets,’ where oral verse historically settled disputes, celebrated love, and recorded history.",
+    "insiderKnowledge": "At Somali meals, you will almost always be handed a fresh banana to eat right alongside your spiced rice (‘bariis’) or pasta (‘baasto’)—a delicious sweet-and-savory pairing natives swear by.",
     "culture": {
       "movie": {
-        "title": "The Gravedigger's Wife",
+        "title": "The Gravedigger’s Wife",
         "creator": "Khadar Ayderus Ahmed",
         "year": 2021,
-        "note": "A deeply tender, Cannes-premiered drama about a devoted husband racing to raise money for his wife's life-saving surgery."
+        "note": "A deeply tender, Cannes-premiered drama about a devoted husband racing to raise money for his wife’s life-saving surgery."
       },
       "book": {
         "title": "Maps",
         "creator": "Nuruddin Farah",
         "year": 1986,
-        "note": "A dazzling, inventive novel by Somalia's Neustadt Prize-winning master exploring borders, motherhood, and belonging."
+        "note": "A dazzling, inventive novel by Somalia’s Neustadt Prize-winning master exploring borders, motherhood, and belonging."
       },
       "song": {
         "title": "Dooyo",
@@ -2404,26 +2350,25 @@
     "sovereignty": "Sovereign State",
     "lat": -30.5595,
     "lng": 22.9375,
-    "zoomAltitude": 1.4,
     "officialLanguages": ["Zulu", "Xhosa", "Afrikaans", "English", "Sepedi", "Setswana", "Sesotho", "Xitsonga", "Swazi", "Tshivenda", "Ndebele", "South African Sign Language"],
     "phrases": [
       {
         "native": "Sawubona! / Molo! / Howzit?",
         "transliteration": "sah-woo-BOH-nah! / MOH-loh! / HOW-zit?",
-        "english": "I see you (Zulu) / Hello (Xhosa) / How's it going?",
-        "context": "With 12 official languages, switching between 'Sawubona,' 'Molo,' and breezy 'Howzit?' immediately taps into the Rainbow Nation's spirit.",
+        "english": "I see you (Zulu) / Hello (Xhosa) / How’s it going?",
+        "context": "With 12 official languages, switching between ‘Sawubona,’ ‘Molo,’ and breezy ‘Howzit?’ immediately taps into the Rainbow Nation’s spirit.",
         "type": "greeting"
       },
       {
         "native": "I'll be there just now, sharp-sharp!",
         "transliteration": "ahll bee thehr juhst now, shahp-shahp!",
-        "english": "I'll be there sometime soon, all good!",
-        "context": "In South Africa, 'now-now' means soon, 'just now' could mean hours from now, and 'sharp-sharp' (with a thumbs-up) means everything is awesome.",
+        "english": "I’ll be there sometime soon, all good!",
+        "context": "In South Africa, ‘now-now’ means soon, ‘just now’ could mean hours from now, and ‘sharp-sharp’ (with a thumbs-up) means everything is awesome.",
         "type": "funny"
       }
     ],
     "curiousFact": "South Africa is the only country on Earth with three distinct capital cities—Pretoria (executive), Cape Town (legislative), and Bloemfontein (judicial)—and its Cape Floral Kingdom packs more plant species into one tiny region than all of Europe.",
-    "insiderKnowledge": "A 'braai' is never just a barbecue—it is a sacred social institution celebrated with its own national holiday (Heritage Day), wood fires only, and endless debates over who gets to hold the tongs.",
+    "insiderKnowledge": "A ‘braai’ is never just a barbecue—it is a sacred social institution celebrated with its own national holiday (Heritage Day), wood fires only, and endless debates over who gets to hold the tongs.",
     "culture": {
       "movie": {
         "title": "Tsotsi",
@@ -2435,13 +2380,13 @@
         "title": "Long Walk to Freedom",
         "creator": "Nelson Mandela",
         "year": 1994,
-        "note": "Mandela's extraordinary autobiography tracing his journey from rural Qunu to Robben Island to the presidency."
+        "note": "Mandela’s extraordinary autobiography tracing his journey from rural Qunu to Robben Island to the presidency."
       },
       "song": {
         "title": "Pata Pata",
         "creator": "Miriam Makeba",
         "year": 1967,
-        "note": "Mama Africa's infectious Xhosa-and-English dance classic that became an eternal symbol of South African joy and resilience."
+        "note": "Mama Africa’s infectious Xhosa-and-English dance classic that became an eternal symbol of South African joy and resilience."
       }
     },
     "neighbors": ["NA", "BW", "ZW", "MZ", "LS"]
@@ -2457,7 +2402,6 @@
     "sovereignty": "Sovereign State",
     "lat": 6.877,
     "lng": 31.307,
-    "zoomAltitude": 1.2,
     "officialLanguages": ["English"],
     "phrases": [
       {
@@ -2471,30 +2415,30 @@
         "native": "Yin aca leec! / Kwayis kalas!",
         "transliteration": "yeen ah-chah lehch! / KWAY-yees kah-LAHS!",
         "english": "Thank you! (Dinka) / Totally awesome! (Juba Arabic)",
-        "context": "Tossing out 'Kwayis kalas!' over fresh Nile perch grilled along the White Nile riverbank guarantees big smiles.",
+        "context": "Tossing out ‘Kwayis kalas!’ over fresh Nile perch grilled along the White Nile riverbank guarantees big smiles.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "South Sudan is the world's youngest sovereign nation (independent in 2011) and hosts the Sudd—one of Earth's largest wetlands—plus a massive annual wildlife migration of over a million white-eared kob antelope.",
+    "curiousFact": "South Sudan is the world’s youngest sovereign nation (independent in 2011) and hosts the Sudd—one of Earth’s largest wetlands—plus a massive annual wildlife migration of over a million white-eared kob antelope.",
     "insiderKnowledge": "Cattle are far more than livestock among pastoralist communities like the Dinka and Nuer: families compose personal praise songs for their prized bulls, and cattle symbolize beauty, poetry, and lifelong family bonds.",
     "culture": {
       "movie": {
         "title": "Goodbye Julia",
         "creator": "Mohamed Kordofani",
         "year": 2023,
-        "note": "A Cannes-winning drama exploring an unforgettable bond between a northern and a southern woman on the eve of South Sudan's independence."
+        "note": "A Cannes-winning drama exploring an unforgettable bond between a northern and a southern woman on the eve of South Sudan’s independence."
       },
       "book": {
         "title": "They Poured Fire on Us from the Sky",
         "creator": "Benson Deng, Alephonsion Deng & Benjamin Ajak",
         "year": 2005,
-        "note": "A deeply moving, unforgettable memoir told by three brothers who survived the Lost Boys' journey with humor and grace."
+        "note": "A deeply moving, unforgettable memoir told by three brothers who survived the Lost Boys’ journey with humor and grace."
       },
       "song": {
         "title": "Gua",
         "creator": "Emmanuel Jal",
         "year": 2005,
-        "note": "A powerful hip-hop anthem for peace that turned Jal's extraordinary life story into a global call for reconciliation."
+        "note": "A powerful hip-hop anthem for peace that turned Jal’s extraordinary life story into a global call for reconciliation."
       }
     },
     "neighbors": ["SD", "ET", "KE", "UG", "CD"]
@@ -2510,26 +2454,25 @@
     "sovereignty": "Sovereign State",
     "lat": 12.8628,
     "lng": 30.2176,
-    "zoomAltitude": 1.45,
     "officialLanguages": ["Arabic", "English"],
     "phrases": [
       {
         "native": "حبابك عشرة! كيف حالك؟",
         "transliteration": "hah-BAH-bak ASH-rah! kayf HAH-lak?",
         "english": "Ten times welcome! How are you?",
-        "context": "'Hababak ashra' is the quintessential Sudanese welcome—warm, generous, and famous across the entire Arab world.",
+        "context": "‘Hababak ashra’ is the quintessential Sudanese welcome—warm, generous, and famous across the entire Arab world.",
         "type": "greeting"
       },
       {
         "native": "يا زول، الدنيا سمحة!",
         "transliteration": "yah zohl, ed-DOON-yah SAM-hah!",
         "english": "Hey friend, life is beautiful!",
-        "context": "'Ya zol' (hey pal/person) is Sudan's most beloved signature expression—using it with a smile makes any Sudanese face light up.",
+        "context": "‘Ya zol’ (hey pal/person) is Sudan’s most beloved signature expression—using it with a smile makes any Sudanese face light up.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "Sudan actually has more ancient pyramids than Egypt—over 200 steep-sided Nubian pyramids built by the Kingdom of Kush still rise dramatically from the sands of Meroë.",
-    "insiderKnowledge": "At Khartoum's 'Al-Mogran,' the Blue Nile and White Nile visibly collide without immediately mixing, creating a two-tone river—and sipping spiced 'jabana' coffee poured from clay pots on low stools nearby is peak Sudanese hospitality.",
+    "insiderKnowledge": "At Khartoum’s ‘Al-Mogran,’ the Blue Nile and White Nile visibly collide without immediately mixing, creating a two-tone river—and sipping spiced ‘jabana’ coffee poured from clay pots on low stools nearby is peak Sudanese hospitality.",
     "culture": {
       "movie": {
         "title": "You Will Die at Twenty",
@@ -2547,7 +2490,7 @@
         "title": "Azza Fi Hawak",
         "creator": "Mohammed Wardi",
         "year": 1968,
-        "note": "A soaring, beloved Nubian-Sudanese classic by the 'Emperor of Song,' whose voice unites generations across Sudan."
+        "note": "A soaring, beloved Nubian-Sudanese classic by the ‘Emperor of Song,’ whose voice unites generations across Sudan."
       }
     },
     "neighbors": ["EG", "LY", "TD", "CF", "SS"]
@@ -2563,14 +2506,13 @@
     "sovereignty": "Sovereign State",
     "lat": -6.369,
     "lng": 34.8888,
-    "zoomAltitude": 1.3,
     "officialLanguages": ["Swahili", "English"],
     "phrases": [
       {
         "native": "Shikamoo! / Habari yako?",
         "transliteration": "shee-kah-MOH! / hah-BAH-ree YAH-koh?",
         "english": "I respect you (to elders) / How are you?",
-        "context": "Greeting an elder with 'Shikamoo!'—to which they warmly reply 'Marahaba!'—is the gold standard of Tanzanian courtesy.",
+        "context": "Greeting an elder with ‘Shikamoo!’—to which they warmly reply ‘Marahaba!’—is the gold standard of Tanzanian courtesy.",
         "type": "greeting"
       },
       {
@@ -2582,10 +2524,10 @@
       }
     ],
     "curiousFact": "Mount Kilimanjaro is the tallest free-standing mountain on Earth (5,895 meters), letting hikers walk from tropical rainforest through alpine desert to equatorial glaciers in under a week.",
-    "insiderKnowledge": "Every evening at sunset in Zanzibar's Stone Town, Forodhani Gardens transforms into a fragrant open-air feast where locals line up for sizzling 'Zanzibar pizza'—a crispy, folded street-food crepe stuffed with minced meat, egg, or Nutella.",
+    "insiderKnowledge": "Every evening at sunset in Zanzibar’s Stone Town, Forodhani Gardens transforms into a fragrant open-air feast where locals line up for sizzling ‘Zanzibar pizza’—a crispy, folded street-food crepe stuffed with minced meat, egg, or Nutella.",
     "culture": {
       "movie": {
-        "title": "Vuta N'Kuvute (Tug of War)",
+        "title": "Vuta N’Kuvute (Tug of War)",
         "creator": "Amil Shivji",
         "year": 2021,
         "note": "A sweeping, atmospheric 1950s Zanzibar romance set against the backdrop of the anti-colonial independence movement."
@@ -2594,13 +2536,13 @@
         "title": "Paradise",
         "creator": "Abdulrazak Gurnah",
         "year": 1994,
-        "note": "A luminous coming-of-age novel by the Zanzibar-born Nobel laureate tracing a boy's caravan journey across early 20th-century East Africa."
+        "note": "A luminous coming-of-age novel by the Zanzibar-born Nobel laureate tracing a boy’s caravan journey across early 20th-century East Africa."
       },
       "song": {
         "title": "Malaika",
         "creator": "Bi Kidude / Adam Salim",
         "year": 1960,
-        "note": "One of East Africa's most cherished Swahili love songs, echoing through Zanzibar's taarab halls for decades."
+        "note": "One of East Africa’s most cherished Swahili love songs, echoing through Zanzibar’s taarab halls for decades."
       }
     },
     "neighbors": ["KE", "UG", "RW", "BI", "MZ"]
@@ -2616,26 +2558,25 @@
     "sovereignty": "Sovereign State",
     "lat": 8.6195,
     "lng": 0.8248,
-    "zoomAltitude": 0.78,
     "officialLanguages": ["French"],
     "phrases": [
       {
         "native": "Woezɔ! Efɔa?",
         "transliteration": "weh-ZOH! eh-FOH-ah?",
         "english": "Welcome! Did you wake up well?",
-        "context": "In Ewe, 'Woezɔ!' is a heartfelt welcome—reply 'Efɔ nyuie!' (I woke well!) and watch Lomé locals beam.",
+        "context": "In Ewe, ‘Woezɔ!’ is a heartfelt welcome—reply ‘Efɔ nyuie!’ (I woke well!) and watch Lomé locals beam.",
         "type": "greeting"
       },
       {
         "native": "Akpe kaka!",
         "transliteration": "ah-KPEH kah-KAH!",
         "english": "Thank you so much!",
-        "context": "A warm Ewe thank-you that opens smiles from Lomé's Grand Marché to the misty hills of Kpalimé.",
+        "context": "A warm Ewe thank-you that opens smiles from Lomé’s Grand Marché to the misty hills of Kpalimé.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Lomé's legendary 'Nana Benz'—formidable Togolese women entrepreneurs who built West Africa's Dutch-wax textile empire in the 1960s and 70s—earned their nickname by being the first locals to buy fleets of Mercedes-Benz cars.",
-    "insiderKnowledge": "Lomé sits right on the Ghana border—you can literally walk from the city's palm-lined beachfront boulevard across the border post in minutes—and Sunday evenings mean chilled drinks and live music along the sand.",
+    "curiousFact": "Lomé’s legendary ‘Nana Benz’—formidable Togolese women entrepreneurs who built West Africa’s Dutch-wax textile empire in the 1960s and 70s—earned their nickname by being the first locals to buy fleets of Mercedes-Benz cars.",
+    "insiderKnowledge": "Lomé sits right on the Ghana border—you can literally walk from the city’s palm-lined beachfront boulevard across the border post in minutes—and Sunday evenings mean chilled drinks and live music along the sand.",
     "culture": {
       "movie": {
         "title": "Ashakara",
@@ -2653,7 +2594,7 @@
         "title": "Akpé",
         "creator": "Bella Bellow",
         "year": 1969,
-        "note": "A radiant, velvety Ewe classic by Togo's unforgettable 'Blues of Africa' icon."
+        "note": "A radiant, velvety Ewe classic by Togo’s unforgettable ‘Blues of Africa’ icon."
       }
     },
     "neighbors": ["GH", "BF", "BJ"]
@@ -2669,32 +2610,31 @@
     "sovereignty": "Sovereign State",
     "lat": 33.8869,
     "lng": 9.5375,
-    "zoomAltitude": 0.95,
     "officialLanguages": ["Arabic"],
     "phrases": [
       {
         "native": "عسلامة! شحوالك؟",
         "transliteration": "as-leh-MAH! shah-WAH-lak?",
         "english": "Hello! How are you?",
-        "context": "'Aslema!' is uniquely Tunisian—use it instead of generic Arabic and locals in Tunis or Sidi Bou Said immediately brighten up.",
+        "context": "‘Aslema!’ is uniquely Tunisian—use it instead of generic Arabic and locals in Tunis or Sidi Bou Said immediately brighten up.",
         "type": "greeting"
       },
       {
         "native": "يعيشك برشا!",
         "transliteration": "yah-EE-shek BAR-shah!",
         "english": "May you live long, thank you so much!",
-        "context": "'Barsha' (a lot) is Tunisia's favorite word—say 'Aychik barsha!' and you'll sound like a true local.",
+        "context": "‘Barsha’ (a lot) is Tunisia’s favorite word—say ‘Aychik barsha!’ and you’ll sound like a true local.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "Star Wars' desert planet Tatooine was literally named after the real southern Tunisian town of Tataouine—and Luke Skywalker's underground childhood home is an actual troglodyte hotel you can sleep in at Matmata.",
-    "insiderKnowledge": "No Tunisian kitchen functions without 'harissa' (smoky roasted chili-garlic paste, UNESCO-listed heritage)—it goes on everything from crispy egg-filled 'brik' pastries to morning sandwiches, and locals judge restaurants by their house harissa.",
+    "curiousFact": "Star Wars’ desert planet Tatooine was literally named after the real southern Tunisian town of Tataouine—and Luke Skywalker’s underground childhood home is an actual troglodyte hotel you can sleep in at Matmata.",
+    "insiderKnowledge": "No Tunisian kitchen functions without ‘harissa’ (smoky roasted chili-garlic paste, UNESCO-listed heritage)—it goes on everything from crispy egg-filled ‘brik’ pastries to morning sandwiches, and locals judge restaurants by their house harissa.",
     "culture": {
       "movie": {
         "title": "Four Daughters",
         "creator": "Kaouther Ben Hania",
         "year": 2023,
-        "note": "An Oscar-nominated, emotionally riveting blend of documentary and drama unpacking a Tunisian mother's search for truth."
+        "note": "An Oscar-nominated, emotionally riveting blend of documentary and drama unpacking a Tunisian mother’s search for truth."
       },
       "book": {
         "title": "The Pillar of Salt",
@@ -2706,7 +2646,7 @@
         "title": "Kelmti Horra (My Word Is Free)",
         "creator": "Emel Mathlouthi",
         "year": 2011,
-        "note": "The haunting, defiant acoustic anthem sung in Tunis's streets that became the voice of a generation."
+        "note": "The haunting, defiant acoustic anthem sung in Tunis’s streets that became the voice of a generation."
       }
     },
     "neighbors": ["DZ", "LY", "IT"]
@@ -2722,32 +2662,31 @@
     "sovereignty": "Sovereign State",
     "lat": 1.3733,
     "lng": 32.2903,
-    "zoomAltitude": 1.0,
     "officialLanguages": ["English", "Swahili"],
     "phrases": [
       {
         "native": "Oli otya! Gyebale ko!",
         "transliteration": "oh-LEE oh-TYAH! jeh-bah-LEH koh!",
         "english": "How are you! Well done on your work!",
-        "context": "Saying 'Gyebale ko!' in Luganda—literally praising someone's hard work—makes market vendors and boda-boda riders beam.",
+        "context": "Saying ‘Gyebale ko!’ in Luganda—literally praising someone’s hard work—makes market vendors and boda-boda riders beam.",
         "type": "greeting"
       },
       {
         "native": "Webale nnyo! Let's get a Rolex!",
         "transliteration": "weh-BAH-leh nyoh! lehts geht ah ROH-lehks!",
-        "english": "Thank you very much! Let's grab a Rolex!",
-        "context": "In Uganda, a 'Rolex' isn't a luxury watch—it's 'rolled eggs' wrapped hot inside a flaky chapati, Kampala's ultimate late-night street food.",
+        "english": "Thank you very much! Let’s grab a Rolex!",
+        "context": "In Uganda, a ‘Rolex’ isn’t a luxury watch—it’s ‘rolled eggs’ wrapped hot inside a flaky chapati, Kampala’s ultimate late-night street food.",
         "type": "funny"
       }
     ],
-    "curiousFact": "Half of the world's remaining mountain gorillas live in Uganda's misty Bwindi Impenetrable Forest—and the country straddles the equator while sheltering over 1,000 bird species, including the prehistoric-looking shoebill stork.",
-    "insiderKnowledge": "Kampala runs on 'boda-bodas' (agile motorbike taxis) and 'matooke' (steamed green bananas mashed into buttery golden comfort food); locals say you haven't really experienced the city until you've eaten a roadside Rolex after sunset.",
+    "curiousFact": "Half of the world’s remaining mountain gorillas live in Uganda’s misty Bwindi Impenetrable Forest—and the country straddles the equator while sheltering over 1,000 bird species, including the prehistoric-looking shoebill stork.",
+    "insiderKnowledge": "Kampala runs on ‘boda-bodas’ (agile motorbike taxis) and ‘matooke’ (steamed green bananas mashed into buttery golden comfort food); locals say you haven’t really experienced the city until you’ve eaten a roadside Rolex after sunset.",
     "culture": {
       "movie": {
         "title": "Queen of Katwe",
         "creator": "Mira Nair",
         "year": 2016,
-        "note": "The joyous true story of Phiona Mutesi, a young girl from Kampala's Katwe neighborhood who becomes an international chess prodigy."
+        "note": "The joyous true story of Phiona Mutesi, a young girl from Kampala’s Katwe neighborhood who becomes an international chess prodigy."
       },
       "book": {
         "title": "Kintu",
@@ -2759,7 +2698,7 @@
         "title": "Sitya Loss",
         "creator": "Eddy Kenzo",
         "year": 2014,
-        "note": "The irrepressible Luganda dance anthem whose viral video of Kampala's Triplets Ghetto Kids captivated the world."
+        "note": "The irrepressible Luganda dance anthem whose viral video of Kampala’s Triplets Ghetto Kids captivated the world."
       }
     },
     "neighbors": ["SS", "KE", "TZ", "RW", "CD"]
@@ -2775,26 +2714,25 @@
     "sovereignty": "Sovereign State",
     "lat": -13.1339,
     "lng": 27.8493,
-    "zoomAltitude": 1.25,
     "officialLanguages": ["English"],
     "phrases": [
       {
         "native": "Muli shani? / Muli bwanji?",
         "transliteration": "MOO-lee SHAH-nee? / MOO-lee BWAHN-jee?",
         "english": "How are you? (Bemba / Nyanja)",
-        "context": "Reply 'Bwino!' (Well!) in Lusaka's Nyanja or 'Bwino sana!' in Bemba and you'll immediately feel Zambia's legendary warmth.",
+        "context": "Reply ‘Bwino!’ (Well!) in Lusaka’s Nyanja or ‘Bwino sana!’ in Bemba and you’ll immediately feel Zambia’s legendary warmth.",
         "type": "greeting"
       },
       {
         "native": "Zikomo! / Natotela!",
         "transliteration": "zee-KOH-moh! / nah-toh-TEH-lah!",
         "english": "Thank you! (Nyanja / Bemba)",
-        "context": "Delivering 'Natotela' with a slight bend of the knees or two-handed handshake shows heartfelt Zambian respect.",
+        "context": "Delivering ‘Natotela’ with a slight bend of the knees or two-handed handshake shows heartfelt Zambian respect.",
         "type": "icebreaker"
       }
     ],
-    "curiousFact": "In the 1960s, Zambian teacher Edward Makuka Nkoloso launched an earnest grassroots space program—dubbed the 'Afronauts'—complete with barrel-rolling training in Lusaka to beat the US and USSR to the Moon.",
-    "insiderKnowledge": "In the 1970s, Zambia birthed 'Zamrock'—an electrifying genre fusing Jimi Hendrix-style psychedelic fuzz guitar with traditional Copperbelt rhythms—and today young Lusaka DJs are proudly spinning it alongside modern Afrobeats.",
+    "curiousFact": "In the 1960s, Zambian teacher Edward Makuka Nkoloso launched an earnest grassroots space program—dubbed the ‘Afronauts’—complete with barrel-rolling training in Lusaka to beat the US and USSR to the Moon.",
+    "insiderKnowledge": "In the 1970s, Zambia birthed ‘Zamrock’—an electrifying genre fusing Jimi Hendrix-style psychedelic fuzz guitar with traditional Copperbelt rhythms—and today young Lusaka DJs are proudly spinning it alongside modern Afrobeats.",
     "culture": {
       "movie": {
         "title": "I Am Not a Witch",
@@ -2812,7 +2750,7 @@
         "title": "Lazy Bones",
         "creator": "W.I.T.C.H. (We Intend To Cause Havoc)",
         "year": 1975,
-        "note": "The fuzz-drenched Zamrock anthem that turned Lusaka's 1970s rock pioneers into international cult legends."
+        "note": "The fuzz-drenched Zamrock anthem that turned Lusaka’s 1970s rock pioneers into international cult legends."
       }
     },
     "neighbors": ["TZ", "MW", "MZ", "ZW", "NA"]
@@ -2828,32 +2766,31 @@
     "sovereignty": "Sovereign State",
     "lat": -19.0154,
     "lng": 29.1549,
-    "zoomAltitude": 1.15,
     "officialLanguages": ["Shona", "Ndebele", "English"],
     "phrases": [
       {
         "native": "Mhoro! Wakadini zvako?",
         "transliteration": "mm-HOH-roh! wah-kah-DEE-nee ZVAH-koh?",
         "english": "Hello! How are you doing?",
-        "context": "In Shona, replying 'Ndiripo, makadiiwo?' (I'm well, and how are you?)—often with a respectful hand-clap—delights everyone in Harare.",
+        "context": "In Shona, replying ‘Ndiripo, makadiiwo?’ (I’m well, and how are you?)—often with a respectful hand-clap—delights everyone in Harare.",
         "type": "greeting"
       },
       {
         "native": "Mazvita! / Siyabonga!",
         "transliteration": "mah-ZVEE-tah! / see-yah-BOHN-gah!",
         "english": "Thank you! (Shona / Ndebele)",
-        "context": "Knowing both Shona 'Mazvita' and Ndebele 'Siyabonga' honors Zimbabwe's rich cultural tapestry from Harare to Bulawayo.",
+        "context": "Knowing both Shona ‘Mazvita’ and Ndebele ‘Siyabonga’ honors Zimbabwe’s rich cultural tapestry from Harare to Bulawayo.",
         "type": "icebreaker"
       }
     ],
     "curiousFact": "The country takes its name from Great Zimbabwe—a monumental 11th-century medieval stone city built entirely without mortar, whose soaring curved granite walls stood as the heart of a vast gold-trading empire.",
-    "insiderKnowledge": "Zimbabweans are famous for their dry wit and 'bhora mugedhi' optimism—and in October, Harare's avenues turn into a surreal lavender tunnel as thousands of jacaranda trees bloom simultaneously.",
+    "insiderKnowledge": "Zimbabweans are famous for their dry wit and ‘bhora mugedhi’ optimism—and in October, Harare’s avenues turn into a surreal lavender tunnel as thousands of jacaranda trees bloom simultaneously.",
     "culture": {
       "movie": {
         "title": "Neria",
         "creator": "Godwin Mawuru",
         "year": 1993,
-        "note": "Zimbabwe's highest-grossing homegrown film, a deeply resonant drama about a widow fighting for her rights backed by Oliver Mtukudzi's iconic soundtrack."
+        "note": "Zimbabwe’s highest-grossing homegrown film, a deeply resonant drama about a widow fighting for her rights backed by Oliver Mtukudzi’s iconic soundtrack."
       },
       "book": {
         "title": "Nervous Conditions",
@@ -2865,7 +2802,7 @@
         "title": "Todii",
         "creator": "Oliver Mtukudzi",
         "year": 1999,
-        "note": "A soulful, acoustic 'Tuku Music' masterpiece by Zimbabwe's beloved national icon that united the nation in compassion."
+        "note": "A soulful, acoustic ‘Tuku Music’ masterpiece by Zimbabwe’s beloved national icon that united the nation in compassion."
       }
     },
     "neighbors": ["ZM", "MZ", "ZA", "BW"]

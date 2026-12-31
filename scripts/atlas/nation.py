@@ -13,7 +13,7 @@ import agencies
 import facts
 from common import OUT, PLACES, RAW, REPO, WORK, curly, database, fold, iso3, write_json
 from goods import ANIMAL, FARM, HERDS, HS4
-from indicators import FALLBACK, SOURCES, T
+from indicators import FALLBACK, LIMITS, NO_ZERO, SOURCES, STEADY, T, WRONG
 
 NOW = 2025  # the last complete year: later values are forecasts
 OLDEST = 2000  # an older figure says nothing about a country today
@@ -93,9 +93,56 @@ def areas():
     return out, other
 
 
+def electricity():
+    """Energy per country and year. The electricity figures have steps of 0.01 TWh, which says little about a place that never made 0.1 TWh in a year: no wind power on the Falkland Islands, no electricity on Niue. A year without any, as for Lesotho since 2023, is a gap."""
+    d = pd.read_csv(RAW / "owid/energy.csv", low_memory=False); made = d.electricity_generation
+    d.loc[(made == 0) | (made.groupby(d.country).transform("max") < 0.1), [c for c in d.columns if "elec" in c]] = np.nan
+    return d
+
+
+def jumps(series):
+    """One or two values in a row at more than four times, or less than a quarter, of the values on both sides, which agree with each other."""
+    years = sorted(series); out = set()
+    for n in (1, 2):
+        for i in range(len(years) - n - 1):
+            before, *run, after = years[i:i + n + 2]; low, high = sorted((series[before], series[after]))
+            if after - before <= 5 and 0 < high < 2.7 * low and (min(series[y] for y in run) > 4 * high or max(series[y] for y in run) < low / 4):
+                out.update(run)
+    return out
+
+
+def clean(data, other):
+    """Take out the values that cannot be right (see indicators.py)."""
+    lost = {}
+    for key, d in data.items():
+        low, high = LIMITS.get(key, (-math.inf, math.inf))
+        for cc, s in d.items():
+            wrong = {y: v for y, v in s.items() if not low <= v <= high or (v == 0 and key in NO_ZERO) or y in WRONG.get((key, cc), ())}
+            if key in STEADY: wrong |= {y: s[y] for y in jumps({y: v for y, v in s.items() if y not in wrong})}
+            if wrong: lost[(key, cc)] = wrong
+    # All greenhouse gases together cannot be less than CO₂ alone: the source lacks the fuel of some small islands.
+    for cc, s in data["ghgpc"].items():
+        both = s.keys() & data["co2pc"].get(cc, {}).keys()
+        if both and s[max(both)] < data["co2pc"][cc][max(both)]: lost[("ghgpc", cc)] = s
+    for (key, cc), wrong in lost.items():
+        d = data[key]; print("left out:", key, cc, " ".join(f"{y}:{v:.3g}" for y, v in sorted(wrong.items()))[:150])
+        d[cc] = {y: v for y, v in d[cc].items() if y not in wrong}
+        if cc != "WLD" and not any(y <= NOW for y in d[cc]): del d[cc]; other.pop((key, cc), None)
+    # The world averages of the World Bank contain these errors: Somalia alone adds six points to the revenue of 2024. Such a year is calculated again from the other countries, weighted with their GDP as the World Bank does.
+    gdp = world_bank("NY.GDP.MKTP.CD")
+    mean = lambda rows: sum(v * w for v, w in rows) / sum(w for _, w in rows)
+    for key in sorted({key for key, _ in lost if T[key][4] == "% of GDP" and T[key][7] == "wb"}):
+        world = data[key]["WLD"]; new = {}
+        for y in world.keys() | lost.get((key, "WLD"), {}).keys():
+            good = [(s[y], gdp[cc][y]) for cc, s in data[key].items() if cc != "WLD" and y in s and y in gdp.get(cc, {})]
+            bad = [(s[y], gdp[cc][y]) for (k, cc), s in lost.items() if k == key and cc != "WLD" and y in s and y in gdp.get(cc, {})]
+            if bad and good and abs(mean(good + bad) - mean(good)) > 0.03 * mean(good): new[y] = mean(good)
+        if new: print("world again:", key, " ".join(f"{y}:{world.get(y, math.nan):.3g}>{v:.3g}" for y, v in sorted(new.items()))[:400]); world.update(new)
+
+
 def statistics(un, extra):
     accounts, uprooted = agencies.accounts(), agencies.uprooted()
-    owid, gcp = (pd.read_csv(RAW / f"owid/{f}.csv", low_memory=False) for f in ("energy", "co2"))
+    owid, gcp = electricity(), pd.read_csv(RAW / "owid/co2.csv", low_memory=False)
     hdr = pd.read_csv(RAW / "hdr/hdr26.csv", encoding="latin1")
 
     def table(frame, column):
@@ -131,7 +178,7 @@ def statistics(un, extra):
             for cc, s in world_bank(FALLBACK[key]).items():
                 if cc not in d and s:
                     d[cc] = {y: v for y, v in s.items() if y >= 1960}; other[(key, cc)] = "wb"
-        for more, scale_, source in ((accounts.get(key, {}), 1, "una"), (un["TPopulation1July"] if key == "pop" else {}, 1000, "un"), (un["IMR"] if key == "infant" else {}, 1, "un"), (extra if key == "pop" else {}, 1, "wd")):
+        for more, scale_, source in ((accounts.get(key, {}), 1, "una"), (un["TPopulation1July"] if key == "pop" else {}, 1000, "un"), (un["IMR"] if key == "infant" else {}, 1, "un"), (extra if key == "pop" else {}, 1, "wd"), (table(owid, "electricity_demand_per_capita") if key == "poweruse" else {}, 1, "owid")):
             for cc, s in more.items():
                 if cc not in d and (s := {y: v * scale_ for y, v in s.items() if 1960 <= y <= NOW}): d[cc] = s; other[(key, cc)] = source
         data[key] = d
@@ -142,6 +189,7 @@ def statistics(un, extra):
         if cc not in data["density"] or cc in OWN_AREA | {"GL"}:
             area = next(iter(data["area"][cc].values()))
             data["density"][cc] = {y: v / area for y, v in s.items()}; other[("density", cc)] = other.get(("pop", cc), "wb")
+    clean(data, other)
     return data, other
 
 
@@ -279,6 +327,19 @@ def usgs_number(text):
         return None
 
 
+OTHER_PRODUCTS = re.compile(r"hydroxide|synthetic|sodium sulfate|imported", re.I)
+
+
+def one_stage(b, content):
+    """Yearbook rows without other products. The yearbook lists an ore beside the concentrate made from it, and ammonia beside
+    the urea made from it. Only one of the two counts: the concentrate or the ammonia for the metal or nitrogen in it, else what the mine dug."""
+    b = b[~(b["Level 5 (Form)"] + " " + b.Descriptor).str.contains(OTHER_PRODUCTS)]
+    form = b["Level 5 (Form)"].where(b["Level 5 (Form)"] != "", b.Descriptor).str.lower()
+    before, after = form.str.contains(r"\b(?:ore|crude|urea)\b"), form.str.contains(r"\b(?:concentrates|beneficiated|ammonia)\b")
+    keep, drop = (before, after) if content == "Gross weight" else (after, before)
+    return b[~(drop & b.cc.isin(b.cc[keep]))]
+
+
 def minerals(names):
     world = pd.read_csv(RAW / "mcs/world.csv", encoding="cp1252", keep_default_na=False, dtype=str)
     book = pd.read_csv(RAW / "myb/2024MYBv3_Production_table.csv", encoding="utf-8-sig", keep_default_na=False, dtype=str)
@@ -288,7 +349,8 @@ def minerals(names):
     for key, (name, what, chapter, good, pattern, unit, reserve, runit, goods, stage, content, bunit) in M.items():
         value, estimate, reserves, total, rtotal = {}, set(), {}, None, None
         if chapter:
-            w = world[(world["MCS chapter"] == chapter) & (world.Commodity == good)]
+            # The chapter also has a table for the United States alone. Its rows would count twice.
+            w = world[(world["MCS chapter"] == chapter) & (world.Commodity == good) & world.Section.str.startswith("World")]
             for kind, regex, factor, store, year in (("Production", pattern, unit, value, "2024"), ("Reserves", reserve, runit, reserves, "2025")):
                 if not regex:
                     continue
@@ -308,6 +370,7 @@ def minerals(names):
         if key == "aluminium": b = b[b["Level 4 (Phase)"].isin(["Primary", ""])]
         if key == "magnesium": b = b[b["Level 4 (Phase)"] == "Primary"]
         if key == "diamond": b = b[b["Level 4 (Phase)"] == "Natural"]
+        b = one_stage(b, content)
         extra = (b.groupby("cc").v.sum() * bunit).to_dict()
         for cc, v in extra.items():
             if cc not in value and v > 0:
@@ -329,10 +392,10 @@ MIX = {"coal": "coal", "gas": "gas", "oil": "oil", "nuclear": "nuclear", "hydro"
 
 
 def energy():
-    d = pd.read_csv(RAW / "owid/energy.csv", low_memory=False)
-    d["cc"] = [ISO2.get(c) for c in d.iso_code.fillna("")]; d = d[d.cc.notna() & (d.year >= 1990) & (d.year <= NOW)]
+    d = electricity()
+    d["cc"] = ["WLD" if name == "World" else ISO2.get(c) for c, name in zip(d.iso_code.fillna(""), d.country)]; d = d[d.cc.notna() & (d.year >= 1990) & (d.year <= NOW)]
     out = {cc: {} for cc in PLACES}
-    for cc, g in d.groupby("cc"):
+    for cc, g in d[d.cc != "WLD"].groupby("cc"):
         g = g.sort_values("year").set_index("year")
         e = g[[f"{k}_electricity" for k in MIX]].dropna(how="all")
         if len(e):
@@ -342,8 +405,8 @@ def energy():
         p = g[[c for c in ("coal_consumption", "oil_consumption", "gas_consumption", "nuclear_consumption", "hydro_consumption", "wind_consumption", "solar_consumption", "other_renewable_consumption", "biofuel_consumption")]].dropna(how="all")
         if len(p) and p.iloc[-1].sum() > 0:
             last = p.iloc[-1]; out[cc]["primary"] = {"year": int(p.index[-1]), **{k.split("_")[0].replace("biofuel", "bio"): sig(v, 3) for k, v in last.items() if v == v and v > 0}}
-    # Production, use and reserves of fuels, and electricity by source (EIA).
-    codes = {"57-1-TBPD": "oil", "26-1-BCM": "gas", "7-1-MT": "coal", "5-2-TBPD": "oiluse", "26-2-BCM": "gasuse", "7-2-MT": "coaluse", "7-6-MST": "coalreserves", "2-12-BKWH": "power", "33-12-BKWH": "hydro", "27-12-BKWH": "nuclear", "37-12-BKWH": "wind", "116-12-BKWH": "solar", "35-12-BKWH": "geothermal", "38-12-BKWH": "biomass", "2-7-MK": "capacity"}
+    # Production, use and reserves of fuels (EIA).
+    codes = {"57-1-TBPD": "oil", "26-1-BCM": "gas", "7-1-MT": "coal", "5-2-TBPD": "oiluse", "26-2-BCM": "gasuse", "7-2-MT": "coaluse", "7-6-MST": "coalreserves", "2-12-BKWH": "power", "35-12-BKWH": "geothermal", "38-12-BKWH": "biomass", "2-7-MK": "capacity"}
     eia = {v: {} for v in codes.values()}
     pattern = re.compile(r'\{"series_id":"INTL\.(\d+-\d+)-([A-Z]+)-([A-Z]+)\.A"')
     with zipfile.ZipFile(RAW / "eia/INTL.zip").open("INTL.txt") as f:
@@ -353,6 +416,10 @@ def energy():
             cc = ("WLD" if m[2] == "WORL" else ISO2.get(m[2])) if name else None
             if cc:
                 eia[name][cc] = {int(y): float(v) for y, v in json.loads(line)["data"] if isinstance(v, (int, float)) and int(y) >= 1980}
+    # These four come from the table that the chart shows. In the file of the EIA, South Africa makes a tenth of its wind power and Pakistan an eighth of its solar power.
+    for fuel in ("hydro", "nuclear", "wind", "solar"):
+        g = d.dropna(subset=[f"{fuel}_electricity"]); eia[fuel] = {}
+        for cc, y, v in zip(g.cc, g.year, g[f"{fuel}_electricity"]): eia[fuel].setdefault(cc, {})[int(y)] = v
     for fuel in ("oil", "gas", "coal", "power", "hydro", "nuclear", "wind", "solar", "geothermal", "biomass"):
         now = {cc: latest(s) for cc, s in eia[fuel].items()}
         now = {cc: v for cc, v in now.items() if v and v[1] >= NOW - 3 and v[0] > 0}

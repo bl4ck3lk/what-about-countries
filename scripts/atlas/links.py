@@ -44,11 +44,12 @@ KEEP_NAME = set((
     "TN:Sahline|TR:Şanlıurfa|UA:Dovzhansk|UA:Sokolohirsk|UA:Sorokyne|UA:Yany Kapu|UY:25 de Agosto|VE:San Juan de Colón|VN:Đà Lạt|ZA:Mahikeng|ZA:Tongaat|ZA:eSikhaleni|ZW:Binga|ZW:Gokwe"
 ).split("|"))
 # Towns that GeoNames lists under an old name or in another spelling, which the title of their article does not match.
-NEW_NAME = {"AF:Ḩukūmatī Dahanah-ye Ghōrī": "Dahaneh-ye Ghowri", "AZ:Martakert": "Agdere", "CD:Inkisi": "Kisantu", "ET:Ziway": "Batu", "ID:Klungkung": "Semarapura", "MH:Ebaye": "Ebeye", "PK:Chuhar Kana": "Farooqabad", "JP:Niitsu-honchō": "Niitsu", "KP:Namyang-nodongjagu": "Namyang", "IL:Ar Rayna": "Reineh", "UZ:Novyy Turtkul’": "Toʻrtkoʻl", "ES:Zizur Mayor": "Zizur Mayor",
+NEW_NAME = {"AF:Ḩukūmatī Dahanah-ye Ghōrī": "Dahaneh-ye Ghowri", "AZ:Martakert": "Agdere", "CD:Inkisi": "Kisantu", "ET:Ziway": "Batu", "ID:Klungkung": "Semarapura", "MH:Ebaye": "Ebeye", "PK:Chuhar Kana": "Farooqabad", "KP:Namyang-nodongjagu": "Namyang", "IL:Ar Rayna": "Reineh", "UZ:Novyy Turtkul’": "Toʻrtkoʻl", "ES:Zizur Mayor": "Zizur Mayor",
             "KR:Yangp'yŏng": "Yangpyeong", "KR:Naesŏ": "Naeseo", "KR:Chinch'ŏn": "Jincheon", "KR:Eisen": "Yeongcheon", "KR:Kurye": "Gurye", "KR:Changsu": "Jangsu", "KR:Neietsu": "Yeongwol", "KR:Kinzan": "Geumsan",
             "KR:Gaigeturi": "Aewol", "KR:Taesal-li": "Daesan", "KR:Jenzan": "Seonsan", "KR:Sintansin": "Sintanjin", "KR:Koch'ang": "Gochang", "KR:Koesan": "Goesan", "KR:Ponggae-dong": "Bonggae-dong",
             "KR:Kosong": "Goseong", "KR:Kunwi": "Gunwi", "KR:Cheongsong gun": "Cheongsong",
-            "PW:Angaur State": "Ngeremasch", "PW:Ngchesar Hamlet": "Ngchesar", "TL:Vila": "Vila Maumeta", "VE:Los Roques": "Gran Roque"}
+            "PW:Angaur State": "Ngeremasch", "PW:Ngchesar Hamlet": "Ngchesar", "TL:Vila": "Vila Maumeta", "VE:Los Roques": "Gran Roque",
+            "EG:Al Minshāh": "El Mansha", "EG:Awsīm": "Ausim", "EG:Şān al Ḩajar al Qiblīyah": "San al-Hagar", "JO:Ţabaqat Faḩl": "Tabaqat Fahl"}  # Wikipedia writes about the ancient cities: Ptolemais Hermiou, Letopolis, Tanis, Pella
 SAME_LETTERS = {"EC", "KZ", "MX", "NE"}  # here the other name has the better spelling when only accents differ
 # Names from another script are written in plain letters: "Al Hawamidiyah", not "Al Ḩawāmidīyah".
 OTHER_SCRIPT = set("AE AF AM BG BH CN CY EG ER ET GE GR IL IQ IR JO KH KP KR KW KZ LA LY MM MN OM PS QA RU SA SD SY TH TJ UA YE".split())
@@ -229,11 +230,15 @@ CLAIM = re.compile(r",? with (?:[a-z]+ )*[\d.,]+ (?:million |thousand )?(?:inhab
 SUBJECT = re.compile(r"^(?:formerly known as [^,]*,|[A-Za-z’' -]{2,30}) is (?:an?|the) (?=(?:city|town|village|capital)\b)", re.I)
 
 
+# These describe the ancient city, not the town of today: El Mansha, Kerma.
+ANCIENT = ("ancient city in Egypt", "Capital of the independent Nubian Kerma kingdom")
+
+
 def description(what, cc, kind=TOWN):
     """A short description without its mistakes, or nothing when it says nothing."""
     text = re.sub(r",(?=[^\W\d])", ", ", SUBJECT.sub("", CLAIM.sub("", neat(what))))  # "Hebei,China"
     text = re.sub(r"^(?:is )?(?:an?|the) |^human settlement, ", "", re.sub(r"\b(?:the )?People[’']s Republic of China\b", "China", text), flags=re.I).rstrip(".")
-    if not text or not kind.search(text) or GENERIC.match(text) or PAGE.search(text) or len(text) > 170 or names_another_country(text, cc):
+    if not text or text.startswith(ANCIENT) or not kind.search(text) or GENERIC.match(text) or PAGE.search(text) or len(text) > 170 or names_another_country(text, cc):
         return None
     if kind is TOWN and (text.startswith(("in ", "located ")) or not re.search(r"[a-z]", text) or re.match(r"(?:former|dissolved|abolished)\b(?! capital of)", text, re.I)):
         return None  # "former provincial city of Vietnam" is still a city

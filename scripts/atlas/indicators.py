@@ -1,7 +1,9 @@
 """Every statistic that the atlas shows per country. The app reads the same table from src/data/indicators.json."""
+import math
 
 # id: (subject, section, label, prefix, suffix, style, decimals, source, code, scale)
-# style: "c" compact (1.4 million), "f" full number with separators. A code that starts with "-" marks a figure around zero.
+# style: "c" compact (1.4 million) for amounts, "f" full number with separators for shares and averages: only these can be compared with the world.
+# A code that starts with "-" marks a figure around zero.
 T = {
     # Land and climate
     "area": ("land", "Land", "Total area", "", " km²", "c", 0, "dyb", "", 1),
@@ -104,9 +106,9 @@ T = {
     "irrigated": ("farming", "How it farms", "Irrigated farmland", "", "% of farmland", "f", 1, "wb", "AG.LND.IRIG.AG.ZS", 1),
     # Mining and energy
     "energyuse": ("energy", "Energy use", "Energy use per person", "", " kg of oil equivalent", "f", 0, "wb", "EG.USE.PCAP.KG.OE", 1),
-    "poweruse": ("energy", "Energy use", "Electricity use per person", "", " kWh a year", "f", 0, "owid", "per_capita_electricity", 1),
-    "renewables": ("energy", "Energy use", "Electricity from renewables", "", "%", "f", 1, "owid", "renewables_share_elec", 1),
-    "lowcarbon": ("energy", "Energy use", "Electricity from low-carbon sources", "", "%", "f", 1, "owid", "low_carbon_share_elec", 1),
+    "poweruse": ("energy", "Energy use", "Electricity use per person", "", " kWh a year", "f", 0, "wb", "EG.USE.ELEC.KH.PC", 1),
+    "renewables": ("energy", "Energy use", "Electricity from renewables", "", "% of production", "f", 1, "owid", "renewables_share_elec", 1),
+    "lowcarbon": ("energy", "Energy use", "Electricity from low-carbon sources", "", "% of production", "f", 1, "owid", "low_carbon_share_elec", 1),
     "energyimports": ("energy", "Energy use", "Net energy imports", "", "% of energy use", "f", 0, "wb", "-EG.IMP.CONS.ZS", 1),
     "co2": ("energy", "Emissions", "CO₂ emissions", "", " t", "c", 0, "gcp", "co2", 1e6),
     "co2pc": ("energy", "Emissions", "CO₂ emissions per person", "", " t", "f", 1, "gcp", "co2_per_capita", 1),
@@ -118,7 +120,7 @@ T = {
     "mobile": ("transport", "Digital", "Mobile subscriptions", "", " per 100 people", "f", 0, "wb", "IT.CEL.SETS.P2", 1),
     "rail": ("transport", "Transport", "Railways", "", " km", "f", 0, "wb", "IS.RRS.TOTL.KM", 1),
     "airpax": ("transport", "Transport", "Air passengers carried", "", " a year", "c", 0, "wb", "IS.AIR.PSGR", 1),
-    "airfreight": ("transport", "Transport", "Air freight", "", " million tonne-km", "f", 0, "wb", "IS.AIR.GOOD.MT.K1", 1),
+    "airfreight": ("transport", "Transport", "Air freight", "", " tonne-km a year", "c", 0, "wb", "IS.AIR.GOOD.MT.K1", 1e6),
     "containers": ("transport", "Transport", "Container traffic in ports", "", " TEU a year", "c", 0, "wb", "IS.SHP.GOOD.TU", 1),
     "logistics": ("transport", "Transport", "Logistics performance", "", " of 5", "f", 1, "wb", "LP.LPI.OVRL.XQ", 1),
     # Government
@@ -133,11 +135,34 @@ T = {
     "troops": ("government", "Defence", "Armed forces personnel", "", "", "c", 0, "wb", "MS.MIL.TOTL.P1", 1),
 }
 
-# World Bank code for the places that the main source leaves out. After it come the national accounts of the United Nations (see statistics() in nation.py).
+# World Bank code for the places that the main source leaves out. After it come other sources, such as the national accounts of the United Nations (see statistics() in nation.py).
 FALLBACK = {
     "gdp": "NY.GDP.MKTP.CD", "gdpppp": "NY.GDP.MKTP.PP.CD", "gdppc": "NY.GDP.PCAP.CD", "gdppcppp": "NY.GDP.PCAP.PP.CD", "growth": "NY.GDP.MKTP.KD.ZG", "inflation": "FP.CPI.TOTL.ZG", "debt": "GC.DOD.TOTL.GD.ZS",
-    "current": "BN.CAB.XOKA.GD.ZS", "life": "SP.DYN.LE00.IN", "fertility": "SP.DYN.TFRT.IN", "co2pc": "EN.GHG.CO2.PC.CE.AR5", "poweruse": "EG.USE.ELEC.KH.PC",
+    "current": "BN.CAB.XOKA.GD.ZS", "life": "SP.DYN.LE00.IN", "fertility": "SP.DYN.TFRT.IN", "co2pc": "EN.GHG.CO2.PC.CE.AR5",
 }
+
+# Errors of the sources, which clean() in nation.py takes out.
+# A value outside its limits has a wrong unit or currency. Real extremes lie inside: money 481% of GDP (Hong Kong), debt 600% (Liberia), revenue 345% (Timor-Leste, whose oil income was larger than its GDP).
+LIMITS = {
+    "revenue": (0.01, 500), "tax": (0.01, 500), "expense": (0.01, 500), "debt": (0, 1000), "money": (0, 1000), "credit": (0, 1000), "saving": (-100, 400), "investment": (-15, 100), "industry": (-10, 105),
+    "research": (0, 10), "eduspend": (0.1, 30), "bankcapital": (-50, 100), "farmland": (0, 95), "energyuse": (30, math.inf),
+}
+# In these a zero means that nobody has counted.
+NO_ZERO = {"agri", "industry", "manufacturing", "services", "households", "publicuse", "investment", "exports", "imports", "co2", "troops"}
+# These move slowly: one or two years at four times, or a quarter, of the years on both sides are an error.
+STEADY = {"money", "credit", "stocks", "eduspend", "beds", "doctors", "irrigated", "protected"}
+# Single years that contradict the years beside them, the other statistics of the country, or common sense.
+WRONG = {
+    ("beds", "HT"): range(2018, 2026),  # seven times the beds of 2013
+    ("mobile", "FJ"): range(2023, 2025),  # five times the subscriptions of 2022
+    ("credit", "KW"): range(2025, 2026), ("credit", "SO"): range(1960, 1990), ("credit", "SY"): range(1960, 2012), ("money", "SO"): range(1960, 1990),
+    ("agri", "LB"): range(2025, 2026), ("industry", "LB"): range(2025, 2026), ("services", "LB"): range(2025, 2026),  # industry falls from 20% to 2% in one year
+    ("services", "NP"): range(1960, 1965), ("saving", "VE"): range(1991, 2012), ("balance", "GQ"): range(1980, 1996), ("debt", "CG"): range(1989, 2000), ("debt", "SN"): range(1996, 1997),
+    ("rail", "AR"): range(2005, 2006), ("rail", "BR"): range(2004, 2005),
+    ("poweruse", "BT"): range(2020, 2030),  # without the exports to India, which take most of the production
+    **{(key, cc): range(1960, 2030) for key in ("co2pc", "ghgpc") for cc in ("AS", "GU", "MP", "VI")},  # about 2 kg of CO₂ a year for each person, although oil makes their electricity
+}
+
 SOURCES = {
     "wb": ["World Bank", "https://data.worldbank.org/indicator/"], "imf": ["IMF World Economic Outlook, October 2026", "https://www.imf.org/external/datamapper/"], "un": ["UN World Population Prospects 2024", "https://population.un.org/wpp/"], "hdr": ["UNDP Human Development Report 2026", "https://hdr.undp.org/data-center"],
     "owid": ["Ember and Energy Institute, via Our World in Data", "https://ourworldindata.org/energy"], "gcp": ["Global Carbon Project, via Our World in Data", "https://ourworldindata.org/co2-emissions"], "dyb": ["UN Demographic Yearbook 2025", "https://unstats.un.org/unsd/demographic-social/products/dyb/"], "una": ["UN National Accounts", "https://unstats.un.org/unsd/snaama/"],

@@ -93,7 +93,7 @@ GRADE = {"gold": 2e-6, "silver": 1e-4, "platinum": 4e-6, "uranium": 1e-3, "coppe
 
 def yearbook():
     f = pd.read_csv(RAW / "myb/2024MYBv3_Facilities_table.csv", keep_default_na=False, encoding="utf-8-sig")
-    f = f.rename(columns={"USGS Facility ID": "id", "Global Entry": "row", "Shared Capacity": "shared", "Country (Short Form) or Locality": "country", "Facility Name": "name", "Feature Type": "kind", "Level 2 (Commodity)": "good", "Level 3 (Type)": "stage", "Level 5 (Form)": "form", "Commodity Unit": "measure",
+    f = f.rename(columns={"USGS Facility ID": "id", "Global Entry": "row", "Shared Capacity": "shared", "Country (Short Form) or Locality": "country", "Facility Name": "name", "Feature Type": "kind", "Level 2 (Commodity)": "good", "Level 3 (Type)": "stage", "Level 4 (Phase)": "phase", "Level 5 (Form)": "form", "Commodity Unit": "measure",
                           "Annual Production Capacity": "cap", "Capacity Unit": "unit", "Facility Status": "status", "Location Description": "place", "First-Level Administrative Division Name": "region", "Major Operating Company": "firm"})
     group = f.groupby("shared")["id"].nunique()
     out = {}
@@ -101,6 +101,7 @@ def yearbook():
         cc, good = NAMES.get(fold(r.country)), USGS.get(r.good)
         if not cc:
             print("unknown country", r.country); continue
+        if good == "diamond" and r.phase == "Synthetic": good = "syndiamond"  # grit for tools, billions of carats a year
         if not good or r.status.lower().startswith("inactive"):
             continue
         if cc == "CN" and r.place == "Beijing Municipality":
@@ -452,7 +453,7 @@ def main():
             price = GOODS[g][3]
             if g in ("gems", "helium"): value = 3e6
             elif "staff" in s: value = s["staff"] * 7e5
-            elif c["unit"] == "ct": value = c["cap"] * 90
+            elif c["unit"] == "ct": value = c["cap"] * (0.15 if g == "syndiamond" else 90)
             elif c["unit"] == "t": value = c["cap"] * price * ({"ore": GRADE.get(g, 0.01), "concentrate": 0.25}.get(c["form"], 1)) * (0.4 if c["shared"] else 1)
             else: value = typical.get(g, 1000) * price * ((0.3, 0.7, 2)[s["note"]] if "note" in s else 0.3)
             s["worth"][g] = value * (1 if s["mine"] else 0.35)  # a plant adds less value than the ore that passes through it

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Play, Square, Turtle } from 'lucide-react';
+import { Check, Copy, Play, Square } from 'lucide-react';
 import type { CountryDossier } from '../types/country';
 
 // These are languages of the phrases, not the official languages. Pairs refer
@@ -91,7 +91,7 @@ function guide(text: string, native: string, playback?: Playback) {
         style={{ animationDelay: (j / 2) * (playback.slow ? 300 : 185) + 'ms' }}>{syllable}</span>)}</span>);
 }
 
-export function PhraseBook({ country, icebreakerFirst }: { country: CountryDossier; icebreakerFirst: boolean }) {
+export function PhraseBook({ country }: { country: CountryDossier }) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [playing, setPlaying] = useState<Playback | null>(null);
   const [failed, setFailed] = useState<number | null>(null);
@@ -166,9 +166,7 @@ export function PhraseBook({ country, icebreakerFirst }: { country: CountryDossi
     }
   }
 
-  const phrases = Array.from(country.phrases.entries());
-  if (icebreakerFirst) phrases.reverse();
-  return phrases.map(([index, phrase]) => {
+  return country.phrases.map((phrase, index) => {
     const code = Array.isArray(language) ? language[index] : language;
     const locale = code ? `${code}-${country.iso2}` : undefined;
     const voice = locale && voiceFor(voices, locale);
@@ -178,7 +176,7 @@ export function PhraseBook({ country, icebreakerFirst }: { country: CountryDossi
     return (
       <article key={index} className="atlas-phrase">
         <div className="phrase-actions">
-          <h3>{phrase.type === 'greeting' ? 'Say hello' : phrase.type === 'funny' ? 'Local slang' : 'Break the ice'}</h3>
+          <h3>{phrase.type === 'greeting' ? 'Greeting' : phrase.type === 'funny' ? 'Slang' : 'Small talk'}</h3>
           <button type="button" aria-label={copied ? 'Copied' : `Copy ${phrase.native}`}
             title={copied ? 'Copied' : 'Copy phrase'} onClick={() => copyPhrase(index)}>
             {copied ? <Check size={16} /> : <Copy size={16} />}
@@ -193,8 +191,8 @@ export function PhraseBook({ country, icebreakerFirst }: { country: CountryDossi
           <div className="phrase-audio">
             {[false, true].map(slow => {
               const active = playing?.index === index && playing.slow === slow;
-              const Icon = active ? Square : slow ? Turtle : Play;
-              const label = active ? 'Stop' : slow ? 'Slow' : 'Play';
+              const Icon = active ? Square : Play;
+              const label = active ? 'Stop' : slow ? 'Listen slowly' : 'Listen';
               return (
                 <button type="button" key={String(slow)} aria-label={`${label} ${phrase.native}`}
                   onClick={() => play(index, slow, voice)}>
@@ -202,7 +200,7 @@ export function PhraseBook({ country, icebreakerFirst }: { country: CountryDossi
                 </button>
               );
             })}
-            <small>Synthetic voice · {voice.lang}</small>
+            <small>Computer voice, {voice.lang}</small>
           </div>
         )}
         <div role="status" className="phrase-status">
@@ -212,7 +210,7 @@ export function PhraseBook({ country, icebreakerFirst }: { country: CountryDossi
         </div>
         <p>{phrase.context}</p>
         {reply && <div className="phrase-reply">
-          <strong>Try replying</strong> <bdi lang={locale}>{reply[0]}</bdi>
+          <strong>Possible reply:</strong> <bdi lang={locale}>{reply[0]}</bdi>
           <p>{reply[1]}</p>
         </div>}
       </article>

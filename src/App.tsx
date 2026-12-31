@@ -1,240 +1,88 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen } from 'lucide-react';
-import { GlobeCanvas } from './components/GlobeCanvas';
-import { LeftHudRail } from './components/LeftHudRail';
-import { CountryDossier } from './components/CountryDossier';
-import { TelemetryBar } from './components/TelemetryBar';
-import { Collection, DailyChallenge, JourneyBar, ModeBar, Postcard, sizeNote } from './components/Explorer';
+import { useEffect, useMemo, useState } from 'react';
+import { loadFarmland, loadGeo, loadPlace, loadProfile, loadWorldValues } from './atlas/data';
+import { inText } from './atlas/format';
+import { FIRST_STAT, pageTitle } from './atlas/page';
+import { stamp, useStamps } from './atlas/passport';
+import { findRegion, go, regionSlug, townSlugs, type Route } from './atlas/route';
+import { useFile } from './atlas/useFile';
 import { useLoaded } from './components/useLoaded';
-import { codes, loadAlmanac, loadVisas } from './data/almanac';
-import { StampArt } from './components/CountryArt';
-import { ALL_COUNTRIES, getCountryByIso2, getRandomCountry, loadDossier } from './data/countries';
-import { discoveries, loadVisits, passportKey, randomDiscoveryIndex, stampDate, type FocusSection, type Journey, type Visit } from './data/explore';
-import type { Place, GlobeHandle, RegionFilter } from './types/country';
+import { loadAlmanac, loadVisas } from './data/almanac';
+import { getCountryByIso2 } from './data/countries';
+import { AtlasMap } from './map/AtlasMap';
+import { leadingCrops, type PlaceOnMap } from './map/controller';
+import { exploredView, statView, viewsFor } from './map/scenes';
+import { Header, SubjectBar } from './Header';
+import { Panel } from './panel/Panel';
 
-const siteTitle = document.title;
-const citizenshipKey = 'wac_citizenship';
+/** `still`: the page is written once, when the site is built. It leaves out what depends on the current time. */
+export default function App({ route, still }: { route: Route; still?: boolean }) {
+  const { cc, subject } = route;
+  const country = getCountryByIso2(cc);
+  const geo = useFile(loadGeo, cc), map = useFile(loadPlace, cc), profile = useFile(loadProfile, cc);
+  const farm = useFile(loadFarmland, subject === 'farming' ? cc : undefined);
+  const almanac = useLoaded(loadAlmanac), stamps = useStamps();
+  useEffect(() => { if (cc) stamp(cc); }, [cc]);
 
-// A shared link names a place as #/JP.
-function placeFromHash() {
-  return getCountryByIso2(location.hash.match(/^#\/([a-z]{2})$/i)?.[1]) ?? null;
-}
+  // What the reader chose on the map. A new subject or country starts again with the first view.
+  const [choice, setChoice] = useState<{ at: string; view?: string; pick?: string; stat?: string }>({ at: '' });
+  const at = `${cc}/${subject}`;
+  const own = choice.at === at ? choice : { at };
+  const { view: viewId, pick } = own as typeof choice;
+  const choose = (change: { view?: string; pick?: string; stat?: string }) => setChoice({ ...own, ...change });
+  // The statistic that is open in the list. An empty text means that the reader closed the first one.
+  const opened = (own as typeof choice).stat ?? (cc ? FIRST_STAT[subject] : undefined);
+  const [year, setYear] = useState<number>();
+  useEffect(() => setYear(undefined), [route.stat]);
+  const stat = route.stat ?? (opened || FIRST_STAT[subject] || 'gdppc');
+  const worldValues = useFile(loadWorldValues, route.stat || opened || (cc && FIRST_STAT[subject]) ? stat : undefined);
+  const visas = useLoaded(!!cc && subject === 'culture' && loadVisas);
 
-function savedPassport() {
-  try { return getCountryByIso2(localStorage.getItem(citizenshipKey)); } catch { return undefined; }
-}
+  const place = useMemo<PlaceOnMap | undefined>(() => cc && geo.value && map.value
+    ? { cc, geo: geo.value, map: map.value } : undefined, [cc, geo.value, map.value]);
+  const crops = useMemo(() => farm.value ? leadingCrops(farm.value) : farm.failed ? [] : undefined, [farm.value, farm.failed]);
+  const views = useMemo(() => {
+    if (!cc) return [route.passport ? exploredView(stamps) : route.stat ? statView(route.stat, worldValues.value, year) : { id: 'relief', name: 'Relief', paint: { kind: 'relief' as const } }];
+    const list = viewsFor({ cc, subject, map: map.value, crops, stat, world: worldValues.value, visas, pick });
+    return opened && subject !== 'finance' ? [...list, statView(opened, worldValues.value)] : list;
+  }, [cc, subject, map.value, crops, stat, opened, route.stat, route.passport, stamps, worldValues.value, visas, pick, year]);
+  const view = views.find(v => v.id === viewId) ?? views[0];
 
-export default function App() {
-  const globe = useRef<GlobeHandle>(null);
-  const coordinates = useRef<HTMLOutputElement>(null);
-  const [selected, setSelected] = useState(placeFromHash);
-  const [focus, setFocus] = useState<FocusSection>();
-  const [sheet, setSheet] = useState<'collapsed' | 'half' | 'expanded'>('half');
-  const [region, setRegion] = useState<RegionFilter>('All');
-  const [orbit, setOrbit] = useState(false);
-  const [grid, setGrid] = useState(true);
-  const [feature, setFeature] = useState<number | null>(() => placeFromHash() ? null : randomDiscoveryIndex());
-  const [book, setBook] = useState<'journeys' | 'passport' | 'daily' | null>(null);
-  const [daylight, setDaylight] = useState(true);
-  const [size, setSize] = useState<{ place: Place; over?: Place }>();
-  const [passport, setPassport] = useState(savedPassport);
-  const [reach, setReach] = useState(false);
-  const almanac = useLoaded(loadAlmanac);
-  const visas = useLoaded(passport || book === 'passport' ? loadVisas : false);
-  const rules = passport && visas?.passports[passport.iso2];
-  const reachable = useMemo(() => reach && passport && rules
-    ? { home: passport.iso2, free: codes(rules[0]), easy: codes(rules[1]) } : null, [reach, passport, rules]);
-  const [trip, setTrip] = useState<{ route: Journey; step: number }>();
-  const [visits, setVisits] = useState(loadVisits);
-  const [saved, setSaved] = useState(true);
-  const [stamp, setStamp] = useState<Visit>();
-  const explored = useMemo(() => new Set(visits.map(v => v.country.iso2)), [visits]);
-  const preview = feature !== null ? discoveries[feature] : null;
-
+  const towns = useMemo(() => townSlugs(map.value?.towns ?? []), [map.value]);
+  const region = useMemo(() => findRegion(map.value?.regions, route.region), [map.value, route.region]);
+  const town = useMemo(() => { const i = route.city ? towns.indexOf(route.city) : -1; return i < 0 ? undefined : i; }, [towns, route.city]);
+  const [outlined, setOutlined] = useState<number>();
+  const [spot, setSpot] = useState<{ at: [number, number]; name: string }>();
+  useEffect(() => { setSpot(undefined); setOutlined(undefined); }, [route]);
   useEffect(() => {
-    if (!stamp) return;
-    const timer = window.setTimeout(() => setStamp(undefined), 2200);
-    return () => clearTimeout(timer);
-  }, [stamp]);
+    // Escape goes up one level: from a region or town to its country, from a country to the world.
+    const press = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || (e.target as HTMLElement).closest('input, select, [role="dialog"]')) return;
+      if (route.region || route.city) go({ cc, subject }); else if (cc) go({ subject: 'overview' });
+    };
+    document.addEventListener('keydown', press);
+    return () => document.removeEventListener('keydown', press);
+  }, [route, cc, subject]);
 
-  // Keep the address in step with the open place, so that a link and the Back button work.
+  const name = country ? inText(country.name) : 'the world', openRegion = (i: number, replace = false) => cc && map.value?.regions?.[i] && go({ cc, subject, region: regionSlug(map.value.regions[i]) }, replace);
   useEffect(() => {
-    const hash = selected ? `#/${selected.iso2}` : '';
-    document.title = selected ? `${selected.name} · ${siteTitle}` : siteTitle;
-    if (location.hash !== hash && (hash || placeFromHash())) {
-      history.pushState(null, '', hash || location.pathname + location.search);
-    }
-  }, [selected]);
-  useEffect(() => {
-    function navigate() {
-      const place = placeFromHash();
-      if (place && place !== selected) visit(place);
-      else if (!place && selected) close();
-    }
-    window.addEventListener('popstate', navigate);
-    return () => window.removeEventListener('popstate', navigate);
-  });
-  // A place opened from a link also earns its stamp.
-  useEffect(() => {
-    if (selected) visit(selected);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  // Fetch the page of the featured place before the reader asks for it.
-  useEffect(() => {
-    if (preview) loadDossier(preview.country).catch(() => {});
-  }, [preview]);
+    document.title = pageTitle(route, region !== undefined ? map.value?.regions?.[region].n : town !== undefined ? map.value?.towns?.[town][0] : undefined);
+    if (region !== undefined) openRegion(region, true); // an old link names the region by its code
+  }, [route, map.value, region, town]);
 
-  function visit(country: Place, section?: FocusSection, route?: Journey, step = 0) {
-    setBook(null);
-    setSize(undefined);
-    setReach(false);
-    setFeature(null);
-    setSelected(country);
-    setTrip(route && { route, step });
-    setFocus(section);
-    setOrbit(false);
-    setSheet('half');
-    setStamp(undefined);
-    if (explored.has(country.iso2)) return;
-    const today = new Date();
-    const date = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const entry = { country, date };
-    const updated = [entry, ...visits];
-    setVisits(updated);
-    setStamp(entry);
-    try {
-      localStorage.setItem(passportKey, JSON.stringify(updated.map(v => ({ code: v.country.iso2, date: v.date }))));
-      setSaved(true);
-    } catch {
-      setSaved(false);
-    }
-  }
-
-  // During a size comparison, a place chosen on the globe or in search receives the outline.
-  function choose(country: Place) {
-    if (!size) return visit(country);
-    setSize({ place: size.place, over: country });
-    globe.current?.flyTo(country.lat, country.lng, 1.7);
-  }
-
-  function goToStop(route: Journey, step: number) {
-    const stop = route.stops[step];
-    visit(stop, route.section === 'story' && stop.iso2 === 'VN' ? 'fact' : route.section, route, step);
-  }
-
-  function surprise() {
-    const next = getRandomCountry(explored, selected?.iso2);
-    if (next) visit(next);
-  }
-
-  function close() {
-    setTrip(undefined);
-    setSelected(null);
-    setStamp(undefined);
-    setOrbit(false);
-  }
-
-  function compare(place: Place) {
-    close();
-    setFeature(null);
-    setReach(false);
-    setSheet('half');
-    setSize({ place });
-  }
-
-  function travelWith(place: Place | undefined) {
-    setPassport(place);
-    try {
-      if (place) localStorage.setItem(citizenshipKey, place.iso2);
-      else localStorage.removeItem(citizenshipKey);
-    } catch { /* The choice lasts for this visit only. */ }
-    setReach(!!place);
-    if (!place) return;
-    close();
-    setBook(null);
-    setFeature(null);
-    setSize(undefined);
-    setSheet('half');
-    // Turn to the home country after the globe has moved back to its full-screen position.
-    window.setTimeout(() => globe.current?.flyTo(place.lat, place.lng, 2.2), 80);
-  }
-
-  function reset() {
-    close();
-    setSize(undefined);
-    setReach(false);
-    const next = randomDiscoveryIndex();
-    setFeature(next);
-    setRegion('All');
-    if (next === feature) globe.current?.resetView();
-  }
-
-  useEffect(() => {
-    function keydown(e: KeyboardEvent) {
-      if (book || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey ||
-          e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
-      if (e.key === 'Escape') {
-        if (size) setSize(undefined);
-        else if (reach) setReach(false);
-        else if (selected) close();
-        else setFeature(null);
-      }
-      if (!e.repeat && e.key.toLowerCase() === 'r') surprise();
-    }
-    window.addEventListener('keydown', keydown);
-    return () => window.removeEventListener('keydown', keydown);
-  });
-
+  const openTown = (i: number) => cc && go({ cc, subject, city: towns[i] });
   return (
-    <main className={`atlas ${selected ? 'reading' : ''} ${trip ? 'travelling' : ''} sheet-${sheet}`}>
-      <GlobeCanvas ref={globe} countries={ALL_COUNTRIES} selectedCountry={selected}
-        previewCountry={preview?.country} journey={trip?.route.stops} sheetPosition={sheet}
-        exploredIso2s={explored} regionFilter={region} autoRotate={orbit} showGrid={grid}
-        showDaylight={daylight} pins={selected ? almanac?.[selected.iso2]?.sites : undefined}
-        ghost={size?.place} ghostOver={size?.over} reach={reachable}
-        onGhostDrag={() => setSize(current => current && { place: current.place })}
-        onSelectCountry={code => {
-          const country = getCountryByIso2(code);
-          if (country) choose(country);
-        }}
-        onCameraMove={({ lat, lng, altitude }) => {
-          if (coordinates.current) coordinates.current.value =
-            `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'}  ${Math.abs(lng).toFixed(1)}°${lng >= 0 ? 'E' : 'W'}  ·  Alt ${altitude.toFixed(2)}`;
-        }}
-      />
-      <LeftHudRail explored={explored} region={region} setRegion={setRegion}
-        select={choose} surprise={surprise} openBook={setBook} reset={reset} />
-      {preview && feature !== null && !size && !reachable && <Postcard index={feature}
-        onTurn={i => { setOrbit(false); setFeature(i); }}
-        onOpen={() => visit(preview.country, preview.section)}
-        onDismiss={() => setFeature(null)} />}
-      {!selected && !preview && !size && !reachable && <button className="restore-notes night-glass" onClick={() => setFeature(randomDiscoveryIndex())}>
-        <BookOpen size={16} /> Field notes
-      </button>}
-      <TelemetryBar globe={globe} coordinates={coordinates} reset={reset}
-        orbit={orbit} grid={grid} toggleOrbit={() => setOrbit(!orbit)} toggleGrid={() => setGrid(!grid)}
-        daylight={daylight} toggleDaylight={() => setDaylight(!daylight)} />
-      <CountryDossier country={selected}
-        exploredIso2s={explored} onClose={close} onSelectCountry={visit}
-        almanac={almanac} visas={visas} passport={passport} onCompare={compare}
-        sheetPosition={sheet} onSheetPositionChange={setSheet} focusSection={focus} />
-      {trip && <JourneyBar {...trip} onEnd={close}
-        onMove={step => goToStop(trip.route, step)} />}
-      {size && <ModeBar title={`Size of ${size.place.name}`} onEnd={() => setSize(undefined)}>
-        {sizeNote(size.place, size.over, almanac)}
-      </ModeBar>}
-      {reachable && passport && <ModeBar title={`With a passport from ${passport.name}`} onEnd={() => setReach(false)}>
-        <b className="key free" /> {reachable.free.size} places need no visa. <b className="key easy" /> {reachable.easy.size} more
-        give a visa on arrival or online. Dark places need a visa first, or the data does not cover them. Check official advice before you travel.
-      </ModeBar>}
-      {book === 'daily' ? <DailyChallenge onVisit={visit} onClose={() => setBook(null)} />
-        : book && <Collection kind={book} visits={visits} saved={saved} onChoose={visit}
-          visas={visas} passport={passport} onReach={travelWith}
-          onClose={() => setBook(null)} onStart={route => goToStop(route, 0)} />}
-      {stamp && <div role="status" key={stamp.country.iso2} className="stamp-flash">
-        <span className="sr-only">{stamp.country.name} added to your passport</span>
-        <StampArt country={stamp.country} date={stampDate(stamp.date)} />
-      </div>}
-    </main>
+    <div className={`atlas ${country ? 'has-country' : ''}`}>
+      <a className="skip" href="#content" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to the figures</a>
+      <Header route={route} />
+      {country && <SubjectBar country={country} route={route} />}
+      <AtlasMap open={cc} place={place} views={views} view={view} pick={pick} region={region} town={town} outlined={outlined} spot={spot} name={name}
+        onView={id => choose({ view: id, pick: undefined })} onPick={value => choose({ pick: value })}
+        onCountry={code => go({ cc: code, subject: cc ? subject : 'overview' })}
+        onRegion={i => i === region ? go({ cc, subject }) : openRegion(i)} onTown={openTown} />
+      <Panel route={route} country={country} profile={profile} map={map} region={region} town={town} towns={towns}
+        almanac={almanac} view={view.id} pick={pick} stat={opened} onStat={id => choose({ stat: id ?? '' })}
+        onShow={(id, value) => choose({ view: id, pick: value })} onOutline={setOutlined} onLocate={(point, name) => setSpot({ at: point, name })}
+        world={worldValues} year={year} onYear={setYear} still={still} />
+    </div>
   );
 }

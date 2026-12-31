@@ -21,6 +21,7 @@ interface ProfileFile {
   texts?: Record<string, [title: string, text: string]>;
   living?: Record<string, number[]>;
   energy?: { reserves?: Record<string, Row> };
+  minerals?: Row[];
 }
 interface PlaceFile {
   regions?: Array<{ k: string; n: string; km2: number; lakes?: number; pop?: number; popYear?: number; seat?: number; goods?: Row[] }>;
@@ -52,6 +53,12 @@ async function listFiles(dir: string): Promise<Map<string, number>> {
     found.set(path.relative(dir, full), (await fs.stat(full)).size);
   }
   return found;
+}
+
+/** The lowest and highest share that can be real. Above 700% of GDP it is a wrong unit or currency, except for the investors and listed companies of a few financial centres. */
+function limits(id: string, unit: string): [low: number, high: number] | undefined {
+  if (unit === '% of GDP') return id === 'fdi' || id === 'stocks' ? undefined : [-300, 700];
+  return /^% of (land|people|adults|women|ages|jobs|labour|farmland|loans|production|seats)/.test(unit) ? [0, 100] : undefined;
 }
 
 /** What is wrong with the facts and the texts of a country. */
@@ -86,7 +93,7 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
   const dir = path.join(root, 'public/data/atlas');
   const files = await listFiles(dir);
   const places = (await json<Array<{ iso2: string }>>(path.join(root, 'src/data/places.json'))).map((p) => p.iso2);
-  const indicators = await json<{ table: Record<string, { label: string; src: string }>; sources: Record<string, unknown> }>(path.join(root, 'src/data/indicators.json'));
+  const indicators = await json<{ table: Record<string, { label: string; src: string; suf: string; style: string }>; sources: Record<string, unknown> }>(path.join(root, 'src/data/indicators.json'));
   const goods = (await json<{ goods: Record<string, unknown> }>(path.join(root, 'src/data/goods.json'))).goods;
   const fail = (where: string, what: string) => errors.push(`atlas ${where}: ${what}`);
 
@@ -102,14 +109,20 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     if (!meta.label || !(meta.src in indicators.sources)) fail(`indicator ${id}`, 'no label or unknown source');
     if (!files.has(`world/${id}.json`)) { fail(`indicator ${id}`, 'no world file'); continue; }
     const { v } = await json<{ v: Record<string, [number, Array<number | null>]> }>(path.join(dir, `world/${id}.json`));
+    const [low, high] = limits(id, meta.suf.trim()) ?? [-Infinity, Infinity];
+    let most = -Infinity;
     for (const [cc, [first, values]] of Object.entries(v)) {
       if (cc !== 'WLD' && !places.includes(cc)) fail(`indicator ${id}`, `unknown place ${cc}`);
       if (!Number.isInteger(first) || first < 1900 || first + values.length > 2110) fail(`indicator ${id}`, `${cc} has the years ${first} + ${values.length}`);
+      values.forEach((value, i) => { if (value !== null && (value < low || value > high)) fail(`indicator ${id}`, `${cc} has ${value}${meta.suf} in ${first + i}`); });
+      if (cc !== 'WLD') most = Math.max(most, ...values.filter((value) => value !== null));
     }
+    // The charts compare a country with the world only when the statistic is a share or an average. The world total of an amount would press every country against the axis.
+    if (meta.style === 'f' && Math.max(...(v.WLD?.[1] ?? []).filter((value) => value !== null)) > most) fail(`indicator ${id}`, 'is an amount, so it needs the style "c"');
   }
 
   const world = (await json<{ places: Record<string, { view?: number[]; km2?: number }> }>(path.join(dir, 'world.json'))).places;
-  const borders = new Map<string, number | null>();
+  const borders = new Map<string, number | null>(), minedShare = new Map<string, number>();
   let regions = 0, towns = 0, sites = 0, stations = 0, texts = 0;
   for (const cc of places) {
     const missing = ['geo', 'profile', 'places'].filter((kind) => !files.has(`${kind}/${cc}.json`));
@@ -137,6 +150,7 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     const profile = await json<ProfileFile>(path.join(dir, `profile/${cc}.json`));
     for (const what of checkFacts(profile, places)) fail(cc, what);
     for (const [other, km] of profile.facts.borders ?? []) borders.set(`${cc} ${other}`, km);
+    for (const [, mineral, , , , share] of profile.minerals ?? []) minedShare.set(String(mineral), (minedShare.get(String(mineral)) ?? 0) + Number(share ?? 0));
     texts += Object.keys(profile.texts ?? {}).length;
     const official = profile.now.area?.[0];
     const share = (place.regions ?? []).reduce((sum, r) => sum + r.km2, 0) / (official ?? 1);
@@ -167,6 +181,8 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     regions += count; towns += place.towns?.length ?? 0; sites += place.sites?.length ?? 0; stations += place.power?.length ?? 0;
   }
   for (const [pair, km] of borders) if (borders.get(pair.split(' ').reverse().join(' ')) !== km) fail(pair, 'the border has two lengths, or only one side has it');
+  // More than 105% of the world means that the output of a country counts twice. Up to there it is rounding, or small producers that the world total leaves out.
+  for (const [mineral, share] of minedShare) if (share > 105) fail(mineral, `all countries together produce ${share.toFixed(0)}% of the world output`);
   // The project uses nothing from the World Factbook of the CIA, also not from sites that repeat it.
   for (const name of files.keys()) if (/^(profile|text|places)\//.test(name) && /cia\.gov|factbook|index ?mundi|world population review|world ?atlas\b/i.test(await fs.readFile(path.join(dir, name), 'utf8'))) fail(name, 'names the CIA World Factbook or a site that repeats it');
   return { errors, summary: `${files.size} files, ${(bytes / 1e6).toFixed(0)} MB, ${Object.keys(indicators.table).length} statistics, ${texts} texts about countries, ${regions} regions, ${towns} towns, ${sites} sites, ${stations} power stations` };

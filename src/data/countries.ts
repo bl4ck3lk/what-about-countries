@@ -1,11 +1,11 @@
-import type { CountryDossier, Place, RegionFilter } from '../types/country';
+import type { CountryDossier, Place } from '../types/country';
 import places from './places.json';
 
 /** Every place, sorted by name. */
 export const ALL_COUNTRIES = places as Place[];
 export const COUNTRY_BY_ISO2 = new Map(ALL_COUNTRIES.map(place => [place.iso2, place]));
 
-const regionFiles = import.meta.glob<Omit<CountryDossier, 'hello' | 'file'>[]>('./regions/*.json', { import: 'default' });
+const regionFiles = import.meta.glob<Omit<CountryDossier, 'file'>[]>('./regions/*.json', { import: 'default' });
 const dossiers = new Map<string, CountryDossier>();
 const loading = new Map<string, Promise<void>>();
 
@@ -35,49 +35,6 @@ export function getCountryByIso2(iso2: string | null | undefined): Place | undef
 
 export function isTerritory(country: Place): boolean {
   return country.sovereignty.toLowerCase() !== 'sovereign state';
-}
-
-export function filterCountries(
-  query: string,
-  regionFilter: RegionFilter
-): Place[] {
-  const q = query.trim().toLowerCase();
-
-  return ALL_COUNTRIES.filter((c) => {
-    if (regionFilter === 'Territories') {
-      if (!isTerritory(c)) return false;
-    } else if (regionFilter !== 'All') {
-      if (c.region !== regionFilter) return false;
-    }
-
-    if (!q) return true;
-
-    return (
-      c.name.toLowerCase().includes(q) ||
-      c.nativeName.toLowerCase().includes(q) ||
-      c.iso2.toLowerCase() === q ||
-      c.capital.toLowerCase().includes(q) ||
-      c.subregion.toLowerCase().includes(q) ||
-      c.officialLanguages.some((lang) => lang.toLowerCase().includes(q)) ||
-      !!c.aliases?.some((alias) => alias.toLowerCase().includes(q))
-    );
-  });
-}
-
-export function getRandomCountry(
-  exploredIso2s: Set<string>,
-  currentIso2?: string | null
-): Place | undefined {
-  if (ALL_COUNTRIES.length === 0) return undefined;
-  const unvisited = ALL_COUNTRIES.filter(
-    (c) => !exploredIso2s.has(c.iso2) && c.iso2 !== currentIso2
-  );
-  const pool =
-    unvisited.length > 0
-      ? unvisited
-      : ALL_COUNTRIES.filter((c) => c.iso2 !== currentIso2);
-  if (pool.length === 0) return ALL_COUNTRIES[0];
-  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 export function getNearbyCountries(country: Place, limit = 5): Place[] {

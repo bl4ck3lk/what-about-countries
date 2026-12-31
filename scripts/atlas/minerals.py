@@ -13,7 +13,7 @@ GOODS = {
     "phosphate": ("P", "Phosphate rock", "industrial", 100), "potash": ("K", "Potash", "industrial", 500), "nitrogen": ("N", "Nitrogen fertiliser", "industrial", 450), "fertiliser": ("Fert", "Fertilisers", "industrial", 350), "sulfur": ("S", "Sulphur", "industrial", 90), "salt": ("Salt", "Salt", "industrial", 50), "sodaash": ("Na", "Soda ash", "industrial", 170),
     "boron": ("B", "Boron", "industrial", 450), "iodine": ("I", "Iodine", "industrial", 65000), "bromine": ("Br", "Bromine", "industrial", 2500), "fluorspar": ("F", "Fluorspar", "industrial", 450), "barite": ("Ba", "Barite", "industrial", 170), "magnesite": ("Mgs", "Magnesite", "industrial", 200), "strontium": ("Sr", "Strontium", "industrial", 200),
     "kaolin": ("Kln", "Kaolin", "industrial", 150), "clay": ("Clay", "Clays", "industrial", 20), "feldspar": ("Fsp", "Feldspar", "industrial", 90), "talc": ("Talc", "Talc", "industrial", 250), "mica": ("Mica", "Mica", "industrial", 200), "asbestos": ("Asb", "Asbestos", "industrial", 1500), "diatomite": ("Dtm", "Diatomite", "industrial", 400),
-    "perlite": ("Prl", "Perlite and pumice", "industrial", 50), "zeolite": ("Zeo", "Zeolites", "industrial", 150), "gypsum": ("Gyp", "Gypsum", "industrial", 15), "garnet": ("Grt", "Garnet", "industrial", 220),
+    "perlite": ("Prl", "Perlite and pumice", "industrial", 50), "zeolite": ("Zeo", "Zeolites", "industrial", 150), "gypsum": ("Gyp", "Gypsum", "industrial", 15), "garnet": ("Grt", "Garnet", "industrial", 220), "syndiamond": ("SDia", "Synthetic diamonds", "industrial", 0),
     "cement": ("Cem", "Cement", "building", 90), "lime": ("Lime", "Lime", "building", 120), "stone": ("Stone", "Stone", "building", 12), "sand": ("Sand", "Sand and gravel", "building", 10),
 }
 GROUPS = {
