@@ -7,8 +7,6 @@ on:
   schedule:
     - cron: '23 6 5 * *'
   workflow_dispatch:
-  push: # only to test it before the merge
-    branches: [feat/monthly-figures]
 
 permissions: {}
 
