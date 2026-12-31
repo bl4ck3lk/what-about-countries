@@ -41,6 +41,10 @@ def load():
         if not (RAW / f"wdi/{code}.json").exists(): held.setdefault(code, "the World Bank has no data under this code")
 
 
+    if "NY.GDP.MKTP.CD" in held:
+        raise SystemExit(f"The World Bank's GDP did not load, and the averages of the world need it: {held}")
+
+
 def read(path):
     return json.loads(path.read_text())
 
@@ -73,6 +77,7 @@ def statistics(profiles, published_now):
     for key, (*_, kind, code, _scale) in n.T.items():
         name = {"owid": "electricity", "gcp": "emissions", "unhcr": "refugees"}.get(kind, code.lstrip("-"))
         if name in held or kind not in ("wb", "owid", "gcp", "unhcr"): continue
+        if key == "density" and "pop" not in fresh: continue  # some places need the people for it
         new = n.observed(key)
         if why := why_not(key, new) if new else "is empty": held[key] = why; continue
         fresh[key] = {cc for cc in new}
@@ -84,7 +89,7 @@ def statistics(profiles, published_now):
         got = n.since_1960({cc: {y: v for y, v in s.items() if y <= n.NOW} for cc, s in n.world_bank(code).items()})
         for cc in got.keys() & {cc for (k, cc), o in other.items() if k == key and o == "wb"}:
             data[key][cc] = got[cc]; fresh.setdefault(key, set()).add(cc)
-    if "electricity" not in held and "poweruse" not in held:
+    if "electricity" not in held and "poweruse" in fresh:
         got = n.since_1960(n.table(n.electricity(), "electricity_demand_per_capita"))
         for cc in got.keys() & {cc for (k, cc), o in other.items() if k == "poweruse" and o == "owid"}:
             data["poweruse"][cc] = {y: v for y, v in got[cc].items() if y <= n.NOW}; fresh["poweruse"].add(cc)
@@ -178,7 +183,7 @@ def heritage():
                 new[id_] = curly(source.row(h | {"at": at, "parts": was[8] if len(was) > 8 else 1}, region))
                 if new[id_] != was: report.append(f"{place(cc)}: {plain(was[1])}" + (" (now in danger)" if len(new[id_]) > 7 and new[id_][7] and not (len(was) > 7 and was[7]) else " (no longer in danger)" if len(was) > 7 and was[7] and not (len(new[id_]) > 7 and new[id_][7]) else " (name or kind changed)"))
             elif id_ not in known:
-                new[id_] = curly(source.row(h, int(h.get("region", -1)))); report.append(f"{place(cc)}: {plain(h['name'])} (new)")
+                new[id_] = curly(source.row(h, -1 if h.get("region") is None else int(h["region"]))); report.append(f"{place(cc)}: {plain(h['name'])} (new)")
         for id_, was in rows.items():
             if id_ in listed: new.setdefault(id_, was)
             else: report.append(f"{place(cc)}: {plain(was[1])} (left the list)")
