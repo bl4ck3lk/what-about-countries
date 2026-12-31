@@ -279,6 +279,19 @@ def usgs_number(text):
         return None
 
 
+OTHER_PRODUCTS = re.compile(r"hydroxide|synthetic|sodium sulfate|imported", re.I)
+
+
+def one_stage(b, content):
+    """Yearbook rows without other products. The yearbook lists an ore beside the concentrate made from it, and ammonia beside
+    the urea made from it. Only one of the two counts: the concentrate or the ammonia for the metal or nitrogen in it, else what the mine dug."""
+    b = b[~(b["Level 5 (Form)"] + " " + b.Descriptor).str.contains(OTHER_PRODUCTS)]
+    form = b["Level 5 (Form)"].where(b["Level 5 (Form)"] != "", b.Descriptor).str.lower()
+    before, after = form.str.contains(r"\b(?:ore|crude|urea)\b"), form.str.contains(r"\b(?:concentrates|beneficiated|ammonia)\b")
+    keep, drop = (before, after) if content == "Gross weight" else (after, before)
+    return b[~(drop & b.cc.isin(b.cc[keep]))]
+
+
 def minerals(names):
     world = pd.read_csv(RAW / "mcs/world.csv", encoding="cp1252", keep_default_na=False, dtype=str)
     book = pd.read_csv(RAW / "myb/2024MYBv3_Production_table.csv", encoding="utf-8-sig", keep_default_na=False, dtype=str)
@@ -288,7 +301,8 @@ def minerals(names):
     for key, (name, what, chapter, good, pattern, unit, reserve, runit, goods, stage, content, bunit) in M.items():
         value, estimate, reserves, total, rtotal = {}, set(), {}, None, None
         if chapter:
-            w = world[(world["MCS chapter"] == chapter) & (world.Commodity == good)]
+            # The chapter also has a table for the United States alone. Its rows would count twice.
+            w = world[(world["MCS chapter"] == chapter) & (world.Commodity == good) & world.Section.str.startswith("World")]
             for kind, regex, factor, store, year in (("Production", pattern, unit, value, "2024"), ("Reserves", reserve, runit, reserves, "2025")):
                 if not regex:
                     continue
@@ -308,6 +322,7 @@ def minerals(names):
         if key == "aluminium": b = b[b["Level 4 (Phase)"].isin(["Primary", ""])]
         if key == "magnesium": b = b[b["Level 4 (Phase)"] == "Primary"]
         if key == "diamond": b = b[b["Level 4 (Phase)"] == "Natural"]
+        b = one_stage(b, content)
         extra = (b.groupby("cc").v.sum() * bunit).to_dict()
         for cc, v in extra.items():
             if cc not in value and v > 0:

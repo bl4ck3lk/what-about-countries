@@ -21,6 +21,7 @@ interface ProfileFile {
   texts?: Record<string, [title: string, text: string]>;
   living?: Record<string, number[]>;
   energy?: { reserves?: Record<string, Row> };
+  minerals?: Row[];
 }
 interface PlaceFile {
   regions?: Array<{ k: string; n: string; km2: number; lakes?: number; pop?: number; popYear?: number; seat?: number; goods?: Row[] }>;
@@ -109,7 +110,7 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
   }
 
   const world = (await json<{ places: Record<string, { view?: number[]; km2?: number }> }>(path.join(dir, 'world.json'))).places;
-  const borders = new Map<string, number | null>();
+  const borders = new Map<string, number | null>(), minedShare = new Map<string, number>();
   let regions = 0, towns = 0, sites = 0, stations = 0, texts = 0;
   for (const cc of places) {
     const missing = ['geo', 'profile', 'places'].filter((kind) => !files.has(`${kind}/${cc}.json`));
@@ -137,6 +138,7 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     const profile = await json<ProfileFile>(path.join(dir, `profile/${cc}.json`));
     for (const what of checkFacts(profile, places)) fail(cc, what);
     for (const [other, km] of profile.facts.borders ?? []) borders.set(`${cc} ${other}`, km);
+    for (const [, mineral, , , , share] of profile.minerals ?? []) minedShare.set(String(mineral), (minedShare.get(String(mineral)) ?? 0) + Number(share ?? 0));
     texts += Object.keys(profile.texts ?? {}).length;
     const official = profile.now.area?.[0];
     const share = (place.regions ?? []).reduce((sum, r) => sum + r.km2, 0) / (official ?? 1);
@@ -167,6 +169,8 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
     regions += count; towns += place.towns?.length ?? 0; sites += place.sites?.length ?? 0; stations += place.power?.length ?? 0;
   }
   for (const [pair, km] of borders) if (borders.get(pair.split(' ').reverse().join(' ')) !== km) fail(pair, 'the border has two lengths, or only one side has it');
+  // More than 105% of the world means that the output of a country counts twice. Up to there it is rounding, or small producers that the world total leaves out.
+  for (const [mineral, share] of minedShare) if (share > 105) fail(mineral, `all countries together produce ${share.toFixed(0)}% of the world output`);
   // The project uses nothing from the World Factbook of the CIA, also not from sites that repeat it.
   for (const name of files.keys()) if (/^(profile|text|places)\//.test(name) && /cia\.gov|factbook|index ?mundi|world population review|world ?atlas\b/i.test(await fs.readFile(path.join(dir, name), 'utf8'))) fail(name, 'names the CIA World Factbook or a site that repeats it');
   return { errors, summary: `${files.size} files, ${(bytes / 1e6).toFixed(0)} MB, ${Object.keys(indicators.table).length} statistics, ${texts} texts about countries, ${regions} regions, ${towns} towns, ${sites} sites, ${stations} power stations` };

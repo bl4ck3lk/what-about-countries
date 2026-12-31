@@ -35,7 +35,7 @@ Look at the output of `cities`, `power` and `places` after a rebuild. They print
 
 ## Which figures are estimates
 
-Figures for a whole country come from governments and international organisations. No source covers the regions of all countries. So `grids.py` adds up world grids for each region: people (WorldPop 2025), income (Kummu et al. 2024), crops (CROPGRIDS 2020), livestock (FAO GLW4 2020) and climate (CHELSA).
+Figures for a whole country come from governments and international organisations. No source covers the regions of all countries. So `grids.py` adds up world grids for each region: people (WorldPop 2025), income (Kummu et al. 2024), crops (CROPGRIDS 2020), livestock (FAO GLW4 2020) and climate (CHELSA). The record of the income grid says dollars of 2021, but its values match the figures of the World Bank at the prices of each year. So the app calls them that.
 
 `check_estimates.py` compares the result with official figures:
 
@@ -61,6 +61,7 @@ Regions in 160 places have an official population instead, from a census or a st
 
 - **Total area** comes from the Demographic Yearbook of the United Nations. The World Bank adds the territorial sea of Canada, Norway and others. `OWN_AREA` lists the places where the area of the outline counts instead, and why.
 - **Age.** A figure from before 2000 is not used. A figure gets a rank only when it is at most 12 years older than the newest one.
+- **Minerals.** The output comes from the tables of world production in the USGS Mineral Commodity Summaries. The USGS Minerals Yearbook fills in the countries that these leave out. The yearbook lists an ore beside the concentrate made from it, and ammonia beside the urea made from it. `one_stage()` counts only one of the two. It also leaves out other products, such as synthetic gypsum and pellets from imported ore.
 
 ## Facts and texts about countries
 
@@ -88,7 +89,7 @@ Regions in 160 places have an official population instead, from a census or a st
 
 ## Power stations
 
-OpenStreetMap is the main source. `stations.py` holds the corrections made by hand: closed, planned and double entries, and wrong capacities. The United States come from the official list of the EIA. Wikidata and the Global Power Plant Database fill gaps, but only up to the capacity that the EIA reports for the country. In large countries `places/CC.json` lists only the largest stations: the first 220, then up to 25 of each fuel. The sums by region count all of them. `cover` gives the capacity of the listed stations in percent of the national one, and `known` that of all stations where the list is cut. `cover` is low for wind and solar in many countries. It is above 100 where stations are newer than the statistics, idle, damaged or closed.
+OpenStreetMap is the main source. `stations.py` holds the corrections made by hand: closed, planned and double entries, and wrong capacities. The United States come from the official list of the EIA. Wikidata and the Global Power Plant Database fill gaps, but only up to the capacity that the EIA reports for the country. In large countries `places/CC.json` lists only the largest stations: the 220 largest, and more of each fuel that has fewer than 25 among them. The sums by region count all of them. `cover` gives the capacity of the listed stations in percent of the national one, and `known` that of all stations where the list is cut. `cover` is low for wind and solar in many countries. It is above 100 where stations are newer than the statistics, idle, damaged or closed.
 
 ## Mines, oil and gas fields
 
