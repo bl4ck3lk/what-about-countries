@@ -88,7 +88,7 @@ Regions in 160 places have an official population instead, from a census or a st
 
 ## Power stations
 
-OpenStreetMap is the main source. `stations.py` holds the corrections made by hand: closed, planned and double entries, and wrong capacities. The United States come from the official list of the EIA. Wikidata and the Global Power Plant Database fill gaps, but only up to the capacity that the EIA reports for the country. `cover` in `places/CC.json` gives the capacity of the listed stations in percent of the national one. It is low for wind and solar in many countries. It is above 100 where stations are newer than the statistics, idle, damaged or closed.
+OpenStreetMap is the main source. `stations.py` holds the corrections made by hand: closed, planned and double entries, and wrong capacities. The United States come from the official list of the EIA. Wikidata and the Global Power Plant Database fill gaps, but only up to the capacity that the EIA reports for the country. In large countries `places/CC.json` lists only the largest stations: the first 220, then up to 25 of each fuel. The sums by region count all of them. `cover` gives the capacity of the listed stations in percent of the national one, and `known` that of all stations where the list is cut. `cover` is low for wind and solar in many countries. It is above 100 where stations are newer than the statistics, idle, damaged or closed.
 
 ## Mines, oil and gas fields
 

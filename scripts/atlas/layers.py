@@ -105,7 +105,8 @@ def farmland(cc, shapes, bbox):
 @lru_cache(1)
 def network():
     roads = gpd.read_file(RAW / "ne/ne_10m_roads.geojson")[["type", "scalerank", "geometry"]]
-    roads = roads[~roads.type.str.contains("Ferry|Track", na=False)].reset_index(drop=True)
+    # `roads.type` would be the kind of geometry. The 39 "tracks" stay: the G315 south of the Taklamakan and the Great Central Road of Australia are among them.
+    roads = roads[~roads["type"].str.contains("Ferry", na=False)].reset_index(drop=True)
     rails = gpd.read_file(RAW / "ne/ne_10m_railroads.geojson")[["featurecla", "scalerank", "geometry"]]
     rails = rails[rails.featurecla == "Railroad"].reset_index(drop=True)
     return roads, shapely.STRtree(roads.geometry.values), rails, shapely.STRtree(rails.geometry.values)

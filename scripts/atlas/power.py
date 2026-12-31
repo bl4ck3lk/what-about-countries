@@ -174,22 +174,23 @@ def main():
             blank = [r for r in mine[cc] if not r["mw"]]
             have = complete(merged(mine[cc]) + blank, others[cc], limit, coal.get(cc, 0), log[cc])
         have = sorted((r for r in have if r["mw"] >= 1), key=lambda r: -r["mw"])
-        listed, mix, sums, count = [], {}, collections.Counter(), collections.Counter()
+        listed, mix, sums, shown, count = [], {}, collections.Counter(), collections.Counter(), collections.Counter()
         for r in have:
             spot = ground.locate(cc, *r["at"], 0.4) or "sea"; fuel = r["fuel"]
             sums[group(fuel)] += r["mw"]; count[fuel] += 1
             if spot != "sea":
                 part = mix.setdefault(spot, {}); part[fuel] = part.get(fuel, 0) + r["mw"]
             if len(listed) < 220 or count[fuel] <= 25:
+                shown[group(fuel)] += r["mw"]
                 name = r["n"] or cut(latin(r["local"], cc) or "") if r.get("local") else r["n"]
                 if not name:
                     town = min(towns.get(cc, []), key=lambda t: distance((t["lng"], t["lat"]), r["at"]) - (5 if t["pop"] > 50000 else 0), default=None)
                     name = f"Near {town['name']}" if town else "No name"; log[cc]["no name"].append((r["mw"], f"{name} {fuel} {r['mw']:.0f} MW {r.get('local') or ''}"))
                 listed.append([name, fuel, round(r["mw"], 1 if r["mw"] < 10 else None), round(r["at"][0], 3), round(r["at"][1], 3), None if spot == "sea" else spot])
-        # The share of the national capacity that the list holds, by kind of station
-        part = {g: round(100 * sums[g] / mw) for g, mw in limit.items() if mw >= 50}
+        # The share of the national capacity, by kind of station: in the list, and in the sums by region, which also count the stations that the list leaves out
+        part, known = ({g: round(100 * held[g] / mw) for g, mw in limit.items() if mw >= 50} for held in (shown, sums))
         cover.append(f"{cc} " + ", ".join(f"{g} {sums[g] / 1000:.1f}/{limit.get(g, 0) / 1000:.1f}" for g in ("Burned", "Hydro", "Nuclear", "Wind", "Solar", "Geothermal") if limit.get(g, 0) >= 50 or sums[g] >= 50))
-        if listed: out[cc] = {"plants": listed, "cover": part, "mix": {k: {f: round(v) for f, v in sorted(m.items(), key=lambda x: -x[1]) if v >= 1} for k, m in mix.items()}}
+        if listed: out[cc] = {"plants": listed, "cover": part, "known": known if len(listed) < len(have) else None, "mix": {k: {f: round(v) for f, v in sorted(m.items(), key=lambda x: -x[1]) if v >= 1} for k, m in mix.items()}}
     (WORK / "power.json").write_text(json.dumps(out, ensure_ascii=False))
     for kind in ("capacity", "added", "left out", "no name"):
         lines = sorted(((mw, cc, line) for cc, l in log.items() for mw, line in l[kind]), reverse=True)

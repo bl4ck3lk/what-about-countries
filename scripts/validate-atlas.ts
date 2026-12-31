@@ -30,6 +30,7 @@ interface PlaceFile {
   sites?: Array<{ n: string; at?: [number, number]; r?: number; g: Row[] }>;
   power?: Row[];
   cover?: Record<string, number>;
+  known?: Record<string, number>;
   heritage?: Row[];
   airports?: Row[];
   ports?: Row[];
@@ -150,7 +151,10 @@ export async function validateAtlas(root: string): Promise<{ errors: string[]; s
       if (!s.n || (s.at && !onEarth(...s.at)) || !inRange(s.r) || s.g.some(([key]) => !(String(key) in goods))) fail(cc, `site ${s.n}`);
     }
     for (const p of place.power ?? []) if (!p[0] || !FUELS.has(String(p[1])) || !(Number(p[2]) > 0) || !onEarth(p[3], p[4]) || !inRange(p[5])) fail(cc, `power station ${JSON.stringify(p)}`);
-    for (const share of Object.values(place.cover ?? {})) if (!Number.isInteger(share) || share < 0) fail(cc, `share of the national capacity ${share}`);
+    for (const [kind, share] of Object.entries(place.cover ?? {})) {
+      const known = place.known?.[kind] ?? share;
+      if (!Number.isInteger(share) || share < 0 || !Number.isInteger(known) || known < share) fail(cc, `share of the national capacity ${kind} ${share}, ${known}`);
+    }
     for (const h of place.heritage ?? []) {
       if (!Number.isInteger(h[0]) || !h[1] || !(Number(h[2]) >= 1978) || ![0, 1, 2].includes(Number(h[3])) || (h[4] !== null && !onEarth(h[4], h[5])) || !inRange(h[6])) fail(cc, `World Heritage site ${JSON.stringify(h)}`);
     }
