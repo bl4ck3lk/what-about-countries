@@ -20,7 +20,7 @@ const read = <T,>(name: string) => JSON.parse(fs.readFileSync(path.join(folder, 
 describe('Addresses', () => {
   it('reads back every kind of address that it writes', () => {
     const routes: [string, Route][] = [
-      ['/', { subject: 'overview' }], ['/about', { subject: 'overview', about: true }], ['/world/gdp-per-person', { subject: 'overview', stat: 'gdppc' }],
+      ['/', { subject: 'overview' }], ['/about', { subject: 'overview', about: true }], ['/passport', { subject: 'overview', passport: true }], ['/world/gdp-per-person', { subject: 'overview', stat: 'gdppc' }],
       ['/brazil', { cc: 'BR', subject: 'overview' }], ['/brazil/farming', { cc: 'BR', subject: 'farming' }],
       ['/brazil/region/para', { cc: 'BR', subject: 'overview', region: 'para' }], ['/brazil/farming/region/para', { cc: 'BR', subject: 'farming', region: 'para' }],
       ['/cote-divoire/city/abidjan', { cc: 'CI', subject: 'overview', city: 'abidjan' }], ['/russia/land/city/йошкар-ола', { cc: 'RU', subject: 'land', city: 'йошкар-ола' }],
@@ -41,7 +41,7 @@ describe('Addresses', () => {
   });
 
   it('knows an address without a page', () => {
-    for (const path of ['/zz', '/%E0%A4%A', '/world', '/world/constructor', '/world/nothing', '/about/us', '/constructor', '/brazil/unknown', '/brazil/region', '/brazil/region/para/more', '/brazil/farming/para', '/data/atlas']) {
+    for (const path of ['/zz', '/%E0%A4%A', '/world', '/world/constructor', '/world/nothing', '/about/us', '/passport/BR', '/constructor', '/brazil/unknown', '/brazil/region', '/brazil/region/para/more', '/brazil/farming/para', '/data/atlas']) {
       expect(parseRoute(path), path).toEqual({ subject: 'overview', missing: true });
     }
   });
@@ -49,7 +49,7 @@ describe('Addresses', () => {
   it('gives every country, statistic, region and town an address of its own', () => {
     expect([slug('São Paulo'), slug('Łódź'), slug("Côte d'Ivoire")]).toEqual(['sao-paulo', 'lodz', 'cote-divoire']);
     const twice = (names: string[]) => names.filter((n, i) => !n || names.indexOf(n) !== i);
-    expect(twice([...ALL_COUNTRIES.map(c => routePath({ cc: c.iso2, subject: 'overview' })), ...Object.keys(INDICATORS).map(stat => routePath({ subject: 'overview', stat })), '/', '/about', '/world', '/data', '/assets'])).toEqual([]);
+    expect(twice([...ALL_COUNTRIES.map(c => routePath({ cc: c.iso2, subject: 'overview' })), ...Object.keys(INDICATORS).map(stat => routePath({ subject: 'overview', stat })), '/', '/about', '/passport', '/world', '/data', '/assets'])).toEqual([]);
     for (const { iso2: cc } of ALL_COUNTRIES) {
       expect(parseRoute(routePath({ cc, subject: 'overview' })).cc).toBe(cc);
       const map = read<PlaceMap>(`places/${cc}.json`);

@@ -75,7 +75,7 @@ function Ages({ pyramid }: { pyramid: Record<string, [number[], number[]]> }) {
 }
 
 // Dark to light, like the density on the map.
-const SETTLED = [{ name: 'Cities', colour: '#5e2678', ink: '#fff' }, { name: 'Towns and suburbs', colour: '#8d55a6', ink: '#fff' }, { name: 'Rural areas', colour: '#d3b9de', ink: '#1b2733' }];
+const SETTLED = [{ name: 'Cities', colour: 'var(--purple-6)', ink: 'var(--paper)' }, { name: 'Towns and suburbs', colour: 'var(--towns)', ink: '#fff' }, { name: 'Rural areas', colour: 'var(--purple-2)', ink: 'var(--ink)' }];
 /** The shares of the people in cities, in towns and in rural areas, by one definition for all countries. */
 function Living({ rows }: { rows: Record<string, [number, number, number]> }) {
   const years = Object.entries(rows).sort((a, b) => Number(a[0]) - Number(b[0])), text = (v: number) => `${whole(v)}%`;

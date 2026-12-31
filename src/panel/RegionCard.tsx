@@ -15,7 +15,7 @@ import { usePanel } from './context';
 import { PlantSources } from './Energy';
 import { heads } from './Farming';
 import { Heritage } from './Heritage';
-import { OWN } from './Stats';
+import { OWN, WORLD } from './Stats';
 import { Back, Estimate, Facts, GoodMark, LocalName, Method, Part, Source, TownSource, useMore } from './parts';
 
 /** Place of a value among all regions of the country, the largest first */
@@ -62,7 +62,7 @@ function Income({ r }: { r: RegionInfo }) {
   const average = nationalIncome(map!.regions!), own = latestIncome(r), share = relativeIncome(r, average);
   if (own === null || share === null) return null;
   const spread = (values: (number | null)[]): Series => [INCOME_YEARS[0], Array.from({ length: INCOME_YEARS[INCOME_YEARS.length - 1] - INCOME_YEARS[0] + 1 }, (_, i) => { const k = INCOME_YEARS.indexOf(INCOME_YEARS[0] + i); return k < 0 ? null : values[k] ?? null; })];
-  const lines: Line[] = [{ name: r.n, colour: OWN, data: spread(r.income!) }, { name: `${country.name}, average`, colour: '#7d8893', data: spread(average) }];
+  const lines: Line[] = [{ name: r.n, colour: OWN, data: spread(r.income!) }, { name: `${country.name}, average`, colour: WORLD, data: spread(average) }];
   const money = (v: number) => `$${whole(Number(v.toPrecision(3)))}`;
   return (
     <Part title="Income" estimate>

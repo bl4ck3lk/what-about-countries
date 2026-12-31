@@ -13,6 +13,7 @@ import { Farming } from './Farming';
 import { Finance } from './Finance';
 import { Land } from './Land';
 import { Overview } from './Overview';
+import { Passport } from './Passport';
 import { People } from './People';
 import { RegionCard } from './RegionCard';
 import { Regions } from './Regions';
@@ -51,7 +52,7 @@ export function Panel({ route, country, profile, map, region, town, year, onYear
 
   return (
     <main id="content" ref={box} className={`panel about-${route.about ? 'data' : country ? route.subject : 'world'}`} tabIndex={-1}>
-      {route.missing ? <Missing /> : route.about ? <About /> : !country ? route.stat ? <Ranking stat={route.stat} world={shared.world} year={year} onYear={onYear} /> : <Start />
+      {route.missing ? <Missing /> : route.about ? <About /> : route.passport ? <Passport still={shared.still} /> : !country ? route.stat ? <Ranking stat={route.stat} world={shared.world} year={year} onYear={onYear} /> : <Start />
         : profile.failed ? <Failed name={country.name} retry={profile.retry} />
         : !profile.value ? <Waiting name={country.name} />
         : <PanelContext.Provider value={{ ...shared, route, country, profile: profile.value, map: map.value, compare, onCompare: setCompare }}>

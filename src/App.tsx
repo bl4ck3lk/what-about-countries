@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { loadFarmland, loadGeo, loadPlace, loadProfile, loadWorldValues } from './atlas/data';
 import { inText } from './atlas/format';
 import { FIRST_STAT, pageTitle } from './atlas/page';
+import { stamp, useStamps } from './atlas/passport';
 import { findRegion, go, regionSlug, townSlugs, type Route } from './atlas/route';
 import { useFile } from './atlas/useFile';
 import { useLoaded } from './components/useLoaded';
@@ -9,7 +10,7 @@ import { loadAlmanac, loadVisas } from './data/almanac';
 import { getCountryByIso2 } from './data/countries';
 import { AtlasMap } from './map/AtlasMap';
 import { leadingCrops, type PlaceOnMap } from './map/controller';
-import { statView, viewsFor } from './map/scenes';
+import { exploredView, statView, viewsFor } from './map/scenes';
 import { Header, SubjectBar } from './Header';
 import { Panel } from './panel/Panel';
 
@@ -19,7 +20,8 @@ export default function App({ route, still }: { route: Route; still?: boolean })
   const country = getCountryByIso2(cc);
   const geo = useFile(loadGeo, cc), map = useFile(loadPlace, cc), profile = useFile(loadProfile, cc);
   const farm = useFile(loadFarmland, subject === 'farming' ? cc : undefined);
-  const almanac = useLoaded(loadAlmanac);
+  const almanac = useLoaded(loadAlmanac), stamps = useStamps();
+  useEffect(() => { if (cc) stamp(cc); }, [cc]);
 
   // What the reader chose on the map. A new subject or country starts again with the first view.
   const [choice, setChoice] = useState<{ at: string; view?: string; pick?: string; stat?: string }>({ at: '' });
@@ -39,10 +41,10 @@ export default function App({ route, still }: { route: Route; still?: boolean })
     ? { cc, geo: geo.value, map: map.value } : undefined, [cc, geo.value, map.value]);
   const crops = useMemo(() => farm.value ? leadingCrops(farm.value) : farm.failed ? [] : undefined, [farm.value, farm.failed]);
   const views = useMemo(() => {
-    if (!cc) return [route.stat ? statView(route.stat, worldValues.value, year) : { id: 'relief', name: 'Relief', paint: { kind: 'relief' as const } }];
+    if (!cc) return [route.passport ? exploredView(stamps) : route.stat ? statView(route.stat, worldValues.value, year) : { id: 'relief', name: 'Relief', paint: { kind: 'relief' as const } }];
     const list = viewsFor({ cc, subject, map: map.value, crops, stat, world: worldValues.value, visas, pick });
     return opened && subject !== 'finance' ? [...list, statView(opened, worldValues.value)] : list;
-  }, [cc, subject, map.value, crops, stat, opened, route.stat, worldValues.value, visas, pick, year]);
+  }, [cc, subject, map.value, crops, stat, opened, route.stat, route.passport, stamps, worldValues.value, visas, pick, year]);
   const view = views.find(v => v.id === viewId) ?? views[0];
 
   const towns = useMemo(() => townSlugs(map.value?.towns ?? []), [map.value]);

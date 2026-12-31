@@ -7,13 +7,13 @@ import { at } from '../charts/LineChart';
 import { Flag } from '../components/Flag';
 import { ALL_COUNTRIES, COUNTRY_BY_ISO2 } from '../data/countries';
 import { latestValues } from '../map/scenes';
-import type { Region } from '../types/country';
+import type { Place, Region } from '../types/country';
 import { Choice, Part, external } from './parts';
 import { Table, type Column } from './Table';
 
 const GROUPS: [Indicator['subject'], string][] = [['land', 'Land and climate'], ['people', 'People'], ['economy', 'Economy'], ['finance', 'Finance'], ['farming', 'Farming'], ['energy', 'Energy and emissions'], ['transport', 'Transport and internet'], ['government', 'Government']];
 const FAVOURITES = ['gdppcppp', 'density', 'life', 'median', 'inflation', 'renewables', 'internet', 'ruleoflaw'];
-const CONTINENTS: Region[] = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Antarctica'];
+export const CONTINENTS: Region[] = ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania', 'Antarctica'];
 
 export function StatPicker({ value }: { value?: string }) {
   return (
@@ -28,6 +28,9 @@ export function StatPicker({ value }: { value?: string }) {
   );
 }
 
+/** Links to countries in two columns */
+export const Places = ({ places, hidden }: { places: Place[]; hidden?: boolean }) => <ul className="places columns" hidden={hidden}>{places.map(c => <li key={c.iso2}><a href={routePath({ cc: c.iso2, subject: 'overview' })}><Flag place={c} />{c.name}</a></li>)}</ul>;
+
 /** The start page: what the atlas holds, and every country by continent. */
 export function Start() {
   const [continent, setContinent] = useState<Region>('Africa');
@@ -35,10 +38,10 @@ export function Start() {
     <>
       <h1>Every country, in maps and figures</h1>
       <p className="lead">Choose a country on the globe, or search for a region, a city or a statistic.</p>
-      <p>Each country opens with its own map and ten subjects: land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. Each figure names its source and its year.</p>
+      <p>Each country opens with its own map and ten subjects: land and climate, people, economy, finance, farming, mining and energy, transport, regions and cities, and culture. Each figure names its source and its year. More <a className="text-link" href="/about">about the data</a>.</p>
       <Part title="Countries and territories">
         <Choice label="Continent" options={CONTINENTS.map(c => [c, c] as const)} value={continent} onChange={setContinent} />
-        {CONTINENTS.map(name => <ul key={name} className="places columns" hidden={name !== continent}>{ALL_COUNTRIES.filter(c => c.region === name).map(c => <li key={c.iso2}><a href={routePath({ cc: c.iso2, subject: 'overview' })}><Flag place={c} />{c.name}</a></li>)}</ul>)}
+        {CONTINENTS.map(name => <Places key={name} places={ALL_COUNTRIES.filter(c => c.region === name)} hidden={name !== continent} />)}
       </Part>
       <Part title="Compare countries">
         <p>Shade the globe by a statistic and read the full ranking.</p>

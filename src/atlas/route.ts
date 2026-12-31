@@ -19,9 +19,9 @@ export type Subject = typeof SUBJECTS[number]['id'];
 
 /**
  * The address is the only record of what is open:
- *   /brazil   /brazil/farming   /brazil/farming/region/para   /brazil/city/recife   /world/gdp-per-person   /about
+ *   /brazil   /brazil/farming   /brazil/farming/region/para   /brazil/city/recife   /world/gdp-per-person   /about   /passport
  */
-export interface Route { cc?: string; subject: Subject; region?: string; city?: string; stat?: string; about?: boolean; /** No page has this address */ missing?: boolean }
+export interface Route { cc?: string; subject: Subject; region?: string; city?: string; stat?: string; about?: boolean; passport?: boolean; /** No page has this address */ missing?: boolean }
 
 /** "São Paulo" → "sao-paulo" */
 export const slug = (name: string) => simple(name).replaceAll(' ', '-');
@@ -39,7 +39,7 @@ export function parseRoute(path: string): Route {
   try { text = decodeURIComponent(path); } catch { /* Not a valid encoding: read the address as it stands. */ }
   const [first, ...rest] = text.toLowerCase().split('/').filter(Boolean), missing: Route = { subject: 'overview', missing: true };
   if (!first) return { subject: 'overview' };
-  if (first === 'about') return rest.length ? missing : { subject: 'overview', about: true };
+  if (first === 'about' || first === 'passport') return rest.length ? missing : { subject: 'overview', [first]: true };
   if (first === 'world') return rest.length === 1 && stats.has(rest[0]) ? { subject: 'overview', stat: stats.get(rest[0]) } : missing;
   const cc = countries.get(first), subject = SUBJECTS.find(s => s.id === rest[0])?.id, [kind, name, ...more] = subject ? rest.slice(1) : rest;
   if (!cc || more.length) return missing;
@@ -47,8 +47,8 @@ export function parseRoute(path: string): Route {
   return !kind ? route : name && (kind === 'region' || kind === 'city') ? { ...route, [kind]: name } : missing;
 }
 
-export function routePath({ cc, subject, region, city, stat, about }: Route) {
-  if (about) return '/about';
+export function routePath({ cc, subject, region, city, stat, about, passport }: Route) {
+  if (about || passport) return about ? '/about' : '/passport';
   if (!cc) return stat ? `/world/${statSlugs.get(stat)}` : '/';
   return [`/${countrySlugs.get(cc)}`, subject !== 'overview' && subject, region ? `region/${region}` : city && `city/${city}`].filter(Boolean).join('/');
 }

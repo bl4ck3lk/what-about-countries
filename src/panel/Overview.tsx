@@ -6,6 +6,7 @@ import { Bars } from '../charts/Bars';
 import { Flag, flagUrl } from '../components/Flag';
 import { COUNTRY_BY_ISO2, getNearbyCountries, isTerritory } from '../data/countries';
 import { LocalTime } from './LocalTime';
+import { OwnStamp } from './Passport';
 import { usePanel } from './context';
 import { Stats } from './Stats';
 import { BoxSource, Topic } from './Texts';
@@ -31,6 +32,7 @@ export function Overview() {
           {f.official && f.official !== country.name && <p>{f.official}</p>}
           {!!local?.length && <p lang={scriptOf(country.iso2)}>{local.map((n, i) => <Fragment key={n}>{i > 0 && ', '}<bdi>{n}</bdi></Fragment>)}</p>}
         </div>
+        <OwnStamp />
       </header>
       {profile.texts?.about ? <Topic id="about" limit={320} /> : <p className="lead">{closed(country.subregion)}{isTerritory(country) && ` ${closed(country.sovereignty)}`}</p>}
       {map?.status && <p className="note">{map.status}</p>}

@@ -25,7 +25,7 @@ async function describe(route: Route, content: string, map?: PlaceMap, region?: 
     const values = [...latestValues(await loadWorldValues(route.stat))].filter(([cc]) => COUNTRY_BY_ISO2.has(cc) && cc !== 'AQ').sort((a, b) => b[1][0] - a[1][0]);
     return `${INDICATORS[route.stat].label}: ${values.length} countries and territories on a world map and in a ranking. Highest: ${list(values.slice(0, 3).map(([cc, [v]]) => `${inText(COUNTRY_BY_ISO2.get(cc)!.name)} (${statValue(route.stat!, v, 'short')})`))}.`;
   }
-  if (!route.cc && !route.about) return `An atlas of ${ALL_COUNTRIES.length} countries and territories: land, climate, people, economy, finance, farming, mining, energy, regions and cities, on one map, with the source of each figure.`;
+  if (!route.cc && !route.about && !route.passport) return `An atlas of ${ALL_COUNTRIES.length} countries and territories: land, climate, people, economy, finance, farming, mining, energy, regions and cities, on one map, with the source of each figure.`;
   const lead = words(/<p class="lead">([\s\S]*?)<\/p>/.exec(content)?.[1]), prose = words(/<div class="prose">[\s\S]*?<p>([\s\S]*?)<\/p>/.exec(content)?.[1]);
   const figures = region
     ? [`${region.pop ? `${people(region.pop)} people${region.popYear ? '' : ' (estimate)'} on ` : ''}${km2(region.km2)}.`, named('Main crops (estimate)', region.crops?.map(c => c[0])), named('Mines and works', region.goods?.map(g => goodName(g[0])))]
@@ -83,6 +83,7 @@ export async function draw(route: Route): Promise<Page> {
 export async function* pages() {
   yield await draw({ subject: 'overview' });
   yield await draw({ subject: 'overview', about: true });
+  yield await draw({ subject: 'overview', passport: true });
   for (const stat of Object.keys(INDICATORS)) yield await draw({ subject: 'overview', stat });
   for (const { iso2: cc } of ALL_COUNTRIES) {
     for (const { id: subject } of SUBJECTS) yield await draw({ cc, subject });

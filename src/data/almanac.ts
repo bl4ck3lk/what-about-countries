@@ -46,8 +46,8 @@ export function visaRule(visas: Visas | undefined, passport: Place | undefined, 
     : 'a visa is needed before travel';
 }
 
-/** The calendar date in a time zone, as YYYY-MM-DD. */
-export function localDate(tz: string, now: Date) {
+/** The calendar date in a time zone, or in the reader's own one, as YYYY-MM-DD. */
+export function localDate(tz: string | undefined, now: Date) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 

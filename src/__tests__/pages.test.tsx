@@ -56,6 +56,7 @@ describe('Pages', () => {
     expect(region.head).toContain('<link rel="canonical" href="https://wac.earth/brazil/region/para" />');
     expect(region.head).toMatch(/name="description" content="State in the North Region of Brazil\. 8\.12 million people on 1,247,534 km²\. Main crops \(estimate\): /);
     expect([region.indexed, (await draw({ cc: 'BV', subject: 'economy' })).indexed]).toEqual([true, false]);
+    expect((await draw({ subject: 'overview', passport: true })).head).toContain('<meta name="robots" content="noindex" />'); // the stamps are in the browser only
     const { body } = await draw({ cc: 'TR', subject: 'regions' });
     expect(body.match(/<tr[^>]*><th[^>]*><a href="\/turkey\/region\//g)).toHaveLength(81); // all of them, also the folded rows
     expect(body).toMatch(/<a rel="nofollow" href="\/turkey\/regions\/city\/istanbul"/);
