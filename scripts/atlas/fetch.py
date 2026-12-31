@@ -11,6 +11,7 @@ import time
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from urllib.parse import quote
 
 import numpy as np
@@ -72,7 +73,7 @@ FILES = {
     # Natural hazards on a scale from 0 to 10 (INFORM Risk Index 2025). CC BY 4.0
     "inform/risk2025.xlsx": "https://data.humdata.org/dataset/f5ec2ee7-8a1b-49b4-864b-70bdb582a022/resource/11a789fc-e9b3-48c6-b1e6-260959799220/download/inform_risk_2025_v070.xlsx",
     # Refugees and displaced people. CC BY 4.0
-    "unhcr/population.json": "https://api.unhcr.org/population/v1/population/?limit=10000&yearFrom=2015&yearTo=2026&coa_all=true&cf_type=ISO",
+    "unhcr/population.json": f"https://api.unhcr.org/population/v1/population/?limit=10000&yearFrom=2015&yearTo={date.today().year}&coa_all=true&cf_type=ISO",
     # Reserves of oil and gas. CC BY 4.0
     **{f"owid/{n}_reserves.csv": f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true" for n, slug in (("oil", "oil-proved-reserves"), ("gas", "natural-gas-proved-reserves"))},
     # World Heritage sites. CC BY-SA 4.0
@@ -149,7 +150,7 @@ def world_bank(code):
     if path.exists():
         return
     source = "&source=3" if code.startswith("GOV_") else ""
-    head, *body = json.loads(read(f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=20000&date=1960:2026{source}"))
+    head, *body = json.loads(read(f"https://api.worldbank.org/v2/country/all/indicator/{code}?format=json&per_page=20000&date=1960:{date.today().year}{source}"))
     if not body or not body[0]:
         print("NO DATA", code, str(head)[:120], flush=True); return
     assert head["pages"] == 1, code

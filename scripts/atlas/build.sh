@@ -5,6 +5,7 @@
 #
 #   scripts/atlas/build.sh            all steps
 #   scripts/atlas/build.sh places     one step
+#   scripts/atlas/build.sh monthly    only the figures that monthly.py renews (not part of "all steps")
 #
 # macOS ends a step that needs more than ATLAS_MEMORY MiB (8 GB). Without a limit, one mistake can take the whole computer down.
 # The limit holds for one process, so the steps run as one process each. JOBS=3 starts three, without the limit for each of them.

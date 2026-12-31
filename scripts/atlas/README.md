@@ -18,6 +18,22 @@ Downloads and intermediate files stay in `.atlas-cache/`, which Git ignores. A f
 
 Look at the output of `cities`, `power` and `places` after a rebuild. They print what they corrected and what they left out.
 
+## Monthly figures
+
+`monthly.py` renews the figures whose sources publish at fixed addresses all through the year: the World Bank, energy and emissions, refugees (UNHCR) and World Heritage. It starts from the published files, leaves everything else in them as it is, and needs about two minutes and 0.5 GB of memory.
+
+The workflow `monthly figures` runs it on the 5th of each month, checks the result and opens a pull request that lists the changes. Look at the part "Unusually large changes" before you merge. A merge publishes the site. To start a run by hand, use "Run workflow" on GitHub, or here:
+
+```sh
+ATLAS_CACHE=/tmp/atlas scripts/atlas/build.sh monthly   # an empty folder; the report is /tmp/atlas/report.md
+```
+
+- **A source fails.** A statistic keeps its published figures when its source does not answer, has less than nine tenths of the places, or ends in an earlier year. The report names it. When more than ten fail, the run stops.
+- **New year.** `NOW` in `nation.py` moves on in July, when the World Bank adds a year.
+- **IMF.** Its terms forbid automated bulk downloads, so the job leaves its nine statistics alone and reminds you in May and November. `until` in `indicators.json` is the last year with results of the loaded edition. After you load a new one, change its name in `SOURCES` (`indicators.py`) and run `nation`.
+- **Pull requests by workflows** must be allowed in the settings of the repository: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+- **Pause.** GitHub turns a schedule off after 60 days without activity in a public repository.
+
 ## Files in `public/data/atlas/`
 
 | Path | Content |

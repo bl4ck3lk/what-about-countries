@@ -14,11 +14,17 @@ export interface Indicator {
   section: string; label: string; pre: string; suf: string; style: 'c' | 'f'; dec: number; src: string;
   /** The natural middle of the scale, such as 0 for growth. Without one, the scale runs from low to high. */
   around?: number;
+  /** The last year with results, where forecasts of the source begin earlier than FORECAST_AFTER. It counts for all places, so that a ranking compares one year. */
+  until?: number;
 }
 export const INDICATORS = indicatorTable.table as unknown as Record<string, Indicator>;
 export const SOURCES = indicatorTable.sources as unknown as Record<string, [string, string]>;
 /** Values after this year are forecasts. */
 export const FORECAST_AFTER = indicatorTable.forecastAfter as number;
+/** The last year with results of one statistic. */
+export const lastYear = (id: string) => Math.min(INDICATORS[id].until ?? FORECAST_AFTER, FORECAST_AFTER);
+/** The month in which the World Heritage List was read. */
+export const HERITAGE_READ = indicatorTable.heritage as string;
 /** The month in which the texts and tables of Wikipedia were read. */
 export const READ = indicatorTable.read as string;
 export const TRADE_SECTORS = indicatorTable.sectors as string[];

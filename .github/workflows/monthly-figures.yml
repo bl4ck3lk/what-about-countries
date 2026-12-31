@@ -1,0 +1,95 @@
+name: monthly figures
+
+# Renews the figures of the World Bank, energy, refugees and World Heritage and opens a pull request with a report.
+# Nothing is published until someone merges it. scripts/atlas/README.md describes the step.
+
+on:
+  schedule:
+    - cron: '23 6 5 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: monthly-figures
+
+jobs:
+  # Reads the network and runs packages, so it may not write to the repository.
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    env:
+      ATLAS_CACHE: ${{ github.workspace }}/../atlas-cache
+      # Python packages as they were on this day. Move it when a package needs an update.
+      UV_EXCLUDE_NEWER: '2026-12-30T00:00:00Z'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.3.6
+      - run: scripts/atlas/build.sh monthly
+      - run: cat "$ATLAS_CACHE/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - id: compare
+        run: |
+          mkdir -p "$RUNNER_TEMP/result"
+          git diff --binary -- public/data/atlas src/data/indicators.json > "$RUNNER_TEMP/result/figures.patch"
+          cp "$ATLAS_CACHE/report.md" "$RUNNER_TEMP/result/"
+          if [ -s "$RUNNER_TEMP/result/figures.patch" ]; then echo "changed=true"; else echo "changed=false"; fi >> "$GITHUB_OUTPUT"
+      # The checks of checks.yml, because they do not start by themselves on a pull request that a workflow opens.
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun scripts/validate-data.ts
+      - run: bun run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: figures
+          path: ${{ runner.temp }}/result
+          retention-days: 7
+
+  # May write, so it runs nothing but git and gh.
+  propose:
+    needs: renew
+    if: needs.renew.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: figures
+          path: ${{ runner.temp }}/result
+      - run: |
+          set -euo pipefail
+          git apply --index "$RUNNER_TEMP/result/figures.patch"
+          if git diff --cached --name-only | grep -vE '^(public/data/atlas/[A-Za-z0-9/_-]+\.json|src/data/indicators\.json)$'; then
+            echo "The patch changes other files than figures."; exit 1
+          fi
+          branch="figures/$(date -u +%Y-%m)-$GITHUB_RUN_ID"
+          month="$(date -u '+%B %Y')"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -q -m "Renew the monthly figures: $month"
+          git push origin "$branch"
+          {
+            head -c 60000 "$RUNNER_TEMP/result/report.md"
+            echo
+            echo "The tests, the data check and the build passed in [this run]($RUN_URL)."
+            gh pr list --state open --limit 50 --json number,headRefName --jq '.[] | select(.headRefName | startswith("figures/")) | "It contains everything of #\(.number), so close that one."'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" --title "Renew the monthly figures: $month" --body-file "$RUNNER_TEMP/body.md"

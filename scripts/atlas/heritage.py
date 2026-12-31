@@ -5,7 +5,7 @@ import re
 import numpy as np
 import shapely
 
-from common import PLACES, RAW, neat, outlines
+from common import PLACES, RAW, neat, outlines, trimmed
 from links import STATES
 
 KINDS = {"Cultural": 0, "Natural": 1, "Mixed": 2}
@@ -59,6 +59,11 @@ def heritage():
                 gaps = shapely.distance(regions.geometry.values, shapely.Point(r["at"])); near = int(np.argmin(gaps))
                 if gaps[near] < 0.3: r["region"] = regions.key[near]
     return out
+
+
+def row(h, region):
+    """UNESCO number, name, year, 0 cultural 1 natural 2 mixed, lng, lat, region, 1 in danger, parts of the site in this place."""
+    return trimmed([h["id"], h["name"], h["year"], h["kind"], *([round(v, 4) for v in h["at"]] if h["at"] else (None, None)), region, 1 if h["danger"] else None, h["parts"] if h["parts"] > 1 else None])
 
 
 if __name__ == "__main__":

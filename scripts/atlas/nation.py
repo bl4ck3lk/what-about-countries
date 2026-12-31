@@ -5,6 +5,7 @@ import math
 import re
 import time
 import zipfile
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -15,7 +16,9 @@ from common import OUT, PLACES, RAW, REPO, WORK, curly, database, fold, iso3, wr
 from goods import ANIMAL, FARM, HERDS, HS4
 from indicators import FALLBACK, LIMITS, NO_ZERO, SOURCES, STEADY, T, WRONG
 
-NOW = 2025  # the last complete year: later values are forecasts
+_today = date.today()
+NOW = _today.year - (1 if _today.month >= 7 else 2)  # the last year with figures: the World Bank adds a year in July. Later values are forecasts
+IMF_LAST = int(SOURCES["imf"][0][-4:]) - 1  # an edition holds results up to the year before it, and forecasts from its own year on
 OLDEST = 2000  # an older figure says nothing about a country today
 ISO3 = iso3()
 ISO2 = {v: k for k, v in ISO3.items()} | {"UVK": "XK", "WBG": "PS", "KSV": "XK", "OWID_KOS": "XK", "S19": "TW"}
@@ -140,40 +143,62 @@ def clean(data, other):
         if new: print("world again:", key, " ".join(f"{y}:{world.get(y, math.nan):.3g}>{v:.3g}" for y, v in sorted(new.items()))[:400]); world.update(new)
 
 
+def table(frame, column):
+    """One column of a table by Our World in Data."""
+    out = {}
+    for iso, year, v in frame[["iso_code", "year", column]].dropna().itertuples(index=False):
+        cc = "WLD" if iso == "OWID_WRL" else ISO2.get(iso)
+        if cc and year >= 1960:
+            out.setdefault(cc, {})[int(year)] = v
+    for v in frame[frame.country == "World"][["year", column]].dropna().itertuples(index=False):
+        if v[0] >= 1960: out.setdefault("WLD", {})[int(v[0])] = v[1]
+    return out
+
+
+def since_1960(d, scale=1):
+    d = {cc: {y: v * scale for y, v in s.items() if y >= 1960} for cc, s in d.items()}
+    return {cc: s for cc, s in d.items() if any(y <= NOW for y in s)}
+
+
+def observed(key):
+    """The figures of a statistic whose source publishes at a fixed address all through the year. monthly.py reads only these."""
+    *_, src, code, scale = T[key]; code = code.lstrip("-")
+    if src == "wb": d = world_bank(code)
+    elif src == "owid": d = table(electricity(), code)
+    elif src == "gcp": d = table(pd.read_csv(RAW / "owid/co2.csv", low_memory=False), code)
+    elif src == "unhcr": d = {cc: s for cc, s in agencies.uprooted()[code].items() if s.get(NOW) or s.get(NOW - 1)}  # a zero can also mean that nobody counted
+    else: return None
+    d = since_1960({cc: {y: v for y, v in s.items() if y <= NOW} for cc, s in d.items()}, scale)
+    # The World Bank repeats one average of many years for rain, so it has no history.
+    return {cc: {max(s): s[max(s)]} for cc, s in d.items()} if key == "rain" else d
+
+
+def own_density(data, other):
+    """Density for places that the World Bank leaves out, or for which it uses another area, such as the ice-free part of Greenland."""
+    for cc, s in data["pop"].items():
+        if cc not in data["density"] or cc in OWN_AREA | {"GL"}:
+            area = next(iter(data["area"][cc].values()))
+            data["density"][cc] = {y: v / area for y, v in s.items()}; other[("density", cc)] = other.get(("pop", cc), "wb")
+
+
 def statistics(un, extra):
-    accounts, uprooted = agencies.accounts(), agencies.uprooted()
-    owid, gcp = electricity(), pd.read_csv(RAW / "owid/co2.csv", low_memory=False)
+    accounts = agencies.accounts(); owid = electricity()
     hdr = pd.read_csv(RAW / "hdr/hdr26.csv", encoding="latin1")
-
-    def table(frame, column):
-        out = {}
-        for iso, year, v in frame[["iso_code", "year", column]].dropna().itertuples(index=False):
-            cc = "WLD" if iso == "OWID_WRL" else ISO2.get(iso)
-            if cc and year >= 1960:
-                out.setdefault(cc, {})[int(year)] = v
-        for v in frame[frame.country == "World"][["year", column]].dropna().itertuples(index=False):
-            if v[0] >= 1960: out.setdefault("WLD", {})[int(v[0])] = v[1]
-        return out
-
     data, other = {}, {}
     for key, (*_, src, code, scale) in T.items():
         code = code.lstrip("-")
         if key == "area":
             data[key], own = areas(); other |= own
             continue
-        if src == "wb": d = world_bank(code)
-        elif src == "imf": d = imf(code)
-        elif src == "un": d = {cc: {y: v for y, v in s.items() if y <= NOW} for cc, s in un[code].items()}
-        elif src == "owid": d = table(owid, code)
-        elif src == "gcp": d = table(gcp, code)
-        elif src == "unhcr": d = {cc: {y: v for y, v in s.items() if y <= NOW} for cc, s in uprooted[code].items() if s.get(NOW) or s.get(NOW - 1)}  # a zero can also mean that nobody counted
-        else:
-            d = {}
-            for r in hdr.to_dict("records"):
-                cc = "WLD" if r["iso3"] == "ZZK.WORLD" else ISO2.get(r["iso3"])
-                if cc: d[cc] = {y: r[f"hdi_{y}"] for y in range(1990, NOW + 1) if r[f"hdi_{y}"] == r[f"hdi_{y}"]}
-        d = {cc: {y: v * scale for y, v in s.items() if y >= 1960} for cc, s in d.items()}
-        d = {cc: s for cc, s in d.items() if any(y <= NOW for y in s)}
+        if (d := observed(key)) is None:
+            if src == "imf": d = imf(code)
+            elif src == "un": d = {cc: {y: v for y, v in s.items() if y <= NOW} for cc, s in un[code].items()}
+            else:
+                d = {}
+                for r in hdr.to_dict("records"):
+                    cc = "WLD" if r["iso3"] == "ZZK.WORLD" else ISO2.get(r["iso3"])
+                    if cc: d[cc] = {y: v for y in range(1990, NOW + 1) if (v := r.get(f"hdi_{y}")) is not None and v == v}
+            d = since_1960(d, scale)
         if key in FALLBACK:
             for cc, s in world_bank(FALLBACK[key]).items():
                 if cc not in d and s:
@@ -182,19 +207,13 @@ def statistics(un, extra):
             for cc, s in more.items():
                 if cc not in d and (s := {y: v * scale_ for y, v in s.items() if 1960 <= y <= NOW}): d[cc] = s; other[(key, cc)] = source
         data[key] = d
-    # The World Bank repeats one average of many years for rain, so it has no history.
-    data["rain"] = {cc: {max(s): s[max(s)]} for cc, s in data["rain"].items()}
-    # Density for places that the World Bank leaves out, or for which it uses another area, such as the ice-free part of Greenland.
-    for cc, s in data["pop"].items():
-        if cc not in data["density"] or cc in OWN_AREA | {"GL"}:
-            area = next(iter(data["area"][cc].values()))
-            data["density"][cc] = {y: v / area for y, v in s.items()}; other[("density", cc)] = other.get(("pop", cc), "wb")
+    own_density(data, other)
     clean(data, other)
     return data, other
 
 
-def latest(series):
-    y = max((y for y in series if y <= NOW), default=None)
+def latest(series, last=NOW):
+    y = max((y for y in series if y <= last), default=None)
     return (series[y], y) if y is not None else None
 
 
@@ -202,7 +221,7 @@ def ranks(data):
     """The newest value of each place, and its rank. Antarctica is no country, and the order of exchange rates means nothing."""
     out = {}
     for key, d in data.items():
-        now = {cc: latest(s) for cc, s in d.items() if cc != "WLD"}
+        last = min(NOW, IMF_LAST) if T[key][7] == "imf" else NOW; now = {cc: latest(s, last) for cc, s in d.items() if cc != "WLD"}
         now = {cc: v for cc, v in now.items() if v and v[1] >= OLDEST}
         newest = max(y for _, y in now.values())
         fresh = sorted(((v, cc) for cc, (v, y) in now.items() if y >= newest - 12 and cc != "AQ" and key != "exchange"), reverse=True)
@@ -534,9 +553,9 @@ def main():
         write_json(OUT / f"profile/{cc}.json", curly(rec))
     for key, d in data.items():
         write_json(OUT / f"world/{key}.json", {"v": {cc: [min(s), [sig(s.get(y), 4) for y in range(min(s), max(s) + 1)]] for cc, s in sorted(d.items())}, "src": {cc: o for (k, cc), o in other.items() if k == key}})
-    table = {k: {"subject": s, "section": sec, "label": label, "pre": pre, "suf": suf, "style": style, "dec": dec, "src": src, "code": code.lstrip("-"), **({"around": 0} if code.startswith("-") else {})} for k, (s, sec, label, pre, suf, style, dec, src, code, _) in T.items()}
-    read = time.strftime("%B %Y", time.localtime((RAW / "wiki/boxes.json").stat().st_mtime))  # when Wikipedia was read
-    write_json(REPO / "src/data/indicators.json", {"sources": SOURCES, "forecastAfter": NOW, "read": read, "table": table, "sectors": [n for n, _ in SECTORS]})
+    table = {k: {"subject": s, "section": sec, "label": label, "pre": pre, "suf": suf, "style": style, "dec": dec, "src": src, "code": code.lstrip("-"), **({"around": 0} if code.startswith("-") else {}), **({"until": IMF_LAST} if src == "imf" else {})} for k, (s, sec, label, pre, suf, style, dec, src, code, _) in T.items()}
+    read, listed = (time.strftime("%B %Y", time.localtime((RAW / name).stat().st_mtime)) for name in ("wiki/boxes.json", "unesco/whc.json"))  # when Wikipedia and the World Heritage List were read
+    write_json(REPO / "src/data/indicators.json", {"sources": SOURCES, "forecastAfter": NOW, "read": read, "heritage": listed, "table": table, "sectors": [n for n, _ in SECTORS]})
     (WORK / "totals.json").write_text(json.dumps(totals))
     print("written", len(PLACES), "profiles and", len(data), "world tables")
 

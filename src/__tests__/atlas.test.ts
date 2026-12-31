@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { find } from '../Search';
-import { INDICATORS, type Num, type PlaceMap, type RegionInfo, type SearchList, type Site, type TownRow, type WorldValues } from '../atlas/data';
+import { FORECAST_AFTER, INDICATORS, SOURCES, lastYear, type Num, type PlaceMap, type RegionInfo, type SearchList, type Site, type TownRow, type WorldValues } from '../atlas/data';
 import { closed, inText, large, latLng, ordinal, percent, shorten, statValue, tonnes } from '../atlas/format';
 import { INCOME_YEARS, cropShares, densityOf, nationalIncome, popSource, regionWord, relativeGrowth, relativeIncome, townSource } from '../atlas/regions';
 import { findRegion, parseRoute, regionSlug, routePath, slug, townSlugs, type Route } from '../atlas/route';
@@ -110,9 +110,16 @@ describe('Classes of the maps', () => {
   it('shows the latest figure that is not a forecast, or the figure of a chosen year', () => {
     const world: WorldValues = { v: { BR: [2023, [1, 2, 3, 4]], AR: [2000, [9]], CL: [2010, [5, null, 6, null]], PE: [2013, [7]], WLD: [2023, [8]] } };
     // Twelve years older than the newest figure is the limit, and ten years before a chosen year.
-    expect([...latestValues(world)]).toEqual([['BR', [3, 2025]], ['PE', [7, 2013]]]);
+    expect([...latestValues(world, undefined, 2025)]).toEqual([['BR', [3, 2025]], ['PE', [7, 2013]]]);
     expect([...latestValues(world, 2022)]).toEqual([['CL', [6, 2012]], ['PE', [7, 2013]]]);
     expect(latestValues(world, 2008).get('AR')).toEqual([9, 2000]);
+  });
+
+  it('counts the figures of the IMF from the year of their edition on as forecasts', () => {
+    const edition = Number(SOURCES.imf[0].slice(-4));
+    expect(Object.keys(INDICATORS).filter(id => INDICATORS[id].src === 'imf').map(id => INDICATORS[id].until)).toEqual(Array(9).fill(edition - 1));
+    expect(lastYear('gdp')).toBeLessThan(edition);
+    expect(lastYear('pop')).toBe(FORECAST_AFTER);
   });
 });
 

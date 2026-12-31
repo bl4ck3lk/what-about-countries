@@ -1,4 +1,4 @@
-import { FORECAST_AFTER, GOODS, GOOD_GROUPS, INDICATORS, SOURCES, type GoodGroup, type Num, type PlaceMap, type WorldValues } from '../atlas/data';
+import { FORECAST_AFTER, GOODS, GOOD_GROUPS, HERITAGE_READ, INDICATORS, SOURCES, lastYear, type GoodGroup, type Num, type PlaceMap, type WorldValues } from '../atlas/data';
 import { compact, fixed, fullDate, inText, large, statUnit, statValue, whole } from '../atlas/format';
 import { ESTIMATES, croplandShare, densityOf, latestIncome, livestockUnits, nationalIncome, popSource, relativeGrowth, relativeIncome } from '../atlas/regions';
 import { DENSITY, FUELS, GROWTH, HERITAGE, OTHER_CROP, RAIN, RAMPS, RELATIVE, WARMTH, colourOf, cropColours, goodColour, quantileClasses, statClasses, toneOf, type Classes } from '../atlas/scales';
@@ -42,11 +42,11 @@ function shaded(id: string, name: string, values: Num[], classes: Classes, legen
 /** Value of each country in one year, or in its latest year that is not a forecast.
  *  Old figures stay out: more than 12 years behind the newest one of any country (the rule for the ranks in the profiles),
  *  or more than ten years before a chosen year. */
-export function latestValues(world: WorldValues | undefined, year?: number): Map<string, [value: number, year: number]> {
+export function latestValues(world: WorldValues | undefined, year?: number, last = FORECAST_AFTER): Map<string, [value: number, year: number]> {
   const out = new Map<string, [number, number]>();
   for (const [cc, [first, values]] of Object.entries(world?.v ?? {})) {
     if (cc === 'WLD') continue;
-    let i = Math.min(values.length - 1, (year ?? FORECAST_AFTER) - first);
+    let i = Math.min(values.length - 1, (year ?? last) - first);
     while (i >= 0 && (values[i] === null || values[i] === undefined)) i--;
     if (i >= 0) out.set(cc, [values[i]!, first + i]);
   }
@@ -57,10 +57,10 @@ export function latestValues(world: WorldValues | undefined, year?: number): Map
 
 /** All countries, shaded by one statistic. */
 export function statView(stat: string, world: WorldValues | undefined, year?: number): View {
-  const t = INDICATORS[stat], values = latestValues(world, year);
+  const t = INDICATORS[stat], values = latestValues(world, year, lastYear(stat));
   if (!values.size) return { id: 'countries', name: t.label, paint: { kind: 'countries', colours: new Map() }, legend: { title: t.label, items: [], note: 'Loading the figures…' } };
   // The latest figures set the classes, so that a colour means the same in every year.
-  const classes = statClasses(stat, [...latestValues(world).values()].map(v => v[0]), v => statValue(stat, v, 'short'));
+  const classes = statClasses(stat, [...latestValues(world, undefined, lastYear(stat)).values()].map(v => v[0]), v => statValue(stat, v, 'short'));
   return {
     id: 'countries', name: t.label,
     paint: { kind: 'countries', colours: new Map([...values].map(([cc, [v]]) => [cc, colourOf(classes, v)])) },
@@ -175,9 +175,9 @@ export function viewsFor({ cc, subject, map, crops, stat, world, visas, pick }: 
       {
         id: 'heritage', name: 'World Heritage', paint: { kind: 'heritage' },
         legend: map?.heritage?.length ? {
-          title: 'World Heritage', note: 'UNESCO World Heritage List, December 2026.',
+          title: 'World Heritage', note: `UNESCO World Heritage List, ${HERITAGE_READ}.`,
           items: HERITAGE.flatMap(([label, colour], kind): LegendItem[] => map.heritage!.some(h => h[3] === kind) ? [{ label, colour, shape: 'dot' }] : []),
-        } : { title: 'No World Heritage sites', items: [], note: 'UNESCO World Heritage List, December 2026.' },
+        } : { title: 'No World Heritage sites', items: [], note: `UNESCO World Heritage List, ${HERITAGE_READ}.` },
       },
       ...(visas?.passports[cc] ? [passportView(cc, visas)] : []),
     ];
