@@ -23,7 +23,7 @@ export function Farming() {
       <h1>Farming</h1>
       <p className="lead">{[
         now.farmland && `Farmland and pasture cover ${percent(now.farmland[0])} of the land.`,
-        first?.[4] && `${first[0]} take the most space: ${hectares(first[4])} in ${first[5]}.`,
+        first?.[4] && `${first[0]} ${first[0].endsWith('s') ? 'take' : 'takes'} the most space: ${hectares(first[4])} in ${first[5]}.`,
       ].filter(Boolean).join(' ')}</p>
       <Topic id="farming" />
       {!crops.length && !farm?.herds?.length && map?.regions?.some(r => r.crops?.length) && <p>The FAO publishes no farm statistics for this place. The map and the regions use world grids.</p>}

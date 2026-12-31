@@ -134,9 +134,9 @@ function Sites({ sites }: { sites: Site[] }) {
 }
 
 /** Sources of the power stations, and how much of the national capacity they hold. */
-export function PlantSources() {
+export function PlantSources({ sums }: { sums?: boolean }) {
   const { country, map } = usePanel();
-  return <Source names={country.iso2 === 'US' || country.iso2 === 'PR' ? ['eia860'] : ['osm', 'wikidata', 'plants']}>{plantCover(map?.cover)}</Source>;
+  return <Source names={country.iso2 === 'US' || country.iso2 === 'PR' ? ['eia860'] : ['osm', 'wikidata', 'plants']}>{plantCover(map, sums)}</Source>;
 }
 
 const MIX: [key: string, name: string][] = [['coal', 'Coal'], ['gas', 'Gas'], ['oil', 'Oil'], ['nuclear', 'Nuclear'], ['hydro', 'Hydro'], ['wind', 'Wind'], ['solar', 'Solar'], ['bio', 'Biomass'], ['other', 'Other']];

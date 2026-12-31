@@ -148,7 +148,7 @@ export function viewsFor({ cc, subject, map, crops, stat, world, visas, pick }: 
           id: 'plants', name: 'Power stations', paint: { kind: 'plants', fuel: pick },
           legend: {
             title: fuels.size ? 'Power stations' : 'No power stations listed', items: FUELS.filter(f => fuels.has(f[0])).map(([label, colour]) => ({ label, colour, shape: 'dot', pick: label })),
-            hint: fuels.size ? 'Choose a fuel to see only that fuel.' : undefined, note: ['A larger circle: more capacity.', plantCover(map?.cover), `${plantSource(cc)}.`].filter(Boolean).join(' '),
+            hint: fuels.size ? 'Choose a fuel to see only that fuel.' : undefined, note: ['A larger circle: more capacity.', plantCover(map), `${plantSource(cc)}.`].filter(Boolean).join(' '),
           },
         },
       ];

@@ -67,7 +67,7 @@ function Income({ r }: { r: RegionInfo }) {
   return (
     <Part title="Income" estimate>
       <p>{money(own)} of output per person in 2024. That is {whole(share)}% of the national average.</p>
-      <Figure title="Output per person" unit="international dollars at 2024 prices" table={() => lineTable(lines, money)}><LineChart lines={lines} text={money} fromZero label={`Output per person in ${r.n}`} /></Figure>
+      <Figure title="Output per person" unit="international dollars at the prices of each year" table={() => lineTable(lines, money)}><LineChart lines={lines} text={money} fromZero label={`Output per person in ${r.n}`} /></Figure>
     </Part>
   );
 }
@@ -90,7 +90,7 @@ function Mines({ r, index }: { r: RegionInfo; index: number }) {
   const { map } = usePanel();
   const sites = (map!.sites ?? []).filter(s => s.r === index), plants = (map!.power ?? []).filter(p => p[5] === index);
   const fuels = Object.entries(r.power ?? {}).sort((a, b) => b[1] - a[1]), s = r.state;
-  const list = useMore(sites, 6, 'sites'), stations = useMore(plants, 4, 'stations');
+  const list = useMore(sites, 6, 'sites'), stations = useMore(plants, 4, map!.known ? 'listed stations' : 'stations');
   if (!sites.length && !fuels.length && !s) return null;
   return (
     <Part title="Mining and energy">
@@ -104,7 +104,7 @@ function Mines({ r, index }: { r: RegionInfo; index: number }) {
         <h3>Power stations</h3>
         <p>{fuels.map(([f, mw]) => `${f} ${whole(mw)} MW`).join(', ')}.</p>
         <Bars bars={stations.shown.map((p, i) => ({ key: p[0] + i, label: p[0], value: p[2], text: `${whole(p[2])} MW`, note: p[1], colour: fuelColour(p[1]) }))} />{stations.button}
-        <PlantSources />
+        <PlantSources sums />
       </>}
     </Part>
   );

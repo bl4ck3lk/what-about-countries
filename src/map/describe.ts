@@ -1,4 +1,4 @@
-import { goodName, isCapital, isGuess, isSeat, type HeritageRow, type Site } from '../atlas/data';
+import { goodName, isCapital, isGuess, isSeat, type HeritageRow, type PlaceMap, type Site } from '../atlas/data';
 import { large, people, whole } from '../atlas/format';
 import { HERITAGE } from '../atlas/scales';
 import { COUNTRY_BY_ISO2 } from '../data/countries';
@@ -23,12 +23,17 @@ export const plantSource = (cc: string) => cc === 'US' || cc === 'PR'
   ? 'US Energy Information Administration, Form EIA-860M, October 2026'
   : 'OpenStreetMap contributors, December 2026. Gaps filled from Wikidata and the Global Power Plant Database, 2021';
 const PLANT_KINDS: Record<string, string> = { Burned: 'coal, gas, oil and biomass', Hydro: 'hydropower', Nuclear: 'nuclear', Wind: 'wind', Solar: 'solar', Geothermal: 'geothermal' };
-/** Says where the list of power stations holds clearly less, or more, than the national statistics. */
-export function plantCover(cover: Record<string, number> = {}): string {
-  const list = (some: [string, number][], text: (kind: string, share: number) => string) => some.map(([kind, share]) => text(PLANT_KINDS[kind] ?? kind, share)).join(', ').replace(/, ([^,]*)$/, ' and $1');
-  const all = Object.entries(cover), low = all.filter(([, share]) => share < 75), high = all.filter(([, share]) => share > 125);
+/**
+ * Says where the power stations hold clearly less, or more, than the national statistics.
+ * With `sums` it speaks about the sums by region, which also count the stations that a cut list leaves out.
+ */
+export function plantCover({ cover = {}, known }: Pick<PlaceMap, 'cover' | 'known'> = {}, sums = false): string {
+  const all = Object.entries(sums && known || cover), low = all.filter(([, share]) => share < 75), high = all.filter(([, share]) => share > 125);
+  const parts = low.map(([kind, share]) => `${share}% of the ${PLANT_KINDS[kind] ?? kind} capacity`).join(', ').replace(/, ([^,]*)$/, ' and $1');
+  const held = parts && `${parts} of the country${low.some(([kind]) => kind === 'Solar') ? '; solar panels on roofs are not included' : ''}`;
   return [
-    low.length > 0 && `The list holds ${list(low, (kind, share) => `${share}% of the ${kind} capacity`)} of the country${low.some(([kind]) => kind === 'Solar') ? '; solar panels on roofs are not in it' : ''}.`,
+    known && (sums ? 'The sums count every station that the sources know. The list and the map show only the largest ones of the country.' : `The map shows only the largest stations${held && `: ${held}`}.`),
+    held && !(known && !sums) && `${known ? 'The sources know' : 'The map shows'} ${held}.`,
     high.length > 0 && `The listed ${high.map(([kind]) => PLANT_KINDS[kind] ?? kind).join(' and ')} stations have more capacity than the national statistics count. Some may be newer than the statistics, idle, damaged or closed.`,
   ].filter(Boolean).join(' ');
 }

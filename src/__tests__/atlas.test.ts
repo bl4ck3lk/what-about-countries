@@ -149,9 +149,16 @@ describe('Regions', () => {
 
 describe('Power stations', () => {
   it('says how much of the national capacity the list holds', () => {
-    expect(plantCover({ Burned: 98, Hydro: 101 })).toBe('');
-    expect(plantCover({ Burned: 98, Wind: 7, Solar: 3 })).toBe('The list holds 7% of the wind capacity and 3% of the solar capacity of the country; solar panels on roofs are not in it.');
-    expect(plantCover({ Nuclear: 262 })).toBe('The listed nuclear stations have more capacity than the national statistics count. Some may be newer than the statistics, idle, damaged or closed.');
+    expect(plantCover({ cover: { Burned: 98, Hydro: 101 } })).toBe('');
+    expect(plantCover({ cover: { Burned: 98, Wind: 7, Solar: 3 } })).toBe('The map shows 7% of the wind capacity and 3% of the solar capacity of the country; solar panels on roofs are not included.');
+    expect(plantCover({ cover: { Nuclear: 262 } })).toBe('The listed nuclear stations have more capacity than the national statistics count. Some may be newer than the statistics, idle, damaged or closed.');
+  });
+
+  it('tells a cut list from the sums by region', () => {
+    const map = { cover: { Burned: 80, Wind: 11 }, known: { Burned: 96, Wind: 60 } };
+    expect(plantCover(map)).toBe('The map shows only the largest stations: 11% of the wind capacity of the country.');
+    expect(plantCover(map, true)).toBe('The sums count every station that the sources know. The list and the map show only the largest ones of the country. The sources know 60% of the wind capacity of the country.');
+    expect(plantCover({ cover: { Hydro: 90 }, known: { Hydro: 99 } })).toBe('The map shows only the largest stations.');
   });
 });
 

@@ -102,6 +102,7 @@ export type PlantRow = [name: string, fuel: string, megawatts: number, lng: numb
 export interface PlaceMap {
   regions?: RegionInfo[]; /** Source of the official figures for people in `regions` */ popFrom?: string; towns?: TownRow[]; tz?: string[]; sites?: Site[]; power?: PlantRow[]; heritage?: HeritageRow[];
   /** Capacity of the listed power stations in % of the national capacity, by kind */ cover?: Record<string, number>;
+  /** The same for all stations in the sums by region. Only where `power` holds just the largest ones. */ known?: Record<string, number>;
   airports?: [name: string, code: string, lng: number, lat: number, size: number, city?: string][]; ports?: [string, number, number, number][];
   peaks?: [string, number, number, number][]; nature?: [string, string, number, number, number, number][];
   relief?: { f: string; box: [number, number, number, number] }[];
