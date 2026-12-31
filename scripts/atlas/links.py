@@ -34,20 +34,21 @@ ON_MAPS = {
     "AE:Al Shamkhah City": "Al Shamkhah", "AE:Bani Yas City": "Bani Yas", "AG:English Harbour Town": "English Harbour", "EG:New Bani Sewif City": "New Beni Suef",
     "HK:Tseung Kwan O Village": "Tseung Kwan O", "KR:Donghae City": "Donghae", "LR:Karnplay City": "Karnplay", "MX:Chihuahua City": "Chihuahua", "MX:Oaxaca City": "Oaxaca",
     "MY:Malacca City": "Malacca", "PA:Colón City": "Colón", "PK:Malakwal City": "Malakwal", "SA:Safwa City": "Safwa", "SG:Sengkang New Town": "Sengkang", "SG:Yishun New Town": "Yishun",
-    "TC:Five Cays Settlement": "Five Cays", "TH:Bang Bo District": "Bang Bo", "ZM:Chilanga Township": "Chilanga",
+    "TC:Bottle Creek Settlements": "Bottle Creek", "TC:Five Cays Settlement": "Five Cays", "TH:Bang Bo District": "Bang Bo", "ZM:Chilanga Township": "Chilanga",
 }
 # The title of an article is the usual English name of a town. These towns keep their other name: the title is an outdated official name, takes
 # a side in a dispute, belongs to the municipality around the town, or says less.
 KEEP_NAME = set((
-    "AM:Gai|AR:9 de Julio|AZ:Khankendi|AZ:Khojavend|BA:Banovići|BZ:Independence|CO:Girón|CR:Bijagua|CR:Naranjo|CV:Mangue de Setes Ribeiras|CV:Porto Formoso|DK:Tranbjerg|GW:Madina do Boé|KG:Ak-Suu|KH:Koh Kong|"
+    "AM:Gai|AR:9 de Julio|AZ:Agdere|AZ:Khankendi|AZ:Khojavend|BA:Banovići|BZ:Independence|CO:Girón|CR:Bijagua|CR:Naranjo|CV:Mangue de Setes Ribeiras|CV:Porto Formoso|DK:Tranbjerg|GW:Madina do Boé|KG:Ak-Suu|KH:Koh Kong|"
     "KP:Sŏnbong|KZ:Zhalagash|KZ:Zhanatas|KZ:Zharkent|KZ:Zhitikara|KZ:Zhosaly|MG:Tôlanaro|MN:Urt|MT:Ħamrun|MX:Ciudad Benito Juárez|MX:Hidalgo del Parral|NG:Ile Ife|PA:Bocas del Toro|RS:Vranje|SV:Ciudad Delgado|"
     "TN:Sahline|TR:Şanlıurfa|UA:Dovzhansk|UA:Sokolohirsk|UA:Sorokyne|UA:Yany Kapu|UY:25 de Agosto|VE:San Juan de Colón|VN:Đà Lạt|ZA:Mahikeng|ZA:Tongaat|ZA:eSikhaleni|ZW:Binga|ZW:Gokwe"
 ).split("|"))
 # Towns that GeoNames lists under an old name or in another spelling, which the title of their article does not match.
-NEW_NAME = {"AF:Ḩukūmatī Dahanah-ye Ghōrī": "Dahaneh-ye Ghowri", "CD:Inkisi": "Kisantu", "ET:Ziway": "Batu", "ID:Klungkung": "Semarapura", "MH:Ebaye": "Ebeye", "PK:Chuhar Kana": "Farooqabad", "JP:Niitsu-honchō": "Niitsu", "KP:Namyang-nodongjagu": "Namyang", "IL:Ar Rayna": "Reineh", "UZ:Novyy Turtkul’": "Toʻrtkoʻl", "ES:Zizur Mayor": "Zizur Mayor",
+NEW_NAME = {"AF:Ḩukūmatī Dahanah-ye Ghōrī": "Dahaneh-ye Ghowri", "AZ:Martakert": "Agdere", "CD:Inkisi": "Kisantu", "ET:Ziway": "Batu", "ID:Klungkung": "Semarapura", "MH:Ebaye": "Ebeye", "PK:Chuhar Kana": "Farooqabad", "JP:Niitsu-honchō": "Niitsu", "KP:Namyang-nodongjagu": "Namyang", "IL:Ar Rayna": "Reineh", "UZ:Novyy Turtkul’": "Toʻrtkoʻl", "ES:Zizur Mayor": "Zizur Mayor",
             "KR:Yangp'yŏng": "Yangpyeong", "KR:Naesŏ": "Naeseo", "KR:Chinch'ŏn": "Jincheon", "KR:Eisen": "Yeongcheon", "KR:Kurye": "Gurye", "KR:Changsu": "Jangsu", "KR:Neietsu": "Yeongwol", "KR:Kinzan": "Geumsan",
             "KR:Gaigeturi": "Aewol", "KR:Taesal-li": "Daesan", "KR:Jenzan": "Seonsan", "KR:Sintansin": "Sintanjin", "KR:Koch'ang": "Gochang", "KR:Koesan": "Goesan", "KR:Ponggae-dong": "Bonggae-dong",
-            "KR:Kosong": "Goseong", "KR:Kunwi": "Gunwi", "KR:Cheongsong gun": "Cheongsong"}
+            "KR:Kosong": "Goseong", "KR:Kunwi": "Gunwi", "KR:Cheongsong gun": "Cheongsong",
+            "PW:Angaur State": "Ngeremasch", "PW:Ngchesar Hamlet": "Ngchesar", "TL:Vila": "Vila Maumeta", "VE:Los Roques": "Gran Roque"}
 SAME_LETTERS = {"EC", "KZ", "MX", "NE"}  # here the other name has the better spelling when only accents differ
 # Names from another script are written in plain letters: "Al Hawamidiyah", not "Al Ḩawāmidīyah".
 OTHER_SCRIPT = set("AE AF AM BG BH CN CY EG ER ET GE GR IL IQ IR JO KH KP KR KW KZ LA LY MM MN OM PS QA RU SA SD SY TH TJ UA YE".split())

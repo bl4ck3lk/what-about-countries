@@ -59,7 +59,7 @@ HERE = {
     "Q3640": (5293367, 2025, 0, True), "Q2662601": (85970, 2024, 0, False), "Q806916": (41015, 2023, 0, False),  # Ankara, Jepara, Bannu
     "Q3306": (1086990, 2023, 2031, False), "Q36526": (756754, 2024, 0, False), "Q3674": (1407635, 2022, 0, False), "Q35381": (752993, 2011, 0, False), "Q3820": (433249, 2017, 0, False),  # Panama City, Port Moresby, Niamey, Colombo, Beirut
     "Q39178": (37074, 2011, 0, False), "Q3726": (31301, 2013, 0, False), "Q41474": (12909, 2012, 0, False), "Q36281": (14725, 2011, 0, False), "Q30958": (1894, 2017, 0, False), "Q170482": (5120, 2021, 0, False),  # Port of Spain, Banjul, Kingstown, Roseau, Philipsburg, Avarua
-    "Q3838": (14565700, 2020, 0, False), "Q204381": (941456, 2016, 0, False), "Q243293": (245382, 2021, 0, False), "Q157523": (47994, 2025, 0, False), "Q192176": (83200, 2018, 0, False), "Q1636296": (65714, 2022, 0, False), "Q384": (526502, 2021, 0, False),  # Kinshasa, Goma, Sekondi-Takoradi, Lesnoy, Bender, Hulhumalé, Skopje
+    "Q3838": (14565700, 2020, 0, False), "Q204381": (941456, 2016, 0, False), "Q243293": (245382, 2021, 0, False), "Q157523": (47994, 2025, 0, False), "Q192176": (83200, 2018, 0, False), "Q1636296": (65714, 2022, 0, False), "Q384": (526502, 2021, 0, False), "Q33523182": (16012, 2017, 0, False),  # Kinshasa, Goma, Sekondi-Takoradi, Lesnoy, Bender, Hulhumalé, Skopje, Ya'bad
     "Q35178": (2989000, 2018, 0, True), "Q1963": (5345000, 2018, 0, True), "Q3561": (2712944, 2008, 0, False), "Q34261": (987310, 2015, 0, False), "Q3766": (1754000, 2011, 0, False),  # Kuwait City, Khartoum, Algiers, Port-au-Prince, Damascus
     "Q131233": (63439, 2020, 0, False), "Q38834": (23221, 2016, 0, False), "Q12919": (23156, 2021, 0, False), "Q31026": (803, 2021, 0, False), "Q25923": (2417, 2020, 0, False),  # South Tarawa, Nukuʻalofa, Majuro, Yaren, Longyearbyen
 }
@@ -156,16 +156,17 @@ def boxed(box):
 def choose(t, listed, entry, whole):
     """(people, year, from the table of the UN, urban area with suburbs) for one town, or None to keep the figure that it has. `whole` is the official figure of its region."""
     grid, stated = t["dense"], 0 if t["guess"] else t["pop"]
-    dated = [(p, int(when[:4])) for p, when, _ in entry or [] if when[:4] >= str(OLD)]
+    entry = [f for f in entry or [] if int(f[1][:4]) <= LAST_CENSUS.get(t["cc"], 9999)]
+    dated = [(p, int(when[:4])) for p, when, _ in entry if when[:4] >= str(OLD)]
     fits = lambda p: 0.25 * grid <= p < 2 * max(grid, stated, 20000)
     listed = {kind: (p, y) for y, p, kind in listed if t["capital"] or t["cc"] not in CAPITAL_ONLY}; proper, urban = listed.get("proper"), listed.get("urban")
     other = newest(entry) if dated else None
-    if other and (other[1] < NEW or other[1] > LAST_CENSUS.get(t["cc"], other[1])): other = None
+    if other and other[1] < NEW: other = None
     if other and other[1] >= FORECASTS.get(t["cc"], 9999): return *other, False, False
     suburbs = bool(urban and proper and urban[0] > proper[0] * 1.15 * 1.025 ** abs(urban[1] - proper[1])) or t["cc"] in COUNCILS
     # In a large conurbation the city itself is small beside the dense area. It counts when it is not only the council in the centre.
     if proper and proper[1] >= NEW and (fits(proper[0]) or near(proper[0], stated, 1.6) or 0.33 * stated <= proper[0] < grid or other and proper[0] < grid and grown(other, proper)):
-        agree = other and not near(proper[0], stated, 1.2) and near(other[0], stated, 1.2) and other[1] >= proper[1]  # the two other sources agree with each other
+        agree = other and not near(proper[0], stated, 1.2) and near(other[0], stated, 1.05 if t["cc"] in LAST_CENSUS else 1.2) and other[1] >= proper[1]  # the two other sources agree with each other
         if agree or other and other[1] >= proper[1] + 2 and grown(other, proper, 1.05 if t["capital"] else 1.03): return *other, False, False
         return *proper, True, False
     # The same figure in GeoNames and with a date in Wikidata, or a newer one that fits it
