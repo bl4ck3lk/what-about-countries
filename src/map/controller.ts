@@ -87,6 +87,8 @@ function layers(): LayerSpecification[] {
     // them overlap. A transparent fill would show the overlap as a wedge.
     { id: 'p-far', type: 'fill', source: 'far', paint: { 'fill-color': '#f1f0ec', 'fill-antialias': false } },
     { id: 'p-near', type: 'fill', source: 'context', paint: { 'fill-color': '#f1f0ec', 'fill-antialias': false } },
+    // Some claimed areas belong to no neighbour and to no region, so they need ground of their own.
+    { id: 'p-claims', type: 'fill', source: 'disputed', paint: { 'fill-color': '#f1f0ec', 'fill-antialias': false } },
     { id: 'p-land', type: 'raster', source: 'land', paint: { 'raster-fade-duration': 0, 'raster-saturation': -0.45, 'raster-opacity': byZoom(6, 0.21, 8, 0) } },
     { id: 'p-base', type: 'fill', source: 'regions', paint: { 'fill-color': COLOURS.land } },
     { id: 'p-shade', type: 'fill', source: 'regions', layout: { visibility: 'none' }, paint: { 'fill-color': '#e4e4e0' } },
@@ -329,7 +331,7 @@ export class AtlasMap {
     map.setPaintProperty('land', 'raster-opacity', byZoom(6, quiet ? 0.75 : 1, 8, 0));
     for (const id of ['w-base', 'land']) map.setLayerZoomRange(id, 0, quiet ? Math.max(this.near, 0.1) : 24);
     for (const id of ['p-disputed', 'p-lakes', 'p-rivers', 'p-coast', 'p-country-lines', 'p-disputed-lines', 'p-region-lines']) this.show(id, near);
-    for (const id of ['p-far', 'p-near', 'p-land', 'p-base']) this.show(id, quiet);
+    for (const id of ['p-far', 'p-near', 'p-claims', 'p-land', 'p-base']) this.show(id, quiet);
     const political = near && paint.kind === 'political', regions = near && paint.kind === 'regions', relief = near && ['relief', 'heritage'].includes(paint.kind);
     for (const id of this.images.filter(i => i.startsWith('p-relief'))) {
       this.show(id, near && !['rain', 'warmth', 'density'].includes(paint.kind));
