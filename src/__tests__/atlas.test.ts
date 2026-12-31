@@ -10,7 +10,7 @@ import { DENSITY, classOf, statClasses } from '../atlas/scales';
 import { ALL_COUNTRIES } from '../data/countries';
 import { outlines, outside, wholeOutline } from '../map/clip';
 import { turns } from '../map/controller';
-import { hatchedKind, plantCover } from '../map/describe';
+import { capacity, hatchedKind, plantCover } from '../map/describe';
 import { latestValues } from '../map/scenes';
 import { townOfTime } from '../panel/LocalTime';
 
@@ -68,8 +68,9 @@ describe('Numbers', () => {
     expect(statValue('growth', -3.27)).toBe('−3.3% a year');
     expect([statValue('internet', 100, 'short'), statValue('internet', 95.94, 'short')]).toEqual(['100%', '95.9%']);
     expect([1, 2, 3, 4, 11, 12, 13, 21, 112].map(ordinal)).toEqual(['1st', '2nd', '3rd', '4th', '11th', '12th', '13th', '21st', '112th']);
-    expect([percent(0.05), percent(4.26), percent(45.4)]).toEqual(['0.05%', '4.3%', '45%']);
+    expect([percent(0), percent(0.004), percent(0.05), percent(4.26), percent(45.4)]).toEqual(['0%', '<0.01%', '0.05%', '4.3%', '45%']);
     expect([tonnes(428e6), tonnes(82), tonnes(1500, 'diamond')]).toEqual(['428 million t', '82 t', '1,500 carats']);
+    expect([capacity(0.4, 't'), capacity(2.5, 't'), capacity(1500, 'ct'), capacity(null, 't')]).toEqual(['0.4 t', '2.5 t', '1,500 carats', '']);
     expect([closed('Washington, D.C.'), closed('Paris')]).toEqual(['Washington, D.C.', 'Paris.']);
     // Fiji lies on both sides of the 180° line, and its map uses longitudes beyond it.
     expect(latLng(-16.5, 181.2)).toBe('16.5° S, 178.8° W');

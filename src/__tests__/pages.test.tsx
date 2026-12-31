@@ -27,7 +27,7 @@ function page(route: Route, files: { profile?: Profile; map?: PlaceMap; world?: 
 }
 
 /** Text that only a gap in the data or a slip in the code can produce */
-const BROKEN = /undefined|NaN|Infinity|\[object|\bnull\b|−0(?![.\d])|\(\)|, ,|,,|(?<!\.)\.\.(?!\.)| ;|\s,/;
+const BROKEN = /undefined|NaN|Infinity|\[object|\bnull\b|−0(?![.\d])|\(\)|, ,|,,|(?<!\.)\.\.(?!\.)| ;|\s,|\u00010 t\u0001/;
 let gaps: string[] = [];
 beforeEach(() => { gaps = []; });
 function check(html: string, where: string) {

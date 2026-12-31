@@ -1,5 +1,5 @@
 import { goodName, isCapital, isGuess, isSeat, type HeritageRow, type PlaceMap, type Site } from '../atlas/data';
-import { large, people, whole } from '../atlas/format';
+import { large, people, significant, whole } from '../atlas/format';
 import { HERITAGE } from '../atlas/scales';
 import { COUNTRY_BY_ISO2 } from '../data/countries';
 import type { Hit, PlaceOnMap } from './controller';
@@ -7,11 +7,11 @@ import type { View } from './scenes';
 
 export interface Description { title: string; lines: string[] }
 
-/** "150 million t a year", "2,300 MW" */
+/** "150 million t", "2,300 m³", and "0.4 t" for the gold of a small mine */
 export function capacity(amount?: number | null, unit?: string | null) {
   if (!amount) return '';
   const words: Record<string, string> = { ct: 'carats', m3: 'm³' };
-  return `${amount >= 1e6 ? large(amount) : whole(amount)} ${words[unit ?? ''] ?? unit ?? ''}`.trim();
+  return `${amount >= 1e6 ? large(amount) : amount >= 100 ? whole(amount) : significant(amount, 3)} ${words[unit ?? ''] ?? unit ?? ''}`.trim();
 }
 /** Source and year of a mine, well or works, from its short code. */
 export function siteSource(code: string) {

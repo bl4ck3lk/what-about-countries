@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { isCapital, type RegionInfo, type Series, type Site } from '../atlas/data';
-import { closed, fixed, hectares, inText, km2, large, ordinal, people, percent, sentence, whole } from '../atlas/format';
+import { closed, fixed, hectares, inText, km2, large, ordinal, people, percent, perKm2, sentence, whole } from '../atlas/format';
 import { INCOME_YEARS, croplandShare, densityOf, latestIncome, nationalIncome, regionWord, relativeIncome } from '../atlas/regions';
 import { SUBJECTS, routeHash, type Subject } from '../atlas/route';
 import { fuelColour } from '../atlas/scales';
@@ -45,7 +45,7 @@ export function RegionCard({ index }: { index: number }) {
       {r.note && <p className="note">{r.note}</p>}
       <Facts rows={[
         ['People', r.pop !== undefined && <>{people(r.pop)} {r.popYear ? `in ${r.popYear}` : <Estimate />}<small>{ordinal(place(all.map(x => x.pop), r.pop))} of {all.filter(x => x.pop !== undefined).length}</small></>],
-        ['Density', density !== null && <>{density < 10 ? fixed(density, 1) : whole(density)} people per km²{r.lakes && ' of land'} {!r.popYear && <Estimate />}</>],
+        ['Density', density !== null && <>{perKm2(density)} people per km²{r.lakes && ' of land'} {!r.popYear && <Estimate />}</>],
         ['Area', <>{km2(r.km2)}<small>{ordinal(place(all.map(x => x.km2), r.km2))} of {all.length}{r.lakes && `, with ${km2(r.lakes)} of lakes`}</small></>],
         ['Seat', seat && <a href={routeHash({ cc: country.iso2, subject: route.subject, city: towns[r.seat!] })}>{seat[0]}</a>],
       ]} />

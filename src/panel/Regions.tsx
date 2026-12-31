@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { isCapital, isGuess, isSeat, type RegionInfo, type TownRow } from '../atlas/data';
-import { fixed, inText, km2, people, sentence, simple, whole } from '../atlas/format';
+import { inText, km2, people, perKm2, sentence, simple, whole } from '../atlas/format';
 import { densityOf, nationalIncome, popSource, regionWord, relativeIncome } from '../atlas/regions';
 import { regionSlug, routeHash } from '../atlas/route';
 import { usePanel } from './context';
@@ -38,7 +38,7 @@ function RegionTable({ one, many }: { one: string; many: string }) {
     } },
     ...(counted ? [
       { id: 'pop', head: 'People', by: (x: Row) => x.r.pop, cell: (x: Row) => x.r.pop === undefined ? '' : <>{people(x.r.pop)}{origin(x.r)}</> },
-      { id: 'density', head: 'Per\u00a0km²', extra: true, by: (x: Row) => x.density, cell: (x: Row) => x.density === null ? '' : x.density < 10 ? fixed(x.density, 1) : whole(x.density) },
+      { id: 'density', head: 'Per\u00a0km²', extra: true, by: (x: Row) => x.density, cell: (x: Row) => x.density === null ? '' : perKm2(x.density) },
     ] : []),
     ...(incomes ? [{ id: 'income', head: `Income, % of average${source.estimate ? '' : ' (estimate)'}`, by: (x: Row) => x.income, cell: (x: Row) => x.income === null ? '' : whole(x.income) }] : []),
     { id: 'area', head: 'Area', by: x => x.r.km2, cell: x => km2(x.r.km2) },

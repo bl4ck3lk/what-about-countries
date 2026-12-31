@@ -62,13 +62,16 @@ export function ordinal(n: number) {
   const tail = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
   return `${n}${tail}`;
 }
-export const percent = (v: number, digits = v < 0.095 ? 2 : v < 9.95 ? 1 : 0) => `${fixed(v, digits)}%`;
+/** "0.05%", "4.3%", "45%", and "<0.01%" for what would round to zero */
+export const percent = (v: number, digits = v < 0.095 ? 2 : v < 9.95 ? 1 : 0) => v > 0 && v < 0.005 ? '<0.01%' : `${fixed(v, v === 0 ? 0 : digits)}%`;
 
 /** Tonnes: "428 million t", "82 t"; diamonds are counted in carats. */
 export function tonnes(v: number, key?: string) {
   const unit = key === 'diamond' ? 'carats' : 't';
   return `${v >= 1e6 ? large(v) : v >= 100 ? whole(Number(v.toPrecision(4))) : significant(v, 3)} ${unit}`;
 }
+/** People per km²: "0.03" in Greenland, "4.1", "1,250" */
+export const perKm2 = (v: number) => v < 0.095 ? significant(v, 1) : v < 10 ? fixed(v, 1) : whole(v);
 export const km2 = (v: number) => `${v >= 10 ? whole(v) : significant(v, 2)} km²`;
 export const hectares = (v: number) => `${v >= 1e6 ? large(v) : v >= 1000 ? whole(Number(v.toPrecision(3))) : significant(v, 3)} ha`;
 export const degrees = (v: number) => `${fixed(v, 0)} °C`;
