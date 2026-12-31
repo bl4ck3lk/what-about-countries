@@ -173,7 +173,6 @@ export class AtlasMap {
       container, style, center: [12, 22], zoom: Math.max(0.4, Math.log2(Math.min(container.clientWidth, container.clientHeight) * 0.86 * Math.PI / 512)), minZoom: 0.3, maxZoom: MAX_ZOOM, attributionControl: false, maplibreLogo: false,
       pitchWithRotate: false, dragRotate: false, maxPitch: 0, fadeDuration: 120, renderWorldCopies: false,
     });
-    (window as unknown as Record<string, unknown>).__atlas = this; // DEBUG
     this.map.touchZoomRotate.disableRotation();
     this.map.keyboard.disableRotation();
     this.map.addControl(new ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
